@@ -13,16 +13,14 @@ const Split = ({ children, content, ...rest }: SplitProps) => {
                 <div className="flex flex-col items-center gap-12">
                     <img
                         className="max-w-[450px] 2xl:max-w-[900px]"
-                        src="/img/others/auth-split-img.png"
+                        src="/img/others/auth-split-img2.png"
                     />
                     <div className="text-center max-w-[550px]">
                         <h1 className="text-neutral">
-                            The easiest way to build your admin app
+                            The easiest way to manage your school
                         </h1>
                         <p className="text-neutral opacity-80 mx-auto mt-8 font-semibold">
-                            Experience seamless project management with Ecme.
-                            Simplify your workflow, and achieve your goals
-                            efficiently with our powerful and intuitive tools.
+                            SchoolMates - Elevate Education, Simplify Management
                         </p>
                     </div>
                 </div>
