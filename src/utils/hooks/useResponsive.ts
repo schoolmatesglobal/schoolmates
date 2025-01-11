@@ -5,8 +5,8 @@ const twBreakpoint: Record<'2xl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs', string> = {
     xl: '1280',
     lg: '1024',
     md: '768',
-    sm: '640',
-    xs: '576',
+    sm: '540',
+    xs: '349',
 }
 
 const breakpointInt = (str = '') => {

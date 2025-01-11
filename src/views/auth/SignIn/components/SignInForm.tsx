@@ -92,6 +92,7 @@ const SignInForm = (props: SignInFormProps) => {
                                 type="text"
                                 placeholder="Username"
                                 autoComplete="off"
+                                className="w-[80vw] md:w-full"
                                 {...field}
                             />
                         )}
@@ -116,6 +117,7 @@ const SignInForm = (props: SignInFormProps) => {
                                 placeholder="Password"
                                 autoComplete="off"
                                 {...field}
+                                className="w-[80vw] md:w-full"
                             />
                         )}
                     />
@@ -126,6 +128,7 @@ const SignInForm = (props: SignInFormProps) => {
                     loading={isSubmitting}
                     variant="solid"
                     type="submit"
+                    // className="!w-[80vw] !md:w-fit"
                 >
                     {isSubmitting ? 'Signing in...' : 'Sign In'}
                 </Button>
