@@ -9,7 +9,7 @@ type Layouts = Record<
     LazyExoticComponent<<T extends CommonProps>(props: T) => JSX.Element>
 >
 
-const currentLayoutType: LayoutType = 'split'
+const currentLayoutType: LayoutType = 'side'
 
 const layouts: Layouts = {
     simple: lazy(() => import('./Simple')),

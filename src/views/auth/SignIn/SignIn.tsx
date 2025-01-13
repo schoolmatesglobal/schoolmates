@@ -13,8 +13,7 @@ type SignInProps = {
 }
 
 export const SignInBase = ({
-    signUpUrl = 'https://schmates.vercel.app/pricing#price',
-    // signUpUrl = '/sign-up',
+    signUpUrl = '/https://schmates.vercel.app/pricing#price',
     forgetPasswordUrl = '/forgot-password',
     disableSubmit,
 }: SignInProps) => {
@@ -25,7 +24,12 @@ export const SignInBase = ({
     return (
         <>
             <div className="mb-8">
-                <Logo type="full" mode={mode} imgClass="" logoWidth={800} />
+                <Logo
+                    type="streamline"
+                    mode={mode}
+                    imgClass="mx-auto"
+                    logoWidth={60}
+                />
             </div>
             <div className="mb-10">
                 <h2 className="mb-2">Welcome back!</h2>
@@ -33,7 +37,11 @@ export const SignInBase = ({
                     Please enter your credentials to sign in!
                 </p>
             </div>
-
+            {message && (
+                <Alert showIcon className="mb-4" type="danger">
+                    <span className="break-all">{message}</span>
+                </Alert>
+            )}
             <SignInForm
                 disableSubmit={disableSubmit}
                 setMessage={setMessage}
@@ -50,11 +58,7 @@ export const SignInBase = ({
                 // }
             />
 
-            {message && (
-                <Alert showIcon className="mb-4 mt-4" type="danger">
-                    <span className="break-all">{message}</span>
-                </Alert>
-            )}
+            
             {/* <div className="mt-8">
                 <div className="flex items-center gap-2 mb-6">
                     <div className="border-t border-gray-200 dark:border-gray-800 flex-1 mt-[1px]" />
