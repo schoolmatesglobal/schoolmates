@@ -5,7 +5,7 @@ import classNames from 'classnames'
 import { motion } from 'framer-motion'
 import MenuContext from './context/menuContext'
 import { TbChevronDown } from 'react-icons/tb'
-import { PiDotOutlineFill } from 'react-icons/pi'
+import { PiDotOutlineFill, PiCircleFill } from 'react-icons/pi'
 import type { CommonProps } from '../@types/common'
 import type { ReactNode, MouseEvent } from 'react'
 
@@ -74,10 +74,10 @@ const MenuCollapse = (props: MenuCollapseProps) => {
             >
                 <span className="flex items-center gap-2">
                     {dotIndent && (
-                        <PiDotOutlineFill
+                        <PiCircleFill
                             className={classNames(
-                                'text-3xl w-[24px]',
-                                !active && 'opacity-25',
+                                'text-3xl w-[12px]',
+                                !active && 'opacity-25 w-[8px]',
                             )}
                         />
                     )}

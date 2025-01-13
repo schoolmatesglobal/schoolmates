@@ -1,7 +1,7 @@
 import classNames from 'classnames'
 import type { CommonProps } from '../@types/common'
 import type { ElementType, Ref } from 'react'
-import { PiDotOutlineFill } from 'react-icons/pi'
+import { PiDotOutlineFill, PiCircleFill } from 'react-icons/pi'
 
 export interface MenuItemProps extends CommonProps {
     asElement?: ElementType
@@ -32,18 +32,20 @@ const MenuItem = (props: MenuItemProps) => {
     } = props
 
     const menuItemActiveClass = `menu-item-active`
+    const subMenuItemActiveClass = `submenu-item-active`
     const menuItemHoverClass = `menu-item-hoverable`
     const disabledClass = 'menu-item-disabled'
     const menuItemClass = classNames(
         'menu-item',
-        isActive && menuItemActiveClass,
+        isActive && !dotIndent && menuItemActiveClass,
+        isActive && dotIndent && subMenuItemActiveClass,
         disabled && disabledClass,
         !disabled && menuItemHoverClass,
         dotIndent && 'items-center gap-2',
         className,
     )
 
-    const hanldeOnClick = (e: MouseEvent) => {
+    const handleOnClick = (e: MouseEvent) => {
         if (onSelect) {
             onSelect(eventKey as string, e)
         }
@@ -54,16 +56,16 @@ const MenuItem = (props: MenuItemProps) => {
             ref={ref}
             className={menuItemClass}
             style={{ height: `${menuItemHeight}px`, ...style }}
-            onClick={hanldeOnClick}
+            onClick={handleOnClick}
             {...rest}
         >
             {dotIndent ? (
                 <>
                     <div>
-                        <PiDotOutlineFill
+                        <PiCircleFill
                             className={classNames(
-                                'text-3xl w-[24px]',
-                                !isActive && 'opacity-25',
+                                'text-3xl w-[12px]',
+                                !isActive && 'opacity-25 w-[8px]',
                             )}
                         />
                     </div>

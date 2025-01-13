@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import authRoute from './authRoute'
 import othersRoute from './othersRoute'
 import type { Routes } from '@/@types/routes'
+import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
 
 export const publicRoutes: Routes = [...authRoute]
 
@@ -12,45 +13,32 @@ export const protectedRoutes: Routes = [
         component: lazy(() => import('@/views/Home')),
         authority: [],
     },
-    /** Example purpose only, please remove */
     {
-        key: 'singleMenuItem',
-        path: '/single-menu-view',
-        component: lazy(() => import('@/views/dashboard/SingleMenuView')),
-        authority: [],
-    },
-    {
-        key: 'collapseMenu.item1',
-        path: '/collapse-menu-item-view-1',
-        component: lazy(() => import('@/views/dashboard/CollapseMenuItemView1')),
-        authority: [],
-    },
-    {
-        key: 'collapseMenu.item2',
-        path: '/collapse-menu-item-view-2',
-        component: lazy(() => import('@/views/dashboard/CollapseMenuItemView2')),
-        authority: [],
-    },
-    {
-        key: 'groupMenu.single',
-        path: '/group-single-menu-item-view',
-        component: lazy(() => import('@/views/dashboard/GroupSingleMenuItemView')),
-        authority: [],
-    },
-    {
-        key: 'groupMenu.collapse.item1',
-        path: '/group-collapse-menu-item-view-1',
+        key: 'results.settings',
+        path: `${RESULTS_PREFIX_PATH}/settings`,
         component: lazy(
-            () => import('@/views/dashboard/GroupCollapseMenuItemView1'),
+            () => import('@/views/dashboard/results/ResultSettings'),
         ),
         authority: [],
     },
     {
-        key: 'groupMenu.collapse.item2',
-        path: '/group-collapse-menu-item-view-2',
+        key: 'results.action.compute',
+        path: `${RESULTS_PREFIX_PATH}/action/compute`,
         component: lazy(
-            () => import('@/views/dashboard/GroupCollapseMenuItemView2'),
+            () => import('@/views/dashboard/results/ResultCompute'),
         ),
+        authority: [],
+    },
+    {
+        key: 'results.action.view',
+        path: `${RESULTS_PREFIX_PATH}/action/view`,
+        component: lazy(() => import('@/views/dashboard/results/ResultView')),
+        authority: [],
+    },
+    {
+        key: 'results.broadsheet',
+        path: '/results/broadsheet',
+        component: lazy(() => import('@/views/dashboard/results/BroadSheet')),
         authority: [],
     },
     ...othersRoute,

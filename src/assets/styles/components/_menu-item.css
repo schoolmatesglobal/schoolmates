@@ -6,6 +6,10 @@
   }
 
   &.menu-item-active {
+    @apply text-primary hover:text-primary bg-primary-subtle hover:bg-primary-subtle;
+  }
+
+  &.submenu-item-active {
     @apply text-primary hover:text-primary;
   }
 
