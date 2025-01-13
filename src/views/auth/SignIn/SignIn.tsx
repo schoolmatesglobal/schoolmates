@@ -13,7 +13,7 @@ type SignInProps = {
 }
 
 export const SignInBase = ({
-    signUpUrl = '/https://schmates.vercel.app/pricing#price',
+    signUpUrl = 'https://schmates.vercel.app/pricing#price',
     forgetPasswordUrl = '/forgot-password',
     disableSubmit,
 }: SignInProps) => {
@@ -25,10 +25,10 @@ export const SignInBase = ({
         <>
             <div className="mb-8">
                 <Logo
-                    type="streamline"
+                    type="full"
                     mode={mode}
                     imgClass="mx-auto"
-                    logoWidth={60}
+                    logoWidth={200}
                 />
             </div>
             <div className="mb-10">
@@ -57,8 +57,6 @@ export const SignInBase = ({
                 //     </div>
                 // }
             />
-
-            
             {/* <div className="mt-8">
                 <div className="flex items-center gap-2 mb-6">
                     <div className="border-t border-gray-200 dark:border-gray-800 flex-1 mt-[1px]" />
@@ -76,7 +74,8 @@ export const SignInBase = ({
                 <div className="mt-6 text-center">
                     <span>{`Don't have an account yet?`} </span>
                     <ActionLink
-                        to={signUpUrl}
+                        href={signUpUrl}
+                        target="_blank"
                         className="heading-text font-bold"
                         themeColor={false}
                     >

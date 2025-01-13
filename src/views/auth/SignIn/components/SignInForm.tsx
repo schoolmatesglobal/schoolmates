@@ -17,6 +17,10 @@ interface SignInFormProps extends CommonProps {
     setMessage?: (message: string) => void
 }
 
+// type SignInFormSchema = {
+//     email: string
+//     password: string
+// }
 
 const validationSchema = z.object({
     // const validationSchema: any = z.object({
@@ -83,10 +87,9 @@ const SignInForm = (props: SignInFormProps) => {
                         control={control}
                         render={({ field }) => (
                             <Input
-                                type="text"
+                                type="username"
                                 placeholder="Username"
                                 autoComplete="off"
-                                className="w-[80vw] md:w-full"
                                 {...field}
                             />
                         )}
@@ -111,7 +114,6 @@ const SignInForm = (props: SignInFormProps) => {
                                 placeholder="Password"
                                 autoComplete="off"
                                 {...field}
-                                className="w-[80vw] md:w-full"
                             />
                         )}
                     />
@@ -122,7 +124,6 @@ const SignInForm = (props: SignInFormProps) => {
                     loading={isSubmitting}
                     variant="solid"
                     type="submit"
-                    // className="!w-[80vw] !md:w-fit"
                 >
                     {isSubmitting ? 'Signing in...' : 'Sign In'}
                 </Button>
