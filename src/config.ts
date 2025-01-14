@@ -1,18 +1,34 @@
-const url1 = "https://staging.sapsms.com/api";
-const url2 = "https://dashboard.sapsms.com/api";
+const url1 = 'https://staging.sapsms.com/api'
+const url2 = 'https://dashboard.sapsms.com/api'
 // const url2 = "https://staging.sapsms.com/api";
 // const url2 = "https://goshenpillarsportal.schoolmateglobal.com/esc/api";
 
 export const backendAPI = (function () {
-  if (window.location.href.includes("https://staging.schoolmateglobal.com")) {
-    return "https://staging.sapsms.com/api"; // Update with your development API URL
-  } else if (
-    window.location.href.includes("https://portal.schoolmateglobal.com")
-  ) {
-    return "https://dashboard.sapsms.com/api";
-  } else if (window.location.href.includes("https://schoolmates.vercel.app/")) {
-    return url2;
-  } else {
-    return url2;
-  }
-})();
+    if (window.location.href.includes('https://staging.schoolmateglobal.com')) {
+        return 'https://staging.sapsms.com/api' // Update with your development API URL
+    } else if (
+        window.location.href.includes('https://portal.schoolmateglobal.com')
+    ) {
+        return 'https://dashboard.sapsms.com/api'
+    } else if (
+        window.location.href.includes('https://schoolmates.vercel.app/')
+    ) {
+        return url2
+    } else {
+        return url2
+    }
+})()
+
+export const queryOptions = {
+    retry: 2,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
+}
+
+export const userRole = (id: string) => {
+    if (id === '1') {
+        return 'admin'
+    } else if (id === '4') {
+        return 'teacher'
+    }
+}

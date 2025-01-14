@@ -1,16 +1,11 @@
-import { BrowserRouter } from 'react-router-dom'
-import Theme from '@/components/template/Theme'
-import Layout from '@/components/layouts'
 import { AuthProvider } from '@/auth'
+import Layout from '@/components/layouts'
+import Theme from '@/components/template/Theme'
 import Views from '@/views'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { BrowserRouter } from 'react-router-dom'
 import appConfig from './configs/app.config'
-import {
-    useQuery,
-    useMutation,
-    useQueryClient,
-    QueryClient,
-    QueryClientProvider,
-} from '@tanstack/react-query'
 
 if (appConfig.enableMock) {
     import('./mock')
@@ -30,6 +25,7 @@ function App() {
                         </Layout>
                     </AuthProvider>
                 </BrowserRouter>
+                <ReactQueryDevtools initialIsOpen={false} />
             </QueryClientProvider>
         </Theme>
     )

@@ -16,7 +16,8 @@ type DropdownList = {
 const dropdownItemList: DropdownList[] = []
 
 const _UserDropdown = () => {
-    const { avatar, userName, email } = useSessionUser((state) => state.user)
+    const user = useSessionUser((state) => state.user)
+    // const { avatar, userName, email } = useSessionUser((state) => state.user)
 
     const { signOut } = useAuth()
 
@@ -25,8 +26,12 @@ const _UserDropdown = () => {
     }
 
     const avatarProps = {
-        ...(avatar ? { src: avatar } : { icon: <PiUserDuotone /> }),
+        ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
     }
+
+    console.log({
+        user,
+    })
 
     return (
         <Dropdown
@@ -44,10 +49,10 @@ const _UserDropdown = () => {
                     <Avatar {...avatarProps} />
                     <div>
                         <div className="font-bold text-gray-900 dark:text-gray-100">
-                            {userName || 'Anonymous'}
+                            {user?.userName || 'Anonymous'}
                         </div>
                         <div className="text-xs">
-                            {email || 'No email available'}
+                            {user?.email || 'No email available'}
                         </div>
                     </div>
                 </div>

@@ -37,6 +37,7 @@ const initialState: AuthState = {
     },
     user: {
         avatar: '',
+        image: '',
         userName: '',
         email: '',
         authority: [],

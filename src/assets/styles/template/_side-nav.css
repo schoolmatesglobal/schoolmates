@@ -8,7 +8,7 @@
 
 .side-nav-content {
   height: calc(100vh - theme("spacing.16"));
-  @apply overflow-y-auto;
+  @apply overflow-y-auto pt-[20px] border-t;
 }
 
 .side-nav-light {

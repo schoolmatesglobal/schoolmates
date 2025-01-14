@@ -1,9 +1,10 @@
 import axios from 'axios'
 import Helpers from './helpers'
 import { backendAPI } from '@/config'
+import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
 
 class APIServices extends Helpers {
-    async login(body: any) {
+    async login(body: SignInFormSchema) {
         const { data } = await axios.post(`${backendAPI}/login`, { ...body })
 
         // super.storeToken(data?.data?.token)
@@ -11,10 +12,32 @@ class APIServices extends Helpers {
         return data
     }
 
-    async register(body: any) {
+    async register(body) {
         const { data } = await axios.post(`${backendAPI}/register`, { ...body })
 
         // super.storeToken(data?.data?.token)
+
+        return data
+    }
+
+    async getDesignation() {
+        const { data } = await axios.get(`${backendAPI}/designation`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getSchool() {
+        const { data } = await axios.get(`${backendAPI}/school`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
 
         return data
     }

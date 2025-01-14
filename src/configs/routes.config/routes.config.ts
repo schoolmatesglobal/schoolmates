@@ -19,7 +19,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/ResultSettings'),
         ),
-        authority: [],
+        authority: ["admin"],
     },
     {
         key: 'results.action.compute',

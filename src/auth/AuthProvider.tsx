@@ -1,21 +1,25 @@
-import { useRef, useImperativeHandle } from 'react'
-import AuthContext from './AuthContext'
-import appConfig from '@/configs/app.config'
-import { useSessionUser, useToken } from '@/store/authStore'
-import { apiSignIn, apiSignOut, apiSignUp } from '@/services/AuthService'
-import { REDIRECT_URL_KEY } from '@/constants/app.constant'
-import { useNavigate } from 'react-router-dom'
 import type {
-    SignInCredential,
-    SignUpCredential,
     AuthResult,
     OauthSignInCallbackPayload,
-    User,
+    SignUpCredential,
     Token,
+    User,
 } from '@/@types/auth'
-import type { ReactNode, Ref } from 'react'
-import type { NavigateFunction } from 'react-router-dom'
+import { useApiAuth } from '@/ApiHooks/useApiAuth'
+import { userRole } from '@/config'
+import appConfig from '@/configs/app.config'
+import { REDIRECT_URL_KEY } from '@/constants/app.constant'
 import APIServices from '@/services/api-services'
+import { apiSignUp } from '@/services/AuthService'
+import { useSessionUser, useToken } from '@/store/authStore'
+import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
+import type { ReactNode, Ref } from 'react'
+import { useImperativeHandle, useRef } from 'react'
+import type { NavigateFunction } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import AuthContext from './AuthContext'
+// import { useLogin } from '@/ApiHooks/auth/useLogin'
+// import { useMutation } from '@tanstack/react-query'
 
 type AuthProviderProps = { children: ReactNode }
 
@@ -50,6 +54,14 @@ function AuthProvider({ children }: AuthProviderProps) {
 
     const navigatorRef = useRef<IsolatedNavigatorRef>(null)
 
+    // const {
+    //     // designationData,
+    //     // designationLoading,
+    //     // designationError,
+    //     loginMutate,
+    //     loginData,
+    // } = useApiAuth()
+
     const redirect = () => {
         const search = window.location.search
         const params = new URLSearchParams(search)
@@ -60,12 +72,16 @@ function AuthProvider({ children }: AuthProviderProps) {
         )
     }
 
-    const handleSignIn = (tokens: Token, user?: User) => {
+    const handleSignIn = (tokens: Token, userInput?: User) => {
         setToken(tokens.accessToken)
         setSessionSignedIn(true)
 
-        if (user) {
-            setUser(user)
+        if (userInput) {
+            setUser({
+                ...user,
+                ...userInput,
+                authority: [userRole(userInput.designation_id)],
+            })
         }
     }
 
@@ -76,11 +92,25 @@ function AuthProvider({ children }: AuthProviderProps) {
     }
 
     // const signIn = async (values: SignInCredential): AuthResult => {
-    const signIn = async (values: any): Promise<any> => {
+    const signIn = async (values: SignInFormSchema): Promise<any> => {
         try {
+            // const { mutate: loginMutate } = useLogin(values)
+
             // const resp = await apiSignIn(values)
             const resp = await apiServices.login(values)
-            console.log({ values, resp })
+
+            // loginMutate(values) ?? {}
+
+            // const resp2 = loginData
+
+            console.log({
+                values,
+                resp,
+                // loginData,
+                auth: userRole(resp?.data?.user?.designation_id),
+                // designationData,
+            })
+
             if (resp) {
                 handleSignIn(
                     { accessToken: resp?.data?.token },
@@ -89,7 +119,7 @@ function AuthProvider({ children }: AuthProviderProps) {
                 redirect()
                 return {
                     status: 'success',
-                    message: '',
+                    message: 'Welcome onboard',
                 }
             }
             return {

@@ -35,7 +35,7 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.resultsSettings',
                 icon: 'resultSettings',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: [],
+                authority: ['admin'],
                 subMenu: [],
             },
             {

@@ -37,12 +37,45 @@ export type AuthResult = Promise<{
     message: string
 }>
 
+export type SchoolType = {
+    sch_id?: string
+    schname?: string
+    schaddr?: string
+    schphone?: string
+    schemail?: string
+    schmotto?: string
+    schwebsite?: string
+    schlogo?: string
+}
+
 export type User = {
-    userId?: string | null
-    avatar?: string | null
-    userName?: string | null
-    email?: string | null
+    userId?: string
+    avatar?: string
+    image?: string
+    userName?: string
+    email?: string
     authority?: string[]
+    accountUserName?: string
+    address?: string
+    id?: string | number
+    sch_id?: string
+    campus?: string
+    designation_id?: string
+    department?: string
+    surname?: string
+    firstname?: string
+    middlename?: string
+    username?: string
+    phoneno?: string
+    class_id?: string | number
+    class_assigned?: string
+    teacher_type?: string
+    signature?: string
+    status?: string
+    school?: SchoolType
+    plan?: string
+    subjects?: object[]
+    is_preschool?: string | boolean
 }
 
 export type Token = {

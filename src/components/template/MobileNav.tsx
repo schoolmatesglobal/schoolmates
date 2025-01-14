@@ -9,6 +9,15 @@ import appConfig from '@/configs/app.config'
 import { useThemeStore } from '@/store/themeStore'
 import { useRouteKeyStore } from '@/store/routeKeyStore'
 import { useSessionUser } from '@/store/authStore'
+import Logo from './Logo'
+import Avatar from '@/components/ui/Avatar'
+import {
+    SIDE_NAV_WIDTH,
+    SIDE_NAV_COLLAPSED_WIDTH,
+    SIDE_NAV_CONTENT_GUTTER,
+    HEADER_HEIGHT,
+    LOGO_X_GUTTER,
+} from '@/constants/theme.constant'
 
 const VerticalMenuContent = lazy(
     () => import('@/components/template/VerticalMenuContent'),
@@ -39,10 +48,19 @@ const MobileNav = ({
         setIsOpen(false)
     }
 
+    const user = useSessionUser((state) => state.user)
+
     const direction = useThemeStore((state) => state.direction)
     const currentRouteKey = useRouteKeyStore((state) => state.currentRouteKey)
+    const sideNavCollapse = useThemeStore(
+        (state) => state.layout.sideNavCollapse,
+    )
 
     const userAuthority = useSessionUser((state) => state.user.authority)
+
+    const avatarProps = {
+        ...{ src: user?.school?.schlogo },
+    }
 
     return (
         <>
@@ -50,7 +68,32 @@ const MobileNav = ({
                 <MobileNavToggle toggled={isOpen} />
             </div>
             <Drawer
-                title="Navigation"
+                title={
+                    <div className="cursor-pointer flex items-center">
+                        {user?.school?.schlogo ? (
+                            <div className="flex  items-center justify-center pr-[20px] space-x-[10px]">
+                                <Avatar
+                                    size={sideNavCollapse ? 40 : 50}
+                                    {...avatarProps}
+                                    className="mx-auto bg-primary"
+                                    // className="px-[20px]"
+                                />
+                                {!sideNavCollapse && (
+                                    <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[14px]/[15px] ">
+                                        {user?.school?.schname}
+                                    </p>
+                                )}
+                            </div>
+                        ) : (
+                            <Logo
+                                imgClass="max-h-10"
+                                // mode={mode || defaultMode}
+                                type="full"
+                                className=""
+                            />
+                        )}
+                    </div>
+                }
                 isOpen={isOpen}
                 bodyClass={classNames('p-0')}
                 width={330}
@@ -68,6 +111,7 @@ const MobileNav = ({
                             direction={direction}
                             translationSetup={translationSetup}
                             onMenuItemClick={handleDrawerClose}
+                            
                         />
                     )}
                 </Suspense>

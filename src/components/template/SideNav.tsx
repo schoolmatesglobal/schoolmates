@@ -16,6 +16,8 @@ import {
     LOGO_X_GUTTER,
 } from '@/constants/theme.constant'
 import type { Mode } from '@/@types/theme'
+import Avatar from '@/components/ui/Avatar'
+import { PiGraduationCapDuotone, PiUserDuotone } from 'react-icons/pi'
 
 type SideNavProps = {
     translationSetup?: boolean
@@ -48,6 +50,14 @@ const SideNav = ({
         (state) => state.layout.sideNavCollapse,
     )
 
+    // const { getSchoolQuery } = useHome()
+
+    const user = useSessionUser((state) => state.user)
+
+    const avatarProps = {
+        ...{ src: user?.school?.schlogo },
+    }
+
     const currentRouteKey = useRouteKeyStore((state) => state.currentRouteKey)
 
     const userAuthority = useSessionUser((state) => state.user.authority)
@@ -64,20 +74,39 @@ const SideNav = ({
         >
             <Link
                 to={appConfig.authenticatedEntryPath}
-                className="side-nav-header flex flex-col justify-center"
+                className="side-nav-header flex flex-col justify-center mt-[0px] mb-[0px]"
                 style={{ height: HEADER_HEIGHT }}
             >
-                <Logo
-                    imgClass="max-h-10"
-                    mode={mode || defaultMode}
-                    type={sideNavCollapse ? 'streamline' : 'full'}
-                    className={classNames(
-                        sideNavCollapse && 'ltr:ml-[11.5px] ltr:mr-[11.5px]',
-                        sideNavCollapse
-                            ? SIDE_NAV_CONTENT_GUTTER
-                            : LOGO_X_GUTTER,
+                <div className="cursor-pointer flex items-center">
+                    {user?.school?.schlogo ? (
+                        <div className="flex  items-center justify-center px-[20px] space-x-[10px]">
+                            <Avatar
+                                size={sideNavCollapse ? 40 : 45}
+                                {...avatarProps}
+                                className="mx-auto bg-primary"
+                                // className="px-[20px]"
+                            />
+                            {!sideNavCollapse && (
+                                <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[14px]/[15px] ">
+                                    {user?.school?.schname}
+                                </p>
+                            )}
+                        </div>
+                    ) : (
+                        <Logo
+                            imgClass="max-h-10"
+                            mode={mode || defaultMode}
+                            type={sideNavCollapse ? 'streamline' : 'full'}
+                            className={classNames(
+                                sideNavCollapse &&
+                                    'ltr:ml-[11.5px] ltr:mr-[11.5px]',
+                                sideNavCollapse
+                                    ? SIDE_NAV_CONTENT_GUTTER
+                                    : LOGO_X_GUTTER,
+                            )}
+                        />
                     )}
-                />
+                </div>
             </Link>
             <div className={classNames('side-nav-content', contentClass)}>
                 <ScrollBar style={{ height: '100%' }} direction={direction}>

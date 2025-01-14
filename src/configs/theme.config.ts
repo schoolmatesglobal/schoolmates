@@ -24,6 +24,7 @@ export const themeConfig: ThemeConfig = {
     panelExpand: false,
     controlSize: 'md',
     layout: {
+        // type: THEME_ENUM.LAYOUT_FRAMELESS_SIDE,
         type: THEME_ENUM.LAYOUT_COLLAPSIBLE_SIDE,
         sideNavCollapse: false,
     },

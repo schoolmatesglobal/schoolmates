@@ -35,7 +35,7 @@ const validationSchema = z.object({
         .min(8, { message: 'Password should not be less than 8 characters' }),
 })
 
-type SignInFormSchema = z.infer<typeof validationSchema>
+export type SignInFormSchema = z.infer<typeof validationSchema>
 
 const SignInForm = (props: SignInFormProps) => {
     const [isSubmitting, setSubmitting] = useState<boolean>(false)
@@ -56,6 +56,8 @@ const SignInForm = (props: SignInFormProps) => {
         resolver: zodResolver(validationSchema),
     })
 
+    // const { key } = useApiAuth()
+
     const { signIn } = useAuth()
 
     const onSignIn = async (values: SignInFormSchema) => {
@@ -73,6 +75,8 @@ const SignInForm = (props: SignInFormProps) => {
 
         setSubmitting(false)
     }
+
+    // console.log({ key })
 
     return (
         <div className={className}>
