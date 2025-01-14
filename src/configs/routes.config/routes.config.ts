@@ -10,9 +10,15 @@ export const protectedRoutes: Routes = [
     {
         key: 'home',
         path: '/home',
-        component: lazy(() => import('@/views/Home')),
+        component: lazy(() => import('@/views/dashboard/Home')),
         authority: [],
     },
+    // {
+    //     key: 'home',
+    //     path: '/home',
+    //     component: lazy(() => import('@/views/Home')),
+    //     authority: [],
+    // },
     {
         key: 'results.settings',
         path: `${RESULTS_PREFIX_PATH}/settings`,

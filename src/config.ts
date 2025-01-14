@@ -25,10 +25,12 @@ export const queryOptions = {
     refetchOnWindowFocus: false,
 }
 
-export const userRole = (id: string) => {
+export const userRole = (id: string, sentenceCase?: boolean) => {
     if (id === '1') {
-        return 'admin'
+        return sentenceCase ? 'Admin' : 'admin'
     } else if (id === '4') {
-        return 'teacher'
+        return sentenceCase ? 'Teacher' : 'teacher'
     }
 }
+
+
