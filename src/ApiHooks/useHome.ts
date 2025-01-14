@@ -17,14 +17,15 @@ export type schoolQueryType = {
     schwebsite: string
 }
 
-export const useHome = (authenticated: boolean) => {
+export const useHome = () => {
     const apiServices = new APIServices()
 
     const [getSQStatus, setGetSQStatus] = useState(true)
     const { token } = useToken()
     const signedIn = useSessionUser((state) => state.session.signedIn)
 
-    const getSQ = authenticated && getSQStatus
+    const getSQ = Boolean(token && signedIn)
+    // const getSQ = Boolean(token && signedIn && getSQStatus)
 
     const { pathname } = useLocation()
 
@@ -42,14 +43,14 @@ export const useHome = (authenticated: boolean) => {
     const getSchoolQuery = useQuery<schoolQueryType, Error>({
         ...queryOptions,
         queryKey: [queryKeys.GET_SCHOOL],
-        queryFn: () => getSQ && apiServices.getSchool(),
+        queryFn: () => apiServices.getSchool(),
         // queryFn: isHome ? () => apiServices.getSchool() : skipToken,
         enabled: getSQ,
         // retryOnMount: false,
 
         select(data) {
             const fdata = apiServices.formatData(data)
-            console.log({ sdata: data, fdata, isHome })
+            // console.log({ sdata: data, fdata, getSQStatus })
             if (fdata.length) {
                 return fdata[0]
             }
@@ -64,5 +65,6 @@ export const useHome = (authenticated: boolean) => {
     return {
         getSchoolQuery,
         setGetSQStatus,
+        getSQStatus,
     }
 }
