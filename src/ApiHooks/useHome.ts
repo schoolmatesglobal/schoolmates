@@ -20,25 +20,10 @@ export type schoolQueryType = {
 export const useHome = () => {
     const apiServices = new APIServices()
 
-    const [getSQStatus, setGetSQStatus] = useState(true)
     const { token } = useToken()
     const signedIn = useSessionUser((state) => state.session.signedIn)
 
     const getSQ = Boolean(token && signedIn)
-    // const getSQ = Boolean(token && signedIn && getSQStatus)
-
-    const { pathname } = useLocation()
-
-    const isHome = pathname === '/home'
-
-    console.log({ isHome })
-
-    // const [initiateGetSchool, setInitiateGetSchool] = useState(true)
-    // const user = useSessionUser((state) => state.user)
-    // const setUser = useSessionUser((state) => state.setUser)
-    // const signedIn = useSessionUser((state) => state.session.signedIn)
-
-    // const authenticated = Boolean(signedIn)
 
     const getSchoolQuery = useQuery<schoolQueryType, Error>({
         ...queryOptions,
@@ -64,7 +49,5 @@ export const useHome = () => {
 
     return {
         getSchoolQuery,
-        setGetSQStatus,
-        getSQStatus,
     }
 }

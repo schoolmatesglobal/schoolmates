@@ -5,7 +5,7 @@ import type {
     Token,
     User,
 } from '@/@types/auth'
-import { useApiAuth } from '@/ApiHooks/useApiAuth'
+import { useHome } from '@/ApiHooks/useHome'
 import { userRole } from '@/config'
 import appConfig from '@/configs/app.config'
 import { REDIRECT_URL_KEY } from '@/constants/app.constant'
@@ -18,9 +18,6 @@ import { useImperativeHandle, useRef } from 'react'
 import type { NavigateFunction } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import AuthContext from './AuthContext'
-import { useHome } from '@/ApiHooks/useHome'
-// import { useLogin } from '@/ApiHooks/auth/useLogin'
-// import { useMutation } from '@tanstack/react-query'
 
 type AuthProviderProps = { children: ReactNode }
 
@@ -43,10 +40,6 @@ const IsolatedNavigator = ({ ref }: { ref: Ref<IsolatedNavigatorRef> }) => {
 function AuthProvider({ children }: AuthProviderProps) {
     const apiServices = new APIServices()
 
-    const {
-        getSchoolQuery: { refetch: refetchSchoolQuery },
-    } = useHome()
-
     const signedIn = useSessionUser((state) => state.session.signedIn)
     const user = useSessionUser((state) => state.user)
     const setUser = useSessionUser((state) => state.setUser)
@@ -58,26 +51,6 @@ function AuthProvider({ children }: AuthProviderProps) {
     const authenticated = Boolean(token && signedIn)
 
     const navigatorRef = useRef<IsolatedNavigatorRef>(null)
-
-    // const {
-    //     // designationData,
-    //     // designationLoading,
-    //     // designationError,
-    //     loginMutate,
-    //     loginData,
-    // } = useApiAuth()
-
-    const redirect = () => {
-        const search = window.location.search
-        const params = new URLSearchParams(search)
-        const redirectUrl = params.get(REDIRECT_URL_KEY)
-
-        refetchSchoolQuery()
-
-        navigatorRef.current?.navigate(
-            redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
-        )
-    }
 
     const handleSignIn = (tokens: Token, userInput?: User) => {
         setToken(tokens.accessToken)
@@ -181,6 +154,22 @@ function AuthProvider({ children }: AuthProviderProps) {
             onSignIn: handleSignIn,
             redirect,
         })
+    }
+
+    const {
+        getSchoolQuery: { refetch: refetchSchoolQuery },
+    } = useHome()
+
+    const redirect = () => {
+        const search = window.location.search
+        const params = new URLSearchParams(search)
+        const redirectUrl = params.get(REDIRECT_URL_KEY)
+
+        refetchSchoolQuery()
+
+        navigatorRef.current?.navigate(
+            redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
+        )
     }
 
     return (
