@@ -1,16 +1,17 @@
-import { useState, useRef, useEffect } from 'react'
-import classNames from '@/utils/classNames'
-import withHeaderItem from '@/utils/hoc/withHeaderItem'
 import Button from '@/components/ui/Button'
 import Dialog from '@/components/ui/Dialog'
 import ScrollBar from '@/components/ui/ScrollBar'
 import navigationIcon from '@/configs/navigation-icon.config'
-import { apiGetSearchResult } from '@/services/CommonService'
+import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
+import { searchQueryPoolData } from '@/mock/data/commonData'
+import classNames from '@/utils/classNames'
+import withHeaderItem from '@/utils/hoc/withHeaderItem'
 import debounce from 'lodash/debounce'
-import { HiOutlineSearch, HiChevronRight } from 'react-icons/hi'
+import { useEffect, useRef, useState } from 'react'
+import Highlighter from 'react-highlight-words'
+import { HiChevronRight, HiOutlineSearch } from 'react-icons/hi'
 import { PiMagnifyingGlassDuotone } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
-import Highlighter from 'react-highlight-words'
 
 type SearchData = {
     key: string
@@ -29,7 +30,24 @@ type SearchResult = {
 const recommendedSearch: SearchResult[] = [
     {
         title: 'Recommended',
-        data: [],
+        data: [
+            {
+                key: 'results.settings',
+                path: `${RESULTS_PREFIX_PATH}/settings`,
+                title: 'Result Settings',
+                icon: 'resultSettings',
+                category: 'Results',
+                categoryTitle: 'Result Settings',
+            },
+            // {
+            //     key: 'results.action.compute',
+            //     path: `${RESULTS_PREFIX_PATH}/action/compute`,
+            //     title: 'Compute',
+            //     icon: 'resultAction',
+            //     category: 'Results',
+            //     categoryTitle: 'Result Compute',
+            // },
+        ],
     },
 ]
 
@@ -111,14 +129,27 @@ const _Search = ({ className }: { className?: string }) => {
             setNoResult(false)
         }
 
-        const respond = await apiGetSearchResult<SearchResult[]>({ query })
+        const lowerCaseQuery = query.toLowerCase()
 
-        if (respond) {
-            if (respond.length === 0) {
-                setNoResult(true)
-            }
-            setSearchResult(respond)
+        const filteredResults = searchQueryPoolData.filter(({ title }) =>
+            title.toLowerCase().includes(lowerCaseQuery),
+        )
+
+        if (filteredResults.length === 0) {
+            setNoResult(true)
+            setSearchResult([])
+            return
         }
+
+        // Transforming filtered results into the SearchResult structure
+        const newSearchResult: SearchResult[] = [
+            {
+                title: 'Search Results',
+                data: filteredResults,
+            },
+        ]
+
+        setSearchResult(newSearchResult)
     }
 
     const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {

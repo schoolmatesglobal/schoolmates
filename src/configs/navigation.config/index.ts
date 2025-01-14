@@ -23,7 +23,7 @@ const navigationConfig: NavigationTree[] = [
         key: 'results',
         path: '',
         title: 'Results',
-        translateKey: 'nav.results',
+        translateKey: 'Results',
         icon: 'groupMenu',
         type: NAV_ITEM_TYPE_TITLE,
         authority: [],
@@ -71,7 +71,7 @@ const navigationConfig: NavigationTree[] = [
             },
             {
                 key: 'results.broadsheet',
-                path: '/results/broadsheet',
+                path: `${RESULTS_PREFIX_PATH}/broadsheet`,
                 title: 'Broad Sheet',
                 translateKey: 'nav.resultsBroadsheet',
                 icon: 'broadSheet',

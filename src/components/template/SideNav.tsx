@@ -88,7 +88,7 @@ const SideNav = ({
                                 // className="px-[20px]"
                             />
                             {!sideNavCollapse && (
-                                <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[14px]/[15px] ">
+                                <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[13px]/[15px] ">
                                     {user?.school?.schname}
                                 </p>
                             )}

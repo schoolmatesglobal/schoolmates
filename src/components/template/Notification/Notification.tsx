@@ -19,6 +19,7 @@ import useResponsive from '@/utils/hooks/useResponsive'
 import { useNavigate } from 'react-router-dom'
 
 import type { DropdownRef } from '@/components/ui/Dropdown'
+import { notificationListData } from '@/mock/data/commonData'
 
 type NotificationList = {
     id: string
@@ -48,8 +49,8 @@ const _Notification = ({ className }: { className?: string }) => {
     const navigate = useNavigate()
 
     const getNotificationCount = async () => {
-        const resp = await apiGetNotificationCount()
-        if (resp.count > 0) {
+        // const resp = notificationListData?.length
+        if (notificationListData?.length > 0) {
             setNoResult(false)
             setUnreadNotification(true)
         } else {
@@ -64,9 +65,10 @@ const _Notification = ({ className }: { className?: string }) => {
     const onNotificationOpen = async () => {
         if (notificationList.length === 0) {
             setLoading(true)
-            const resp = await apiGetNotificationList()
+            // const allNotifications = notificationListData
+            // const resp = await apiGetNotificationList()
             setLoading(false)
-            setNotificationList(resp)
+            setNotificationList(notificationListData)
         }
     }
 
