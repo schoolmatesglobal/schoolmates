@@ -1,23 +1,22 @@
-import classNames from '@/utils/classNames'
-import ScrollBar from '@/components/ui/ScrollBar'
+import type { Mode } from '@/@types/theme'
 import Logo from '@/components/template/Logo'
 import VerticalMenuContent from '@/components/template/VerticalMenuContent'
-import { useThemeStore } from '@/store/themeStore'
-import { useSessionUser } from '@/store/authStore'
-import { useRouteKeyStore } from '@/store/routeKeyStore'
-import navigationConfig from '@/configs/navigation.config'
+import Avatar from '@/components/ui/Avatar'
+import ScrollBar from '@/components/ui/ScrollBar'
 import appConfig from '@/configs/app.config'
-import { Link } from 'react-router-dom'
+import navigationConfig from '@/configs/navigation.config'
 import {
-    SIDE_NAV_WIDTH,
-    SIDE_NAV_COLLAPSED_WIDTH,
-    SIDE_NAV_CONTENT_GUTTER,
     HEADER_HEIGHT,
     LOGO_X_GUTTER,
+    SIDE_NAV_COLLAPSED_WIDTH,
+    SIDE_NAV_CONTENT_GUTTER,
+    SIDE_NAV_WIDTH,
 } from '@/constants/theme.constant'
-import type { Mode } from '@/@types/theme'
-import Avatar from '@/components/ui/Avatar'
-import { PiGraduationCapDuotone, PiUserDuotone } from 'react-icons/pi'
+import { useSessionUser } from '@/store/authStore'
+import { useRouteKeyStore } from '@/store/routeKeyStore'
+import { useThemeStore } from '@/store/themeStore'
+import classNames from '@/utils/classNames'
+import { Link } from 'react-router-dom'
 
 type SideNavProps = {
     translationSetup?: boolean
