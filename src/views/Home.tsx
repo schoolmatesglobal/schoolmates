@@ -6,22 +6,14 @@ import { useEffect } from 'react'
 const Home = () => {
     const {
         getSchoolQuery: { data, isSuccess, isLoading },
+        setGetSQStatus,
     } = useHome()
     const user = useSessionUser((state) => state.user)
     const setUser = useSessionUser((state) => state.setUser)
 
     console.log({ data, user })
 
-    useEffect(() => {
-        if (isSuccess && data) {
-            setUser({
-                ...user,
-                school: {
-                    ...data,
-                },
-            })
-        }
-    }, [isSuccess, data])
+  
 
     return (
         <>

@@ -1,6 +1,6 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { useSessionUser } from '@/store/authStore'
+import { useSessionUser, useToken } from '@/store/authStore'
 import queryKeys from '@/utils/queryKeys'
 import { useMutation, useQuery, skipToken } from '@tanstack/react-query'
 import { useState } from 'react'
@@ -17,8 +17,14 @@ export type schoolQueryType = {
     schwebsite: string
 }
 
-export const useHome = () => {
+export const useHome = (authenticated: boolean) => {
     const apiServices = new APIServices()
+
+    const [getSQStatus, setGetSQStatus] = useState(true)
+    const { token } = useToken()
+    const signedIn = useSessionUser((state) => state.session.signedIn)
+
+    const getSQ = authenticated && getSQStatus
 
     const { pathname } = useLocation()
 
@@ -36,8 +42,9 @@ export const useHome = () => {
     const getSchoolQuery = useQuery<schoolQueryType, Error>({
         ...queryOptions,
         queryKey: [queryKeys.GET_SCHOOL],
-        queryFn: isHome ? () => apiServices.getSchool() : skipToken,
-        // enabled: isHome,
+        queryFn: () => getSQ && apiServices.getSchool(),
+        // queryFn: isHome ? () => apiServices.getSchool() : skipToken,
+        enabled: getSQ,
         // retryOnMount: false,
 
         select(data) {
@@ -56,5 +63,6 @@ export const useHome = () => {
 
     return {
         getSchoolQuery,
+        setGetSQStatus,
     }
 }

@@ -35,6 +35,8 @@ const layouts: Layouts = {
 const PostLoginLayout = ({ layoutType, children }: PostLoginLayoutProps) => {
     const AppLayout = layouts[layoutType] ?? layouts[Object.keys(layouts)[0]]
 
+    
+
     return (
         <Suspense
             fallback={

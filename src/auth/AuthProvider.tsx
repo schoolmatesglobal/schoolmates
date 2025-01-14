@@ -14,10 +14,11 @@ import { apiSignUp } from '@/services/AuthService'
 import { useSessionUser, useToken } from '@/store/authStore'
 import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
 import type { ReactNode, Ref } from 'react'
-import { useImperativeHandle, useRef } from 'react'
+import { useEffect, useImperativeHandle, useRef } from 'react'
 import type { NavigateFunction } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import AuthContext from './AuthContext'
+import { useHome } from '@/ApiHooks/useHome'
 // import { useLogin } from '@/ApiHooks/auth/useLogin'
 // import { useMutation } from '@tanstack/react-query'
 
@@ -52,6 +53,11 @@ function AuthProvider({ children }: AuthProviderProps) {
 
     const authenticated = Boolean(token && signedIn)
 
+    const {
+        getSchoolQuery: { data, isSuccess },
+        setGetSQStatus,
+    } = useHome(authenticated)
+
     const navigatorRef = useRef<IsolatedNavigatorRef>(null)
 
     // const {
@@ -82,6 +88,15 @@ function AuthProvider({ children }: AuthProviderProps) {
                 ...userInput,
                 authority: [userRole(userInput.designation_id)],
             })
+        }
+        if (isSuccess && data) {
+            setUser({
+                ...user,
+                school: {
+                    ...data,
+                },
+            })
+            setGetSQStatus(false)
         }
     }
 
@@ -116,6 +131,9 @@ function AuthProvider({ children }: AuthProviderProps) {
                     { accessToken: resp?.data?.token },
                     resp?.data?.user,
                 )
+
+                // setGetSQStatus(false)
+
                 redirect()
                 return {
                     status: 'success',
@@ -175,6 +193,20 @@ function AuthProvider({ children }: AuthProviderProps) {
             redirect,
         })
     }
+
+    // useEffect(() => {
+    //     if (isSuccess && data) {
+    //         setUser({
+    //             ...user,
+    //             school: {
+    //                 ...data,
+    //             },
+    //         })
+    //     }
+    // }, [isSuccess, data])
+    // useEffect(() => {
+    //     isSuccess && data && setGetSQStatus(false)
+    // }, [])
 
     return (
         <AuthContext.Provider
