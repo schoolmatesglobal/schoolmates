@@ -60,6 +60,7 @@ function AuthProvider({ children }: AuthProviderProps) {
             setUser({
                 ...user,
                 ...userInput,
+                userName: userInput.username,
                 authority: [userRole(userInput.designation_id)],
             })
         }

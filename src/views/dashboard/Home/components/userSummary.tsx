@@ -18,7 +18,7 @@ const SummaryRow = ({
     return (
         <div className={classNames('mb-[10px] border-b', className)}>
             <p
-                className={classNames('mb-[0px]', {
+                className={classNames('mb-[0px] text-[14px]', {
                     'text-white': !title,
                 })}
             >
@@ -26,7 +26,7 @@ const SummaryRow = ({
             </p>
             <p
                 className={classNames(
-                    'mb-[0px] text-[18px] text-black font-semibold line-clamp-1',
+                    'mb-[0px] text-[15px] text-black font-semibold line-clamp-1',
                     {
                         'text-white': !value,
                     },
@@ -52,8 +52,16 @@ const UserSummary = () => {
 
     return (
         <Card>
-            <div className="flex flex-col gap-4">
-                <h4 className="mb-[5px] mt-[5px]">User Role</h4>
+            <div className="flex flex-col ">
+                <div className="flex justify-between mb-[20px] pb-[10px] md:mb-[0px] md:pb-[5px] pt-[5px] border-b">
+                    <h4 className="flex justify-center items-center">
+                        Welcome {user?.surname}
+                        {/* Welcome {userRole(user?.designation_id, true)} */}
+                    </h4>
+                    <div className="bg-gray-100 h-[40px] px-[10px] md:px-[20px] md:py-[5px] rounded-[15px] flex justify-center items-center font-semibold text-gray-900 text-[17px]">
+                        {userRole(user?.designation_id, true)}
+                    </div>
+                </div>
                 <div className="flex flex-col space-y-[5px] md:flex-row md:items-center md:space-x-[50px]  ">
                     <div className="">
                         <Avatar
@@ -73,22 +81,32 @@ const UserSummary = () => {
                                 title="Username:"
                                 value={user?.userName}
                             />
-                            <SummaryRow title="Email:" value={user?.userName} />
+                            <SummaryRow title="Email:" value={user?.email} />
                         </div>
                         <div className="mt-4 px-[0px]  flex-[1]  ">
                             <SummaryRow
                                 title="Designation Name:"
                                 value={userRole(user?.designation_id, true)}
                             />
-                            <SummaryRow title="Department:" value="John Doe2" />
+                            <SummaryRow
+                                title="Department:"
+                                value={user?.department}
+                            />
                             <SummaryRow title="Campus:" value={user?.campus} />
                         </div>
                         <div className="mt-4 px-[0px] flex-[1]">
                             <SummaryRow
                                 title="Phone Number:"
-                                value={user?.campus}
+                                value={
+                                    user?.phoneno
+                                        ? user?.phoneno
+                                        : '*** *** ***'
+                                }
                             />
-                            <SummaryRow title="title3" value={user?.userName} />
+                            <SummaryRow
+                                title="Address:"
+                                value={user?.address}
+                            />
                             <SummaryRow title="" value="" />
                         </div>
                     </div>

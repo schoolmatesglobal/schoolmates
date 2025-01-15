@@ -4,10 +4,16 @@ export function toSentenceCase(str: string): string {
     }
 
     // Trim any leading or trailing whitespace
-    str = str?.trim()
+    str = str.trim()
 
-    // Convert the first character to uppercase and the rest to lowercase
-    return str?.charAt(0)?.toUpperCase() + str?.slice(1)?.toLowerCase()
+    // Split the string into words, capitalize each, and join them back together
+    return str
+        .split(' ')
+        .map(
+            (word) =>
+                word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+        )
+        .join(' ')
 }
 
 export const truncateTexts = (text: string, count: number) => {

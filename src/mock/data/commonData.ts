@@ -109,4 +109,12 @@ export const searchQueryPoolData = [
         category: 'Results',
         categoryTitle: 'broadSheet',
     },
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home Page',
+    },
 ]
