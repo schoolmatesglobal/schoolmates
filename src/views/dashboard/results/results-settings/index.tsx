@@ -1,13 +1,13 @@
-import { Alert, Button, Card, Notification, toast } from '@/components/ui'
+import { Button, Card, Notification, toast } from '@/components/ui'
 import { useState } from 'react'
-import { SettingsHeader } from './components/ResultHeader'
-import DefaultSettings from './components/DefaultSettings'
+import { HiCheckCircle } from 'react-icons/hi'
 import CustomSettings1 from './components/CustomSettings1'
 import { CustomSettings2 } from './components/CustomSettings2'
 import { CustomSettings3 } from './components/CustomSettings3'
 import { CustomSettings4 } from './components/CustomSettings4'
 import { CustomSettings5 } from './components/CustomSettings5'
-import { HiCheckCircle } from 'react-icons/hi'
+import DefaultSettings from './components/DefaultSettings'
+import { SettingsHeader } from './components/ResultHeader'
 
 const ResultSettings = () => {
     const [settings, setSettings] = useState('default')
@@ -16,28 +16,16 @@ const ResultSettings = () => {
         type: 'success' | 'warning' | 'danger' | 'info',
     ) => {
         toast.push(
-            // <Alert
-            //     closable
-            //     showIcon
-            //     duration={0}
-            //     type={type}
-            //     title="Updated!"
-            //     className="opacity-1 rounded-[20px]"
-            // >
-            //     Your results settings have been updated successfully.
-            // </Alert>,
             <Notification
                 closable
                 duration={3000}
                 title="Updated"
                 type={type}
-                className="backdrop-blur-[5px] bg-white/30 border-b-[6px] border-b-green-700 shadow-lg border-black/30"
+                className="backdrop-blur-[5px] bg-white/30 border-b-[6px] border-b-green-700 shadow-lg border-black/10"
                 customIcon={
                     <HiCheckCircle className="text-[30px] text-green-700" />
                 }
-            >
-                Your results settings have been updated successfully.
-            </Notification>,
+            ></Notification>,
             {
                 placement: 'top-center',
                 transitionType: 'fade',
@@ -52,7 +40,7 @@ const ResultSettings = () => {
                 variant="solid"
                 onClick={() => openNotification('success')}
             >
-                Save
+                Save Settings
             </Button>
         </div>
     )
