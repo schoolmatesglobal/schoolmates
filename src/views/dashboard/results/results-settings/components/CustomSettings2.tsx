@@ -2,7 +2,7 @@ import { Input, InputGroup } from '@/components/ui'
 
 export const CustomSettings2 = () => {
     return (
-        <div className="py-5 grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 max-w-[1200px] items-start mx-auto">
+        <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 max-w-[1200px] items-start mx-auto">
             {/* Midterm */}
             <InputGroup className="flex flex-col space-y-5 col-span-1 col-start-1 sm:col-end-2 md:col-start-2 md:col-end-4 lg:col-start-2 lg:col-span-2">
                 <InputCard
