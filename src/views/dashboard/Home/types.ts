@@ -1,3 +1,20 @@
+export type KpiType = {
+    value: number
+    growShrink: number
+}
+
+export type kpiSummaryType = {
+    totalMarketingSpend: KpiType
+    roi: KpiType
+    conversionRates: KpiType
+    totalLeads: KpiType
+}
+
+export type MarketingDataType = {
+    kpiSummary: kpiSummaryType
+}
+
+
 export type Campagin = {
     id: string
     name: string
