@@ -68,7 +68,7 @@ const Notification = (props: NotificationProps) => {
         >
             <div
                 className={classNames(
-                    'notification-content',
+                    'notification-content bg-black/80 rounded-[17px]',
                     !children && 'no-child',
                 )}
             >
@@ -82,7 +82,7 @@ const Notification = (props: NotificationProps) => {
                     {title && (
                         <div
                             className={classNames(
-                                'notification-title',
+                                'notification-title text-white',
                                 children ? 'mb-2' : '',
                             )}
                         >

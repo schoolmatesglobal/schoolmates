@@ -21,12 +21,14 @@ const ResultSettings = () => {
                 duration={3000}
                 title="Updated"
                 type={type}
-                className="backdrop-blur-[5px] bg-white/30 border-b-[6px] border-b-green-700 shadow-xl border-black/10"
+                className="backdrop-blur-[5px] rounded-[20px] bg-white/30 border-b-[6px] border-b-green-500 shadow-xl "
                 customIcon={
-                    <HiCheckCircle className="text-[30px] text-green-700" />
+                    <HiCheckCircle className="text-[30px] text-green-500" />
                 }
             >
-                <p className="text-[14px]">Result updated successfully</p>
+                <p className="text-[14px] text-white/80">
+                    Result updated successfully
+                </p>
             </Notification>,
             {
                 placement: 'top-center',
