@@ -1,4 +1,5 @@
 import type { Mode } from '@/@types/theme'
+import { useHome } from '@/ApiHooks/useHome'
 import Logo from '@/components/template/Logo'
 import VerticalMenuContent from '@/components/template/VerticalMenuContent'
 import Avatar from '@/components/ui/Avatar'
@@ -17,6 +18,7 @@ import { useRouteKeyStore } from '@/store/routeKeyStore'
 import { useThemeStore } from '@/store/themeStore'
 import classNames from '@/utils/classNames'
 import { Link } from 'react-router-dom'
+import { Skeleton } from '../ui'
 
 type SideNavProps = {
     translationSetup?: boolean
@@ -51,6 +53,10 @@ const SideNav = ({
 
     // const { getSchoolQuery } = useHome()
 
+    const {
+        getSchoolQuery: { isFetching },
+    } = useHome()
+
     const user = useSessionUser((state) => state.user)
 
     const avatarProps = {
@@ -81,16 +87,36 @@ const SideNav = ({
                 <div className="cursor-pointer flex items-center">
                     {user?.school?.schlogo ? (
                         <div className="flex  items-center justify-center px-[20px] space-x-[10px]">
-                            <Avatar
-                                size={sideNavCollapse ? 40 : 45}
-                                {...avatarProps}
-                                className="mx-auto bg-primary"
-                                // className="px-[20px]"
-                            />
+                            {isFetching ? (
+                                <Skeleton
+                                    variant="circle"
+                                    height={sideNavCollapse ? 30 : 40}
+                                    width={sideNavCollapse ? 35 : 45}
+                                />
+                            ) : (
+                                <Avatar
+                                    size={sideNavCollapse ? 40 : 45}
+                                    {...avatarProps}
+                                    className="mx-auto bg-primary"
+                                    // className="px-[20px]"
+                                />
+                            )}
                             {!sideNavCollapse && (
-                                <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[13px]/[15px] ">
-                                    {user?.school?.schname}
-                                </p>
+                                <>
+                                    {isFetching ? (
+                                        <div className="w-full ">
+                                            <Skeleton
+                                                width={200}
+                                                className="mb-1"
+                                            />
+                                            <Skeleton width={150} />
+                                        </div>
+                                    ) : (
+                                        <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[13px]/[15px] ">
+                                            {user?.school?.schname}
+                                        </p>
+                                    )}
+                                </>
                             )}
                         </div>
                     ) : (

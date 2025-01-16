@@ -92,6 +92,9 @@ module.exports = {
                     },
                 },
             }),
+            gridColumn: {
+                'span-1.5': 'span 1.5 / span 1.5',
+            },
         },
     },
     plugins: [require('@tailwindcss/typography')],

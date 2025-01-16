@@ -23,28 +23,31 @@ export const protectedRoutes: Routes = [
         key: 'results.settings',
         path: `${RESULTS_PREFIX_PATH}/settings`,
         component: lazy(
-            () => import('@/views/dashboard/results/ResultSettings'),
+            () =>
+                import(
+                    '@/views/dashboard/results/results-settings'
+                ),
         ),
-        authority: ["admin"],
+        authority: ['admin'],
     },
     {
         key: 'results.action.compute',
         path: `${RESULTS_PREFIX_PATH}/action/compute`,
         component: lazy(
-            () => import('@/views/dashboard/results/ResultCompute'),
+            () => import('@/views/dashboard/results/results-compute'),
         ),
         authority: [],
     },
     {
         key: 'results.action.view',
         path: `${RESULTS_PREFIX_PATH}/action/view`,
-        component: lazy(() => import('@/views/dashboard/results/ResultView')),
+        component: lazy(() => import('@/views/dashboard/results/results-view')),
         authority: [],
     },
     {
         key: 'results.broadsheet',
         path: '/results/broadsheet',
-        component: lazy(() => import('@/views/dashboard/results/BroadSheet')),
+        component: lazy(() => import('@/views/dashboard/results/broadsheet')),
         authority: [],
     },
     ...othersRoute,

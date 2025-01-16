@@ -12,7 +12,7 @@ type FooterProps = {
 
 const FooterContent = () => {
     return (
-        <div className="flex items-center justify-between flex-auto w-full text-[13px]">
+        <div className="flex items-center justify-center md:justify-between flex-auto w-full text-[13px]">
             <span>
                 Copyright &copy; {`${new Date().getFullYear()}`}{' '}
                 <span className="font-semibold">{`${APP_NAME}`}</span> 

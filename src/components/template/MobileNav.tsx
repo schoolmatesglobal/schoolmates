@@ -1,23 +1,18 @@
-import { useState, Suspense, lazy } from 'react'
-import classNames from 'classnames'
-import Drawer from '@/components/ui/Drawer'
 import NavToggle from '@/components/shared/NavToggle'
-import { DIR_RTL } from '@/constants/theme.constant'
-import withHeaderItem, { WithHeaderItemProps } from '@/utils/hoc/withHeaderItem'
-import navigationConfig from '@/configs/navigation.config'
-import appConfig from '@/configs/app.config'
-import { useThemeStore } from '@/store/themeStore'
-import { useRouteKeyStore } from '@/store/routeKeyStore'
-import { useSessionUser } from '@/store/authStore'
-import Logo from './Logo'
 import Avatar from '@/components/ui/Avatar'
-import {
-    SIDE_NAV_WIDTH,
-    SIDE_NAV_COLLAPSED_WIDTH,
-    SIDE_NAV_CONTENT_GUTTER,
-    HEADER_HEIGHT,
-    LOGO_X_GUTTER,
-} from '@/constants/theme.constant'
+import Drawer from '@/components/ui/Drawer'
+import appConfig from '@/configs/app.config'
+import navigationConfig from '@/configs/navigation.config'
+import { DIR_RTL } from '@/constants/theme.constant'
+import { useSessionUser } from '@/store/authStore'
+import { useRouteKeyStore } from '@/store/routeKeyStore'
+import { useThemeStore } from '@/store/themeStore'
+import withHeaderItem, { WithHeaderItemProps } from '@/utils/hoc/withHeaderItem'
+import classNames from 'classnames'
+import { Suspense, lazy, useState } from 'react'
+import Logo from './Logo'
+import { useHome } from '@/ApiHooks/useHome'
+import { Skeleton } from '../ui'
 
 const VerticalMenuContent = lazy(
     () => import('@/components/template/VerticalMenuContent'),
@@ -48,6 +43,10 @@ const MobileNav = ({
         setIsOpen(false)
     }
 
+    const {
+        getSchoolQuery: { isFetching },
+    } = useHome()
+
     const user = useSessionUser((state) => state.user)
 
     const direction = useThemeStore((state) => state.direction)
@@ -72,16 +71,36 @@ const MobileNav = ({
                     <div className="cursor-pointer flex items-center">
                         {user?.school?.schlogo ? (
                             <div className="flex  items-center justify-center pr-[20px] space-x-[10px]">
-                                <Avatar
-                                    size={sideNavCollapse ? 40 : 50}
-                                    {...avatarProps}
-                                    className="mx-auto bg-primary"
-                                    // className="px-[20px]"
-                                />
+                                {isFetching ? (
+                                    <Skeleton
+                                        variant="circle"
+                                        height={sideNavCollapse ? 30 : 40}
+                                        width={sideNavCollapse ? 35 : 45}
+                                    />
+                                ) : (
+                                    <Avatar
+                                        size={sideNavCollapse ? 40 : 45}
+                                        {...avatarProps}
+                                        className="mx-auto bg-primary"
+                                        // className="px-[20px]"
+                                    />
+                                )}
                                 {!sideNavCollapse && (
-                                    <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[14px]/[15px] ">
-                                        {user?.school?.schname}
-                                    </p>
+                                    <>
+                                        {isFetching ? (
+                                            <div className="w-full ">
+                                                <Skeleton
+                                                    width={200}
+                                                    className="mb-1"
+                                                />
+                                                <Skeleton width={150} />
+                                            </div>
+                                        ) : (
+                                            <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[13px]/[15px] ">
+                                                {user?.school?.schname}
+                                            </p>
+                                        )}
+                                    </>
                                 )}
                             </div>
                         ) : (
@@ -111,7 +130,6 @@ const MobileNav = ({
                             direction={direction}
                             translationSetup={translationSetup}
                             onMenuItemClick={handleDrawerClose}
-                            
                         />
                     )}
                 </Suspense>

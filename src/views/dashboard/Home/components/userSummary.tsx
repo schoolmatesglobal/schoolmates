@@ -1,9 +1,8 @@
 import { Card } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
 import Avatar from '@/components/ui/Avatar'
-import React from 'react'
-import classNames from '@/utils/classNames'
 import { userRole } from '@/config'
+import { useSessionUser } from '@/store/authStore'
+import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/function'
 
 const SummaryRow = ({
@@ -44,6 +43,8 @@ const SummaryRow = ({
 const UserSummary = () => {
     const user = useSessionUser((state) => state.user)
 
+    
+
     const avatarProps = {
         ...{ src: user?.image },
     }
@@ -52,17 +53,17 @@ const UserSummary = () => {
 
     return (
         <Card>
-            <div className="flex flex-col ">
-                <div className="flex justify-between mb-[20px] pb-[10px] md:mb-[0px] md:pb-[5px] pt-[5px] border-b">
+            <div className="flex flex-col px-0 md:px-3 lg:px-5">
+                <div className="flex justify-between mb-6 pb-3 md:mb-2 md:pb-3 pt-3 border-b">
                     <h4 className="flex justify-center items-center">
                         Welcome {user?.surname}
                         {/* Welcome {userRole(user?.designation_id, true)} */}
                     </h4>
-                    <div className="bg-gray-100 h-[40px] px-[10px] md:px-[20px] md:py-[5px] rounded-[15px] flex justify-center items-center font-semibold text-gray-900 text-[17px]">
+                    <div className="bg-gray-100 h-[40px] px-3 md:px-5 md:py-3 rounded-[15px] flex justify-center items-center font-semibold text-gray-900 text-[17px]">
                         {userRole(user?.designation_id, true)}
                     </div>
                 </div>
-                <div className="flex flex-col space-y-[5px] md:flex-row md:items-center md:space-x-[50px]  ">
+                <div className="flex flex-col space-y-[5px] md:flex-row md:items-center md:space-x-10  ">
                     <div className="">
                         <Avatar
                             size={150}
@@ -111,6 +112,11 @@ const UserSummary = () => {
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div>
+                {/* <Spinner size={40} indicator={ImSpinner6} /> */}
+                
             </div>
         </Card>
     )
