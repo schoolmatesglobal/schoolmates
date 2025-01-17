@@ -3,6 +3,7 @@ import Avatar from '@/components/ui/Avatar'
 import { userRole } from '@/config'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
+import useResponsive from '@/utils/hooks/useResponsive'
 import { toSentenceCase } from '@/utils/logics'
 import { PiUserDuotone } from 'react-icons/pi'
 
@@ -48,6 +49,8 @@ const UserSummary = () => {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
     }
 
+    const { larger, smaller } = useResponsive()
+
     console.log({ user })
 
     return (
@@ -71,7 +74,7 @@ const UserSummary = () => {
                 <div className="flex flex-col space-y-[5px] md:flex-row md:items-center md:space-x-10  ">
                     <div className="">
                         <Avatar
-                            size={150}
+                            size={smaller.lg ? 100 : 150}
                             {...avatarProps}
                             className="mx-auto bg-primary ring-[4px] ring-primary"
                             // className="px-[20px]"
