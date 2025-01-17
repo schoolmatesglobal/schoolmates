@@ -8,6 +8,7 @@ import appConfig from '@/configs/app.config'
 import { useAuth } from '@/auth'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import type { LayoutType } from '@/@types/theme'
+import AuthorityGuard2 from './AuthorityGuard copy'
 
 interface ViewsProps {
     pageContainerType?: 'default' | 'gutterless' | 'contained'

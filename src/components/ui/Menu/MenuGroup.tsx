@@ -20,10 +20,16 @@ const MenuGroup = (props: MenuGroupProps) => {
     return (
         <div className={menuGroupClass}>
             {label && !sideCollapsed && (
-                <div className={classNames('menu-title')}>{label}</div>
+                <div className={classNames('menu-title ')}>{label}</div>
             )}
             <GroupContextProvider value={null}>
-                <ul>{children}</ul>
+                <ul
+                    className={classNames('border-b py-[10px]', {
+                        'pb-[10px] pt-[0px]': !sideCollapsed,
+                    })}
+                >
+                    {children}
+                </ul>
             </GroupContextProvider>
         </div>
     )

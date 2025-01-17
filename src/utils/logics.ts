@@ -19,3 +19,13 @@ export function toSentenceCase(str: string): string {
 export const truncateTexts = (text: string, count: number) => {
     return text?.length > count ? text.slice(0, count) + '...' : text
 }
+
+export const checkIsPreschool = (isPreschool: string | boolean) => {
+    if (typeof isPreschool === 'boolean') {
+        return isPreschool
+    } else if (isPreschool.toLowerCase() === 'true') {
+        return true
+    } else if (isPreschool.toLowerCase() === 'false') {
+        return false
+    }
+}

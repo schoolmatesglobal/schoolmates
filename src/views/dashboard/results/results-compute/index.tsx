@@ -1,6 +1,6 @@
 /** Example purpose only */
 const ResultCompute = () => {
-    return <div>ResultCompute</div>
+    return <div>ResultCompute for Non-preschool</div>
 }
 
 export default ResultCompute

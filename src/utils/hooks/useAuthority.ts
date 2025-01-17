@@ -18,6 +18,8 @@ function useAuthority(
         return !emptyCheck
     }
 
+    // console.log({userAuthority, authority})
+
     return roleMatched
 }
 

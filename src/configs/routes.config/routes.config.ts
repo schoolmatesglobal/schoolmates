@@ -23,10 +23,7 @@ export const protectedRoutes: Routes = [
         key: 'results.settings',
         path: `${RESULTS_PREFIX_PATH}/settings`,
         component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/results/results-settings'
-                ),
+            () => import('@/views/dashboard/results/results-settings'),
         ),
         authority: ['admin'],
     },
@@ -36,14 +33,30 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-compute'),
         ),
-        authority: [],
+        authority: ['teacher'],
     },
+    // {
+    //     key: 'results.action.precompute',
+    //     path: `${RESULTS_PREFIX_PATH}/action/pre-compute`,
+    //     component: lazy(
+    //         () => import('@/views/dashboard/results/results-compute/preschool'),
+    //     ),
+    //     authority: ['teacher'],
+    // },
     {
         key: 'results.action.view',
         path: `${RESULTS_PREFIX_PATH}/action/view`,
         component: lazy(() => import('@/views/dashboard/results/results-view')),
-        authority: [],
+        authority: ['admin', 'teacher', 'student'],
     },
+    // {
+    //     key: 'results.action.preview',
+    //     path: `${RESULTS_PREFIX_PATH}/action/pre-view`,
+    //     component: lazy(
+    //         () => import('@/views/dashboard/results/results-view/preschool'),
+    //     ),
+    //     authority: ['admin', 'teacher', 'student'],
+    // },
     {
         key: 'results.broadsheet',
         path: '/results/broadsheet',

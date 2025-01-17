@@ -8,6 +8,8 @@ import {
     PiGearDuotone,
     PiPencilSlashDuotone,
     PiBookOpenTextDuotone,
+    PiNotePencilDuotone,
+    PiNoteDuotone,
 } from 'react-icons/pi'
 import type { JSX } from 'react'
 
@@ -18,6 +20,8 @@ const navigationIcon: NavigationIcons = {
     singleMenu: <PiAcornDuotone />,
     resultSettings: <PiGearDuotone />,
     resultAction: <PiPencilSlashDuotone />,
+    resultCompute: <PiNotePencilDuotone />,
+    resultView: <PiNoteDuotone />,
     broadSheet: <PiBookOpenTextDuotone />,
     collapseMenu: <PiArrowsInDuotone />,
     groupSingleMenu: <PiBookOpenUserDuotone />,

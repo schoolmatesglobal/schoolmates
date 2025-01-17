@@ -1,11 +1,20 @@
 import Button from '@/components/ui/Button'
 import Dialog from '@/components/ui/Dialog'
 import ScrollBar from '@/components/ui/ScrollBar'
+import { userRole } from '@/config'
 import navigationIcon from '@/configs/navigation-icon.config'
-import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
-import { searchQueryPoolData } from '@/mock/data/commonData'
+import {
+    recommendedSearch,
+    recommendedSearch2,
+    recommendedSearch3,
+    searchQueryPoolData,
+    searchQueryPoolData2,
+    searchQueryPoolData3
+} from '@/mock/data/commonData'
+import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
 import withHeaderItem from '@/utils/hoc/withHeaderItem'
+import { checkIsPreschool } from '@/utils/logics'
 import debounce from 'lodash/debounce'
 import { useEffect, useRef, useState } from 'react'
 import Highlighter from 'react-highlight-words'
@@ -13,7 +22,7 @@ import { HiChevronRight, HiOutlineSearch } from 'react-icons/hi'
 import { PiMagnifyingGlassDuotone } from 'react-icons/pi'
 import { Link } from 'react-router-dom'
 
-type SearchData = {
+export type SearchData = {
     key: string
     path: string
     title: string
@@ -22,34 +31,10 @@ type SearchData = {
     categoryTitle: string
 }
 
-type SearchResult = {
+export type SearchResult = {
     title: string
     data: SearchData[]
 }
-
-const recommendedSearch: SearchResult[] = [
-    {
-        title: 'Recommended',
-        data: [
-            {
-                key: 'results.settings',
-                path: `${RESULTS_PREFIX_PATH}/settings`,
-                title: 'Result Settings',
-                icon: 'resultSettings',
-                category: 'Results',
-                categoryTitle: 'Result Settings',
-            },
-            // {
-            //     key: 'results.action.compute',
-            //     path: `${RESULTS_PREFIX_PATH}/action/compute`,
-            //     title: 'Compute',
-            //     icon: 'resultAction',
-            //     category: 'Results',
-            //     categoryTitle: 'Result Compute',
-            // },
-        ],
-    },
-]
 
 const ListItem = (props: {
     icon: string
@@ -97,15 +82,29 @@ const ListItem = (props: {
 
 const _Search = ({ className }: { className?: string }) => {
     const [searchDialogOpen, setSearchDialogOpen] = useState(false)
-    const [searchResult, setSearchResult] =
-        useState<SearchResult[]>(recommendedSearch)
+
+    const user = useSessionUser((state) => state.user)
+
+    const rs = () => {
+        if (userRole(user?.designation_id) === 'admin') {
+            return recommendedSearch
+        } else if (userRole(user?.designation_id) === 'teacher') {
+            return recommendedSearch2
+        } else if (
+            userRole(user?.designation_id) === 'student' &&
+            !checkIsPreschool(user?.is_preschool)
+        ) {
+            return recommendedSearch3
+        }
+    }
+    const [searchResult, setSearchResult] = useState<SearchResult[]>(rs())
     const [noResult, setNoResult] = useState(false)
 
     const inputRef = useRef<HTMLInputElement>(null)
 
     const handleReset = () => {
         setNoResult(false)
-        setSearchResult(recommendedSearch)
+        setSearchResult(rs())
     }
 
     const handleSearchOpen = () => {
@@ -121,7 +120,7 @@ const _Search = ({ className }: { className?: string }) => {
 
     async function handleDebounceFn(query: string) {
         if (!query) {
-            setSearchResult(recommendedSearch)
+            setSearchResult(rs())
             return
         }
 
@@ -131,7 +130,17 @@ const _Search = ({ className }: { className?: string }) => {
 
         const lowerCaseQuery = query.toLowerCase()
 
-        const filteredResults = searchQueryPoolData.filter(({ title }) =>
+        const sq = () => {
+            if (userRole(user?.designation_id) === 'admin') {
+                return searchQueryPoolData
+            } else if (userRole(user?.designation_id) === 'teacher') {
+                return searchQueryPoolData2
+            } else if (userRole(user?.designation_id) === 'student') {
+                return searchQueryPoolData3
+            }
+        }
+
+        const filteredResults = sq()?.filter(({ title }) =>
             title.toLowerCase().includes(lowerCaseQuery),
         )
 
@@ -168,6 +177,8 @@ const _Search = ({ className }: { className?: string }) => {
     const handleNavigate = () => {
         handleSearchClose()
     }
+
+    console.log({ rs: rs() })
 
     return (
         <>

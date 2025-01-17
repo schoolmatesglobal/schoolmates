@@ -30,7 +30,7 @@ export const userRole = (id: string, sentenceCase?: boolean) => {
         return sentenceCase ? 'Admin' : 'admin'
     } else if (id === '4') {
         return sentenceCase ? 'Teacher' : 'teacher'
+    } else if (id === '7') {
+        return sentenceCase ? 'Student' : 'student'
     }
 }
-
-

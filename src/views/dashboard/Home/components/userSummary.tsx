@@ -3,7 +3,8 @@ import Avatar from '@/components/ui/Avatar'
 import { userRole } from '@/config'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
-import { toSentenceCase } from '@/utils/function'
+import { toSentenceCase } from '@/utils/logics'
+import { PiUserDuotone } from 'react-icons/pi'
 
 const SummaryRow = ({
     title,
@@ -43,10 +44,8 @@ const SummaryRow = ({
 const UserSummary = () => {
     const user = useSessionUser((state) => state.user)
 
-    
-
     const avatarProps = {
-        ...{ src: user?.image },
+        ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
     }
 
     console.log({ user })
@@ -114,10 +113,7 @@ const UserSummary = () => {
                 </div>
             </div>
 
-            <div>
-                {/* <Spinner size={40} indicator={ImSpinner6} /> */}
-                
-            </div>
+            <div>{/* <Spinner size={40} indicator={ImSpinner6} /> */}</div>
         </Card>
     )
 }
