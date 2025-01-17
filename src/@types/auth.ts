@@ -54,6 +54,7 @@ export type User = {
     image?: string
     userName?: string
     email?: string
+    email_address?: string
     authority?: string[]
     accountUserName?: string
     address?: string

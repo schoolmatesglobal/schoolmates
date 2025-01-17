@@ -53,11 +53,17 @@ const UserSummary = () => {
     return (
         <Card>
             <div className="flex flex-col px-0 md:px-3 lg:px-5">
-                <div className="flex justify-between mb-6 pb-3 md:mb-2 md:pb-3 pt-3 border-b">
-                    <h4 className="flex justify-center items-center">
-                        Welcome {user?.surname}
-                        {/* Welcome {userRole(user?.designation_id, true)} */}
-                    </h4>
+                <div className="flex flex-col space-y-[10px] md:space-y-0 md:flex-row md:justify-between mb-6 pb-3 md:mb-2 md:pb-3 pt-3 border-b">
+                    <div className="flex items-center space-x-[10px]">
+                        <img
+                            src="/img/others/clap2.png"
+                            className="h-[35px] w-fit"
+                        />
+                        <h4 className="flex justify-center items-center line-clamp-1">
+                            Welcome {user?.surname}
+                            {/* Welcome {userRole(user?.designation_id, true)} */}
+                        </h4>
+                    </div>
                     <div className="bg-gray-100 h-[40px] px-3 md:px-5 md:py-3 rounded-[15px] flex justify-center items-center font-semibold text-gray-900 text-[17px]">
                         {userRole(user?.designation_id, true)}
                     </div>
@@ -81,7 +87,14 @@ const UserSummary = () => {
                                 title="Username:"
                                 value={user?.userName}
                             />
-                            <SummaryRow title="Email:" value={user?.email} />
+                            <SummaryRow
+                                title="Email:"
+                                value={
+                                    user?.email
+                                        ? user?.email
+                                        : user?.email_address
+                                }
+                            />
                         </div>
                         <div className="mt-4 px-[0px]  flex-[1]  ">
                             <SummaryRow

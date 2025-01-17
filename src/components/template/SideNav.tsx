@@ -97,7 +97,7 @@ const SideNav = ({
                                 <Avatar
                                     size={sideNavCollapse ? 40 : 45}
                                     {...avatarProps}
-                                    className="mx-auto bg-primary"
+                                    className="mx-auto bg-primary ring-[1px] ring-primary"
                                     // className="px-[20px]"
                                 />
                             )}
