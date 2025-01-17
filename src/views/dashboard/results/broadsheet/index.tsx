@@ -5,7 +5,8 @@ import BroadSheetHeader from './components/BroadSheetHeader'
 
 /** Example purpose only */
 const BroadSheet = () => {
-    const user = useSessionUser((state) => state.user)
+
+    // const user = useSessionUser((state) => state.user)
 
     const [ptsModal, setPtsModal] = useState(false)
 

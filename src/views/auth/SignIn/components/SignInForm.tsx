@@ -32,7 +32,7 @@ const validationSchema = z.object({
     //     .min(1, { message: 'Please enter your email' }),
     password: z
         .string({ required_error: 'Password is required' })
-        .min(8, { message: 'Password should not be less than 8 characters' }),
+        .min(8, { message: 'Password should be more than 8 characters' }),
 })
 
 export type SignInFormSchema = z.infer<typeof validationSchema>

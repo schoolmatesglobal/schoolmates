@@ -1,6 +1,6 @@
 import { Button, Dialog, Select, Tag } from '@/components/ui'
 import classNames from '@/utils/classNames'
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { IoMdAdd } from 'react-icons/io'
 
 // Define the shape of OptionType explicitly

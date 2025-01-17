@@ -49,7 +49,7 @@ const UserSummary = () => {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
     }
 
-    const { larger, smaller } = useResponsive()
+    const { smaller } = useResponsive()
 
     console.log({ user })
 
