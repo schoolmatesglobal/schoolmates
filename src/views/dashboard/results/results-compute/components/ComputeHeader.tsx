@@ -32,6 +32,8 @@ const ComputeHeader: React.FC<ComputeHeaderProps> = ({
 }) => {
     const user = useSessionUser((state) => state.user)
 
+    const classN = user?.class_assigned ? user?.class_assigned : user.class
+
     console.log({ user })
 
     return (
@@ -44,10 +46,7 @@ const ComputeHeader: React.FC<ComputeHeaderProps> = ({
                             value={toSentenceCase(user?.campus)}
                             type="Campus"
                         />
-                        <TagComp
-                            value={toSentenceCase(user?.class)}
-                            type="Class"
-                        />
+                        <TagComp value={toSentenceCase(classN)} type="Class" />
                         <TagComp
                             value={tagValues.session?.label}
                             type="Session"
