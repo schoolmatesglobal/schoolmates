@@ -3,7 +3,7 @@ import Card from '@/components/ui/Card'
 import Segment from '@/components/ui/Segment'
 import ApexChart from 'react-apexcharts'
 import { COLORS } from '@/constants/chart.constant'
-import type { AdsPerformanceData } from '../types'
+import type { AdsPerformanceData } from '../util/types'
 
 type AdsPerformance = {
     data: AdsPerformanceData

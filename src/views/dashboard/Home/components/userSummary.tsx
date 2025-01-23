@@ -121,7 +121,11 @@ const UserSummary = () => {
                             />
                             <SummaryRow
                                 title="Address:"
-                                value={user?.address}
+                                value={
+                                    user?.address
+                                        ? user?.address
+                                        : '*** *** *** ***'
+                                }
                             />
                             <SummaryRow title="" value="" />
                         </div>

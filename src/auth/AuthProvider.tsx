@@ -5,7 +5,6 @@ import type {
     Token,
     User,
 } from '@/@types/auth'
-import { useHome } from '@/ApiHooks/useHome'
 import { userRole } from '@/config'
 import appConfig from '@/configs/app.config'
 import { REDIRECT_URL_KEY } from '@/constants/app.constant'
@@ -18,6 +17,7 @@ import { useImperativeHandle, useRef } from 'react'
 import type { NavigateFunction } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import AuthContext from './AuthContext'
+import { useHome } from '@/views/dashboard/Home/util/hook'
 
 type AuthProviderProps = { children: ReactNode }
 

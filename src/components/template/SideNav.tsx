@@ -1,5 +1,4 @@
 import type { Mode } from '@/@types/theme'
-import { useHome } from '@/ApiHooks/useHome'
 import Logo from '@/components/template/Logo'
 import VerticalMenuContent from '@/components/template/VerticalMenuContent'
 import Avatar from '@/components/ui/Avatar'
@@ -19,6 +18,7 @@ import { useThemeStore } from '@/store/themeStore'
 import classNames from '@/utils/classNames'
 import { Link } from 'react-router-dom'
 import { Skeleton } from '../ui'
+import { useHome } from '@/views/dashboard/Home/util/hook'
 
 type SideNavProps = {
     translationSetup?: boolean

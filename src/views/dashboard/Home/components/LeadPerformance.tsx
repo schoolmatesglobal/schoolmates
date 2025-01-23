@@ -2,7 +2,7 @@ import Card from '@/components/ui/Card'
 import Chart from '@/components/shared/Chart'
 import classNames from '@/utils/classNames'
 import { COLORS } from '@/constants/chart.constant'
-import type { LeadPerformanceData } from '../types'
+import type { LeadPerformanceData } from '../util/types'
 
 type LeadPerformanceProps = {
     data: LeadPerformanceData

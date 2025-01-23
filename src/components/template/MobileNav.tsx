@@ -11,8 +11,8 @@ import withHeaderItem, { WithHeaderItemProps } from '@/utils/hoc/withHeaderItem'
 import classNames from 'classnames'
 import { Suspense, lazy, useState } from 'react'
 import Logo from './Logo'
-import { useHome } from '@/ApiHooks/useHome'
 import { Skeleton } from '../ui'
+import { useHome } from '@/views/dashboard/Home/util/hook'
 
 const VerticalMenuContent = lazy(
     () => import('@/components/template/VerticalMenuContent'),

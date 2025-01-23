@@ -17,7 +17,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import uniqueId from 'lodash/uniqueId'
 import type { ZodType } from 'zod'
-import type { Campagin } from '../types'
+import type { Campagin } from '../util/types'
 
 type AudienceGroupOption = {
     label: string

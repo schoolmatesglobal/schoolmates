@@ -1,6 +1,6 @@
 const url1 = 'https://staging.sapsms.com/api'
 const url2 = 'https://dashboard.sapsms.com/api'
-// const url2 = "https://staging.sapsms.com/api";
+// const url2 = 'https://staging.sapsms.com/api'
 // const url2 = "https://goshenpillarsportal.schoolmateglobal.com/esc/api";
 
 export const backendAPI = (function () {

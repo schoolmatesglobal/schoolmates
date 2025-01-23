@@ -1,0 +1,300 @@
+import { truncateTexts } from "@/utils/logics"
+
+export interface OptionType {
+    value: string
+    label: string
+}
+
+export interface OptionState {
+    period: OptionType | null
+    term: OptionType | null
+    session: OptionType | null
+}
+
+export interface Student {
+    campus?: string
+    campus_type?: string
+    surname?: string
+    firstname?: string
+    middlename?: string
+    admission_number?: string
+    username?: string
+    genotype?: string
+    blood_group?: string
+    gender?: 'male' | 'female'
+    dob?: string // ISO date string (e.g., 'YYYY-MM-DD')
+    age?: number
+    nationality?: string
+    state?: string
+    session_admitted?: string
+    class?: string
+    class_sub_class?: string
+    present_class?: string
+    sub_class?: string
+    image?: string
+    home_address?: string
+    phone_number?: string
+    email_address?: string
+    status?: 'active' | 'graduated'
+    computed?: boolean
+}
+
+export const periodOptions: OptionType[] = [
+    { value: 'First Half / Mid Term', label: 'First Half / Mid Term' },
+    { value: 'Second Half / Mid Term', label: 'Second Half / Mid Term' },
+]
+export const termOptions: OptionType[] = [
+    { value: 'First Term', label: 'First Term' },
+    { value: 'Second Term', label: 'Second Term' },
+    { value: 'Third Term', label: 'Third Term' },
+]
+export const sessionOptions: OptionType[] = [
+    { value: '2023/2024', label: '2023/2024' },
+    { value: '2024/2025', label: '2024/2025' },
+]
+
+export const students: Student[] = [
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Echenge',
+        firstname: 'Bernard',
+        middlename: 'Agwu',
+        admission_number: '00001',
+        username: '00001',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'male',
+        dob: '2014-11-11',
+        age: 10,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2023/2024',
+        class: 'JSS 1',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'john.figwe01@gmail.com',
+        status: 'graduated',
+        computed: true,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Kon',
+        firstname: 'Lee',
+        middlename: 'Fee',
+        admission_number: 'LOY/112024/00005',
+        username: 'LOY/112024/00005',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'male',
+        dob: '2024-11-15',
+        age: 0,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2020/2021',
+        class: 'JSS 1',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'leefee@gm.po',
+        status: 'active',
+        computed: false,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Onu',
+        firstname: 'Amara',
+        middlename: 'Jane',
+        admission_number: 'LOY/112024/00003',
+        username: 'LOY/112024/00003',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'female',
+        dob: '2007-02-14',
+        age: 17,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2023/2024',
+        class: 'JSS 2',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'amara@gmail.com',
+        status: 'active',
+        computed: false,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Echenge',
+        firstname: 'Bernard',
+        middlename: 'Agwu',
+        admission_number: '000021',
+        username: '00001',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'male',
+        dob: '2014-11-11',
+        age: 10,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2023/2024',
+        class: 'JSS 1',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'john.figwe01@gmail.com',
+        status: 'graduated',
+        computed: true,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Kon',
+        firstname: 'Lee',
+        middlename: 'Fee',
+        admission_number: 'LOY/112024/00022',
+        username: 'LOY/112024/00005',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'male',
+        dob: '2024-11-15',
+        age: 0,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2020/2021',
+        class: 'JSS 1',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'leefee@gm.po',
+        status: 'active',
+        computed: true,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Onu',
+        firstname: 'Amara',
+        middlename: 'Jane',
+        admission_number: 'LOY/112024/00023',
+        username: 'LOY/112024/00003',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'female',
+        dob: '2007-02-14',
+        age: 17,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2023/2024',
+        class: 'JSS 2',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'amara@gmail.com',
+        status: 'active',
+        computed: false,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Echenge',
+        firstname: 'Bernard',
+        middlename: 'Agwu',
+        admission_number: '000024',
+        username: '00001',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'male',
+        dob: '2014-11-11',
+        age: 10,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2023/2024',
+        class: 'JSS 1',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'john.figwe01@gmail.com',
+        status: 'graduated',
+        computed: false,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Kon',
+        firstname: 'Lee',
+        middlename: 'Fee',
+        admission_number: 'LOY/112024/00025',
+        username: 'LOY/112024/00005',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'male',
+        dob: '2024-11-15',
+        age: 0,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2020/2021',
+        class: 'JSS 1',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'leefee@gm.po',
+        status: 'active',
+        computed: false,
+    },
+    {
+        campus: 'SCHOOLMATE COLLEGE',
+        campus_type: 'College',
+        surname: 'Onu',
+        firstname: 'Amara',
+        middlename: 'Jane',
+        admission_number: 'LOY/112024/00026',
+        username: 'LOY/112024/00003',
+        genotype: '',
+        blood_group: 'A+',
+        gender: 'female',
+        dob: '2007-02-14',
+        age: 17,
+        nationality: 'Nigeria',
+        state: '',
+        session_admitted: '2023/2024',
+        class: 'JSS 2',
+        class_sub_class: '',
+        present_class: 'JSS 1',
+        sub_class: '',
+        image: '',
+        home_address: '',
+        phone_number: '',
+        email_address: 'amara@gmail.com',
+        status: 'active',
+        computed: false,
+    },
+]

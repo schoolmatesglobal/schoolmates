@@ -9,7 +9,7 @@ import {
     TbMagnet,
 } from 'react-icons/tb'
 import type { ReactNode } from 'react'
-import type { KpiSummaryData } from '../types'
+import type { KpiSummaryData } from '../util/types'
 
 type KpiSummaryProps = {
     data: KpiSummaryData
@@ -82,7 +82,6 @@ const KpiSummary = ({ data }: KpiSummaryProps) => {
                     iconClass="bg-rose-200"
                     className="border-b border-r-0 md:border-b-0 md:border-r border-gray-200 dark:border-gray-700"
                 />
-              
             </div>
         </Card>
     )

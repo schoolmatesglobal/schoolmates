@@ -2,9 +2,7 @@ import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useSessionUser, useToken } from '@/store/authStore'
 import queryKeys from '@/utils/queryKeys'
-import { useMutation, useQuery, skipToken } from '@tanstack/react-query'
-import { useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
 
 export type schoolQueryType = {
     queryId: string

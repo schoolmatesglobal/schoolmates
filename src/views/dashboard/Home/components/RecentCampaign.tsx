@@ -9,7 +9,7 @@ import classNames from '@/utils/classNames'
 import { campaignTypeOption } from '../utils'
 import { NumericFormat } from 'react-number-format'
 import dayjs from 'dayjs'
-import type { Campagin } from '../types'
+import type { Campagin } from '../util/types'
 
 type RecentCampaignProps = {
     data: Campagin[]
