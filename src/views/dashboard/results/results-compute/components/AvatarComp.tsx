@@ -1,11 +1,9 @@
 import { Avatar, Badge } from '@/components/ui'
+import { GetStudentByClassD } from '@/services/api-types'
 import classNames from '@/utils/classNames'
-import React from 'react'
-import { Student } from '../util/constant'
-import { studentQueryType } from '../util/hook'
 
 interface AvatarCompProps {
-    value: studentQueryType
+    value: GetStudentByClassD
     activeId: string // Ensure `activeId` is passed down as a prop for dynamic rendering
     active: boolean
 }
@@ -26,7 +24,7 @@ const AvatarComp = ({ value, active, activeId }: AvatarCompProps) => {
                 >
                     <Avatar
                         className={classNames(
-                            'group-hover:ring-[4px] ring-primary-mild transition',
+                            'group-hover:ring-[4px] ring-blue-400 transition',
                             {
                                 'ring-[4px]':
                                     value.admission_number === activeId,
@@ -38,7 +36,7 @@ const AvatarComp = ({ value, active, activeId }: AvatarCompProps) => {
             ) : (
                 <Avatar
                     className={classNames(
-                        'group-hover:ring-[4px] ring-primary transition',
+                        'group-hover:ring-[4px] ring-blue-400 transition',
                         {
                             'ring-[4px]': value.admission_number === activeId,
                         },

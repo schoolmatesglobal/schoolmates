@@ -10,6 +10,9 @@ import {
 } from '../util/constant'
 import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
+import { TagComp } from './TagComp'
+import { studentQueryType } from '../util/hook'
+import { GetStudentByClassD } from '@/services/api-types'
 
 // Define the shape of OptionType explicitly
 
@@ -20,6 +23,7 @@ interface ComputeHeaderProps {
     setPtsValues: (value: OptionState) => void
     tagValues: OptionState
     setTagValues: (value: OptionState) => void
+    setSelectedStudent: (value: GetStudentByClassD | null) => void
 }
 
 const ComputeHeader: React.FC<ComputeHeaderProps> = ({
@@ -29,12 +33,13 @@ const ComputeHeader: React.FC<ComputeHeaderProps> = ({
     setPtsValues,
     tagValues,
     setTagValues,
+    setSelectedStudent,
 }) => {
     const user = useSessionUser((state) => state.user)
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
-    console.log({ user })
+    // console.log({ user })
 
     return (
         <div className="">
@@ -44,17 +49,28 @@ const ComputeHeader: React.FC<ComputeHeaderProps> = ({
                     <div className="flex items-center gap-[10px] flex-wrap">
                         <TagComp
                             value={toSentenceCase(user?.campus)}
-                            type="Campus"
+                            defaultValue="Campus"
+                            state="Default"
                         />
-                        <TagComp value={toSentenceCase(classN)} type="Class" />
+                        <TagComp
+                            value={toSentenceCase(classN)}
+                            defaultValue="Class"
+                            state="Default"
+                        />
                         <TagComp
                             value={tagValues.session?.label}
-                            type="Session"
+                            defaultValue="Session"
+                            state="Default"
                         />
-                        <TagComp value={tagValues.term?.label} type="Term" />
+                        <TagComp
+                            value={tagValues.term?.label}
+                            defaultValue="Term"
+                            state="Default"
+                        />
                         <TagComp
                             value={tagValues.period?.label}
-                            type="Period"
+                            defaultValue="Period"
+                            state="Default"
                         />
                     </div>
                 </div>
@@ -157,36 +173,6 @@ const ComputeHeader: React.FC<ComputeHeaderProps> = ({
                     </Button>
                 </div>
             </Dialog>
-        </div>
-    )
-}
-
-const TagComp = ({
-    value,
-    type,
-}: {
-    value: string
-    type: 'Period' | 'Term' | 'Session' | 'Campus' | 'Class'
-}) => {
-    return (
-        <div className="">
-            <Tag
-                prefix
-                prefixClass={classNames('bg-gray-300', {
-                    'bg-primary': value,
-                })}
-                className={classNames('', {
-                    'bg-primary-subtle': value,
-                })}
-            >
-                <p
-                    className={classNames('text-gray-400', {
-                        'text-primary': value,
-                    })}
-                >
-                    {value || type}
-                </p>
-            </Tag>
         </div>
     )
 }

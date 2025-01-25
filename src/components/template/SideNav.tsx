@@ -67,7 +67,7 @@ const SideNav = ({
 
     const userAuthority = useSessionUser((state) => state.user.authority)
 
-    console.log({ user })
+    // console.log({ user })
 
     return (
         <div

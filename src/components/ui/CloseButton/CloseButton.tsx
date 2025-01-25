@@ -17,13 +17,19 @@ const CloseButton = (props: CloseButtonProps) => {
     const closeButtonAbsoluteClass = 'absolute z-10'
 
     const closeButtonClass = classNames(
+        // "bg-gray-100",
         !resetDefaultClass && 'close-button button-press-feedback',
         absolute && closeButtonAbsoluteClass,
         className,
     )
 
     return (
-        <button ref={ref} className={closeButtonClass} type="button" {...rest}>
+        <button
+            ref={ref}
+            className={classNames('opacity-30', closeButtonClass)}
+            type="button"
+            {...rest}
+        >
             <HiX />
         </button>
     )

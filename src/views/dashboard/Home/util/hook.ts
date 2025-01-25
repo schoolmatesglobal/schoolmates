@@ -21,22 +21,27 @@ export const useHome = () => {
     const { token } = useToken()
     const signedIn = useSessionUser((state) => state.session.signedIn)
 
-    const getSQ = Boolean(token && signedIn)
-
-    const getSchoolQuery = useQuery<schoolQueryType, Error>({
+    const getSchoolQuery = useQuery({
         ...queryOptions,
         queryKey: [queryKeys.GET_SCHOOL],
         queryFn: () => apiServices.getSchool(),
-        // queryFn: isHome ? () => apiServices.getSchool() : skipToken,
-        enabled: getSQ,
+        enabled: Boolean(token && signedIn),
         // retryOnMount: false,
 
         select(data) {
-            const fdata = apiServices.formatData(data)
+            // const fdata = apiServices.formatData(data)
+            const gs =
+                data?.data?.map((dt) => {
+                    return {
+                        ...dt.attributes,
+                    }
+                })[0] ?? null
+
+            return gs
             // console.log({ sdata: data, fdata, getSQStatus })
-            if (fdata.length) {
-                return fdata[0]
-            }
+            // if (fdata.length) {
+            //     return fdata[0]
+            // }
         },
 
         // onSuccess: (data) => {

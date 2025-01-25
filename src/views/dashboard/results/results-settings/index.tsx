@@ -1,6 +1,6 @@
 import { Button, Card, Notification, toast } from '@/components/ui'
+import { notificationOptions } from '@/config'
 import { useState } from 'react'
-import { HiCheckCircle } from 'react-icons/hi'
 import CustomSettings1 from './components/CustomSettings1'
 import { CustomSettings2 } from './components/CustomSettings2'
 import { CustomSettings3 } from './components/CustomSettings3'
@@ -12,37 +12,26 @@ import { SettingsHeader } from './components/ResultHeader'
 const ResultSettings = () => {
     const [settings, setSettings] = useState('default')
 
-    const openNotification = (
-        type: 'success' | 'warning' | 'danger' | 'info',
-    ) => {
-        toast.push(
-            <Notification
-                closable
-                duration={3000}
-                title="Updated"
-                type={type}
-                className="backdrop-blur-[5px] rounded-[20px] bg-white/30 border-b-[6px] border-b-green-500 shadow-xl "
-                customIcon={
-                    <HiCheckCircle className="text-[30px] text-green-500" />
-                }
-            >
-                <p className="text-[14px] text-white/80">
-                    Result updated successfully
-                </p>
-            </Notification>,
-            {
-                placement: 'top-center',
-                transitionType: 'fade',
-            },
-        )
-    }
-
     const cardFooter = (
         <div className="flex justify-end">
             <Button
                 size="md"
                 variant="solid"
-                onClick={() => openNotification('success')}
+                onClick={() => {
+                    toast.push(
+                        <Notification
+                            customIcon
+                            closable
+                            title="Updated"
+                            type="info"
+                        >
+                            <p className="text-[14px] text-white/80">
+                                Result updated successfully
+                            </p>
+                        </Notification>,
+                        notificationOptions,
+                    )
+                }}
             >
                 Save Settings
             </Button>

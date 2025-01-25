@@ -5,10 +5,13 @@ import CloseButton from '../CloseButton'
 import StatusIcon from '../StatusIcon'
 import type { CommonProps, TypeAttributes } from '../@types/common'
 import type { ReactNode, MouseEvent, Ref } from 'react'
+import { HiCheckCircle, HiXCircle } from 'react-icons/hi'
+import { TiWarning } from 'react-icons/ti'
+import { FaCircleInfo } from 'react-icons/fa6'
 
 export interface NotificationProps extends CommonProps {
     closable?: boolean
-    customIcon?: ReactNode | string
+    customIcon?: ReactNode | string | boolean
     duration?: number
     onClose?: (e: MouseEvent<HTMLSpanElement>) => void
     ref?: Ref<HTMLDivElement>
@@ -24,7 +27,7 @@ const Notification = (props: NotificationProps) => {
         children,
         closable = false,
         customIcon,
-        duration = 3000,
+        duration = 2000,
         onClose,
         style,
         ref,
@@ -53,7 +56,33 @@ const Notification = (props: NotificationProps) => {
         [onClose, clear, triggerByToast],
     )
 
-    const notificationClass = classNames('notification', className)
+    const notificationClass = classNames(
+        'notification backdrop-blur-[5px] rounded-[20px] bg-white/30 border-b-[6px]  shadow-xl',
+        {
+            'border-b-green-500': type === 'success',
+            'border-b-red-500': type === 'danger',
+            'border-b-yellow-500': type === 'warning',
+            'border-b-blue-500': type === 'info',
+        },
+        className,
+    )
+
+    const CustomIcon = (
+        <>
+            {type === 'success' && (
+                <HiCheckCircle className="text-[40px] text-green-500" />
+            )}
+            {type === 'danger' && (
+                <HiXCircle className="text-[40px] text-red-500" />
+            )}
+            {type === 'warning' && (
+                <TiWarning className="text-[40px] text-yellow-500" />
+            )}
+            {type === 'info' && (
+                <FaCircleInfo className="text-[40px] text-blue-500" />
+            )}
+        </>
+    )
 
     if (display === 'hide') {
         return null
@@ -77,7 +106,8 @@ const Notification = (props: NotificationProps) => {
                         <StatusIcon type={type} />
                     </div>
                 ) : null}
-                {customIcon && <div className="mr-3">{customIcon}</div>}
+                {/* {customIcon && <div className="mr-3">{customIcon}</div>} */}
+                {customIcon && <div className="mr-3">{CustomIcon}</div>}
                 <div className="mr-4">
                     {title && (
                         <div

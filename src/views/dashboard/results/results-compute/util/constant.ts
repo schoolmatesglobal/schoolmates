@@ -1,4 +1,4 @@
-import { truncateTexts } from "@/utils/logics"
+import { truncateTexts } from '@/utils/logics'
 
 export interface OptionType {
     value: string
@@ -9,6 +9,12 @@ export interface OptionState {
     period: OptionType | null
     term: OptionType | null
     session: OptionType | null
+}
+
+export interface SubjectType {
+    id: number
+    name: string
+    value: number
 }
 
 export interface Student {
@@ -296,5 +302,73 @@ export const students: Student[] = [
         email_address: 'amara@gmail.com',
         status: 'active',
         computed: false,
+    },
+]
+
+export const subjects: SubjectType[] = [
+    {
+        id: 1,
+        name: 'Mathematics',
+        value: 0,
+    },
+    {
+        id: 2,
+        name: 'French',
+        value: 0,
+    },
+    {
+        id: 3,
+        name: 'Biology',
+        value: 0,
+    },
+    {
+        id: 4,
+        name: 'Physics',
+        value: 0,
+    },
+    {
+        id: 5,
+        name: 'Further Mathematics',
+        value: 0,
+    },
+    {
+        id: 6,
+        name: 'Chemistry',
+        value: 0,
+    },
+    {
+        id: 7,
+        name: 'English Language',
+        value: 0,
+    },
+    {
+        id: 8,
+        name: 'Geography',
+        value: 0,
+    },
+    {
+        id: 9,
+        name: 'History',
+        value: 0,
+    },
+    {
+        id: 10,
+        name: 'Civic Education',
+        value: 0,
+    },
+    {
+        id: 11,
+        name: 'Agriculture',
+        value: 0,
+    },
+    {
+        id: 12,
+        name: 'Computer Science',
+        value: 0,
+    },
+    {
+        id: 13,
+        name: 'Economics',
+        value: 0,
     },
 ]

@@ -1,25 +1,28 @@
 import { Skeleton } from '@/components/ui'
+import { GetStudentByClassD } from '@/services/api-types'
 import classNames from '@/utils/classNames'
-import { studentQueryType } from '../util/hook'
+import { toSentenceCase } from '@/utils/logics'
 import AvatarComp from './AvatarComp'
 
 type Props = {
-    students: studentQueryType[]
+    students: GetStudentByClassD[]
     activeId: string
     setActiveId: (id: string) => void
     isFetching: boolean
+    setSelectedStudent: (value: GetStudentByClassD | null) => void
 }
 
 const StudentRow = ({
     students,
     activeId,
     setActiveId,
-    isFetching = false,
+    isFetching,
+    setSelectedStudent,
 }: Props) => {
     return (
         <>
-            {!isFetching && students.length > 0 && (
-                <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
+            {Boolean(students) && (
+                <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 px-2">
                     {students?.map((st, i) => {
                         return (
                             <div
@@ -32,6 +35,7 @@ const StudentRow = ({
                                 )}
                                 onClick={() => {
                                     setActiveId(st.admission_number)
+                                    setSelectedStudent(st)
                                 }}
                             >
                                 <AvatarComp
@@ -49,11 +53,11 @@ const StudentRow = ({
                                         },
                                     )}
                                 >
-                                    <p className="text-[12px]">
-                                        {st.firstname}
+                                    <p className="text-[12px] whitespace-nowrap">
+                                        {toSentenceCase(st.firstname)}
                                     </p>
-                                    <p className="text-[12px] mt-[-2px]">
-                                        {st.surname}
+                                    <p className="text-[12px] mt-[-2px] whitespace-nowrap">
+                                        {toSentenceCase(st.surname)}
                                     </p>
                                 </div>
                             </div>
@@ -61,9 +65,9 @@ const StudentRow = ({
                     })}
                 </div>
             )}
-            {!isFetching && students.length === 0 && (
+            {Boolean(students) === false && (
                 <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
-                    {[0, 1, 2, 3, 4]?.map((st, i) => {
+                    {Array.from(new Array(5))?.map((_, i) => {
                         return (
                             <div
                                 key={i}
@@ -75,43 +79,21 @@ const StudentRow = ({
                                     variant="circle"
                                     height={45}
                                     width={45}
-                                    animation={false}
+                                    animation={isFetching}
                                 />
                                 <div
                                     className={classNames(
                                         'flex flex-col items-center justify-center mt-[5px] space-y-[5px]',
                                     )}
                                 >
-                                    <Skeleton width={50} animation={false} />
-                                    <Skeleton width={50} animation={false} />
-                                </div>
-                            </div>
-                        )
-                    })}
-                </div>
-            )}
-            {isFetching && (
-                <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
-                    {[0, 1, 2, 3, 4]?.map((st, i) => {
-                        return (
-                            <div
-                                key={i}
-                                className={classNames(
-                                    'flex flex-col items-center cursor-pointer group',
-                                )}
-                            >
-                                <Skeleton
-                                    variant="circle"
-                                    height={45}
-                                    width={45}
-                                />
-                                <div
-                                    className={classNames(
-                                        'flex flex-col items-center justify-center mt-[5px] space-y-[5px]',
-                                    )}
-                                >
-                                    <Skeleton width={50} />
-                                    <Skeleton width={50} />
+                                    <Skeleton
+                                        width={50}
+                                        animation={isFetching}
+                                    />
+                                    <Skeleton
+                                        width={50}
+                                        animation={isFetching}
+                                    />
                                 </div>
                             </div>
                         )

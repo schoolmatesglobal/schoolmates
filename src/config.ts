@@ -1,3 +1,5 @@
+import { ToastProps } from "./components/ui"
+
 const url1 = 'https://staging.sapsms.com/api'
 const url2 = 'https://dashboard.sapsms.com/api'
 // const url2 = 'https://staging.sapsms.com/api'
@@ -33,4 +35,9 @@ export const userRole = (id: string, sentenceCase?: boolean) => {
     } else if (id === '7') {
         return sentenceCase ? 'Student' : 'student'
     }
+}
+
+export const notificationOptions: ToastProps = {
+    placement: 'top-center',
+    transitionType: 'fade',
 }
