@@ -1,41 +1,25 @@
-import { Button, Dialog, Select, Tag } from '@/components/ui'
-import classNames from '@/utils/classNames'
+import { Button, Dialog, Select } from '@/components/ui'
+import { useSessionUser } from '@/store/authStore'
+import { toSentenceCase } from '@/utils/logics'
+import { useAtom } from 'jotai'
 import React from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import {
-    OptionState,
     periodOptions,
     sessionOptions,
-    termOptions,
+    termOptions
 } from '../util/constant'
-import { useSessionUser } from '@/store/authStore'
-import { toSentenceCase } from '@/utils/logics'
+import { ptsModalAtom, ptsValuesAtom, tagValuesAtom } from '../util/store'
 import { TagComp } from './TagComp'
-import { studentQueryType } from '../util/hook'
-import { GetStudentByClassD } from '@/services/api-types'
 
 // Define the shape of OptionType explicitly
 
-interface ComputeHeaderProps {
-    ptsModal: boolean
-    setPtsModal: (value: boolean) => void
-    ptsValues: OptionState
-    setPtsValues: (value: OptionState) => void
-    tagValues: OptionState
-    setTagValues: (value: OptionState) => void
-    setSelectedStudent: (value: GetStudentByClassD | null) => void
-}
-
-const ComputeHeader: React.FC<ComputeHeaderProps> = ({
-    ptsModal,
-    setPtsModal,
-    ptsValues,
-    setPtsValues,
-    tagValues,
-    setTagValues,
-    setSelectedStudent,
-}) => {
+const ComputeHeader: React.FC = () => {
     const user = useSessionUser((state) => state.user)
+
+    const [ptsModal, setPtsModal] = useAtom(ptsModalAtom)
+    const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
+    const [tagValues, setTagValues] = useAtom(tagValuesAtom)
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 

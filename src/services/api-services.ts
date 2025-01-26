@@ -3,6 +3,7 @@ import Helpers from './helpers'
 import { backendAPI } from '@/config'
 import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
 import {
+    GetMidTermResultAPR,
     GetSchoolAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
@@ -71,6 +72,20 @@ class APIServices extends Helpers {
         })
         return data
     }
+
+    async getMidTermResult(studentId: string, term: string, session: string): Promise<GetMidTermResultAPR> {
+        const { data } = await axios.get(
+          `${backendAPI}/midtermresult/${studentId}/${term}/${session}`,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${super.getToken()}`,
+            },
+          }
+        );
+    
+        return data;
+      }
 }
 
 export default APIServices

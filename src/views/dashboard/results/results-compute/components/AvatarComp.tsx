@@ -4,7 +4,7 @@ import classNames from '@/utils/classNames'
 
 interface AvatarCompProps {
     value: GetStudentByClassD
-    activeId: string // Ensure `activeId` is passed down as a prop for dynamic rendering
+    activeId: string | null // Ensure `activeId` is passed down as a prop for dynamic rendering
     active: boolean
 }
 

@@ -6,8 +6,8 @@ export const TagComp = ({
     defaultValue,
     state,
 }: {
-    value: string
-    defaultValue?: string
+    value: string | undefined
+    defaultValue?: string | undefined
     state: 'Success' | 'Error' | 'Default'
 }) => {
     return (

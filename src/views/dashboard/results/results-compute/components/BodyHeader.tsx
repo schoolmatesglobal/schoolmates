@@ -1,36 +1,17 @@
 import { Switcher } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
-import type { ReactNode } from 'react'
-import React from 'react'
-import { RiMoonClearLine, RiSunLine } from 'react-icons/ri'
-import { BiLockOpen, BiLock } from 'react-icons/bi'
-import { OptionState } from '../util/constant'
+import { useAtomValue } from 'jotai'
+import { BiLock, BiLockOpen } from 'react-icons/bi'
+import { selectedStudentAtom } from '../util/store'
 import { TagComp } from './TagComp'
-import { studentQueryType } from '../util/hook'
-import { GetStudentByClassD } from '@/services/api-types'
 
 // Define the shape of OptionType explicitly
 
-interface ComputeHeaderProps {
-    ptsModal: boolean
-    setPtsModal: (value: boolean) => void
-    ptsValues: OptionState
-    setPtsValues: (value: OptionState) => void
-    tagValues: OptionState
-    setTagValues: (value: OptionState) => void
-    selectedStudent: GetStudentByClassD | null
-}
+const BodyHeader = () => {
+    
+    const selectedStudent = useAtomValue(selectedStudentAtom)
 
-const BodyHeader: React.FC<ComputeHeaderProps> = ({
-    ptsModal,
-    setPtsModal,
-    ptsValues,
-    setPtsValues,
-    tagValues,
-    setTagValues,
-    selectedStudent,
-}) => {
     const user = useSessionUser((state) => state.user)
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
@@ -62,16 +43,6 @@ const BodyHeader: React.FC<ComputeHeaderProps> = ({
                     // defaultValue="Not Computed"
                     state="Error"
                 />
-                {/* <div className="flex items-center">
-                    <Button
-                        size="md"
-                        variant="default"
-                        icon={<IoMdAdd />}
-                        onClick={() => setPtsModal(true)}
-                    >
-                        Select
-                    </Button>
-                </div> */}
             </div>
         </div>
     )

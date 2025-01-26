@@ -1,30 +1,27 @@
-
 /////// getSchool
 export type GetSchoolD = {
-    sch_id: string;
-    schname: string;
-    schaddr: string;
-    schphone: string;
-    schemail: string;
-    schmotto: string;
-    schwebsite: string;
-    schlogo: string;
-};
-
+    sch_id: string
+    schname: string
+    schaddr: string
+    schphone: string
+    schemail: string
+    schmotto: string
+    schwebsite: string
+    schlogo: string
+}
 export type GetSchoolAPR = {
-    status: string;
-    message: string;
+    status: string
+    message: string
     data: {
-        id: string;
-        attributes: GetSchoolD;
-    }[];
-};
-
-
-
+        id: string
+        attributes: GetSchoolD
+    }[]
+}
 
 //////// getStudentByClass
 export type GetStudentByClassD = {
+    id: string
+    new_id: number
     campus: string
     campus_type: string
     surname: string
@@ -50,7 +47,6 @@ export type GetStudentByClassD = {
     email_address: string
     status: string
 }
-
 export type GetStudentByClassAPR = {
     status: string
     message: string
@@ -74,5 +70,36 @@ export type GetSubjectByClassAPR = {
             class: string
             subject: GetSubjectByClassD[]
         }
+    }[]
+}
+
+///////getMidTermResult
+export type GetMidTermResultD = {
+    student_id: string
+    student_fullname: string
+    admission_number: string
+    class_name: string
+    period: string
+    term: string
+    session: string
+    result_type: string
+    results: {
+        subject: string
+        score: string
+    }[]
+    computed_midterm: string
+    teacher_comment: string
+    teachers: {
+        name: string
+        signature: string
+    }[]
+    status: string
+}
+export type GetMidTermResultAPR = {
+    status: string
+    message: string
+    data: {
+        id: string
+        attributes: GetMidTermResultD
     }[]
 }

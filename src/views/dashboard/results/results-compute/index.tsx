@@ -1,44 +1,29 @@
 import { Card, Input, Skeleton } from '@/components/ui'
-import { GetStudentByClassD } from '@/services/api-types'
-import { useState } from 'react'
+import { useAtomValue } from 'jotai'
 import BodyFooter from './components/BodyFooter'
 import BodyHeader from './components/BodyHeader'
 import ComputeHeader from './components/ComputeHeader'
 import StudentRow from './components/StudentRow'
-import { OptionState } from './util/constant'
 import { useCompute } from './util/hook'
+import { tagValuesAtom } from './util/store'
 
 /** Example purpose only */
 const ResultCompute = () => {
-    const [selectedStudent, setSelectedStudent] =
-        useState<GetStudentByClassD | null>(null)
-    const [ptsModal, setPtsModal] = useState(false)
-    const [activeId, setActiveId] = useState<string | null>(null)
-    const [ptsValues, setPtsValues] = useState<OptionState>({
-        period: null,
-        term: null,
-        session: null,
-    })
 
-    const [tagValues, setTagValues] = useState<OptionState>({
-        period: null,
-        term: null,
-        session: null,
-    })
+    const tagValues = useAtomValue(tagValuesAtom)
 
     const {
         getStudentByClassName: {
             data: students,
             isFetching: isFetchingStudents,
-            isError: isErrorStudents,
+            // isError: isErrorStudents,
         },
         getSubjectByClass: {
             data: subjects,
             isFetching: isFetchingSubjects,
-            isError: isErrorSubjects,
+            // isError: isErrorSubjects,
         },
     } = useCompute()
-
 
     console.log({
         students,
@@ -51,32 +36,17 @@ const ResultCompute = () => {
         <div className="flex flex-col space-y-2 md:space-y-3">
             <Card
                 header={{
-                    content: (
-                        <ComputeHeader
-                            ptsModal={ptsModal}
-                            setPtsModal={setPtsModal}
-                            ptsValues={ptsValues}
-                            setPtsValues={setPtsValues}
-                            tagValues={tagValues}
-                            setTagValues={setTagValues}
-                            // selectedStudent={selectedStudent}
-                            setSelectedStudent={setSelectedStudent}
-                        />
-                    ),
+                    content: <ComputeHeader />,
                     bordered: false,
                 }}
             >
                 <>
-                    {/* {tagValues?.period && ( */}
-                    {true && (
+                    {tagValues?.period && (
                         <div className="border-t pt-5">
                             <div className="">
                                 <StudentRow
-                                    activeId={activeId}
-                                    setActiveId={setActiveId}
                                     students={students}
                                     isFetching={isFetchingStudents}
-                                    setSelectedStudent={setSelectedStudent}
                                 />
                             </div>
                         </div>
@@ -87,18 +57,7 @@ const ResultCompute = () => {
             {/* result body */}
             <Card
                 header={{
-                    // content: true && (
-                    content: tagValues?.period && (
-                        <BodyHeader
-                            ptsModal={ptsModal}
-                            setPtsModal={setPtsModal}
-                            ptsValues={ptsValues}
-                            setPtsValues={setPtsValues}
-                            tagValues={tagValues}
-                            setTagValues={setTagValues}
-                            selectedStudent={selectedStudent}
-                        />
-                    ),
+                    content: tagValues?.period && <BodyHeader />,
                     bordered: false,
                 }}
                 footer={{
@@ -107,8 +66,7 @@ const ResultCompute = () => {
                 }}
             >
                 <div className="min-h-[50vh] md:min-h-[70vh]">
-                    {/* {!tagValues?.period && ( */}
-                    {!true && (
+                    {!tagValues?.period && (
                         <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                             <img
                                 src="/img/others/result_teacher.png"
@@ -127,8 +85,7 @@ const ResultCompute = () => {
                             </div>
                         </div>
                     )} */}
-                    {/* {tagValues?.period && ( */}
-                    {true && (
+                    {tagValues?.period && (
                         <div className="w-full flex flex-col min-h-[50vh] md:min-h-[70vh]">
                             {/* Evaluation report */}
                             <div className="">

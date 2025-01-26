@@ -2,23 +2,29 @@ import { Skeleton } from '@/components/ui'
 import { GetStudentByClassD } from '@/services/api-types'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
+import { useAtom } from 'jotai'
+import { useEffect } from 'react'
 import AvatarComp from './AvatarComp'
+import { activeIdAtom, selectedStudentAtom } from '../util/store'
 
 type Props = {
-    students: GetStudentByClassD[]
-    activeId: string
-    setActiveId: (id: string) => void
+    students: GetStudentByClassD[] | undefined
     isFetching: boolean
-    setSelectedStudent: (value: GetStudentByClassD | null) => void
 }
 
-const StudentRow = ({
-    students,
-    activeId,
-    setActiveId,
-    isFetching,
-    setSelectedStudent,
-}: Props) => {
+const StudentRow = ({ students, isFetching }: Props) => {
+    // const { setSelectedStudent, activeId } = useResultComputeStore()
+
+    const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
+    const [activeId, setActiveId] = useAtom(activeIdAtom)
+
+    useEffect(() => {
+        if (students?.length && !selectedStudent && !activeId) {
+            setSelectedStudent(students[0])
+            setActiveId(students[0].admission_number)
+        }
+    }, [students])
+
     return (
         <>
             {Boolean(students) && (
@@ -67,7 +73,7 @@ const StudentRow = ({
             )}
             {Boolean(students) === false && (
                 <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
-                    {Array.from(new Array(5))?.map((_, i) => {
+                    {Array.from(new Array(3))?.map((_, i) => {
                         return (
                             <div
                                 key={i}
@@ -89,10 +95,12 @@ const StudentRow = ({
                                     <Skeleton
                                         width={50}
                                         animation={isFetching}
+                                        height={8}
                                     />
                                     <Skeleton
                                         width={50}
                                         animation={isFetching}
+                                        height={8}
                                     />
                                 </div>
                             </div>

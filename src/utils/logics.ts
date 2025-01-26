@@ -1,4 +1,4 @@
-export function toSentenceCase(str: string): string {
+export function toSentenceCase(str: string | undefined): string {
     if (!str || typeof str !== 'string') {
         return ''
     }
