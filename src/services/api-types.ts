@@ -20,32 +20,32 @@ export type GetSchoolAPR = {
 
 //////// getStudentByClass
 export type GetStudentByClassD = {
-    id: string
-    new_id: number
-    campus: string
-    campus_type: string
-    surname: string
-    firstname: string
-    middlename: string
-    admission_number: string
-    username: string
-    genotype: string
-    blood_group: string
-    gender: string
-    dob: string
-    age: number
-    nationality: string
-    state: string
-    session_admitted: string
-    class: string
-    class_sub_class: string
-    present_class: string
+    id: string | undefined
+    new_id: number | undefined
+    campus: string | undefined
+    campus_type: string | undefined
+    surname: string | undefined
+    firstname: string | undefined
+    middlename: string | undefined
+    admission_number: string | undefined
+    username: string | undefined
+    genotype: string | undefined
+    blood_group: string | undefined
+    gender: string | undefined
+    dob: string | undefined
+    age: number | undefined
+    nationality: string | undefined
+    state: string | undefined
+    session_admitted: string | undefined
+    class: string | undefined
+    class_sub_class: string | undefined
+    present_class: string | undefined
     sub_class: string
-    image: string
-    home_address: string
-    phone_number: string
-    email_address: string
-    status: string
+    image: string | undefined
+    home_address: string | undefined
+    phone_number: string | undefined
+    email_address: string | undefined
+    status: string | undefined
 }
 export type GetStudentByClassAPR = {
     status: string
@@ -102,4 +102,19 @@ export type GetMidTermResultAPR = {
         id: string
         attributes: GetMidTermResultD
     }[]
+}
+
+////////getMidTermResult///////////////
+export type ComputeMidTermResultD = {
+    student_id: string | undefined
+    student_fullname: string | undefined
+    admission_number: string | undefined
+    class_name: string | undefined
+    period: string | undefined
+    term: string | undefined
+    session: string | undefined
+    result_type: string | undefined
+    results: { subject: string; score: string }[] | undefined
+    teacher_comment: string | undefined
+    teacher_id: string | number | undefined
 }

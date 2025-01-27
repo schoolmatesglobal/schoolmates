@@ -5,9 +5,10 @@ import { useAtom } from 'jotai'
 import React from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import {
+    assessOptions,
     periodOptions,
     sessionOptions,
-    termOptions
+    termOptions,
 } from '../util/constant'
 import { ptsModalAtom, ptsValuesAtom, tagValuesAtom } from '../util/store'
 import { TagComp } from './TagComp'
@@ -56,6 +57,11 @@ const ComputeHeader: React.FC = () => {
                             defaultValue="Period"
                             state="Default"
                         />
+                        <TagComp
+                            value={tagValues.assessment?.label}
+                            defaultValue="Assessment"
+                            state="Default"
+                        />
                     </div>
                 </div>
                 <div className="flex items-center">
@@ -79,17 +85,18 @@ const ComputeHeader: React.FC = () => {
                 <h5 className="mb-4">Select Parameters</h5>
                 <div className="pt-[20px] border-t pb-[20px]">
                     <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">Period</p>
+                        <p className="text-[15px] mb-[10px] px-[5px]">
+                            Session
+                        </p>
                         <Select
-                            // ref={periodRef}
                             isSearchable={false}
-                            placeholder="Select Period"
-                            options={periodOptions}
-                            value={ptsValues.period}
+                            placeholder="Select Session"
+                            options={sessionOptions}
+                            value={ptsValues.session}
                             onChange={(value) =>
                                 setPtsValues({
                                     ...ptsValues,
-                                    period: value,
+                                    session: value,
                                 })
                             }
                         />
@@ -109,19 +116,36 @@ const ComputeHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    <div>
-                        <p className="text-[15px] mb-[10px] px-[5px]">
-                            Session
-                        </p>
+                    <div className="mb-[20px]">
+                        <p className="text-[15px] mb-[10px] px-[5px]">Period</p>
                         <Select
+                            // ref={periodRef}
                             isSearchable={false}
-                            placeholder="Select Session"
-                            options={sessionOptions}
-                            value={ptsValues.session}
+                            placeholder="Select Period"
+                            options={periodOptions}
+                            value={ptsValues.period}
                             onChange={(value) =>
                                 setPtsValues({
                                     ...ptsValues,
-                                    session: value,
+                                    period: value,
+                                })
+                            }
+                        />
+                    </div>
+                    <div>
+                        <p className="text-[15px] mb-[10px] px-[5px]">
+                            Assessment
+                        </p>
+                        <Select
+                            // ref={periodRef}
+                            isSearchable={false}
+                            placeholder="Select Assessment"
+                            options={assessOptions}
+                            value={ptsValues.assessment}
+                            onChange={(value) =>
+                                setPtsValues({
+                                    ...ptsValues,
+                                    assessment: value,
                                 })
                             }
                         />
@@ -142,13 +166,15 @@ const ComputeHeader: React.FC = () => {
                         disabled={
                             ptsValues?.period === null ||
                             ptsValues?.term === null ||
-                            ptsValues?.session === null
+                            ptsValues?.session === null ||
+                            ptsValues?.assessment === null
                         }
                         onClick={() => {
                             setTagValues({
                                 period: ptsValues?.period,
                                 term: ptsValues?.term,
                                 session: ptsValues?.session,
+                                assessment: ptsValues?.assessment,
                             })
                             setPtsModal(false)
                         }}

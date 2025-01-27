@@ -8,7 +8,7 @@ export const TagComp = ({
 }: {
     value: string | undefined
     defaultValue?: string | undefined
-    state: 'Success' | 'Error' | 'Default'
+    state: 'Success' | 'Error' | 'Default' | 'Warning'
 }) => {
     return (
         <div className="">
@@ -19,11 +19,13 @@ export const TagComp = ({
                         'bg-primary': defaultValue && value,
                         'bg-green-600': !defaultValue && state === 'Success',
                         'bg-red-500': !defaultValue && state === 'Error',
+                        'bg-yellow-600': !defaultValue && state === 'Warning',
                     })}
                     className={classNames('', {
                         'bg-primary-subtle': defaultValue && value,
                         'bg-green-100': !defaultValue && state === 'Success',
                         'bg-red-100': !defaultValue && state === 'Error',
+                        'bg-yellow-100': !defaultValue && state === 'Warning',
                     })}
                 >
                     <p
@@ -32,6 +34,7 @@ export const TagComp = ({
                             'text-green-600':
                                 !defaultValue && state === 'Success',
                             'text-red-600': !defaultValue && state === 'Error',
+                            'text-yellow-600': !defaultValue && state === 'Warning',
                         })}
                     >
                         {value || defaultValue}

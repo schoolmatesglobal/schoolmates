@@ -3,12 +3,19 @@ import Helpers from './helpers'
 import { backendAPI } from '@/config'
 import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
 import {
+    ComputeMidTermResultD as AddMidTermResultD,
     GetMidTermResultAPR,
     GetSchoolAPR,
     GetStudentByClassAPR,
+    GetStudentByClassD,
     GetSubjectByClassAPR,
     getSubjectByClassAPR,
 } from './api-types'
+import { User } from '@/@types/auth'
+import {
+    OptionState,
+    OptionType,
+} from '@/views/dashboard/results/results-compute/util/constant'
 
 class APIServices extends Helpers {
     async login(body: SignInFormSchema) {
@@ -49,7 +56,9 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getStudentByClass(className: string): Promise<GetStudentByClassAPR> {
+    async getStudentByClass(
+        className: User['class'],
+    ): Promise<GetStudentByClassAPR> {
         const { data } = await axios.get(
             `${backendAPI}/studentbyclass/${className}`,
             {
@@ -63,7 +72,9 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getSubjectByClass(className: string): Promise<GetSubjectByClassAPR> {
+    async getSubjectByClass(
+        className: User['class'],
+    ): Promise<GetSubjectByClassAPR> {
         const { data } = await axios.get(`${backendAPI}/subject/${className}`, {
             headers: {
                 'Content-Type': 'application/json',
@@ -73,19 +84,34 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getMidTermResult(studentId: string, term: string, session: string): Promise<GetMidTermResultAPR> {
+    async getMidTermResult(
+        studentId: GetStudentByClassD['id'],
+        term: OptionType['value'],
+        session: OptionType['value'],
+    ): Promise<GetMidTermResultAPR> {
         const { data } = await axios.get(
-          `${backendAPI}/midtermresult/${studentId}/${term}/${session}`,
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${super.getToken()}`,
+            `${backendAPI}/midtermresult/${studentId}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
             },
-          }
-        );
-    
-        return data;
-      }
+        )
+
+        return data
+    }
+
+    async addMidTermResult(body: AddMidTermResultD) {
+        const { data } = await axios.post(`${backendAPI}/midTermResult`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
 }
 
 export default APIServices

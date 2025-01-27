@@ -3,12 +3,21 @@ import APIServices from '@/services/api-services'
 import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
 import queryKeys from '@/utils/queryKeys'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { selectedStudentAtom, tagValuesAtom } from './store'
+import { useAtomValue } from 'jotai'
+import { Button, Dialog, Notification, toast } from '@/components/ui'
 
 export const useCompute = () => {
     const apiServices = new APIServices()
 
+    let staleTm1 = 0
+    let staleTm2 = 30 * 60 * 1000
+
     const user = useSessionUser((state) => state.user)
+
+    const selectedStudent = useAtomValue(selectedStudentAtom)
+    const tagValues = useAtomValue(tagValuesAtom)
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
@@ -43,13 +52,15 @@ export const useCompute = () => {
             const fm =
                 data?.data[0]?.attributes?.subject?.map((dt) => {
                     return {
-                        ...dt,
-                        name: toSentenceCase(dt.name),
-                        value: 0,
+                        // ...dt,
+                        id: dt.id,
+                        subject: toSentenceCase(dt.name),
+                        score: '0',
+                        grade: '0',
                     }
                 }) ?? []
 
-            console.log({ mdata: data, fm })
+            // console.log({ mdata: data, fm })
 
             return fm
         },
@@ -58,14 +69,78 @@ export const useCompute = () => {
     ///////getMidTermResult /////////////////////////////
     const getMidTermResult = useQuery({
         ...queryOptions,
-        queryKey: [queryKeys.GET_MIDTERM],
-        queryFn: () => apiServices.getMidTermResult('', '', ''),
+        // retryOnMount: true,
+        queryKey: [
+            queryKeys.GET_MIDTERM,
+            selectedStudent?.id,
+            tagValues.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getMidTermResult(
+                selectedStudent?.id,
+                tagValues.term?.value,
+                tagValues?.session?.value,
+            ),
+        enabled: Boolean(
+            selectedStudent?.id &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value,
+        ),
+        staleTime: 30 * 60 * 1000,
+        select(data) {
+            if (data.data.length > 0) {
+                const gmt =
+                    data.data[0].attributes.results.map((dt, i) => {
+                        return {
+                            id: i + 1,
+                            subject: toSentenceCase(dt.subject),
+                            score: dt.score,
+                            grade: dt.score,
+                        }
+                    }) ?? []
+                console.log({ gmtD: data, gmt })
+                return {
+                    ...data.data[0].attributes,
+                    results2: gmt,
+                }
+            } else {
+                return {
+                    results2: [],
+                    teacher_comment: '',
+                    status: '',
+                }
+            }
+        },
     })
 
-    // console.log({ classN, user })
+    /////addMidTermResult ////////////////////////////
+    const addMidTermResult = useMutation({
+        mutationFn: apiServices.addMidTermResult,
+        onSuccess: () => {
+            // console.log({ data })
+            // toast.push(
+            //     <Notification
+            //         customIcon
+            //         closable
+            //         title="No Comment"
+            //         type="warning"
+            //     >
+            //         <p className="text-[14px] text-white/80">
+            //             Please add a comment.
+            //         </p>
+            //     </Notification>,
+            //     notificationOptions,
+            // )
+        },
+    })
+
+    // console.log({ selectedStudent, tagValues })
 
     return {
         getStudentByClassName,
         getSubjectByClass,
+        getMidTermResult,
+        addMidTermResult,
     }
 }

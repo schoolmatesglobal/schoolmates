@@ -1,14 +1,16 @@
 import { truncateTexts } from '@/utils/logics'
+import { ComputedSubject } from './store'
 
 export interface OptionType {
-    value: string
-    label: string
+    value: string | undefined
+    label: string | undefined
 }
 
 export interface OptionState {
-    period: OptionType | null
-    term: OptionType | null
     session: OptionType | null
+    term: OptionType | null
+    period: OptionType | null
+    assessment: OptionType | null
 }
 
 export interface SubjectType {
@@ -46,9 +48,26 @@ export interface Student {
 }
 
 export const periodOptions: OptionType[] = [
-    { value: 'First Half / Mid Term', label: 'First Half / Mid Term' },
-    { value: 'Second Half / Mid Term', label: 'Second Half / Mid Term' },
+    { value: 'First Half', label: 'First Half / Mid Term' },
+    { value: 'Second Half', label: 'Second Half / End Term' },
 ]
+
+export const assessOptions: OptionType[] = [
+    { value: 'First Assessment', label: 'First Assessment' },
+    { value: 'Second Assessment', label: 'Second Assessment' },
+]
+export const assessOptions2: OptionType[] = [
+    { value: 'First Assessment', label: 'First Assessment' },
+    { value: 'Second Assessment', label: 'Second Assessment' },
+    { value: 'Third Assessment', label: 'Third Assessment' },
+]
+export const assessOptions3: OptionType[] = [
+    { value: 'First Assessment', label: 'First Assessment' },
+    { value: 'Second Assessment', label: 'Second Assessment' },
+    { value: 'Third Assessment', label: 'Third Assessment' },
+    { value: 'Fourth Assessment', label: 'Fourth Assessment' },
+]
+
 export const termOptions: OptionType[] = [
     { value: 'First Term', label: 'First Term' },
     { value: 'Second Term', label: 'Second Term' },
@@ -372,3 +391,22 @@ export const subjects: SubjectType[] = [
         value: 0,
     },
 ]
+
+export function findEmptyScoreSubjects(
+    results: ComputedSubject[] | undefined,
+): string | null {
+    // Filter the array for objects with an empty score
+    if (!results) return null
+    const subjectsWithEmptyScore = results
+        ?.filter((result) => result.score === '')
+        .map((result) => result.subject) // Extract the subject names
+
+    // Return a single subject or joined subjects, or null if none found
+    if (subjectsWithEmptyScore?.length === 1) {
+        return subjectsWithEmptyScore[0] // Only one subject, return it
+    } else if (subjectsWithEmptyScore.length > 1) {
+        return subjectsWithEmptyScore.join(', ') // Multiple subjects, join with spaces
+    } else {
+        return null // No subjects with empty scores
+    }
+}
