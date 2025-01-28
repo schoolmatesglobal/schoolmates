@@ -57,11 +57,13 @@ const ComputeHeader: React.FC = () => {
                             defaultValue="Period"
                             state="Default"
                         />
-                        <TagComp
-                            value={tagValues.assessment?.label}
-                            defaultValue="Assessment"
-                            state="Default"
-                        />
+                        {tagValues.period?.value === 'First Half' && (
+                            <TagComp
+                                value={tagValues.assessment?.label}
+                                defaultValue="Assessment"
+                                state="Default"
+                            />
+                        )}
                     </div>
                 </div>
                 <div className="flex items-center">
@@ -132,24 +134,26 @@ const ComputeHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    <div>
-                        <p className="text-[15px] mb-[10px] px-[5px]">
-                            Assessment
-                        </p>
-                        <Select
-                            // ref={periodRef}
-                            isSearchable={false}
-                            placeholder="Select Assessment"
-                            options={assessOptions}
-                            value={ptsValues.assessment}
-                            onChange={(value) =>
-                                setPtsValues({
-                                    ...ptsValues,
-                                    assessment: value,
-                                })
-                            }
-                        />
-                    </div>
+                    {ptsValues.period?.value === 'First Half' && (
+                        <div>
+                            <p className="text-[15px] mb-[10px] px-[5px]">
+                                Assessment
+                            </p>
+                            <Select
+                                // ref={periodRef}
+                                isSearchable={false}
+                                placeholder="Select Assessment"
+                                options={assessOptions}
+                                value={ptsValues.assessment}
+                                onChange={(value) =>
+                                    setPtsValues({
+                                        ...ptsValues,
+                                        assessment: value,
+                                    })
+                                }
+                            />
+                        </div>
+                    )}
                 </div>
                 <div className="text-right mt-6">
                     <Button
@@ -167,7 +171,8 @@ const ComputeHeader: React.FC = () => {
                             ptsValues?.period === null ||
                             ptsValues?.term === null ||
                             ptsValues?.session === null ||
-                            ptsValues?.assessment === null
+                            (ptsValues.period?.value === 'First Half' &&
+                                ptsValues?.assessment === null)
                         }
                         onClick={() => {
                             setTagValues({

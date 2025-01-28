@@ -2,17 +2,12 @@ import { Button, Dialog, Notification, toast } from '@/components/ui';
 import { notificationOptions } from '@/config';
 import { useAtomValue } from 'jotai';
 import { useEffect, useState, useCallback } from 'react';
-import { findEmptyScoreSubjects } from '../util/constant';
-import {
-  computedSubjectsAtom,
-  selectedStudentAtom,
-  tagValuesAtom,
-  teacherCommentAtom,
-} from '../util/store';
-import { useCompute } from '../util/hook';
 import { useSessionUser } from '@/store/authStore';
+import { findEmptyScoreSubjects } from '../../../util/constant';
+import { useCompute } from '../../../util/hook';
+import { teacherCommentAtom, computedSubjectsAtom, selectedStudentAtom, tagValuesAtom } from '../../../util/store';
 
-const BodyFooter = () => {
+const FirstHalfFooter = () => {
   const user = useSessionUser((state) => state.user);
   const [openModal, setOpenModal] = useState(false);
   const teacherComment = useAtomValue(teacherCommentAtom);
@@ -136,4 +131,4 @@ const BodyFooter = () => {
   );
 };
 
-export default BodyFooter;
+export default FirstHalfFooter;

@@ -1,25 +1,27 @@
 import { Skeleton, Switcher } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue } from 'jotai'
 import { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { useCompute } from '../util/hook'
+import { useCompute } from '../../../util/hook'
 import {
+    selectedStudentAtom,
     resultStatusAtom,
     resultStatusCheckAtom,
-    selectedStudentAtom,
-} from '../util/store'
-import { TagComp } from './TagComp'
+    resultStatusAtom2,
+} from '../../../util/store'
+import { TagComp } from '../../TagComp'
 
-interface BodyHeaderProps {
+interface SecondHalfHeaderProps {
     subjectsLoading: boolean
 }
 
-const BodyHeader: React.FC<BodyHeaderProps> = ({ subjectsLoading }) => {
+const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
+    subjectsLoading,
+}) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
-    const resultStatus = useAtomValue(resultStatusAtom)
+    const resultStatus = useAtomValue(resultStatusAtom2)
     const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
 
     // const user = useSessionUser((state) => state.user);
@@ -130,7 +132,7 @@ const BodyHeader: React.FC<BodyHeaderProps> = ({ subjectsLoading }) => {
         }
     }, [resultStatus])
 
-    console.log({ resultStatus, resultChecked })
+    // console.log({ resultStatus, resultChecked })
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -140,7 +142,7 @@ const BodyHeader: React.FC<BodyHeaderProps> = ({ subjectsLoading }) => {
                         {selectedStudent?.firstname
                             ? toSentenceCase(selectedStudent.firstname)
                             : 'Student'}
-                        {"'s Result"}
+                        {"'s Result"} 
                     </h4>
                     {renderSwitcher()}
                 </div>
@@ -151,4 +153,4 @@ const BodyHeader: React.FC<BodyHeaderProps> = ({ subjectsLoading }) => {
     )
 }
 
-export default BodyHeader
+export default SecondHalfHeader

@@ -1,4 +1,3 @@
-import { truncateTexts } from '@/utils/logics'
 import { ComputedSubject } from './store'
 
 export interface OptionType {

@@ -4,15 +4,14 @@ import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
 import queryKeys from '@/utils/queryKeys'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { selectedStudentAtom, tagValuesAtom } from './store'
 import { useAtomValue } from 'jotai'
-import { Button, Dialog, Notification, toast } from '@/components/ui'
+import { selectedStudentAtom, tagValuesAtom } from './store'
 
 export const useCompute = () => {
     const apiServices = new APIServices()
 
-    let staleTm1 = 0
-    let staleTm2 = 30 * 60 * 1000
+    // let staleTm1 = 0
+    // let staleTm2 = 30 * 60 * 1000
 
     const user = useSessionUser((state) => state.user)
 
