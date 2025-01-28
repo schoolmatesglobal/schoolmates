@@ -1,68 +1,151 @@
 import { Skeleton, Switcher } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
+import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
-import { useAtomValue } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
+import { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { resultStatusAtom, selectedStudentAtom } from '../util/store'
+import { useCompute } from '../util/hook'
+import {
+    resultStatusAtom,
+    resultStatusCheckAtom,
+    selectedStudentAtom,
+} from '../util/store'
 import { TagComp } from './TagComp'
 
-// Define the shape of OptionType explicitly
+interface BodyHeaderProps {
+    subjectsLoading: boolean
+}
 
-const BodyHeader = ({ subjectsLoading }: { subjectsLoading: boolean }) => {
+const BodyHeader: React.FC<BodyHeaderProps> = ({ subjectsLoading }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom)
+    const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
 
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user);
 
-    // const [resultStatus, setResultStatus] = useAtom(resultStatusAtom)
+    const {
+        releaseResult: {
+            mutate: mutateReleaseResult,
+            isPending: isPendingReleaseResult,
+        },
+        withholdResult: {
+            mutate: mutateWithholdResult,
+            isPending: isPendingWithholdResult,
+        },
+        getMidTermResult: { refetch: refetchMidTermResult },
+    } = useCompute()
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+    const handleSwitchChange = useCallback(
+        (checked: boolean) => {
+            setResultChecked(checked)
 
-    // const withIcon = (component: ReactNode) => {
-    //     return <div className="text-lg">{component}</div>
-    // }
+            if (checked) {
+                mutateReleaseResult(undefined, {
+                    onSuccess: refetchMidTermResult,
+                    onError: (err) => console.log(err),
+                })
+            } else {
+                mutateWithholdResult(undefined, {
+                    onSuccess: refetchMidTermResult,
+                    onError: (err) => console.log(err),
+                })
+            }
+        },
+        [
+            mutateReleaseResult,
+            mutateWithholdResult,
+            refetchMidTermResult,
+            setResultChecked,
+        ],
+    )
 
-    // console.log({ selectedStudent })
+    const renderSwitcher = () => {
+        if (subjectsLoading) {
+            return (
+                <Skeleton
+                    width={50}
+                    height={28}
+                    animation={true}
+                    className="rounded-full"
+                />
+            )
+        }
+
+        return (
+            <Switcher
+                unCheckedContent={<BiLockOpen className="text-lg" />}
+                checkedContent={<BiLock className="text-lg" />}
+                disabled={
+                    !resultStatus ||
+                    isPendingReleaseResult ||
+                    isPendingWithholdResult
+                }
+                checked={resultChecked}
+                switcherClass={classNames({
+                    'bg-green-500': resultStatus === 'released',
+                    'bg-yellow-500': resultStatus === 'not-released',
+                    'bg-gray-500': !resultStatus,
+                })}
+                onChange={handleSwitchChange}
+            />
+        )
+    }
+
+    const renderTag = () => {
+        if (subjectsLoading) {
+            return <Skeleton width={120} height={20} animation={true} />
+        }
+
+        let tagValue = 'Not Computed'
+        let tagState: 'Warning' | 'Success' | 'Error' = 'Error'
+
+        if (resultStatus === 'not-released') {
+            tagValue = 'Not Released'
+            tagState = 'Warning'
+        } else if (resultStatus === 'released') {
+            tagValue = 'Released'
+            tagState = 'Success'
+        } else if (resultStatus === 'withheld') {
+            tagValue = 'Withheld'
+            tagState = 'Error'
+        }
+
+        return <TagComp value={tagValue} state={tagState} />
+    }
+
+    useEffect(() => {
+        if (resultStatus === 'not-released') {
+            setResultChecked(false)
+            // tagValue = 'Not Released'
+            // tagState = 'Warning'
+        } else if (resultStatus === 'released') {
+            setResultChecked(true)
+            // tagValue = 'Released'
+            // tagState = 'Success'
+        } else if (resultStatus === 'withheld') {
+            setResultChecked(false)
+            // tagValue = 'Withheld'
+            // tagState = 'Error'
+        }
+    }, [resultStatus])
+
+    console.log({ resultStatus, resultChecked })
 
     return (
-        <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b ">
+        <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
             <div className="flex flex-col space-y-[10px] md:space-y-0 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center space-x-[20px]">
-                    <h4 className="">
+                    <h4>
                         {selectedStudent?.firstname
-                            ? toSentenceCase(selectedStudent?.firstname)
+                            ? toSentenceCase(selectedStudent.firstname)
                             : 'Student'}
-                        {`'s Result`}
+                        {"'s Result"}
                     </h4>
-                    <Switcher
-                        unCheckedContent={<BiLockOpen className="text-lg" />}
-                        checkedContent={<BiLock className="text-lg" />}
-                        disabled={!resultStatus}
-                    />
+                    {renderSwitcher()}
                 </div>
 
-                {!subjectsLoading && (
-                    <TagComp
-                        value={
-                            resultStatus === 'not-released'
-                                ? 'Not Released'
-                                : resultStatus === 'released'
-                                  ? 'Released'
-                                  : 'Not Computed'
-                        }
-                        // defaultValue="Not Computed"
-                        state={
-                            resultStatus === 'not-released'
-                                ? 'Warning'
-                                : resultStatus === 'released'
-                                  ? 'Success'
-                                  : 'Error'
-                        }
-                    />
-                )}
-                {subjectsLoading && (
-                    <Skeleton width={120} height={20} animation={true} />
-                )}
+                {renderTag()}
             </div>
         </div>
     )

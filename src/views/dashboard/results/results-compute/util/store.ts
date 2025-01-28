@@ -32,3 +32,4 @@ export const subjectsLoadingAtom = atom<boolean>(false)
 export const teacherCommentAtom = atom<string | undefined>('')
 
 export const computedSubjectsAtom = atom<ComputedSubject[] | undefined>([])
+export const resultStatusCheckAtom = atom<boolean>(false)

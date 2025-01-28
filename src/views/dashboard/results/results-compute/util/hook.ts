@@ -117,22 +117,36 @@ export const useCompute = () => {
     /////addMidTermResult ////////////////////////////
     const addMidTermResult = useMutation({
         mutationFn: apiServices.addMidTermResult,
-        onSuccess: () => {
-            // console.log({ data })
-            // toast.push(
-            //     <Notification
-            //         customIcon
-            //         closable
-            //         title="No Comment"
-            //         type="warning"
-            //     >
-            //         <p className="text-[14px] text-white/80">
-            //             Please add a comment.
-            //         </p>
-            //     </Notification>,
-            //     notificationOptions,
-            // )
-        },
+    })
+
+    /////releaseResult ////////
+    const releaseResult = useMutation({
+        mutationFn: () =>
+            apiServices.releaseResult({
+                period: tagValues?.period?.value,
+                term: tagValues?.term?.value,
+                session: tagValues?.session?.value,
+                students: [
+                    {
+                        student_id: selectedStudent?.id,
+                    },
+                ],
+            }),
+    })
+
+    /////withholdResult
+    const withholdResult = useMutation({
+        mutationFn: () =>
+            apiServices.withholdResult({
+                period: tagValues?.period?.value,
+                term: tagValues?.term?.value,
+                session: tagValues?.session?.value,
+                students: [
+                    {
+                        student_id: selectedStudent?.id,
+                    },
+                ],
+            }),
     })
 
     // console.log({ selectedStudent, tagValues })
@@ -142,5 +156,7 @@ export const useCompute = () => {
         getSubjectByClass,
         getMidTermResult,
         addMidTermResult,
+        releaseResult,
+        withholdResult,
     }
 }

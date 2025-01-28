@@ -10,6 +10,7 @@ import {
     GetStudentByClassD,
     GetSubjectByClassAPR,
     getSubjectByClassAPR,
+    ReleaseResultD,
 } from './api-types'
 import { User } from '@/@types/auth'
 import {
@@ -110,6 +111,34 @@ class APIServices extends Helpers {
             },
         })
 
+        return data
+    }
+
+    async releaseResult(body: ReleaseResultD) {
+        const { data } = await axios.patch(
+            `${backendAPI}/release/result`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async withholdResult(body: ReleaseResultD) {
+        const { data } = await axios.patch(
+            `${backendAPI}/withhold/result`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
         return data
     }
 }

@@ -104,7 +104,7 @@ export type GetMidTermResultAPR = {
     }[]
 }
 
-////////getMidTermResult///////////////
+////////computeMidTermResult///////////////
 export type ComputeMidTermResultD = {
     student_id: string | undefined
     student_fullname: string | undefined
@@ -117,4 +117,12 @@ export type ComputeMidTermResultD = {
     results: { subject: string; score: string }[] | undefined
     teacher_comment: string | undefined
     teacher_id: string | number | undefined
+}
+
+////////releaseResult ////////
+export type ReleaseResultD = {
+    period: string | undefined
+    term: string | undefined
+    session: string | undefined
+    students: { student_id: string | undefined }[]
 }
