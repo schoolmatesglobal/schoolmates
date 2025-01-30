@@ -1,4 +1,4 @@
-import { Skeleton, Switcher } from '@/components/ui'
+import { Notification, Skeleton, Switcher, toast } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue } from 'jotai'
@@ -11,6 +11,7 @@ import {
     resultStatusCheckAtom,
 } from '../../../util/store'
 import { TagComp } from '../../TagComp'
+import { notificationOptions } from '@/config'
 
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
@@ -43,13 +44,73 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
 
             if (checked) {
                 mutateReleaseResult(undefined, {
-                    onSuccess: refetchMidTermResult,
-                    onError: (err) => console.log(err),
+                    onSuccess: () => {
+                        refetchMidTermResult()
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Released"
+                                type="success"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    First Half Result released successfully
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
+                    onError: (err) => {
+                        console.log(err)
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Not Released"
+                                type="danger"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    First Half Result release failed
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
                 })
             } else {
                 mutateWithholdResult(undefined, {
-                    onSuccess: refetchMidTermResult,
-                    onError: (err) => console.log(err),
+                    onSuccess: () => {
+                        refetchMidTermResult()
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Withheld"
+                                type="success"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    First Half Result withheld successfully
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
+                    onError: (err) => {
+                        console.log(err)
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Not Withheld"
+                                type="danger"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    First Half Result withholding failed
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
                 })
             }
         },

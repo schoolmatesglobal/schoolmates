@@ -1,22 +1,20 @@
-import axios from 'axios'
-import Helpers from './helpers'
+import { User } from '@/@types/auth'
 import { backendAPI } from '@/config'
 import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
+import axios from 'axios'
 import {
-    ComputeMidTermResultD as AddMidTermResultD,
+    ComputeEndOfTermResultD,
+    ComputeMidTermResultD,
+    GetActivitiesAPR,
+    GetEndOfTermResultsAPR,
     GetMidTermResultAPR,
+    GetResultTypeAPR,
     GetSchoolAPR,
     GetStudentByClassAPR,
-    GetStudentByClassD,
     GetSubjectByClassAPR,
-    getSubjectByClassAPR,
     ReleaseResultD,
 } from './api-types'
-import { User } from '@/@types/auth'
-import {
-    OptionState,
-    OptionType,
-} from '@/views/dashboard/results/results-compute/util/constant'
+import Helpers from './helpers'
 
 class APIServices extends Helpers {
     async login(body: SignInFormSchema) {
@@ -86,9 +84,9 @@ class APIServices extends Helpers {
     }
 
     async getMidTermResult(
-        studentId: GetStudentByClassD['id'],
-        term: OptionType['value'],
-        session: OptionType['value'],
+        studentId: string | undefined | null,
+        term: string | undefined | null,
+        session: string | undefined | null,
     ): Promise<GetMidTermResultAPR> {
         const { data } = await axios.get(
             `${backendAPI}/midtermresult/${studentId}/${term}/${session}`,
@@ -103,13 +101,42 @@ class APIServices extends Helpers {
         return data
     }
 
-    async addMidTermResult(body: AddMidTermResultD) {
+    async addMidTermResult(body: ComputeMidTermResultD) {
         const { data } = await axios.post(`${backendAPI}/midTermResult`, body, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    async addEndOfTermResult(body: ComputeEndOfTermResultD) {
+        const { data } = await axios.post(`${backendAPI}/endTermResult`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getEndOfTermResults(
+        student_id: string | undefined | null,
+        term: string | undefined | null,
+        session: string | undefined | null,
+    ): Promise<GetEndOfTermResultsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/endtermresult/${student_id}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }
@@ -139,6 +166,28 @@ class APIServices extends Helpers {
                 },
             },
         )
+        return data
+    }
+
+    async getActivities(): Promise<GetActivitiesAPR> {
+        const { data } = await axios.get(`${backendAPI}/extra-curricular`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getResultType(): Promise<GetResultTypeAPR> {
+        const { data } = await axios.get(`${backendAPI}/maximumscores`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
         return data
     }
 }

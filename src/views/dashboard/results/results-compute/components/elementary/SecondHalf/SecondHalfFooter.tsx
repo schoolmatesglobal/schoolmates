@@ -1,37 +1,52 @@
 import { Button, Dialog, Notification, toast } from '@/components/ui'
 import { notificationOptions } from '@/config'
-import { useAtomValue } from 'jotai'
-import { useEffect, useState, useCallback } from 'react'
 import { useSessionUser } from '@/store/authStore'
-import { findEmptyScoreSubjects } from '../../../util/constant'
+import { useAtomValue } from 'jotai'
+import { useCallback, useState } from 'react'
+import {
+    findEmptyActivities,
+    findEmptyScoreSubjects,
+} from '../../../util/constant'
 import { useCompute } from '../../../util/hook'
 import {
-    teacherCommentAtom,
-    computedSubjectsAtom,
+    abacusAtom,
+    computedSubjectsAtom2,
+    extraActivitiesAtom,
+    hosCommentAtom,
+    schoolOpenedAtom,
     selectedStudentAtom,
     tagValuesAtom,
+    teacherCommentAtom2,
+    timesAbsentAtom,
+    timesPresentAtom,
 } from '../../../util/store'
 
 const SecondHalfFooter = () => {
     const user = useSessionUser((state) => state.user)
     const [openModal, setOpenModal] = useState(false)
-    const teacherComment = useAtomValue(teacherCommentAtom)
-    const computedSubjects = useAtomValue(computedSubjectsAtom)
+    const teacherComment = useAtomValue(teacherCommentAtom2)
+    const hosComment = useAtomValue(hosCommentAtom)
+    const computedSubjects = useAtomValue(computedSubjectsAtom2)
+    const schoolOpened = useAtomValue(schoolOpenedAtom)
+    const timesPresent = useAtomValue(timesPresentAtom)
+    const timesAbsent = useAtomValue(timesAbsentAtom)
+    const abacus = useAtomValue(abacusAtom)
+    const extraActivities = useAtomValue(extraActivitiesAtom)
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
     const {
-        addMidTermResult: {
-            isSuccess: isSuccessMidtermResult,
-            isError: isErrorMidtermResult,
-            error: errorMidtermResult,
-            isPending: isPendingMidtermResult,
-            mutate: mutateMidTermResult,
+        getEndOfTermResult: { refetch: refetchEndOfTermResult },
+        addEndOfTermResult: {
+            mutate: mutateEndOfTermResult,
+            isPending: isPendingEndOfTermResult,
+            // isSucc
         },
-        getMidTermResult: { refetch: refetchMidTermResult },
     } = useCompute()
 
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
+
+    const emptyActivities = findEmptyActivities(extraActivities)
 
     const newResults = useCallback(() => {
         return computedSubjects?.map((x) => ({
@@ -40,45 +55,49 @@ const SecondHalfFooter = () => {
         }))
     }, [computedSubjects])
 
-    useEffect(() => {
-        if (isErrorMidtermResult) {
-            console.error({ errorMidtermResult })
-        }
-        if (isSuccessMidtermResult) {
-            refetchMidTermResult()
-            setOpenModal(false)
+    const handleComputeClick = () => {
+        if (!timesPresent || !schoolOpened) {
             toast.push(
                 <Notification
                     customIcon
                     closable
-                    title="Computed"
-                    type="success"
+                    title="Fill Up Attendance"
+                    type="warning"
                 >
                     <p className="text-[14px] text-white/80">
-                        Result computed successfully
+                        Please ensure all attendance field is filled
                     </p>
                 </Notification>,
                 notificationOptions,
             )
+            return
         }
-    }, [
-        isSuccessMidtermResult,
-        isErrorMidtermResult,
-        refetchMidTermResult,
-        errorMidtermResult,
-    ])
-
-    const handleComputeClick = () => {
-        if (!teacherComment) {
+        if (!abacus?.name) {
             toast.push(
                 <Notification
                     customIcon
                     closable
-                    title="No Comment"
+                    title="No Abacus Value"
                     type="warning"
                 >
                     <p className="text-[14px] text-white/80">
-                        Please add a comment.
+                        Please select an Abacus score
+                    </p>
+                </Notification>,
+                notificationOptions,
+            )
+            return
+        }
+        if (emptyActivities) {
+            toast.push(
+                <Notification
+                    customIcon
+                    closable
+                    title="No Extra Curricular Activity"
+                    type="warning"
+                >
+                    <p className="text-[14px] text-white/80">
+                        Please select atleast one activity
                     </p>
                 </Notification>,
                 notificationOptions,
@@ -101,23 +120,106 @@ const SecondHalfFooter = () => {
             )
             return
         }
+        if (!teacherComment) {
+            toast.push(
+                <Notification
+                    customIcon
+                    closable
+                    title="No Teacher's Comment"
+                    type="warning"
+                >
+                    <p className="text-[14px] text-white/80">
+                        {`Please add a teacher's comment.`}
+                    </p>
+                </Notification>,
+                notificationOptions,
+            )
+            return
+        }
+        if (!hosComment) {
+            toast.push(
+                <Notification
+                    customIcon
+                    closable
+                    title="No HOS's Comment"
+                    type="warning"
+                >
+                    <p className="text-[14px] text-white/80">
+                        {`Please add a HOS's comment.`}
+                    </p>
+                </Notification>,
+                notificationOptions,
+            )
+            return
+        }
+
         setOpenModal(true)
     }
 
     const handleDialogConfirm = () => {
-        mutateMidTermResult({
-            student_id: selectedStudent?.id,
-            student_fullname: `${selectedStudent?.surname} ${selectedStudent?.firstname} ${selectedStudent?.middlename}`,
-            admission_number: selectedStudent?.admission_number,
-            class_name: selectedStudent?.class,
-            period: tagValues.period?.value,
-            term: tagValues.term?.value,
-            session: tagValues.session?.value,
-            result_type: 'midterm',
-            results: newResults(),
-            teacher_comment: teacherComment,
-            teacher_id: user.id,
-        })
+        mutateEndOfTermResult(
+            {
+                student_id: selectedStudent?.id,
+                student_fullname: `${selectedStudent?.surname} ${selectedStudent?.firstname} ${selectedStudent?.middlename}`,
+                admission_number: selectedStudent?.admission_number,
+                class_name: selectedStudent?.class,
+                period: tagValues.period?.value,
+                term: tagValues.term?.value,
+                session: tagValues.session?.value,
+                school_opened: schoolOpened,
+                times_present: timesPresent,
+                times_absent: timesAbsent,
+                results: newResults(),
+                affective_disposition: [],
+                psychomotor_skills: [],
+                pupil_report: [],
+                psychomotor_performance: [],
+                teacher_comment: teacherComment,
+                teacher_id: user.id,
+                hos_comment: hosComment,
+                hos_id: user.id,
+                performance_remark: '',
+                abacus: {
+                    name: abacus?.name?.value,
+                },
+                extra_curricular_activities: extraActivities,
+            },
+            {
+                onSuccess: () => {
+                    refetchEndOfTermResult()
+                    setOpenModal(false)
+                    toast.push(
+                        <Notification
+                            customIcon
+                            closable
+                            title="Result Computed"
+                            type="success"
+                        >
+                            <p className="text-[14px] text-white/80">
+                                Second Half Result computed successfully
+                            </p>
+                        </Notification>,
+                        notificationOptions,
+                    )
+                },
+                onError: (err) => {
+                    console.log({ err })
+                    toast.push(
+                        <Notification
+                            customIcon
+                            closable
+                            title="Result Not Computed"
+                            type="danger"
+                        >
+                            <p className="text-[14px] text-white/80">
+                                Second Half Result computation failed
+                            </p>
+                        </Notification>,
+                        notificationOptions,
+                    )
+                },
+            },
+        )
     }
 
     return (
@@ -136,7 +238,7 @@ const SecondHalfFooter = () => {
             >
                 <div className="flex flex-col items-center">
                     <h5 className="mb-4 w-full flex justify-center text-center text-[24px]">
-                        Compute Result
+                        Compute Second Half Result
                     </h5>
 
                     <img
@@ -154,7 +256,7 @@ const SecondHalfFooter = () => {
                         </Button>
                         <Button
                             variant="solid"
-                            loading={isPendingMidtermResult}
+                            loading={isPendingEndOfTermResult}
                             onClick={handleDialogConfirm}
                         >
                             Yes, Compute

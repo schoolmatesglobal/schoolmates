@@ -25,6 +25,7 @@ export const queryOptions = {
     retry: 2,
     refetchOnMount: false,
     refetchOnWindowFocus: false,
+    staleTime: 24 * 60 * 60 * 1000,
 }
 
 export const userRole = (id: string, sentenceCase?: boolean) => {

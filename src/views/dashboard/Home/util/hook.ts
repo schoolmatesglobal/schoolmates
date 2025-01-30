@@ -23,11 +23,9 @@ export const useHome = () => {
 
     const getSchoolQuery = useQuery({
         ...queryOptions,
-        queryKey: [queryKeys.GET_SCHOOL],
+        queryKey: ['GET_SCHOOL'],
         queryFn: () => apiServices.getSchool(),
         enabled: Boolean(token && signedIn),
-        // retryOnMount: false,
-
         select(data) {
             // const fdata = apiServices.formatData(data)
             const gs =
@@ -38,17 +36,10 @@ export const useHome = () => {
                 })[0] ?? null
 
             return gs
-            // console.log({ sdata: data, fdata, getSQStatus })
-            // if (fdata.length) {
-            //     return fdata[0]
-            // }
         },
-
-        // onSuccess: (data) => {
-        //     console.log({ data })
-
-        // },
     })
+
+  
 
     return {
         getSchoolQuery,

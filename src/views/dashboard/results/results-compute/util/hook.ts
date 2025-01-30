@@ -2,7 +2,6 @@ import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
-import queryKeys from '@/utils/queryKeys'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { selectedStudentAtom, tagValuesAtom } from './store'
@@ -20,10 +19,23 @@ export const useCompute = () => {
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
+    ////getResultType
+    const getResultType = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_RESULT_TYPE_COMPUTE'],
+        queryFn: () => apiServices.getResultType(),
+        select: (data) => {
+            const gr = data?.data
+
+            // console.log({ grdata: data, gr })
+            return gr
+        },
+    })
+
     /////// getStudentByClassName/////////////
     const getStudentByClassName = useQuery({
         ...queryOptions,
-        queryKey: [queryKeys.GET_STUDENT_BY_CLASS, classN],
+        queryKey: ['GET_STUDENT_BY_CLASS_COMPUTE', classN],
         queryFn: () => apiServices.getStudentByClass(classN),
         enabled: Boolean(classN),
         select(data) {
@@ -44,9 +56,10 @@ export const useCompute = () => {
     /////////////// getSubjectByClass  /////////////
     const getSubjectByClass = useQuery({
         ...queryOptions,
-        queryKey: [queryKeys.GET_SUBJECTS_BY_CLASS, classN],
+        queryKey: ['GET_SUBJECTS_BY_CLASS_COMPUTE', classN],
         queryFn: () => apiServices.getSubjectByClass(classN),
         enabled: Boolean(classN),
+
         select(data) {
             const fm =
                 data?.data[0]?.attributes?.subject?.map((dt) => {
@@ -68,9 +81,8 @@ export const useCompute = () => {
     ///////getMidTermResult /////////////////////////////
     const getMidTermResult = useQuery({
         ...queryOptions,
-        // retryOnMount: true,
         queryKey: [
-            queryKeys.GET_MIDTERM,
+            'GET_MIDTERM_COMPUTE',
             selectedStudent?.id,
             tagValues.term?.value,
             tagValues?.session?.value,
@@ -84,10 +96,10 @@ export const useCompute = () => {
         enabled: Boolean(
             selectedStudent?.id &&
                 tagValues?.term?.value &&
-                tagValues?.session?.value,
+                tagValues?.session?.value &&
+                tagValues.period?.value === 'First Half',
         ),
-        staleTime: 30 * 60 * 1000,
-        select(data) {
+        select: (data) => {
             if (data.data.length > 0) {
                 const gmt =
                     data.data[0].attributes.results.map((dt, i) => {
@@ -98,7 +110,7 @@ export const useCompute = () => {
                             grade: dt.score,
                         }
                     }) ?? []
-                console.log({ gmtD: data, gmt })
+                // console.log({ gmtD: data, gmt })
                 return {
                     ...data.data[0].attributes,
                     results2: gmt,
@@ -113,9 +125,68 @@ export const useCompute = () => {
         },
     })
 
+    ////////getEndOfTermResult ///////
+    const getEndOfTermResult = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_END_OF_TERM_RESULT_COMPUTE',
+            selectedStudent?.id,
+            tagValues?.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getEndOfTermResults(
+                selectedStudent?.id,
+                tagValues?.term?.value,
+                tagValues?.session?.value,
+            ),
+        enabled: Boolean(
+            selectedStudent?.id &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value &&
+                tagValues?.period?.value === 'Second Half',
+        ),
+        select: (data) => {
+            if (data.data.length > 0) {
+                const get =
+                    data.data[0].attributes.results.map((dt, i) => {
+                        return {
+                            id: i + 1,
+                            subject: toSentenceCase(dt.subject),
+                            score: dt.score,
+                            grade: dt.score,
+                        }
+                    }) ?? []
+                // console.log({ getD: data, get })
+                return {
+                    ...data.data[0].attributes,
+                    results2: get,
+                }
+            } else {
+                return {
+                    results2: [],
+                    teacher_comment: '',
+                    hos_comment: '',
+                    status: '',
+                    school_opened: '0',
+                    times_present: '0',
+                    abacus: {
+                        name: null,
+                    },
+                    extra_curricular_activities: [],
+                }
+            }
+        },
+    })
+
     /////addMidTermResult ////////////////////////////
     const addMidTermResult = useMutation({
         mutationFn: apiServices.addMidTermResult,
+    })
+
+    ///////addEndOfTermResult ///////////////////////
+    const addEndOfTermResult = useMutation({
+        mutationFn: apiServices.addEndOfTermResult,
     })
 
     /////releaseResult ////////
@@ -148,14 +219,38 @@ export const useCompute = () => {
             }),
     })
 
+    ///// getActivities
+    const getActivities = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACTIVITIES_COMPUTE'],
+        queryFn: () => apiServices.getActivities(),
+        enabled: tagValues.period?.value === 'Second Half',
+        select(data) {
+            const ga = data?.data?.map((dt, i) => {
+                return {
+                    ...dt,
+                    new_id: i + 1,
+                    value: '0',
+                }
+            })
+
+            // console.log({ adata: data, ga })
+            return ga
+        },
+    })
+
     // console.log({ selectedStudent, tagValues })
 
     return {
         getStudentByClassName,
         getSubjectByClass,
         getMidTermResult,
+        addEndOfTermResult,
         addMidTermResult,
         releaseResult,
         withholdResult,
+        getActivities,
+        getEndOfTermResult,
+        getResultType,
     }
 }

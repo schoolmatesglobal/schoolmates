@@ -1,24 +1,34 @@
 import { Card } from '@/components/ui'
-import { useAtomValue } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 import ComputeHeader from './components/ComputeHeader'
-import FirstHalf from './components/elementary/FirstHalf'
+import Elementary from './components/elementary'
 import StudentRow from './components/StudentRow'
 import { useCompute } from './util/hook'
-import { tagValuesAtom } from './util/store'
-import Elementary from './components/elementary'
+import { resultTypeAtom, tagValuesAtom } from './util/store'
+import { useEffect } from 'react'
 
 /** Example purpose only */
 const ResultCompute = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
+    const setResultType = useSetAtom(resultTypeAtom)
+
     const {
         getStudentByClassName: {
             data: students,
             isFetching: isFetchingStudents,
-            // isLoading: isLoadingStudents,
-            // isError: isErrorStudents,
+        },
+        getResultType: {
+            data: resultTypeData,
+            isFetching: isFetchingResultType,
         },
     } = useCompute()
+
+    useEffect(() => {
+        setResultType(resultTypeData)
+    }, [resultTypeData, isFetchingResultType])
+
+    console.log({ resultTypeData })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">

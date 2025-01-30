@@ -1,13 +1,18 @@
 import { atom } from 'jotai'
 // import { atomWithReset, useResetAtom } from 'jotai/utils'
-import { GetStudentByClassD } from '@/services/api-types'
-import { OptionState } from './constant'
+import { GetResultTypeD, GetStudentByClassD } from '@/services/api-types'
+import { abacusOptionState, MaxScoreType, OptionState } from './constant'
 
 export type ComputedSubject = {
     id: number
     subject: string
     score: string
     grade: string
+}
+
+export type ComputedActivity = {
+    name: string | undefined
+    value: string | undefined
 }
 // Atoms for Result Compute state
 
@@ -26,6 +31,18 @@ export const tagValuesAtom = atom<OptionState>({
     assessment: null,
 })
 export const activeIdAtom = atom<string | null>(null)
+export const resultTypeAtom = atom<GetResultTypeD | undefined>(undefined)
+
+export const scoreTypeAtom = atom<MaxScoreType>((get) => {
+    const maxScore = get(resultTypeAtom)?.has_two_assessment === 1 ? 20 : 40
+    const exam = get(resultTypeAtom)?.exam
+    const has_two_assessment = get(resultTypeAtom)?.has_two_assessment
+    return {
+        maxScore,
+        exam,
+        has_two_assessment,
+    }
+})
 
 // First Half //////
 export const resultStatusAtom = atom<string | undefined>('Not-computed')
@@ -48,3 +65,8 @@ export const timesAbsentAtom = atom<string | undefined>((get) => {
     return (Number(schoolOpened) - Number(timesPresent)).toString()
 })
 export const hosCommentAtom = atom<string | undefined>('')
+export const abacusAtom = atom<abacusOptionState | undefined>({
+    name: null,
+})
+export const activitiesAtom = atom<ComputedSubject[] | undefined>([])
+export const extraActivitiesAtom = atom<ComputedActivity[] | undefined>([])

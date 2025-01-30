@@ -1,8 +1,12 @@
-import { ComputedSubject } from './store'
+import { ComputedActivity, ComputedSubject } from './store'
 
 export interface OptionType {
-    value: string | undefined
-    label: string | undefined
+    value: string | undefined | null
+    label: string | undefined | null
+}
+
+export interface abacusOptionState {
+    name: OptionType | null
 }
 
 export interface OptionState {
@@ -391,6 +395,12 @@ export const subjects: SubjectType[] = [
     },
 ]
 
+export type MaxScoreType = {
+    maxScore: number | undefined
+    exam: string | undefined
+    has_two_assessment: number | undefined
+}
+
 export function findEmptyScoreSubjects(
     results: ComputedSubject[] | undefined,
 ): string | null {
@@ -409,3 +419,24 @@ export function findEmptyScoreSubjects(
         return null // No subjects with empty scores
     }
 }
+export function findEmptyActivities(
+    activities: ComputedActivity[] | undefined,
+): boolean {
+    // Filter the array for objects with an empty score
+    const activitiesWithEmptyActivity = activities?.filter(
+        (activity) => activity.value === '1',
+    )
+
+    if (!activities?.length) return true
+
+    if (!activitiesWithEmptyActivity?.length) return true
+   
+    return false
+}
+
+export const abacusOptions: OptionType[] = [
+    { value: 'Need Improvement', label: 'Need Improvement' },
+    { value: 'Fair', label: 'Fair' },
+    { value: 'Good', label: 'Good' },
+    { value: 'Excellent', label: 'Excellent' },
+]

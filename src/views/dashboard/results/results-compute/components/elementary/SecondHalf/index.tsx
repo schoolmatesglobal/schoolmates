@@ -1,26 +1,37 @@
-import { Card, Input, Skeleton } from '@/components/ui'
+import { Card, Checkbox, Input, Select, Skeleton } from '@/components/ui'
+// import { scoreTypeAtom } from '@/views/dashboard/Home/util/store'
 import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
+import { abacusOptions } from '../../../util/constant'
 import { useCompute } from '../../../util/hook'
 import {
+    abacusAtom,
     computedSubjectsAtom2,
+    extraActivitiesAtom,
     hosCommentAtom,
-    resultStatusAtom,
+    resultStatusAtom2,
     schoolOpenedAtom,
+    scoreTypeAtom,
     selectedStudentAtom,
     subjectsLoadingAtom2,
     teacherCommentAtom2,
     timesAbsentAtom,
-    timesPresentAtom
+    timesPresentAtom,
 } from '../../../util/store'
 import SecondHalfFooter from './SecondHalfFooter'
 import SecondHalfHeader from './SecondHalfHeader'
 
 const SecondHalf = () => {
-    const setResultStatus = useSetAtom(resultStatusAtom)
+    const selectedStudent = useAtomValue(selectedStudentAtom)
+
+    const scoreType = useAtomValue(scoreTypeAtom)
+
+    const setResultStatus = useSetAtom(resultStatusAtom2)
     const [schoolOpened, setSchoolOpened] = useAtom(schoolOpenedAtom)
     const [timesPresent, setTimesPresent] = useAtom(timesPresentAtom)
+    const [abacus, setAbacus] = useAtom(abacusAtom)
+    const [extraActivities, setExtraActivities] = useAtom(extraActivitiesAtom)
     const timesAbsent = useAtomValue(timesAbsentAtom)
 
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
@@ -29,27 +40,34 @@ const SecondHalf = () => {
     const [computedSubjects, setComputedSubjects] = useAtom(
         computedSubjectsAtom2,
     )
-    const selectedStudent = useAtomValue(selectedStudentAtom)
 
     const {
         getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        getMidTermResult: {
-            data: midtermResults,
-            isFetching: isFetchingMidtermResults,
+        getActivities: { data: activities, isFetching: isFetchingActivities },
+        getEndOfTermResult: {
+            data: getEndOfTermResults,
+            isFetching: isFetchingEndOfTermResults,
         },
+        releaseResult: { isPending: isPendingReleaseResult },
+        withholdResult: { isPending: isPendingWithholdResult },
     } = useCompute()
 
-    const allFetchings = isFetchingSubjects || isFetchingMidtermResults
+    const allFetchings =
+        isFetchingSubjects ||
+        isFetchingEndOfTermResults ||
+        isFetchingActivities ||
+        isPendingReleaseResult ||
+        isPendingWithholdResult
 
     useEffect(() => {
         const adjustResults = () => {
             if (
-                midtermResults?.results2 !== undefined &&
-                midtermResults?.results2?.length > 0 &&
-                midtermResults?.results2?.length != subjects?.length
+                getEndOfTermResults?.results2 !== undefined &&
+                getEndOfTermResults?.results2?.length > 0 &&
+                getEndOfTermResults?.results2?.length != subjects?.length
             ) {
                 return subjects?.map((sb, i) => {
-                    const rs = midtermResults?.results2?.find(
+                    const rs = getEndOfTermResults?.results2?.find(
                         (rs) => rs.subject === sb.subject,
                     )
                     if (rs) {
@@ -69,13 +87,13 @@ const SecondHalf = () => {
                     }
                 })
             } else {
-                return midtermResults?.results2
+                return getEndOfTermResults?.results2
             }
         }
 
         const finalSubjects =
-            midtermResults?.results2 !== undefined &&
-            midtermResults.results2.length > 0
+            getEndOfTermResults?.results2 !== undefined &&
+            getEndOfTermResults.results2.length > 0
                 ? adjustResults
                 : subjects
 
@@ -88,16 +106,34 @@ const SecondHalf = () => {
             }, 500)
         }
         setComputedSubjects(finalSubjects)
-        setTeacherComment(midtermResults?.teacher_comment)
-        setResultStatus(midtermResults?.status)
-    }, [selectedStudent, midtermResults?.results2, allFetchings])
+        setTeacherComment(getEndOfTermResults?.teacher_comment)
+        setResultStatus(getEndOfTermResults?.status)
+        setSchoolOpened(getEndOfTermResults?.school_opened)
+        setTimesPresent(getEndOfTermResults?.times_present)
+        setAbacus({
+            name: getEndOfTermResults?.abacus?.name
+                ? {
+                      value: getEndOfTermResults?.abacus?.name,
+                      label: getEndOfTermResults?.abacus?.name,
+                  }
+                : null,
+        })
+        setExtraActivities(getEndOfTermResults?.extra_curricular_activities)
+        setHosComment(getEndOfTermResults?.hos_comment)
+    }, [selectedStudent, getEndOfTermResults?.results2, allFetchings])
 
-    // console.log({
-    //     midtermResults,
-    //     subjectsLoading,
-    //     computedSubjects,
-    //     allFetchings,
-    // })
+    console.log({
+        // midtermResults,
+        // subjectsLoading,
+        // resultType,
+        abacus,
+        scoreType,
+        computedSubjects,
+        subjects,
+        activities,
+        getEndOfTermResults,
+        extraActivities,
+    })
 
     return (
         <Card
@@ -114,9 +150,9 @@ const SecondHalf = () => {
                 {
                     <div className="w-full flex flex-col min-h-[50vh] md:min-h-[70vh]">
                         {/* Attendance */}
-                        <div className="">
+                        <div className="pb-5 border-b">
                             <h5 className="mb-5">Attendance: </h5>
-                            <div className="pb-5 border-b grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                            <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                 {!subjectsLoading && (
                                     <>
                                         <div className="flex flex-col space-y-3 col-span-2">
@@ -244,10 +280,19 @@ const SecondHalf = () => {
                         </div>
                         {/* Evaluation report */}
                         <div className="pt-5 pb-5 border-b ">
-                            <h5 className="mb-5">
-                                Evaluation Report:{' '}
-                                <span className="text-yellow-500">60(mks)</span>
-                            </h5>
+                            <div className="mb-5 flex items-center space-x-[10px]">
+                                <h5 className="">Evaluation Report:</h5>
+                                <>
+                                    {scoreType?.exam && (
+                                        <h5 className="text-yellow-500">
+                                            {scoreType?.exam}(mks)
+                                        </h5>
+                                    )}
+                                    {!scoreType?.exam && (
+                                        <Skeleton width={50} height={20} />
+                                    )}
+                                </>
+                            </div>
                             <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                 {!subjectsLoading &&
                                     Boolean(computedSubjects) &&
@@ -282,7 +327,7 @@ const SecondHalf = () => {
                                                             return
                                                         if (
                                                             Number(value) >
-                                                            Number(40)
+                                                            Number(60)
                                                         )
                                                             return
 
@@ -329,6 +374,132 @@ const SecondHalf = () => {
                                                 <Skeleton
                                                     height={50}
                                                     animation={false}
+                                                />
+                                            </div>
+                                        )
+                                    })}
+                            </div>
+                        </div>
+                        {/* Abacus */}
+                        <div className="pt-5 pb-5 border-b">
+                            <h5 className="mb-5">Abacus: </h5>
+                            <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                {!subjectsLoading && (
+                                    <div className="flex flex-col space-y-3 col-span-2">
+                                        <p className="whitespace-nowrap">
+                                            Abacus Computation
+                                        </p>
+                                        <Select
+                                            isSearchable={false}
+                                            placeholder="Please Select"
+                                            options={abacusOptions}
+                                            value={abacus?.name}
+                                            onChange={(value) =>
+                                                setAbacus({
+                                                    name: value,
+                                                })
+                                            }
+                                        />
+                                    </div>
+                                )}
+                                {subjectsLoading &&
+                                    Array.from(new Array(1))?.map((_, i) => {
+                                        return (
+                                            <div
+                                                key={i}
+                                                className="flex flex-col space-y-3 col-span-2"
+                                            >
+                                                <Skeleton animation={true} />
+                                                <Skeleton
+                                                    height={50}
+                                                    animation={true}
+                                                />
+                                            </div>
+                                        )
+                                    })}
+                            </div>
+                        </div>
+
+                        {/* Extra curricular */}
+                        <div className="pt-5 pb-5 border-b">
+                            <h5 className="mb-5">
+                                Extra Curricular Activities:{' '}
+                            </h5>
+                            <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                {!subjectsLoading &&
+                                    activities?.map((ac) => {
+                                        return (
+                                            <div
+                                                key={ac.new_id}
+                                                className="border rounded-[10px] py-3 px-5 col-span-2"
+                                            >
+                                                <Checkbox
+                                                    checked={extraActivities?.some(
+                                                        (x) =>
+                                                            x.name ===
+                                                                ac.name &&
+                                                            x.value === '1',
+                                                    )}
+                                                    checkboxClass="text-blue-500"
+                                                    className="w-full"
+                                                    onChange={(value) => {
+                                                        setExtraActivities(
+                                                            () => {
+                                                                const updatedActivities =
+                                                                    (
+                                                                        extraActivities ||
+                                                                        []
+                                                                    ).filter(
+                                                                        (
+                                                                            activity,
+                                                                        ) =>
+                                                                            activity.name !==
+                                                                            ac.name,
+                                                                    )
+
+                                                                updatedActivities.push(
+                                                                    {
+                                                                        name: ac?.name,
+                                                                        value: value
+                                                                            ? '1'
+                                                                            : '0',
+                                                                    },
+                                                                )
+
+                                                                return updatedActivities
+                                                            },
+                                                        )
+                                                    }}
+                                                >
+                                                    {ac?.name}
+                                                </Checkbox>
+                                            </div>
+                                        )
+                                    })}
+                                {subjectsLoading &&
+                                    Array.from(new Array(8))?.map((_, i) => {
+                                        return (
+                                            <div
+                                                key={i}
+                                                className="flex flex-col space-y-3 col-span-2"
+                                            >
+                                                <Skeleton
+                                                    height={50}
+                                                    animation={true}
+                                                />
+                                            </div>
+                                        )
+                                    })}
+                                {Boolean(activities) === false &&
+                                    Array.from(new Array(8))?.map((_, i) => {
+                                        return (
+                                            <div
+                                                key={i}
+                                                className="flex flex-col space-y-3 col-span-2"
+                                            >
+                                                <Skeleton
+                                                    height={50}
+                                                    animation={true}
                                                 />
                                             </div>
                                         )

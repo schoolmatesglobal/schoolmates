@@ -1,7 +1,7 @@
 import { Button, Dialog, Select } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import React from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import {
@@ -10,7 +10,12 @@ import {
     sessionOptions,
     termOptions,
 } from '../util/constant'
-import { ptsModalAtom, ptsValuesAtom, tagValuesAtom } from '../util/store'
+import {
+    ptsModalAtom,
+    ptsValuesAtom,
+    scoreTypeAtom,
+    tagValuesAtom,
+} from '../util/store'
 import { TagComp } from './TagComp'
 
 // Define the shape of OptionType explicitly
@@ -18,13 +23,15 @@ import { TagComp } from './TagComp'
 const ComputeHeader: React.FC = () => {
     const user = useSessionUser((state) => state.user)
 
+    const scoreType = useAtomValue(scoreTypeAtom)
+
     const [ptsModal, setPtsModal] = useAtom(ptsModalAtom)
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
     const [tagValues, setTagValues] = useAtom(tagValuesAtom)
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
-    // console.log({ user })
+    // console.log({ resultType })
 
     return (
         <div className="">
@@ -57,13 +64,14 @@ const ComputeHeader: React.FC = () => {
                             defaultValue="Period"
                             state="Default"
                         />
-                        {tagValues.period?.value === 'First Half' && (
-                            <TagComp
-                                value={tagValues.assessment?.label}
-                                defaultValue="Assessment"
-                                state="Default"
-                            />
-                        )}
+                        {tagValues.period?.value === 'First Half' &&
+                            scoreType.has_two_assessment === 1 && (
+                                <TagComp
+                                    value={tagValues.assessment?.label}
+                                    defaultValue="Assessment"
+                                    state="Default"
+                                />
+                            )}
                     </div>
                 </div>
                 <div className="flex items-center">
@@ -121,7 +129,6 @@ const ComputeHeader: React.FC = () => {
                     <div className="mb-[20px]">
                         <p className="text-[15px] mb-[10px] px-[5px]">Period</p>
                         <Select
-                            // ref={periodRef}
                             isSearchable={false}
                             placeholder="Select Period"
                             options={periodOptions}
@@ -134,26 +141,27 @@ const ComputeHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    {ptsValues.period?.value === 'First Half' && (
-                        <div>
-                            <p className="text-[15px] mb-[10px] px-[5px]">
-                                Assessment
-                            </p>
-                            <Select
-                                // ref={periodRef}
-                                isSearchable={false}
-                                placeholder="Select Assessment"
-                                options={assessOptions}
-                                value={ptsValues.assessment}
-                                onChange={(value) =>
-                                    setPtsValues({
-                                        ...ptsValues,
-                                        assessment: value,
-                                    })
-                                }
-                            />
-                        </div>
-                    )}
+                    {ptsValues.period?.value === 'First Half' &&
+                        scoreType?.has_two_assessment === 1 && (
+                            <div>
+                                <p className="text-[15px] mb-[10px] px-[5px]">
+                                    Assessment
+                                </p>
+                                <Select
+                                    // ref={periodRef}
+                                    isSearchable={false}
+                                    placeholder="Select Assessment"
+                                    options={assessOptions}
+                                    value={ptsValues.assessment}
+                                    onChange={(value) =>
+                                        setPtsValues({
+                                            ...ptsValues,
+                                            assessment: value,
+                                        })
+                                    }
+                                />
+                            </div>
+                        )}
                 </div>
                 <div className="text-right mt-6">
                     <Button
@@ -172,6 +180,7 @@ const ComputeHeader: React.FC = () => {
                             ptsValues?.term === null ||
                             ptsValues?.session === null ||
                             (ptsValues.period?.value === 'First Half' &&
+                                scoreType?.has_two_assessment === 1 &&
                                 ptsValues?.assessment === null)
                         }
                         onClick={() => {

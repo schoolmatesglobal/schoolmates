@@ -27,7 +27,7 @@ const Notification = (props: NotificationProps) => {
         children,
         closable = false,
         customIcon,
-        duration = 2000,
+        duration = 3000,
         onClose,
         style,
         ref,

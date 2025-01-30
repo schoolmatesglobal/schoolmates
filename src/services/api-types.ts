@@ -1,3 +1,6 @@
+import { OptionType } from '@/views/dashboard/results/results-compute/util/constant'
+import { ComputedActivity } from '@/views/dashboard/results/results-compute/util/store'
+
 /////// getSchool
 export type GetSchoolD = {
     sch_id: string
@@ -79,9 +82,9 @@ export type GetMidTermResultD = {
     student_fullname: string
     admission_number: string
     class_name: string
-    period: string
-    term: string
-    session: string
+    period: string | null
+    term: string | null
+    session: string | null
     result_type: string
     results: {
         subject: string
@@ -110,19 +113,141 @@ export type ComputeMidTermResultD = {
     student_fullname: string | undefined
     admission_number: string | undefined
     class_name: string | undefined
-    period: string | undefined
-    term: string | undefined
-    session: string | undefined
+    period: string | undefined | null
+    term: string | undefined | null
+    session: string | undefined | null
     result_type: string | undefined
     results: { subject: string; score: string }[] | undefined
     teacher_comment: string | undefined
     teacher_id: string | number | undefined
 }
 
+export type ComputeEndOfTermResultD = {
+    student_id: string | undefined
+    student_fullname: string | undefined
+    admission_number: string | undefined
+    class_name: string | undefined
+    period: string | null | undefined
+    term: string | null | undefined
+    session: string | null | undefined
+    school_opened: string | undefined
+    times_present: string | undefined
+    times_absent: string | undefined
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    results: { subject: string; score: string }[] | undefined
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    affective_disposition?: any[]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    psychomotor_skills?: any[]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    pupil_report?: any[]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    psychomotor_performance?: any[]
+    teacher_comment: string | undefined
+    teacher_id: string | undefined | number
+    hos_comment: string | undefined
+    hos_id: string | undefined | number
+    performance_remark: string | undefined
+    extra_curricular_activities: ComputedActivity[] | undefined
+    abacus: {
+        name: string | null | undefined
+    }
+}
+
 ////////releaseResult ////////
 export type ReleaseResultD = {
-    period: string | undefined
-    term: string | undefined
-    session: string | undefined
-    students: { student_id: string | undefined }[]
+    period: string | undefined | null
+    term: string | undefined | null
+    session: string | undefined | null
+    students: { student_id: string | undefined | null }[]
+}
+
+///////getActivities /////////
+export type GetActivitiesD = {
+    id: number | undefined
+    name: string | undefined
+}
+export type GetActivitiesAPR = {
+    status: string
+    message: string
+    data: GetActivitiesD[]
+}
+
+/////getEndOfTermResults ////////
+export type GetEndOfTermResultsD = {
+    campus: string
+    campus_type: string
+    student_id: string
+    student_fullname: string
+    student_image: string
+    admission_number: string
+    class_name: string
+    period: string | null | undefined
+    term: string | null | undefined
+    session: string | null | undefined
+    school_opened: string
+    times_present: string
+    times_absent: string
+    results: {
+        subject: string
+        score: string
+    }[]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    affective_disposition: any[] // No structure provided
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    psychomotor_skills: any[] // No structure provided
+    extra_curricular_activities: {
+        name: string
+        value: string
+    }[]
+    abacus: {
+        name: string | undefined
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    psychomotor_performance: any[] // No structure provided
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    pupil_report: any[] // No structure provided
+    teacher_comment: string
+    teachers: {
+        name: string
+        signature: string
+    }[]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    hos: any[] // No structure provided
+    performance_remark: string
+    hos_comment: string
+    hos_fullname: string
+    computed_endterm: string
+    dos: string
+    status: string
+}
+
+export type GetEndOfTermResultsAPR = {
+    status: string
+    message: string
+    data: {
+        id: string
+        attributes: GetEndOfTermResultsD
+    }[]
+}
+
+////getResultType ////////
+export type GetResultTypeD = {
+    id: number | undefined
+    sch_id: string | undefined
+    campus: string | undefined
+    midterm: string | undefined
+    first_assessment: string | undefined
+    second_assessment: string | undefined
+    has_two_assessment: number | undefined
+    exam: string | undefined
+    total: string | undefined
+    created_at: string | undefined
+    updated_at: string | undefined
+}
+
+export type GetResultTypeAPR = {
+    status: string
+    message: string
+    data: GetResultTypeD
 }

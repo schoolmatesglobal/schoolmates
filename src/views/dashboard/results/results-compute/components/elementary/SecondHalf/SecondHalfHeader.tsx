@@ -1,4 +1,4 @@
-import { Skeleton, Switcher } from '@/components/ui'
+import { Notification, Skeleton, Switcher, toast } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue } from 'jotai'
@@ -6,12 +6,12 @@ import { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
 import { useCompute } from '../../../util/hook'
 import {
-    selectedStudentAtom,
-    resultStatusAtom,
-    resultStatusCheckAtom,
     resultStatusAtom2,
+    resultStatusCheckAtom2,
+    selectedStudentAtom,
 } from '../../../util/store'
 import { TagComp } from '../../TagComp'
+import { notificationOptions } from '@/config'
 
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
@@ -22,7 +22,7 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom2)
-    const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
+    const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom2)
 
     // const user = useSessionUser((state) => state.user);
 
@@ -35,7 +35,7 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
             mutate: mutateWithholdResult,
             isPending: isPendingWithholdResult,
         },
-        getMidTermResult: { refetch: refetchMidTermResult },
+        getEndOfTermResult: { refetch: refetchEndOfTermResult },
     } = useCompute()
 
     const handleSwitchChange = useCallback(
@@ -44,20 +44,80 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
 
             if (checked) {
                 mutateReleaseResult(undefined, {
-                    onSuccess: refetchMidTermResult,
-                    onError: (err) => console.log(err),
+                    onSuccess: () => {
+                        refetchEndOfTermResult()
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Released"
+                                type="success"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    Second Half Result released successfully
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
+                    onError: (err) => {
+                        console.log(err)
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Not Released"
+                                type="danger"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    Second Half Result release failed
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
                 })
             } else {
                 mutateWithholdResult(undefined, {
-                    onSuccess: refetchMidTermResult,
-                    onError: (err) => console.log(err),
+                    onSuccess: () => {
+                        refetchEndOfTermResult()
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Withheld"
+                                type="success"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    Second Half Result withheld successfully
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
+                    onError: (err) => {
+                        console.log(err)
+                        toast.push(
+                            <Notification
+                                customIcon
+                                closable
+                                title="Result Not Withheld"
+                                type="danger"
+                            >
+                                <p className="text-[14px] text-white/80">
+                                    Second Half Result withholding failed
+                                </p>
+                            </Notification>,
+                            notificationOptions,
+                        )
+                    },
                 })
             }
         },
         [
             mutateReleaseResult,
             mutateWithholdResult,
-            refetchMidTermResult,
+            refetchEndOfTermResult,
             setResultChecked,
         ],
     )
@@ -142,7 +202,7 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                         {selectedStudent?.firstname
                             ? toSentenceCase(selectedStudent.firstname)
                             : 'Student'}
-                        {"'s Result"} 
+                        {"'s Result"}
                     </h4>
                     {renderSwitcher()}
                 </div>
