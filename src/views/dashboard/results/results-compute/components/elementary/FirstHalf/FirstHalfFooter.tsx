@@ -43,11 +43,11 @@ const FirstHalfFooter = () => {
                 <Notification
                     customIcon
                     closable
-                    title="No Comment"
+                    title="No Teacher's Comment"
                     type="warning"
                 >
                     <p className="text-[14px] text-white/80">
-                        Please add a comment.
+                        {`Please add a teacher's comment.`}
                     </p>
                 </Notification>,
                 notificationOptions,

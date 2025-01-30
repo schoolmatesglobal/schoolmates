@@ -2,6 +2,7 @@ import classNames from '@/utils/classNames'
 import { HEADER_HEIGHT } from '@/constants/theme.constant'
 import type { ReactNode } from 'react'
 import type { CommonProps } from '@/@types/common'
+import ScrollUpMenuNav from './ScrollUpMenuNav'
 
 interface HeaderProps extends CommonProps {
     headerStart?: ReactNode
@@ -43,6 +44,7 @@ const Header = (props: HeaderProps) => {
                     {headerEnd}
                 </div>
             </div>
+            <ScrollUpMenuNav />
         </header>
     )
 }

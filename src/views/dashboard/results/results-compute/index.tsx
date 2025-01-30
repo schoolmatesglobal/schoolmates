@@ -6,6 +6,7 @@ import StudentRow from './components/StudentRow'
 import { useCompute } from './util/hook'
 import { resultTypeAtom, tagValuesAtom } from './util/store'
 import { useEffect } from 'react'
+import { Affix } from '@/components/shared'
 
 /** Example purpose only */
 const ResultCompute = () => {
@@ -32,25 +33,19 @@ const ResultCompute = () => {
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
-            <Card
-                header={{
-                    content: <ComputeHeader />,
-                    bordered: false,
-                }}
-            >
-                <>
-                    {tagValues?.period && (
-                        <div className="border-t pt-5">
-                            <div className="">
-                                <StudentRow
-                                    students={students}
-                                    isFetching={isFetchingStudents}
-                                />
-                            </div>
-                        </div>
-                    )}
-                </>
+            <Card>
+                <ComputeHeader />
             </Card>
+
+            {/* floating student row */}
+            <>
+                {tagValues?.period && (
+                    <StudentRow
+                        students={students}
+                        isFetching={isFetchingStudents}
+                    />
+                )}
+            </>
 
             {/* {false && ( */}
             {!tagValues?.period && (

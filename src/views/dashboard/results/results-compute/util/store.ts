@@ -30,7 +30,7 @@ export const tagValuesAtom = atom<OptionState>({
     period: null,
     assessment: null,
 })
-export const activeIdAtom = atom<string | null>(null)
+export const activeIdAtom = atom<string | null | undefined>(null)
 export const resultTypeAtom = atom<GetResultTypeD | undefined>(undefined)
 
 export const scoreTypeAtom = atom<MaxScoreType>((get) => {
