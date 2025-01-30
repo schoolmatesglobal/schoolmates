@@ -48,16 +48,16 @@ const SecondHalf = () => {
             data: getEndOfTermResults,
             isFetching: isFetchingEndOfTermResults,
         },
-        releaseResult: { isPending: isPendingReleaseResult },
-        withholdResult: { isPending: isPendingWithholdResult },
+        releaseResult,
+        withholdResult,
     } = useCompute()
 
     const allFetchings =
         isFetchingSubjects ||
         isFetchingEndOfTermResults ||
         isFetchingActivities ||
-        isPendingReleaseResult ||
-        isPendingWithholdResult
+        releaseResult.isPending ||
+        withholdResult.isPending
 
     useEffect(() => {
         const adjustResults = () => {

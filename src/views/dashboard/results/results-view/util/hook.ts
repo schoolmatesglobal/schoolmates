@@ -1,0 +1,239 @@
+import { queryOptions } from '@/config'
+import APIServices from '@/services/api-services'
+import { useSessionUser } from '@/store/authStore'
+import { toSentenceCase } from '@/utils/logics'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useAtomValue } from 'jotai'
+import { selectedStudentAtom, tagValuesAtom } from './store'
+
+export const useView = () => {
+    const apiServices = new APIServices()
+
+    const user = useSessionUser((state) => state.user)
+
+    const selectedStudent = useAtomValue(selectedStudentAtom)
+    const tagValues = useAtomValue(tagValuesAtom)
+
+    const classN = user?.class_assigned ? user?.class_assigned : user.class
+
+    ////getResultType
+    const getResultType = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_RESULT_TYPE_VIEW'],
+        queryFn: () => apiServices.getResultType(),
+        select: (data) => {
+            const gr = data?.data
+
+            // console.log({ grdata: data, gr })
+            return gr
+        },
+    })
+
+    /////// getStudentByClassName/////////////
+    const getStudentByClassName = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_STUDENT_BY_CLASS_VIEW', classN],
+        queryFn: () => apiServices.getStudentByClass(classN),
+        enabled: Boolean(classN),
+        select(data) {
+            const fm = data?.data?.map((dt, i) => {
+                return {
+                    ...dt.attributes,
+                    new_id: i + 1,
+                    id: dt.id,
+                }
+            })
+
+            // console.log({ fm, sdata: data })
+
+            return fm
+        },
+    })
+
+    /////////////// getSubjectByClass  /////////////
+    const getSubjectByClass = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_SUBJECTS_BY_CLASS_COMPUTE', classN],
+        queryFn: () => apiServices.getSubjectByClass(classN),
+        enabled: Boolean(classN),
+
+        select(data) {
+            const fm =
+                data?.data[0]?.attributes?.subject?.map((dt) => {
+                    return {
+                        // ...dt,
+                        id: dt.id,
+                        subject: toSentenceCase(dt.name),
+                        score: '0',
+                        grade: '0',
+                    }
+                }) ?? []
+
+            // console.log({ mdata: data, fm })
+
+            return fm
+        },
+    })
+
+    ///////getMidTermResult /////////////////////////////
+    const getMidTermResult = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_MIDTERM_COMPUTE',
+            selectedStudent?.id,
+            tagValues.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getMidTermResult(
+                selectedStudent?.id,
+                tagValues.term?.value,
+                tagValues?.session?.value,
+            ),
+        enabled: Boolean(
+            selectedStudent?.id &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value &&
+                tagValues.period?.value === 'First Half',
+        ),
+        select: (data) => {
+            if (data.data.length > 0) {
+                const gmt =
+                    data.data[0].attributes.results.map((dt, i) => {
+                        return {
+                            id: i + 1,
+                            subject: toSentenceCase(dt.subject),
+                            score: dt.score,
+                            grade: dt.score,
+                        }
+                    }) ?? []
+                // console.log({ gmtD: data, gmt })
+                return {
+                    ...data.data[0].attributes,
+                    results2: gmt,
+                }
+            } else {
+                return {
+                    results2: [],
+                    teacher_comment: '',
+                    status: '',
+                }
+            }
+        },
+    })
+
+    ////////getEndOfTermResult ///////
+    const getEndOfTermResult = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_END_OF_TERM_RESULT_COMPUTE',
+            selectedStudent?.id,
+            tagValues?.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getEndOfTermResults(
+                selectedStudent?.id,
+                tagValues?.term?.value,
+                tagValues?.session?.value,
+            ),
+        enabled: Boolean(
+            selectedStudent?.id &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value &&
+                tagValues?.period?.value === 'Second Half',
+        ),
+        select: (data) => {
+            if (data.data.length > 0) {
+                const get =
+                    data.data[0].attributes.results.map((dt, i) => {
+                        return {
+                            id: i + 1,
+                            subject: toSentenceCase(dt.subject),
+                            score: dt.score,
+                            grade: dt.score,
+                        }
+                    }) ?? []
+                // console.log({ getD: data, get })
+                return {
+                    ...data.data[0].attributes,
+                    results2: get,
+                }
+            } else {
+                return {
+                    results2: [],
+                    teacher_comment: '',
+                    hos_comment: '',
+                    status: '',
+                    school_opened: '0',
+                    times_present: '0',
+                    abacus: {
+                        name: null,
+                    },
+                    extra_curricular_activities: [],
+                }
+            }
+        },
+    })
+
+    ///// getActivities
+    const getActivities = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACTIVITIES_COMPUTE'],
+        queryFn: () => apiServices.getActivities(),
+        enabled: tagValues.period?.value === 'Second Half',
+        select(data) {
+            const ga = data?.data?.map((dt, i) => {
+                return {
+                    ...dt,
+                    new_id: i + 1,
+                    value: '0',
+                }
+            })
+
+            // console.log({ adata: data, ga })
+            return ga
+        },
+    })
+
+    /////releaseResult ////////
+    const releaseResult = useMutation({
+        mutationFn: () =>
+            apiServices.releaseResult({
+                period: tagValues?.period?.value,
+                term: tagValues?.term?.value,
+                session: tagValues?.session?.value,
+                students: [
+                    {
+                        student_id: selectedStudent?.id,
+                    },
+                ],
+            }),
+    })
+
+    /////withholdResult
+    const withholdResult = useMutation({
+        mutationFn: () =>
+            apiServices.withholdResult({
+                period: tagValues?.period?.value,
+                term: tagValues?.term?.value,
+                session: tagValues?.session?.value,
+                students: [
+                    {
+                        student_id: selectedStudent?.id,
+                    },
+                ],
+            }),
+    })
+
+    return {
+        getStudentByClassName,
+        getSubjectByClass,
+        getMidTermResult,
+        getActivities,
+        getEndOfTermResult,
+        getResultType,
+        releaseResult,
+        withholdResult,
+    }
+}

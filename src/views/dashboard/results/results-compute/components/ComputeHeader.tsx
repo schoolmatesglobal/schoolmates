@@ -16,7 +16,8 @@ import {
     scoreTypeAtom,
     tagValuesAtom,
 } from '../util/store'
-import { TagComp } from './TagComp'
+import { TagComp } from '@/components/my_components/TagComp'
+// import { TagComp } from './TagComp'
 
 // Define the shape of OptionType explicitly
 

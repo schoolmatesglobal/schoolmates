@@ -1,19 +1,13 @@
 import { atom } from 'jotai'
-// import { atomWithReset, useResetAtom } from 'jotai/utils'
 import { GetResultTypeD, GetStudentByClassD } from '@/services/api-types'
-import { abacusOptionState, MaxScoreType, OptionState } from './constant'
+import {
+    abacusOptionState,
+    ComputedActivity,
+    ComputedSubject,
+    MaxScoreType,
+    OptionState,
+} from './constant'
 
-export type ComputedSubject = {
-    id: number
-    subject: string
-    score: string
-    grade: string
-}
-
-export type ComputedActivity = {
-    name: string | undefined
-    value: string | undefined
-}
 // Atoms for Result Compute state
 
 export const selectedStudentAtom = atom<GetStudentByClassD | null>(null)

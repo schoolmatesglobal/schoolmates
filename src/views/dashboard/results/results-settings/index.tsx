@@ -1,5 +1,5 @@
-import { Button, Card, Notification, toast } from '@/components/ui'
-import { notificationOptions } from '@/config'
+import { Button, Card } from '@/components/ui'
+import { toastUtil } from '@/utils/toastUtil'
 import { useState } from 'react'
 import CustomSettings1 from './components/CustomSettings1'
 import { CustomSettings2 } from './components/CustomSettings2'
@@ -18,18 +18,10 @@ const ResultSettings = () => {
                 size="md"
                 variant="solid"
                 onClick={() => {
-                    toast.push(
-                        <Notification
-                            customIcon
-                            closable
-                            title="Updated"
-                            type="info"
-                        >
-                            <p className="text-[14px] text-white/80">
-                                Result updated successfully
-                            </p>
-                        </Notification>,
-                        notificationOptions,
+                    toastUtil(
+                        "Updated",
+                        "Result updated successfully",
+                        'info',
                     )
                 }}
             >

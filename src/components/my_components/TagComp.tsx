@@ -6,7 +6,7 @@ export const TagComp = ({
     defaultValue,
     state,
 }: {
-    value: string | undefined
+    value: string | undefined | null
     defaultValue?: string | undefined
     state: 'Success' | 'Error' | 'Default' | 'Warning'
 }) => {
@@ -34,7 +34,8 @@ export const TagComp = ({
                             'text-green-600':
                                 !defaultValue && state === 'Success',
                             'text-red-600': !defaultValue && state === 'Error',
-                            'text-yellow-600': !defaultValue && state === 'Warning',
+                            'text-yellow-600':
+                                !defaultValue && state === 'Warning',
                         })}
                     >
                         {value || defaultValue}

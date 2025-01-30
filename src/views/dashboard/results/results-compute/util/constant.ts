@@ -1,5 +1,15 @@
-import { ComputedActivity, ComputedSubject } from './store'
 
+export type ComputedSubject = {
+    id: number
+    subject: string
+    score: string
+    grade: string
+}
+
+export type ComputedActivity = {
+    name: string | undefined
+    value: string | undefined
+}
 export interface OptionType {
     value: string | undefined | null
     label: string | undefined | null

@@ -1,6 +1,6 @@
-import { Button, Dialog, Notification, toast } from '@/components/ui'
-import { notificationOptions } from '@/config'
+import { Button, Dialog } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
+import { toastUtil } from '@/utils/toastUtil'
 import { useAtomValue } from 'jotai'
 import { useCallback, useState } from 'react'
 import {
@@ -57,98 +57,50 @@ const SecondHalfFooter = () => {
 
     const handleComputeClick = () => {
         if (!timesPresent || !schoolOpened) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="Fill Up Attendance"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        Please ensure all attendance field is filled
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                'Fill Up Attendance',
+                `Please ensure all attendance field is filled`,
+                'warning',
             )
             return
         }
         if (!abacus?.name) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="No Abacus Value"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        Please select an Abacus score
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                'No Abacus Value',
+                `Please select an Abacus score`,
+                'warning',
             )
             return
         }
         if (emptyActivities) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="No Extra Curricular Activity"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        Please select atleast one activity
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                'No Extra Curricular Activity',
+                `Please select atleast one activity`,
+                'warning',
             )
             return
         }
         if (emptyScoreSubjects) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="Empty Subject(s)"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        Please fill: {emptyScoreSubjects}
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                'Empty Subject(s)',
+                `Please fill: ${emptyScoreSubjects}`,
+                'warning',
             )
             return
         }
         if (!teacherComment) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="No Teacher's Comment"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        {`Please add a teacher's comment.`}
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                `No Teacher's Comment`,
+                `Please add a teacher's comment.`,
+                'warning',
             )
             return
         }
         if (!hosComment) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="No HOS's Comment"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        {`Please add a HOS's comment.`}
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                `No HOS's Comment`,
+                `Please add a HOS's comment.`,
+                'warning',
             )
             return
         }
@@ -188,34 +140,18 @@ const SecondHalfFooter = () => {
                 onSuccess: () => {
                     refetchEndOfTermResult()
                     setOpenModal(false)
-                    toast.push(
-                        <Notification
-                            customIcon
-                            closable
-                            title="Result Computed"
-                            type="success"
-                        >
-                            <p className="text-[14px] text-white/80">
-                                Second Half Result computed successfully
-                            </p>
-                        </Notification>,
-                        notificationOptions,
+                    toastUtil(
+                        `Result Computed`,
+                        `Second Half Result computed successfully`,
+                        'success',
                     )
                 },
                 onError: (err) => {
                     console.log({ err })
-                    toast.push(
-                        <Notification
-                            customIcon
-                            closable
-                            title="Result Not Computed"
-                            type="danger"
-                        >
-                            <p className="text-[14px] text-white/80">
-                                Second Half Result computation failed
-                            </p>
-                        </Notification>,
-                        notificationOptions,
+                    toastUtil(
+                        `Result Not Computed`,
+                        `Second Half Result computation failed`,
+                        'danger',
                     )
                 },
             },

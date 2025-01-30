@@ -1,15 +1,15 @@
-import { Button, Dialog, Notification, toast } from '@/components/ui'
-import { notificationOptions } from '@/config'
-import { useAtomValue } from 'jotai'
-import { useEffect, useState, useCallback } from 'react'
+import { Button, Dialog } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
+import { toastUtil } from '@/utils/toastUtil'
+import { useAtomValue } from 'jotai'
+import { useCallback, useState } from 'react'
 import { findEmptyScoreSubjects } from '../../../util/constant'
 import { useCompute } from '../../../util/hook'
 import {
-    teacherCommentAtom,
     computedSubjectsAtom,
     selectedStudentAtom,
     tagValuesAtom,
+    teacherCommentAtom,
 } from '../../../util/store'
 
 const FirstHalfFooter = () => {
@@ -39,34 +39,18 @@ const FirstHalfFooter = () => {
 
     const handleComputeClick = () => {
         if (!teacherComment) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="No Teacher's Comment"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        {`Please add a teacher's comment.`}
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                "No Teacher's Comment",
+                "Please add a teacher's comment.",
+                'warning',
             )
             return
         }
         if (emptyScoreSubjects) {
-            toast.push(
-                <Notification
-                    customIcon
-                    closable
-                    title="Empty Subject(s)"
-                    type="warning"
-                >
-                    <p className="text-[14px] text-white/80">
-                        Please fill: {emptyScoreSubjects}
-                    </p>
-                </Notification>,
-                notificationOptions,
+            toastUtil(
+                'Empty Subject(s)',
+                `Please fill: ${emptyScoreSubjects}`,
+                'warning',
             )
             return
         }
@@ -92,34 +76,18 @@ const FirstHalfFooter = () => {
                 onSuccess: () => {
                     refetchMidTermResult()
                     setOpenModal(false)
-                    toast.push(
-                        <Notification
-                            customIcon
-                            closable
-                            title="Computed"
-                            type="success"
-                        >
-                            <p className="text-[14px] text-white/80">
-                                First Half Result computed successfully
-                            </p>
-                        </Notification>,
-                        notificationOptions,
+                    toastUtil(
+                        'Computed Result',
+                        `First Half Result computed successfully`,
+                        'success',
                     )
                 },
                 onError: (error) => {
                     console.error({ error })
-                    toast.push(
-                        <Notification
-                            customIcon
-                            closable
-                            title="Computed"
-                            type="danger"
-                        >
-                            <p className="text-[14px] text-white/80">
-                                First Half Result computation failed
-                            </p>
-                        </Notification>,
-                        notificationOptions,
+                    toastUtil(
+                        'Computed Result',
+                        `First Half Result computation failed`,
+                        'danger',
                     )
                 },
             },

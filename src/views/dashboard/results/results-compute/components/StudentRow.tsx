@@ -4,10 +4,11 @@ import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom } from 'jotai'
 import { useEffect, useState } from 'react'
-import AvatarComp from './AvatarComp'
+// import AvatarComp from './AvatarComp'
 import { activeIdAtom, selectedStudentAtom } from '../util/store'
 import { Affix } from '@/components/shared'
 import useResponsive from '@/utils/hooks/useResponsive'
+import AvatarComp from '@/components/my_components/AvatarComp'
 
 type Props = {
     students: GetStudentByClassD[] | undefined
@@ -150,3 +151,16 @@ const StudentRow = ({ students, isFetching }: Props) => {
 }
 
 export default StudentRow
+
+
+   {/* {tagValues?.period && subjects.length === 0 && (
+                        <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                            <div className="flex flex-col items-center space-y-3">
+                                <img
+                                    src="/img/others/404.png"
+                                    className="h-[150px] md:h-[250px] w-fit object-contain"
+                                />
+                                <p className="text-[25px] font-bold">No Data</p>
+                            </div>
+                        </div>
+                    )} */}               

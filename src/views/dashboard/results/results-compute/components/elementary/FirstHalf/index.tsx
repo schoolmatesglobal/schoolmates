@@ -33,15 +33,15 @@ const FirstHalf = () => {
             data: midtermResults,
             isFetching: isFetchingMidtermResults,
         },
-        releaseResult: { isPending: isPendingReleaseResult },
-        withholdResult: { isPending: isPendingWithholdResult },
+        releaseResult,
+        withholdResult,
     } = useCompute()
 
     const allFetchings =
         isFetchingSubjects ||
         isFetchingMidtermResults ||
-        isPendingReleaseResult ||
-        isPendingWithholdResult
+        releaseResult.isPending ||
+        withholdResult.isPending
 
     // const maxScore = resultType?.has_two_assessment === 1 ? 20 : 40
 
@@ -96,12 +96,12 @@ const FirstHalf = () => {
         setResultStatus(midtermResults?.status)
     }, [selectedStudent, midtermResults?.results2, allFetchings])
 
-    console.log({
-        midtermResults,
-        subjectsLoading,
-        computedSubjects,
-        allFetchings,
-    })
+    // console.log({
+    //     midtermResults,
+    //     subjectsLoading,
+    //     computedSubjects,
+    //     allFetchings,
+    // })
 
     return (
         <Card

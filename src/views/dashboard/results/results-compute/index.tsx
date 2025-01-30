@@ -1,12 +1,11 @@
 import { Card } from '@/components/ui'
 import { useAtomValue, useSetAtom } from 'jotai'
+import { useEffect } from 'react'
 import ComputeHeader from './components/ComputeHeader'
 import Elementary from './components/elementary'
 import StudentRow from './components/StudentRow'
 import { useCompute } from './util/hook'
 import { resultTypeAtom, tagValuesAtom } from './util/store'
-import { useEffect } from 'react'
-import { Affix } from '@/components/shared'
 
 /** Example purpose only */
 const ResultCompute = () => {
@@ -29,7 +28,7 @@ const ResultCompute = () => {
         setResultType(resultTypeData)
     }, [resultTypeData, isFetchingResultType])
 
-    console.log({ resultTypeData })
+    // console.log({ resultTypeData })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
@@ -50,9 +49,9 @@ const ResultCompute = () => {
             {/* {false && ( */}
             {!tagValues?.period && (
                 <Card>
-                    <div className="min-h-[50vh] md:min-h-[70vh]">
+                    <div className="min-h-[45vh] md:min-h-[60vh]">
                         {
-                            <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                            <div className="w-full flex min-h-[45vh] md:min-h-[60vh] my-auto justify-center items-center">
                                 <img
                                     src="/img/others/result_teacher.png"
                                     className="h-[300px] md:h-[400px] w-fit object-contain"

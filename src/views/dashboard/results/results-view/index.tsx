@@ -1,32 +1,69 @@
 import { Card } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
-import { useState } from 'react'
-import ViewHeader from './components/ViewHeader'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { useEffect } from 'react'
+import ComputeHeader from './components/ComputeHeader'
+import StudentRow from './components/StudentRow'
+import Elementary from './components/elementary'
+import { useView } from './util/hook'
+import { resultTypeAtom, tagValuesAtom } from './util/store'
 
 /** Example purpose only */
 const ResultView = () => {
-    const user = useSessionUser((state) => state.user)
+    const tagValues = useAtomValue(tagValuesAtom)
 
-    const [ptsModal, setPtsModal] = useState(false)
+    const setResultType = useSetAtom(resultTypeAtom)
+
+    const {
+        getStudentByClassName: {
+            data: students,
+            isFetching: isFetchingStudents,
+        },
+        getResultType: {
+            data: resultTypeData,
+            isFetching: isFetchingResultType,
+        },
+    } = useView()
+
+    useEffect(() => {
+        setResultType(resultTypeData)
+    }, [resultTypeData, isFetchingResultType])
 
     return (
-        <Card
-            header={{
-                content: (
-                    <ViewHeader ptsModal={ptsModal} setPtsModal={setPtsModal} />
-                ),
-            }}
-        >
-            <div className="min-h-[50vh] md:min-h-[70vh]">
-                {/* <p className="">ResultCompute for Non-preschool</p> */}
-                <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
-                    <img
-                        src="/img/others/result_teacher.png"
-                        className="h-[300px] md:h-[400px] w-fit object-contain"
+        <div className="flex flex-col space-y-2 md:space-y-3">
+            <Card>
+                <ComputeHeader />
+            </Card>
+
+            {/* floating student row */}
+            <>
+                {tagValues?.period && (
+                    <StudentRow
+                        students={students}
+                        isFetching={isFetchingStudents}
                     />
-                </div>
-            </div>
-        </Card>
+                )}
+            </>
+
+            {/* {false && ( */}
+            {!tagValues?.period && (
+                <Card>
+                    <div className="min-h-[45vh] md:min-h-[60vh]">
+                        {
+                            <div className="w-full flex min-h-[45vh] md:min-h-[60vh] my-auto justify-center items-center">
+                                <img
+                                    src="/img/others/result_teacher.png"
+                                    className="h-[300px] md:h-[400px] w-fit object-contain"
+                                />
+                            </div>
+                        }
+                    </div>
+                </Card>
+            )}
+
+            {/* Elementary */}
+            {tagValues?.period && <Elementary />}
+            {/* {<Elementary />} */}
+        </div>
     )
 }
 

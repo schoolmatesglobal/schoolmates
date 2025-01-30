@@ -7,7 +7,7 @@ import SecondHalf from './SecondHalf'
 const Elementary = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
-    console.log({ tagValues })
+    // console.log({ tagValues })
 
     return (
         <div>
