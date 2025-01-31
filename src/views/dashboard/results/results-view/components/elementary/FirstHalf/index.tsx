@@ -127,7 +127,7 @@ const FirstHalf = () => {
                     <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar -">
                         <div
                             ref={contentRef}
-                            className="min-w-[1190px]  p-[10px]"
+                            className="min-w-[1250px]  p-[10px]"
                         >
                             {/* School details */}
                             <div className="w-full border border-black grid grid-cols-9 py-5 px-5 bg-lime-200/10">
@@ -291,8 +291,11 @@ const Block = ({
     titleClassName?: string
     valueClassName?: string
 }) => {
+    const titleCount = title?.length
     return (
-        <div className={classNames('w-full flex flex-col bg-white', className)}>
+        <div
+            className={classNames('w-full flex  flex-col bg-white', className)}
+        >
             <Title text={title} className={titleClassName} />
             <Value text={value} className={valueClassName} />
         </div>
@@ -302,7 +305,7 @@ const Title = ({ text, className }: { text: string; className?: string }) => {
     return (
         <p
             className={classNames(
-                'font-bold text-[14px] whitespace-nowrap text-green-700 border-[0.5px] border-black  flex justify-center py-1',
+                'font-bold text-[14px] whitespace-nowrap text-green-700 border-[0.5px] border-black  flex justify-center py-1 px-[5px]',
                 className,
             )}
         >
@@ -320,7 +323,7 @@ const Value = ({
     return (
         <p
             className={classNames(
-                ' text-black border-[0.5px] text-[13px] border-black  flex justify-center h-full py-1',
+                ' text-black border-[0.5px] text-[13px]   border-black  flex justify-center h-full py-1 px-[5px]',
                 className,
             )}
         >
