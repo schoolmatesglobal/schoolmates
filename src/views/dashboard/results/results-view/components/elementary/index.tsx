@@ -9,7 +9,8 @@ const Elementary = () => {
 
     return (
         <div>
-            {tagValues.period?.value === 'First Half' && <FirstHalf />}
+            {/* {tagValues.period?.value === 'First Half' && <FirstHalf />} */}
+            <FirstHalf />
             {/* {<SecondHalf />} */}
             {tagValues.period?.value === 'Second Half' && <SecondHalf />}
         </div>

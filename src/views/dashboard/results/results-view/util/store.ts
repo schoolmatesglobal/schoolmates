@@ -34,6 +34,7 @@ export const scoreTypeAtom = atom<MaxScoreType>((get) => {
         has_two_assessment,
     }
 })
+export const schoolLogoUrlAtom = atom<string | null | undefined>(null)
 
 // First Half //////
 export const resultStatusAtom = atom<string | undefined>('Not-computed')

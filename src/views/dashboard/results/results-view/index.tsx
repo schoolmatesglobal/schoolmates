@@ -6,10 +6,15 @@ import StudentRow from './components/StudentRow'
 import Elementary from './components/elementary'
 import { useView } from './util/hook'
 import { resultTypeAtom, tagValuesAtom } from './util/store'
+import { useThemeStore } from '@/store/themeStore'
 
 /** Example purpose only */
 const ResultView = () => {
     const tagValues = useAtomValue(tagValuesAtom)
+
+    const { layout, setSideNavCollapse } = useThemeStore((state) => state)
+
+    const sideNavCollapse = layout.sideNavCollapse
 
     const setResultType = useSetAtom(resultTypeAtom)
 
@@ -28,6 +33,10 @@ const ResultView = () => {
         setResultType(resultTypeData)
     }, [resultTypeData, isFetchingResultType])
 
+    // useEffect(() => {
+    //     setSideNavCollapse(true)
+    // }, [])
+
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
             <Card>
@@ -44,14 +53,14 @@ const ResultView = () => {
                 )}
             </>
 
-            {/* {false && ( */}
-            {!tagValues?.period && (
+            {/* {!tagValues?.period && ( */}
+            {false && (
                 <Card>
                     <div className="min-h-[45vh] md:min-h-[60vh]">
                         {
                             <div className="w-full flex min-h-[45vh] md:min-h-[60vh] my-auto justify-center items-center">
                                 <img
-                                    src="/img/others/result_teacher.png"
+                                    src="/img/others/result_teacher2.png"
                                     className="h-[300px] md:h-[400px] w-fit object-contain"
                                 />
                             </div>
@@ -61,8 +70,8 @@ const ResultView = () => {
             )}
 
             {/* Elementary */}
-            {tagValues?.period && <Elementary />}
-            {/* {<Elementary />} */}
+            {/* {tagValues?.period && <Elementary />} */}
+            {<Elementary />}
         </div>
     )
 }

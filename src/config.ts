@@ -28,7 +28,7 @@ export const queryOptions = {
     staleTime: 24 * 60 * 60 * 1000,
 }
 
-export const userRole = (id: string, sentenceCase?: boolean) => {
+export const userRole = (id: string | undefined, sentenceCase?: boolean) => {
     if (id === '1') {
         return sentenceCase ? 'Admin' : 'admin'
     } else if (id === '4') {

@@ -26,9 +26,6 @@ const Wrapper = ({ children }: { children: React.ReactNode }) => {
 }
 
 const StudentRow = ({ students, isFetching }: Props) => {
-    // const { larger, smaller } = useResponsive()
-    // const { setSelectedStudent, activeId } = useResultComputeStore()
-
     const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
     const [activeId, setActiveId] = useAtom(activeIdAtom)
     const [hasShadow, setHasShadow] = useState(false)
@@ -152,8 +149,8 @@ const StudentRow = ({ students, isFetching }: Props) => {
 
 export default StudentRow
 
-
-   {/* {tagValues?.period && subjects.length === 0 && (
+{
+    /* {tagValues?.period && subjects.length === 0 && (
                         <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                             <div className="flex flex-col items-center space-y-3">
                                 <img
@@ -163,4 +160,5 @@ export default StudentRow
                                 <p className="text-[25px] font-bold">No Data</p>
                             </div>
                         </div>
-                    )} */}               
+                    )} */
+}

@@ -12,10 +12,12 @@ import {
 
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
+    handlePrint: () => void
 }
 
 const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     subjectsLoading,
+    handlePrint,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom)
@@ -29,13 +31,13 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
-            <div className="flex flex-col space-y-[10px] md:space-y-0 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-row items-center justify-between">
                 <div className="flex items-center space-x-[20px]">
                     <Button
                         size="md"
                         variant="solid"
                         icon={<IoPrintOutline />}
-                        // onClick={() => setPtsModal(true)}
+                        onClick={() => handlePrint()}
                     >
                         Print
                     </Button>
