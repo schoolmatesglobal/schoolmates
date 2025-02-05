@@ -160,8 +160,12 @@ export const useView = () => {
         ),
         select: (data) => {
             if (data.data.length > 0) {
+                const uniqueRes = uniqueArray(
+                    data?.data[0]?.attributes?.results,
+                    'subject',
+                )
                 const get =
-                    data.data[0].attributes.results.map((dt, i) => {
+                    uniqueRes.map((dt, i) => {
                         return {
                             id: i + 1,
                             subject: toSentenceCase(dt.subject),
@@ -169,7 +173,7 @@ export const useView = () => {
                             grade: dt.score,
                         }
                     }) ?? []
-                // console.log({ getD: data, get })
+                console.log({ getD: data, get })
                 return {
                     ...data.data[0].attributes,
                     results2: get,

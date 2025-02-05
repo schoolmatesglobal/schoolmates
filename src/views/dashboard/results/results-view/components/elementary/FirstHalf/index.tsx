@@ -53,12 +53,6 @@ const FirstHalf = () => {
         },
     } = useView()
 
-    const data = results?.map((rs) => {
-        return {
-            name: abbreviateSubject(rs.name),
-            data: rs.total,
-        }
-    })
 
     const { user } = useSessionUser()
     const {
@@ -154,7 +148,7 @@ const FirstHalf = () => {
 
     console.log({
         user,
-        data,
+        // data,
         selectedStudent,
         tagValues,
         computedSubjects,
