@@ -1,3 +1,5 @@
+import { toSentenceCase } from '@/utils/logics'
+
 export type ComputedSubject = {
     id: number
     subject: string
@@ -83,6 +85,175 @@ export type GradingPoints = {
     points: string
     key: string
 }
+
+export type KeyRating = {
+    id: string
+    name: string
+    grade: string
+    value: string
+}
+
+export type Psychomotor = {
+    id: string
+    name: string
+    value: string
+}
+export type Activties = {
+    id: string
+    name: string
+    value: boolean
+}
+
+export const keyRating: KeyRating[] = [
+    {
+        id: '1',
+        name: 'Maintains an Excellent Level',
+        grade: 'A',
+        value: '4',
+    },
+    {
+        id: '2',
+        name: 'Maintains a High Level',
+        grade: 'B',
+        value: '3',
+    },
+    {
+        id: '3',
+        name: 'Maintains an Acceptable Level',
+        grade: 'C',
+        value: '2',
+    },
+    {
+        id: '4',
+        name: 'Shows Minimal regards for Trait',
+        grade: 'D',
+        value: '1',
+    },
+    {
+        id: '5',
+        name: 'Has no regards for Trait',
+        grade: 'E',
+        value: '0',
+    },
+]
+
+export const psychomotorDevelopment: Psychomotor[] = [
+    {
+        id: '1',
+        name: 'Interpersonal Relationship',
+        value: '1',
+    },
+    {
+        id: '2',
+        name: 'Verbal Fluency',
+        value: '4',
+    },
+    {
+        id: '3',
+        name: 'Hand writing',
+        value: '3',
+    },
+    {
+        id: '4',
+        name: 'Games and Sports',
+        value: '4',
+    },
+    {
+        id: '5',
+        name: 'Handling Skills',
+        value: '3',
+    },
+]
+export const affectiveDevelopment: Psychomotor[] = [
+    {
+        id: '1',
+        name: 'Neatness',
+        value: '2',
+    },
+    {
+        id: '2',
+        name: 'Obedience',
+        value: '3',
+    },
+    {
+        id: '3',
+        name: 'Honesty',
+        value: '1',
+    },
+    {
+        id: '4',
+        name: 'Self-Reliance',
+        value: '2',
+    },
+    {
+        id: '5',
+        name: 'Self-Control',
+        value: '4',
+    },
+]
+
+export const activities: Activties[] = [
+    {
+        id: '1',
+        name: 'Math Guru',
+        value: false,
+    },
+    {
+        id: '2',
+        name: 'Science Wiz',
+        value: true,
+    },
+    {
+        id: '3',
+        name: 'Reading Lesson',
+        value: true,
+    },
+    {
+        id: '4',
+        name: 'Coding',
+        value: true,
+    },
+    {
+        id: '5',
+        name: 'Arts and Craft',
+        value: false,
+    },
+    {
+        id: '6',
+        name: 'Football',
+        value: true,
+    },
+    {
+        id: '7',
+        name: 'Book worm (Reading Club)',
+        value: true,
+    },
+    {
+        id: '8',
+        name: 'Karate',
+        value: false,
+    },
+    {
+        id: '9',
+        name: 'Isoko',
+        value: false,
+    },
+    {
+        id: '10',
+        name: 'Orchestra',
+        value: false,
+    },
+    {
+        id: '11',
+        name: 'Steppers (Dance)',
+        value: false,
+    },
+    {
+        id: '12',
+        name: 'After School Care',
+        value: false,
+    },
+]
 
 export const results: Result[] = [
     {
@@ -240,6 +411,39 @@ export const results: Result[] = [
         Remark: 'Very Good',
     },
 ]
+
+export const abbreviateSubject = (subject: string): string => {
+    // Define common words and their abbreviations
+    const abbreviationMap: Record<string, string> = {
+        Technology: 'Tech',
+        Studies: 'Stud.',
+        Religious: 'Rel.',
+        Creative: 'Creat.',
+        Cultural: 'Cult.',
+        English: 'Eng.',
+        Mathematics: 'Math',
+        Agricultural: 'Agri.',
+        Science: 'Sci.',
+        Computer: 'Comp.',
+        Education: 'Edu',
+        Economics: 'Econ',
+        Health: 'Hlth.',
+        Physical: 'Phys.',
+        Social: 'Soc.',
+    }
+
+    // Split subject name into words
+    const rs = subject
+        ?.split(' ')
+        ?.map(
+            (word) =>
+                abbreviationMap[word] ||
+                word.charAt(0).toUpperCase() + word.slice(1),
+        ) // Abbreviate or keep original
+        ?.join(' ')
+
+    return toSentenceCase(rs)
+}
 
 export const ratings: Rating[] = [
     {

@@ -1,10 +1,11 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useSessionUser } from '@/store/authStore'
-import { toSentenceCase } from '@/utils/logics'
+import { toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { selectedStudentAtom, tagValuesAtom } from './store'
+import { GetMidTermResultD } from '@/services/api-types'
 
 export const useCompute = () => {
     const apiServices = new APIServices()
@@ -61,8 +62,12 @@ export const useCompute = () => {
         enabled: Boolean(classN),
 
         select(data) {
+            const uniqueSub = uniqueArray(
+                data?.data[0]?.attributes?.subject,
+                'name',
+            )
             const fm =
-                data?.data[0]?.attributes?.subject?.map((dt) => {
+                uniqueSub?.map((dt) => {
                     return {
                         // ...dt,
                         id: dt.id,
@@ -101,8 +106,12 @@ export const useCompute = () => {
         ),
         select: (data) => {
             if (data.data.length > 0) {
+                const uniqueRes = uniqueArray(
+                    data?.data[0]?.attributes?.results,
+                    'subject',
+                )
                 const gmt =
-                    data.data[0].attributes.results.map((dt, i) => {
+                    uniqueRes.map((dt, i) => {
                         return {
                             id: i + 1,
                             subject: toSentenceCase(dt.subject),
@@ -110,17 +119,23 @@ export const useCompute = () => {
                             grade: dt.score,
                         }
                     }) ?? []
-                // console.log({ gmtD: data, gmt })
+                // console.log({ mdata: data, uniqueRes })
                 return {
                     ...data.data[0].attributes,
                     results2: gmt,
                 }
             } else {
-                return {
+                const newR: Partial<GetMidTermResultD> & {
+                    results2?: {
+                        subject: string
+                        score: string
+                        id: number
+                        grade: string
+                    }[]
+                } = {
                     results2: [],
-                    teacher_comment: '',
-                    status: '',
                 }
+                return newR
             }
         },
     })

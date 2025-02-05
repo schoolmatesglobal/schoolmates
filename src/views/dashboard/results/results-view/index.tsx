@@ -53,8 +53,8 @@ const ResultView = () => {
                 )}
             </>
 
-            {/* {!tagValues?.period && ( */}
-            {false && (
+            {/* {false && ( */}
+            {!tagValues?.period && (
                 <Card>
                     <div className="min-h-[45vh] md:min-h-[60vh]">
                         {
@@ -70,8 +70,8 @@ const ResultView = () => {
             )}
 
             {/* Elementary */}
-            {/* {tagValues?.period && <Elementary />} */}
-            {<Elementary />}
+            {tagValues?.period && <Elementary />}
+            {/* {<Elementary />} */}
         </div>
     )
 }

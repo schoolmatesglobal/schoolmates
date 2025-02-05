@@ -15,18 +15,22 @@ type Props = {
     isFetching: boolean
 }
 
-const Wrapper = ({ children }: { children: React.ReactNode }) => {
-    const { larger } = useResponsive()
+// const Wrapper = ({ children }: { children: React.ReactNode }) => {
+//     const { larger } = useResponsive()
 
-    if (larger.lg) {
-        return <Affix offset={65}>{children}</Affix>
-    } else {
-        return <div>{children}</div>
-    }
-}
+//     if (larger.lg) {
+//         return (
+//             <Affix offset={65} className="transition">
+//                 {children}
+//             </Affix>
+//         )
+//     } else {
+//         return <div className="transition">{children}</div>
+//     }
+// }
 
 const StudentRow = ({ students, isFetching }: Props) => {
-    // const { larger, smaller } = useResponsive()
+    const { larger } = useResponsive()
     // const { setSelectedStudent, activeId } = useResultComputeStore()
 
     const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
@@ -40,6 +44,8 @@ const StudentRow = ({ students, isFetching }: Props) => {
         }
     }, [students])
 
+    const arrayLength = larger.lg ? 8 : 3
+
     useEffect(() => {
         const handleScroll = () => {
             setHasShadow(window.scrollY >= 65)
@@ -52,108 +58,110 @@ const StudentRow = ({ students, isFetching }: Props) => {
     }, [])
 
     return (
-        <Wrapper>
-            <Card
-                className={classNames('transition-all', {
-                    'shadow-lg backdrop-blur-md bg-white/50': hasShadow,
-                })}
-            >
-                <>
-                    {Boolean(students) && (
-                        <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 px-2">
-                            {students?.map((st, i) => {
-                                return (
+        <Card
+            className={classNames('transition-all', {
+                'shadow-lg backdrop-blur-md bg-white/50': hasShadow,
+            })}
+        >
+            <>
+                {Boolean(students) && (
+                    <div
+                        className={classNames(
+                            'w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 px-2',
+                        )}
+                    >
+                        {students?.map((st, i) => {
+                            return (
+                                <div
+                                    key={i}
+                                    className={classNames(
+                                        'flex flex-col items-center cursor-pointer group',
+                                        {
+                                            '': true,
+                                        },
+                                    )}
+                                    onClick={() => {
+                                        window.scrollTo({
+                                            top: 0,
+                                            behavior: 'smooth',
+                                        })
+                                        setActiveId(st.admission_number)
+                                        setSelectedStudent(st)
+                                    }}
+                                >
+                                    <AvatarComp
+                                        active={false}
+                                        value={st}
+                                        activeId={activeId}
+                                    />
                                     <div
-                                        key={i}
                                         className={classNames(
-                                            'flex flex-col items-center cursor-pointer group',
+                                            'flex flex-col items-center justify-center mt-[5px]',
                                             {
-                                                '': true,
+                                                'text-primary font-semibold':
+                                                    st.admission_number ===
+                                                    activeId,
                                             },
                                         )}
-                                        onClick={() => {
-                                            window.scrollTo({
-                                                top: 0,
-                                                behavior: 'smooth',
-                                            })
-                                            setActiveId(st.admission_number)
-                                            setSelectedStudent(st)
-                                        }}
                                     >
-                                        <AvatarComp
-                                            active={false}
-                                            value={st}
-                                            activeId={activeId}
-                                        />
-                                        <div
-                                            className={classNames(
-                                                'flex flex-col items-center justify-center mt-[5px]',
-                                                {
-                                                    'text-primary font-semibold':
-                                                        st.admission_number ===
-                                                        activeId,
-                                                },
-                                            )}
-                                        >
-                                            <p className="text-[12px] whitespace-nowrap">
-                                                {toSentenceCase(st.firstname)}
-                                            </p>
-                                            <p className="text-[12px] mt-[-2px] whitespace-nowrap">
-                                                {toSentenceCase(st.surname)}
-                                            </p>
-                                        </div>
+                                        <p className="text-[12px] whitespace-nowrap">
+                                            {toSentenceCase(st.firstname)}
+                                        </p>
+                                        <p className="text-[12px] mt-[-2px] whitespace-nowrap">
+                                            {toSentenceCase(st.surname)}
+                                        </p>
                                     </div>
-                                )
-                            })}
-                        </div>
-                    )}
-                    {Boolean(students) === false && (
-                        <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
-                            {Array.from(new Array(3))?.map((_, i) => {
-                                return (
+                                </div>
+                            )
+                        })}
+                    </div>
+                )}
+                {Boolean(students) === false && (
+                    <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
+                        {Array.from(new Array(arrayLength))?.map((_, i) => {
+                            return (
+                                <div
+                                    key={i}
+                                    className={classNames(
+                                        'flex flex-col items-center cursor-pointer group',
+                                    )}
+                                >
+                                    <Skeleton
+                                        variant="circle"
+                                        height={45}
+                                        width={45}
+                                        animation={isFetching}
+                                    />
                                     <div
-                                        key={i}
                                         className={classNames(
-                                            'flex flex-col items-center cursor-pointer group',
+                                            'flex flex-col items-center justify-center mt-[5px] space-y-[5px]',
                                         )}
                                     >
                                         <Skeleton
-                                            variant="circle"
-                                            height={45}
-                                            width={45}
+                                            width={50}
                                             animation={isFetching}
+                                            height={8}
                                         />
-                                        <div
-                                            className={classNames(
-                                                'flex flex-col items-center justify-center mt-[5px] space-y-[5px]',
-                                            )}
-                                        >
-                                            <Skeleton
-                                                width={50}
-                                                animation={isFetching}
-                                                height={8}
-                                            />
-                                            <Skeleton
-                                                width={50}
-                                                animation={isFetching}
-                                                height={8}
-                                            />
-                                        </div>
+                                        <Skeleton
+                                            width={50}
+                                            animation={isFetching}
+                                            height={8}
+                                        />
                                     </div>
-                                )
-                            })}
-                        </div>
-                    )}
-                </>
-            </Card>
-        </Wrapper>
+                                </div>
+                            )
+                        })}
+                    </div>
+                )}
+            </>
+        </Card>
     )
 }
 
 export default StudentRow
 
-
-   {/* {tagValues?.period && subjects.length === 0 && (
+{
+    /* {tagValues?.period && subjects.length === 0 && (
                         <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                             <div className="flex flex-col items-center space-y-3">
                                 <img
@@ -163,4 +171,5 @@ export default StudentRow
                                 <p className="text-[25px] font-bold">No Data</p>
                             </div>
                         </div>
-                    )} */}               
+                    )} */
+}

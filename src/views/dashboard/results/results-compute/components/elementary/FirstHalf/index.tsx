@@ -202,7 +202,8 @@ const FirstHalf = () => {
                                             </div>
                                         )
                                     })}
-                                {Boolean(computedSubjects) === false &&
+                                {!subjectsLoading &&
+                                    Boolean(computedSubjects) === false &&
                                     Array.from(new Array(8))?.map((_, i) => {
                                         return (
                                             <div

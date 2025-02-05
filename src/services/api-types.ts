@@ -78,13 +78,13 @@ export type GetSubjectByClassAPR = {
 
 ///////getMidTermResult
 export type GetMidTermResultD = {
-    student_id: string
-    student_fullname: string
-    admission_number: string
-    class_name: string
-    period: string | null
-    term: string | null
-    session: string | null
+    student_id?: string
+    student_fullname?: string
+    admission_number?: string
+    class_name?: string
+    period?: string | null
+    term?: string | null
+    session?: string | null
     result_type: string
     results: {
         subject: string
@@ -201,7 +201,7 @@ export type GetEndOfTermResultsD = {
         value: string
     }[]
     abacus: {
-        name: string | undefined
+        name: string | undefined | null
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     psychomotor_performance: any[] // No structure provided

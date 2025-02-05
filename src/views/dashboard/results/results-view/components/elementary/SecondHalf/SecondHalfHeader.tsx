@@ -12,30 +12,32 @@ import { TagComp } from '@/components/my_components/TagComp'
 
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
+    handlePrint: () => void
 }
 
 const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     subjectsLoading,
+    handlePrint,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom2)
     const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
 
     const { releaseResult, withholdResult, getMidTermResult } = useView()
-    
+
     useEffect(() => {
         setResultChecked(resultStatus === 'released')
     }, [resultStatus])
 
-
-    return  <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
-            <div className="flex flex-col space-y-[10px] md:space-y-0 md:flex-row md:items-center md:justify-between">
+    return (
+        <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
+            <div className="flex flex-row items-center justify-between">
                 <div className="flex items-center space-x-[20px]">
                     <Button
                         size="md"
                         variant="solid"
                         icon={<IoPrintOutline />}
-                        // onClick={() => setPtsModal(true)}
+                        onClick={() => handlePrint()}
                     >
                         Print
                     </Button>
@@ -62,6 +64,7 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                 )}
             </div>
         </div>
+    )
 }
 
 export default SecondHalfHeader

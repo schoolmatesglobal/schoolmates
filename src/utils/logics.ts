@@ -16,6 +16,40 @@ export function toSentenceCase(str: string | undefined): string {
         .join(' ')
 }
 
+export const uniqueArray = <T>(
+    array: T[],
+    value: keyof T,
+    value2?: keyof T,
+): T[] => {
+    if (value2) {
+        return (
+            array.filter(
+                (item, index, self) =>
+                    index ===
+                    self.findIndex(
+                        (t) =>
+                            String(t[value]).toLowerCase() ===
+                                String(item[value]).toLowerCase() &&
+                            String(t[value2]).toLowerCase() ===
+                                String(item[value2]).toLowerCase(),
+                    ),
+            ) ?? []
+        )
+    } else {
+        return (
+            array.filter(
+                (item, index, self) =>
+                    index ===
+                    self.findIndex(
+                        (t) =>
+                            String(t[value]).toLowerCase() ===
+                            String(item[value]).toLowerCase(),
+                    ),
+            ) ?? []
+        )
+    }
+}
+
 export const truncateTexts = (text: string, count: number) => {
     return text?.length > count ? text.slice(0, count) + '...' : text
 }
