@@ -2,10 +2,14 @@ import { Card, Skeleton } from '@/components/ui'
 import { GetStudentByClassD } from '@/services/api-types'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useState } from 'react'
 // import AvatarComp from './AvatarComp'
-import { activeIdAtom, selectedStudentAtom } from '../util/store'
+import {
+    activeIdAtom,
+    selectedStudentAtom,
+    subjectsLoadingAtom,
+} from '../util/store'
 import { Affix } from '@/components/shared'
 import useResponsive from '@/utils/hooks/useResponsive'
 import AvatarComp from '@/components/my_components/AvatarComp'
@@ -37,6 +41,8 @@ const StudentRow = ({ students, isFetching }: Props) => {
     const [activeId, setActiveId] = useAtom(activeIdAtom)
     const [hasShadow, setHasShadow] = useState(false)
 
+    const subjectsLoading = useAtomValue(subjectsLoadingAtom)
+
     useEffect(() => {
         if (students?.length && !selectedStudent && !activeId) {
             setSelectedStudent(students[0])
@@ -56,6 +62,8 @@ const StudentRow = ({ students, isFetching }: Props) => {
             window.removeEventListener('scroll', handleScroll)
         }
     }, [])
+
+    // console.log({ subjectsLoadingAtom })
 
     return (
         <Card
@@ -93,6 +101,7 @@ const StudentRow = ({ students, isFetching }: Props) => {
                                         active={false}
                                         value={st}
                                         activeId={activeId}
+                                        loading={subjectsLoading}
                                     />
                                     <div
                                         className={classNames(

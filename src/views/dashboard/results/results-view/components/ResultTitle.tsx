@@ -8,7 +8,7 @@ const Title = ({
     hasTwoTitleRows,
     children,
 }: {
-    text?: string
+    text?: string | number | undefined | null
     className?: string
     titleWrap?: boolean
     hasTwoTitleRows?: boolean
@@ -26,7 +26,7 @@ const Title = ({
                 },
             )}
         >
-            {text ? text : children}
+            {children ? children : text}
         </p>
     )
 }

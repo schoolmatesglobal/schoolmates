@@ -1,24 +1,12 @@
-import { Avatar, Card, Checkbox, Skeleton } from '@/components/ui'
+import { Card, Skeleton } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
-import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
-import { useEffect, useRef, useState } from 'react'
-import ReactApexChart from 'react-apexcharts'
+import { useEffect, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
-import {
-    abbreviateSubject,
-    activities,
-    affectiveDevelopment,
-    gradingPoints,
-    keyRating,
-    psychomotorDevelopment,
-    ratings,
-    results,
-} from '../../../util/constant'
 import { useView } from '../../../util/hook'
 import {
-    computedSubjectsAtom,
+    assessment1Atom,
     resultStatusAtom,
     scoreTypeAtom,
     selectedStudentAtom,
@@ -26,19 +14,19 @@ import {
     tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
-import FirstHalfHeader from './FirstHalfHeader'
-import Heading from '../../ResultHeading'
 import Block from '../../ResultBlock'
+import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
+import FirstHalfHeader from './FirstHalfHeader'
+import { mergedArrays } from '../../../util/constant'
 
 const FirstHalf = () => {
     const scoreType = useAtomValue(scoreTypeAtom)
     const setResultStatus = useSetAtom(resultStatusAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom)
-    const [computedSubjects, setComputedSubjects] =
-        useAtom(computedSubjectsAtom)
+    const [assessment1, setAssessment1] = useAtom(assessment1Atom)
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
@@ -52,7 +40,6 @@ const FirstHalf = () => {
             // isFetching: isFetchingResultType,
         },
     } = useView()
-
 
     const { user } = useSessionUser()
     const {
@@ -83,55 +70,28 @@ const FirstHalf = () => {
         releaseResult.isPending ||
         withholdResult.isPending
 
-    const totalMarks =
-        midtermResults?.results?.reduce(
-            (acc, item) => acc + Number(item.score),
-            0,
-        ) ?? 0
+    // const merged = mergedArrays('first', subjects, assessment1)
 
-    const subjectsLength = computedSubjects?.length ?? 0
-    const studentsLength = students?.length ?? 0
+    const merged = useMemo(() => {
+        return mergedArrays('first', subjects, assessment1) ?? []
+    }, [subjects, assessment1])
+
+    const totalMarks = useMemo(() => {
+        return (
+            merged?.reduce((acc, item) => acc + Number(item.assessment1), 0) ??
+            0
+        )
+    }, [merged])
+
+    const subjectsLength = merged?.length ?? 0
+    // const studentsLength = students?.length ?? 0
+    const averageScore = isNaN(totalMarks / subjectsLength)
+        ? 0
+        : (totalMarks / subjectsLength)?.toFixed(2)
 
     // const maxScore = resultType?.has_two_assessment === 1 ? 20 : 40
 
     useEffect(() => {
-        const adjustResults = () => {
-            if (
-                midtermResults?.results2 !== undefined &&
-                midtermResults?.results2?.length > 0 &&
-                midtermResults?.results2?.length != subjects?.length
-            ) {
-                return subjects?.map((sb, i) => {
-                    const rs = midtermResults?.results2?.find(
-                        (rs) => rs.subject === sb.subject,
-                    )
-                    if (rs) {
-                        return {
-                            id: i + 1,
-                            subject: rs.subject,
-                            score: rs.score,
-                            grade: rs.grade,
-                        }
-                    } else {
-                        return {
-                            id: i + 1,
-                            subject: sb.subject,
-                            score: sb.score,
-                            grade: sb.grade,
-                        }
-                    }
-                })
-            } else {
-                return midtermResults?.results2
-            }
-        }
-
-        const finalSubjects =
-            midtermResults?.results2 !== undefined &&
-            midtermResults.results2.length > 0
-                ? adjustResults
-                : subjects
-
         if (allFetchings) {
             setSubjectsLoading(true)
         } else {
@@ -140,7 +100,7 @@ const FirstHalf = () => {
                 setSubjectsLoading(false)
             }, 500)
         }
-        setComputedSubjects(finalSubjects)
+        setAssessment1(midtermResults?.results2)
         setTeacherComment(midtermResults?.teacher_comment)
         setResultStatus(midtermResults?.status)
         // setSchoolLogoUrl(user?.school?.schlogo)
@@ -151,10 +111,11 @@ const FirstHalf = () => {
         // data,
         selectedStudent,
         tagValues,
-        computedSubjects,
+        assessment1,
         midtermResults,
         subjects,
         resultTypeData,
+        merged,
     })
 
     return (
@@ -252,7 +213,8 @@ const FirstHalf = () => {
                                         />
                                         <Block
                                             title="NO. IN CLASS"
-                                            value={studentsLength}
+                                            value={'---'}
+                                            // value={studentsLength}
                                             className="col-span-1"
                                             titleWrap={false}
                                         />
@@ -279,9 +241,7 @@ const FirstHalf = () => {
                                         />
                                         <Block
                                             title="AVERAGE SCORE"
-                                            value={(
-                                                totalMarks / subjectsLength
-                                            )?.toFixed(2)}
+                                            value={averageScore}
                                             className="col-span-3"
                                             titleWrap={false}
                                         />
@@ -339,7 +299,7 @@ const FirstHalf = () => {
                                                     <p className="bg-yellow-100/50">
                                                         CA
                                                     </p>
-                                
+
                                                     <p className=" text-white border-t-[2px] border-black ">
                                                         40
                                                     </p>
@@ -349,7 +309,7 @@ const FirstHalf = () => {
                                     </div>
                                     {/* subjects row values*/}
                                     {!subjectsLoading &&
-                                        midtermResults?.results?.map((rs, i) => {
+                                        merged?.map((rs, i) => {
                                             return (
                                                 <div
                                                     key={i}
@@ -365,7 +325,7 @@ const FirstHalf = () => {
                                                     <div className="col-span-6 grid grid-cols-4">
                                                         <Title className="text-black  col-span-1 px-0 py-0">
                                                             <p className="bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center ">
-                                                                {rs.score}
+                                                                {rs.assessment1}
                                                             </p>
                                                         </Title>
                                                         <Title className="text-black  col-span-1 px-0 py-0">
@@ -388,60 +348,71 @@ const FirstHalf = () => {
                                             )
                                         })}
                                     {subjectsLoading &&
-                                        Array.from(new Array(10))?.map((rs, i) => {
-                                            return (
-                                                <div
-                                                    key={i}
-                                                    className="w-full grid grid-cols-12"
-                                                >
-                                                    {/* subjects name */}
-                                                    <Skeleton className="col-span-6 border border-black h-[30px] rounded-none" />
-                                                    {/* CA value*/}
-                                                    <div className="col-span-6 grid grid-cols-4">
-                                                        <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
-                                                        <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
-                                                        <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
-                                                        <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                        Array.from(new Array(10))?.map(
+                                            (rs, i) => {
+                                                return (
+                                                    <div
+                                                        key={i}
+                                                        className="w-full grid grid-cols-12"
+                                                    >
+                                                        {/* subjects name */}
+                                                        <Skeleton className="col-span-6 border border-black h-[30px] rounded-none" />
+                                                        {/* CA value*/}
+                                                        <div className="col-span-6 grid grid-cols-4">
+                                                            <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                            <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                            <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                            <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            )
-                                        })}
+                                                )
+                                            },
+                                        )}
                                     {!subjectsLoading &&
-                                        Boolean(midtermResults?.results) ===
-                                            false &&
-                                        Array.from(new Array(10))?.map((rs, i) => {
-                                            return (
-                                                <div
-                                                    key={i}
-                                                    className="w-full grid grid-cols-12"
-                                                >
-                                                    {/* subjects name */}
-                                                    <Skeleton
-                                                        className="col-span-6 border border-black h-[30px] rounded-none"
-                                                        animation={false}
-                                                    />
-                                                    {/* CA value*/}
-                                                    <div className="col-span-6 grid grid-cols-4">
+                                        merged?.length === 0 &&
+                                        Array.from(new Array(10))?.map(
+                                            (rs, i) => {
+                                                return (
+                                                    <div
+                                                        key={i}
+                                                        className="w-full grid grid-cols-12"
+                                                    >
+                                                        {/* subjects name */}
                                                         <Skeleton
-                                                            className="col-span-1 border border-black h-[30px] rounded-none"
+                                                            className="col-span-6 border border-black h-[30px] rounded-none"
                                                             animation={false}
                                                         />
-                                                        <Skeleton
-                                                            className="col-span-1 border border-black h-[30px] rounded-none"
-                                                            animation={false}
-                                                        />
-                                                        <Skeleton
-                                                            className="col-span-1 border border-black h-[30px] rounded-none"
-                                                            animation={false}
-                                                        />
-                                                        <Skeleton
-                                                            className="col-span-1 border border-black h-[30px] rounded-none"
-                                                            animation={false}
-                                                        />
+                                                        {/* CA value*/}
+                                                        <div className="col-span-6 grid grid-cols-4">
+                                                            <Skeleton
+                                                                className="col-span-1 border border-black h-[30px] rounded-none"
+                                                                animation={
+                                                                    false
+                                                                }
+                                                            />
+                                                            <Skeleton
+                                                                className="col-span-1 border border-black h-[30px] rounded-none"
+                                                                animation={
+                                                                    false
+                                                                }
+                                                            />
+                                                            <Skeleton
+                                                                className="col-span-1 border border-black h-[30px] rounded-none"
+                                                                animation={
+                                                                    false
+                                                                }
+                                                            />
+                                                            <Skeleton
+                                                                className="col-span-1 border border-black h-[30px] rounded-none"
+                                                                animation={
+                                                                    false
+                                                                }
+                                                            />
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            )
-                                        })}
+                                                )
+                                            },
+                                        )}
                                 </>
                                 {/* Class Teacher Comment */}
                                 <>
@@ -478,8 +449,10 @@ const FirstHalf = () => {
                                                                     ) : (
                                                                         <div className="w-[100px] h-[70px]" />
                                                                     )}
-                                                                    <p className="border-t-[2px] border-black text-[17px]">
-                                                                        {ts.name}
+                                                                    <p className="border-t-[2px] mt-[5px] border-black text-[17px]">
+                                                                        {
+                                                                            ts.name
+                                                                        }
                                                                     </p>
                                                                 </div>
                                                             )

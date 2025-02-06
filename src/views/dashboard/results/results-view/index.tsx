@@ -1,11 +1,11 @@
 import { Card } from '@/components/ui'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
 import ComputeHeader from './components/ComputeHeader'
 import StudentRow from './components/StudentRow'
 import Elementary from './components/elementary'
 import { useView } from './util/hook'
-import { resultTypeAtom, tagValuesAtom } from './util/store'
+import { resultTypeAtom, subjectsLoadingAtom, tagValuesAtom } from './util/store'
 import { useThemeStore } from '@/store/themeStore'
 
 /** Example purpose only */
@@ -13,6 +13,7 @@ const ResultView = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
     const { layout, setSideNavCollapse } = useThemeStore((state) => state)
+   
 
     const sideNavCollapse = layout.sideNavCollapse
 
@@ -36,6 +37,8 @@ const ResultView = () => {
     // useEffect(() => {
     //     setSideNavCollapse(true)
     // }, [])
+
+    console.log({ tagValues })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">

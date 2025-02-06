@@ -98,8 +98,9 @@ export const useView = () => {
         enabled: Boolean(
             selectedStudent?.id &&
                 tagValues?.term?.value &&
-                tagValues?.session?.value &&
-                tagValues.period?.value === 'First Half',
+                tagValues?.session?.value,
+            // &&
+            // tagValues.period?.value === 'First Half',
         ),
         select: (data) => {
             if (data.data.length > 0) {
@@ -173,7 +174,7 @@ export const useView = () => {
                             grade: dt.score,
                         }
                     }) ?? []
-                console.log({ getD: data, get })
+                // console.log({ getD: data, get })
                 return {
                     ...data.data[0].attributes,
                     results2: get,
@@ -219,6 +220,26 @@ export const useView = () => {
         },
     })
 
+    ///// getScoreGrading
+    const getScoreGrading = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_SCORE_GRADING'],
+        queryFn: () => apiServices.getScoreGrading(),
+        enabled: tagValues.period?.value === 'Second Half',
+        select(data) {
+            const gsd = data.data?.map((gs, i) => {
+                return {
+                    ...gs?.attributes,
+                    remark: toSentenceCase(gs?.attributes?.remark),
+                    new_id: i + 1,
+                    id: gs.id,
+                }
+            })
+            // console.log({ gsdData: data, gsd })
+            return gsd
+        },
+    })
+
     /////releaseResult ////////
     const releaseResult = useMutation({
         mutationFn: () =>
@@ -255,6 +276,7 @@ export const useView = () => {
         getMidTermResult,
         getActivities,
         getEndOfTermResult,
+        getScoreGrading,
         getResultType,
         releaseResult,
         withholdResult,

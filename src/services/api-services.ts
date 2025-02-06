@@ -10,6 +10,7 @@ import {
     GetMidTermResultAPR,
     GetResultTypeAPR,
     GetSchoolAPR,
+    GetScoreGradingAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
     ReleaseResultD,
@@ -182,6 +183,17 @@ class APIServices extends Helpers {
 
     async getResultType(): Promise<GetResultTypeAPR> {
         const { data } = await axios.get(`${backendAPI}/maximumscores`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getScoreGrading(): Promise<GetScoreGradingAPR> {
+        const { data } = await axios.get(`${backendAPI}/grading`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,

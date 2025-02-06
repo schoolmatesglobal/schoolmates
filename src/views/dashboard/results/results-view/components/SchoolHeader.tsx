@@ -27,7 +27,7 @@ const SchoolHeader = ({
                 </h4>
                 <div className="flex text-[13px] flex-col items-center gap-y-[0px] mt-[0px]">
                     {user?.school?.schaddr && (
-                        <p className="text-black">
+                        <p className="text-black text-center max-w-[500px]">
                             <span className="font-bold">Address: </span>{' '}
                             {user?.school?.schaddr}
                         </p>

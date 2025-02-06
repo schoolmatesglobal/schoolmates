@@ -36,7 +36,13 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
             onSuccess: () => {
                 getMidTermResult.refetch()
                 setTimeout(() => {
-                    toastUtil('Result Released', successMessage, 'success')
+                    toastUtil(
+                        action === 'release'
+                            ? 'Result Released'
+                            : 'Result Withheld',
+                        successMessage,
+                        'success',
+                    )
                 }, 2000)
             },
             onError: () => {

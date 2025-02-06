@@ -1,3 +1,4 @@
+import { GetScoreGradingD } from '@/services/api-types'
 import { toSentenceCase } from '@/utils/logics'
 
 export type ComputedSubject = {
@@ -104,6 +105,184 @@ export type Activties = {
     value: boolean
 }
 
+export type ScoreEntry = {
+    id: number
+    subject: string
+    score: string
+    grade: string
+}
+
+export type MergedEntry = {
+    id: number
+    subject: string
+    assessment1: number
+    exam: number
+    total: number
+    remark: string
+}
+
+export function ensureMultipleOfSix(arr?: ComputedActivity[]) {
+    const extraItem = { name: 'extra', value: '0' }
+
+    if (!arr || arr.length === 0) {
+        return Array.from({ length: 6 }, () => ({ ...extraItem }))
+    }
+
+    const remainder = arr.length % 6
+    if (remainder !== 0) {
+        const itemsToAdd = 6 - remainder
+        for (let i = 0; i < itemsToAdd; i++) {
+            arr.push({ ...extraItem })
+        }
+    }
+
+    return arr
+}
+
+export function ensureEvenGrade(arr?: GetScoreGradingD[]) {
+    const extraItem = {
+        score_from: 'extra',
+        score_to: 'extra',
+        grade: 'extra',
+        remark: 'extra',
+        new_id: 99,
+        id: 'extra',
+    }
+
+    if (!arr || arr.length === 0) {
+        return Array.from({ length: 8 }, () => ({ ...extraItem }))
+    }
+
+    const remainder = arr.length % 8
+    if (remainder !== 0) {
+        const itemsToAdd = 8 - remainder
+        for (let i = 0; i < itemsToAdd; i++) {
+            arr.push({ ...extraItem })
+        }
+    }
+
+    return arr
+}
+export function ensureMonitoring(arr?: { name: string; score: string }[]) {
+    const extraItem = {
+        name: 'extra',
+        score: 'extra',
+    }
+
+    if (!arr || arr.length === 0) {
+        return Array.from({ length: 5 }, () => ({ ...extraItem }))
+    }
+
+    const remainder = arr.length % 5
+    if (remainder !== 0) {
+        const itemsToAdd = 5 - remainder
+        for (let i = 0; i < itemsToAdd; i++) {
+            arr.push({ ...extraItem })
+        }
+    }
+
+    return arr
+}
+
+export type ScoreRemark = {
+    score_from: string
+    score_to: string
+    grade: string
+    remark: string
+    new_id: number
+    id: string
+}
+
+export const getScoreRemark = (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    grading: any[] | undefined,
+    score: string | number | undefined,
+): ScoreRemark => {
+    const scoreNumber = Number(score)
+
+    const result = grading?.find(
+        ({ score_from, score_to }) =>
+            scoreNumber >= Number(score_from) &&
+            scoreNumber <= Number(score_to),
+    )
+
+    return result || { grade: 'N/A', remark: 'Out of range', id: null }
+}
+
+export function getRemark(total: number): string {
+    if (total >= 90) return 'Outstanding'
+    if (total >= 80) return 'Excellent'
+    if (total >= 70) return 'Very Good'
+    if (total >= 60) return 'Good'
+    if (total >= 50) return 'Satisfactory'
+    return 'Fail'
+}
+
+export function mergedArrays(
+    type: 'first' | 'second',
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    subject: any[] | undefined,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    test: any[] | undefined,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    exam?: any[] | undefined,
+) {
+    if (type === 'first') {
+        const mg: Partial<MergedEntry>[] | undefined =
+            subject &&
+            subject.map((subjectItem) => {
+                const testItem =
+                    test &&
+                    test.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const assessment1 = testItem ? parseInt(testItem.score, 10) : 0
+
+                return {
+                    id: subjectItem.id,
+                    subject: subjectItem.subject,
+                    assessment1,
+                }
+            })
+        return mg
+    } else if (type === 'second') {
+        const mg: MergedEntry[] | undefined =
+            subject &&
+            subject.map((subjectItem) => {
+                const examItem =
+                    exam &&
+                    exam.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem =
+                    test &&
+                    test.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const assessment1 = testItem ? parseInt(testItem.score, 10) : 0
+                const examScore = examItem ? parseInt(examItem.score, 10) : 0
+                const total = assessment1 + examScore
+                const remark = total === 0 ? '---' : getRemark(total)
+
+                return {
+                    id: subjectItem.id,
+                    subject: subjectItem.subject,
+                    assessment1,
+                    exam: examScore,
+                    total,
+                    remark,
+                }
+            })
+        return mg
+    }
+}
+
 export const keyRating: KeyRating[] = [
     {
         id: '1',
@@ -135,6 +314,12 @@ export const keyRating: KeyRating[] = [
         grade: 'E',
         value: '0',
     },
+    // {
+    //     id: '6',
+    //     name: 'extra',
+    //     grade: 'E',
+    //     value: '0',
+    // },
 ]
 
 export const psychomotorDevelopment: Psychomotor[] = [
