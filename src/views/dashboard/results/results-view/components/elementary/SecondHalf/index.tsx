@@ -1232,8 +1232,8 @@ const SecondHalf = () => {
                                         <Title className="col-span-12 text-black w-full px-5">
                                             <div className="pt-8 pb-3 w-full">
                                                 <p className="flex text-[17px] mb-3 font-normal italic  w-full">
-                                                    {endOfTermResults?.teacher_comment
-                                                        ? endOfTermResults?.teacher_comment
+                                                    {teacherComment
+                                                        ? teacherComment
                                                         : 'No comment'}
                                                 </p>
                                                 <div className=" w-full flex justify-between">
@@ -1281,8 +1281,8 @@ const SecondHalf = () => {
                                         <Title className="col-span-12 text-black w-full px-5">
                                             <div className="pt-8 pb-3 w-full">
                                                 <p className="flex text-[17px] mb-3 font-normal italic  w-full">
-                                                    {endOfTermResults?.hos_comment
-                                                        ? endOfTermResults?.hos_comment
+                                                    {hosComment
+                                                        ? hosComment
                                                         : 'No comment'}
                                                 </p>
                                                 <div className=" w-full flex justify-between">

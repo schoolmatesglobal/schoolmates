@@ -2,6 +2,9 @@ import { User } from '@/@types/auth'
 import { Avatar } from '@/components/ui'
 import { GetStudentByClassD } from '@/services/api-types'
 import React from 'react'
+import { subjectsLoadingAtom2 } from '../util/store'
+import { useAtomValue } from 'jotai'
+import classNames from '@/utils/classNames'
 
 const SchoolHeader = ({
     user,
@@ -12,6 +15,8 @@ const SchoolHeader = ({
     selectedStudent: GetStudentByClassD | null
     placeholder: string
 }) => {
+    const subjectsLoading = useAtomValue(subjectsLoadingAtom2)
+
     return (
         <div className="w-full border border-black grid grid-cols-9 py-5 px-5 bg-lime-200/20">
             <div className="col-span-2 col-start-1 flex items-center">
@@ -53,10 +58,20 @@ const SchoolHeader = ({
                 </div>
             </div>
             <div className="col-span-2 col-end-10 flex justify-end">
-                <Avatar
-                    size={120}
-                    src={selectedStudent?.image || placeholder}
-                />
+                <div className="w-[120px] h-[120px] relative flex justify-center items-center">
+                    <div
+                        className={classNames(
+                            'size-[130px] absolute animate-spin rounded-full  border-t-[20px] border-blue-400 opacity-0',
+                            {
+                                'opacity-1': subjectsLoading,
+                            },
+                        )}
+                    ></div>
+                    <Avatar
+                        size={120}
+                        src={selectedStudent?.image || placeholder}
+                    />
+                </div>
             </div>
         </div>
     )
