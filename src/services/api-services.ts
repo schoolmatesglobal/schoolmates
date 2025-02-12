@@ -11,6 +11,7 @@ import {
     GetResultTypeAPR,
     GetSchoolAPR,
     GetScoreGradingAPR,
+    GetScoreGradingD,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
     ReleaseResultD,
@@ -192,6 +193,7 @@ class APIServices extends Helpers {
         return data
     }
 
+    ///////GRADING/////////////////////////
     async getScoreGrading(): Promise<GetScoreGradingAPR> {
         const { data } = await axios.get(`${backendAPI}/grading`, {
             headers: {
@@ -199,6 +201,42 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+    async postGrading(body: GetScoreGradingD) {
+        const { data } = await axios.post(`${backendAPI}/grading`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteGrading(id: string) {
+        const { data } = await axios.delete(`${backendAPI}/grading/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateGrading({ id, ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/grading/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }

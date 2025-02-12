@@ -252,20 +252,19 @@ export type GetResultTypeAPR = {
     data: GetResultTypeD
 }
 
-
 /////getScoreGrading ///////
 export type GetScoreGradingD = {
-    score_from: string;
-    score_to: string;
-    grade: string;
-    remark: string;
-};
+    score_from?: string
+    score_to?: string
+    grade?: string
+    remark?: string
+}
 
 export type GetScoreGradingAPR = {
-    status: string;
-    message: string;
+    status: string
+    message: string
     data: {
-        id: string;
-        attributes: GetScoreGradingD;
-    }[];
-};
+        id: string
+        attributes: GetScoreGradingD
+    }[]
+}

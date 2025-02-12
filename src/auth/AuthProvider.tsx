@@ -57,11 +57,18 @@ function AuthProvider({ children }: AuthProviderProps) {
         setSessionSignedIn(true)
 
         if (userInput) {
+            const authority = userRole(userInput?.designation_id) as string
+            const isPreschool =
+                userInput.is_preschool === 'true' ||
+                userInput.is_preschool === true
+                    ? true
+                    : false
             setUser({
                 ...user,
                 ...userInput,
                 userName: userInput.username,
-                authority: [userRole(userInput.designation_id)],
+                is_preschool: isPreschool,
+                authority: [authority],
             })
         }
     }
@@ -73,12 +80,15 @@ function AuthProvider({ children }: AuthProviderProps) {
     }
 
     // const signIn = async (values: SignInCredential): AuthResult => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const signIn = async (values: SignInFormSchema): Promise<any> => {
         try {
             // const { mutate: loginMutate } = useLogin(values)
 
             // const resp = await apiSignIn(values)
             const resp = await apiServices.login(values)
+
+            const user: User = resp?.data?.user
 
             // loginMutate(values) ?? {}
 
@@ -93,10 +103,7 @@ function AuthProvider({ children }: AuthProviderProps) {
             })
 
             if (resp) {
-                handleSignIn(
-                    { accessToken: resp?.data?.token },
-                    resp?.data?.user,
-                )
+                handleSignIn({ accessToken: resp?.data?.token }, user)
                 redirect()
                 return {
                     status: 'success',

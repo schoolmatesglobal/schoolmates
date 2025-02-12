@@ -225,7 +225,8 @@ export const useView = () => {
         ...queryOptions,
         queryKey: ['GET_SCORE_GRADING'],
         queryFn: () => apiServices.getScoreGrading(),
-        enabled: tagValues.period?.value === 'Second Half',
+        enabled:
+            !user?.is_preschool && tagValues.period?.value === 'Second Half',
         select(data) {
             const gsd = data.data?.map((gs, i) => {
                 return {
@@ -269,6 +270,8 @@ export const useView = () => {
                 ],
             }),
     })
+
+    console.log({ user })
 
     return {
         getStudentByClassName,

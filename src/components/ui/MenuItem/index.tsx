@@ -61,7 +61,7 @@ const MenuItem = (props: MenuItemProps) => {
         >
             {dotIndent ? (
                 <>
-                    <div>
+                    <div className='ml-2'>
                         <PiCircleFill
                             className={classNames(
                                 'text-3xl w-[12px]',

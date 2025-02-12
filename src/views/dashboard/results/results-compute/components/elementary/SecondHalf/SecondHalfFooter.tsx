@@ -20,6 +20,7 @@ import {
     timesAbsentAtom,
     timesPresentAtom,
 } from '../../../util/store'
+import { ConfirmDialog } from '@/components/shared'
 
 const SecondHalfFooter = () => {
     const user = useSessionUser((state) => state.user)
@@ -166,7 +167,7 @@ const SecondHalfFooter = () => {
                 </Button>
             </div>
 
-            <Dialog
+            {/* <Dialog
                 shouldCloseOnOverlayClick={false}
                 shouldCloseOnEsc={false}
                 isOpen={openModal}
@@ -199,7 +200,25 @@ const SecondHalfFooter = () => {
                         </Button>
                     </div>
                 </div>
-            </Dialog>
+            </Dialog> */}
+            <ConfirmDialog
+                confirmButtonProps={{
+                    loading: isPendingEndOfTermResult,
+                }}
+                type="info"
+                title="Compute Result"
+                isOpen={openModal}
+                onClose={() => setOpenModal(false)}
+                onCancel={() => setOpenModal(false)}
+                onConfirm={handleDialogConfirm}
+            >
+                {' '}
+                <p>
+                    {' '}
+                    Are you sure you want to submit? This action can&apos;t be
+                    undo.{' '}
+                </p>
+            </ConfirmDialog>
         </div>
     )
 }

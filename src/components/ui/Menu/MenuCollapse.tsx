@@ -72,7 +72,7 @@ const MenuCollapse = (props: MenuCollapseProps) => {
                 role="presentation"
                 onClick={toggleCollapse}
             >
-                <span className="flex items-center gap-2">
+                <span className={classNames('flex items-center gap-2 ', {})}>
                     {dotIndent && (
                         <PiCircleFill
                             className={classNames(

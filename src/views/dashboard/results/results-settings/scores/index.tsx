@@ -7,7 +7,7 @@ import { CustomSettings3 } from './components/CustomSettings3'
 import { CustomSettings4 } from './components/CustomSettings4'
 import { CustomSettings5 } from './components/CustomSettings5'
 import DefaultSettings from './components/DefaultSettings'
-import { SettingsHeader } from './components/ResultHeader'
+import { SettingsHeader } from './components/Header'
 
 const ResultSettings = () => {
     const [settings, setSettings] = useState('default')
@@ -34,7 +34,7 @@ const ResultSettings = () => {
 
     return (
         <div className="">
-            <h3 className="mb-5">Result Settings</h3>
+            {/* <h3 className="mb-5">Score Settings</h3> */}
             <Card
                 header={{
                     content: (

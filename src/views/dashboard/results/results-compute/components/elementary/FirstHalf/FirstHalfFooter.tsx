@@ -11,6 +11,7 @@ import {
     tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
+import { ConfirmDialog } from '@/components/shared'
 
 const FirstHalfFooter = () => {
     const user = useSessionUser((state) => state.user)
@@ -102,7 +103,7 @@ const FirstHalfFooter = () => {
                 </Button>
             </div>
 
-            <Dialog
+            {/* <Dialog
                 shouldCloseOnOverlayClick={false}
                 shouldCloseOnEsc={false}
                 isOpen={openModal}
@@ -135,7 +136,25 @@ const FirstHalfFooter = () => {
                         </Button>
                     </div>
                 </div>
-            </Dialog>
+            </Dialog> */}
+              <ConfirmDialog
+                confirmButtonProps={{
+                    loading: isPendingMidtermResult,
+                }}
+                type="info"
+                title="Compute Result"
+                isOpen={openModal}
+                onClose={() => setOpenModal(false)}
+                onCancel={() => setOpenModal(false)}
+                onConfirm={handleDialogConfirm}
+            >
+                {' '}
+                <p>
+                    {' '}
+                    Are you sure you want to submit? This action can&apos;t be
+                    undo.{' '}
+                </p>
+            </ConfirmDialog>
         </div>
     )
 }

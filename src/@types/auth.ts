@@ -55,13 +55,13 @@ export type User = {
     userName?: string
     email?: string
     email_address?: string
-    authority?: string[]
+    authority?: string[] | undefined[]
     accountUserName?: string
     address?: string
     id?: string | number
     sch_id?: string
     campus?: string
-    designation_id?: string
+    designation_id?: string | undefined
     department?: string
     surname?: string
     firstname?: string

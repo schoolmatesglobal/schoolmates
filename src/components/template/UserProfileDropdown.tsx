@@ -29,9 +29,9 @@ const _UserDropdown = () => {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
     }
 
-    console.log({
-        user,
-    })
+    // console.log({
+    //     user,
+    // })
 
     return (
         <Dropdown

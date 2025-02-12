@@ -20,12 +20,82 @@ export const protectedRoutes: Routes = [
     //     authority: [],
     // },
     {
-        key: 'results.settings',
-        path: `${RESULTS_PREFIX_PATH}/settings`,
+        key: 'results.settings.scores',
+        path: `${RESULTS_PREFIX_PATH}/settings/scores`,
         component: lazy(
-            () => import('@/views/dashboard/results/results-settings'),
+            () => import('@/views/dashboard/results/results-settings/scores'),
         ),
         authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Score Settings',
+                description: 'Manage result score details',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'results.settings.sheet',
+        path: `${RESULTS_PREFIX_PATH}/settings/sheet`,
+        component: lazy(
+            () => import('@/views/dashboard/results/results-settings/sheet'),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Sheet Settings',
+                description: 'Manage result sheet appearance',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'results.settings.grading',
+        path: `${RESULTS_PREFIX_PATH}/settings/grading`,
+        component: lazy(
+            () => import('@/views/dashboard/results/results-settings/grading'),
+        ),
+        authority: ['admin'],
+    },
+    {
+        key: 'results.settings.gradingEdit',
+        path: `${RESULTS_PREFIX_PATH}/settings/grading/:id`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/results/results-settings/grading/grading-edit'
+                ),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Edit Grading',
+                description: 'Update result grading details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'results.settings.gradingCreate',
+        path: `${RESULTS_PREFIX_PATH}/settings/grading-create`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/results/results-settings/grading/grading-create'
+                ),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Create Grading',
+                description: 'Create result grading details',
+                contained: true,
+            },
+            footer: false,
+        },
     },
     {
         key: 'results.action.compute',
