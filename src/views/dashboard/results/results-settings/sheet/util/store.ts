@@ -2,6 +2,7 @@ import { atom } from 'jotai'
 import { OptionState, SheetSetting } from './constant'
 
 export const sheetingSettingsAtom = atom<SheetSetting[] | undefined>([])
+export const sheetingSettingsAtom2 = atom<SheetSetting[] | undefined>([])
 
 export const ptsModalAtom = atom<boolean>(false)
 export const ptsValuesAtom = atom<OptionState>({

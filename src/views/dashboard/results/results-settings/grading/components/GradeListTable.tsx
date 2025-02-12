@@ -25,7 +25,7 @@ const ActionColumn = ({
     onDelete: () => void
 }) => {
     return (
-        <div className="flex items-center justify-end gap-3">
+        <div className="flex items-center justify-end gap-5 ">
             <Tooltip title="Edit">
                 <div
                     className={`text-xl cursor-pointer select-none font-semibold`}
@@ -283,8 +283,8 @@ const GradeListTable = () => {
     return (
         <>
             <DataTable
-                // withBorders
-                withOuterBorder
+                withBorders
+                // withOuterBorder
                 pageSizes={[5, 10, 20, 50]}
                 headerClassName="bg-black/10 "
                 columns={columns}

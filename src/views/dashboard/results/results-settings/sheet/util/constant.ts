@@ -70,3 +70,17 @@ export const settings: SheetSetting[] = [
         compulsory: true,
     },
 ]
+export const settings2: SheetSetting[] = [
+    {
+        id: '1',
+        name: 'Academic Session',
+        value: '1',
+        compulsory: true,
+    },
+    {
+        id: '2',
+        name: 'Comments',
+        value: '1',
+        compulsory: true,
+    },
+]
