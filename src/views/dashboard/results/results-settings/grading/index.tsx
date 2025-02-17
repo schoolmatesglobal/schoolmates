@@ -6,7 +6,7 @@ const GradingPage = () => {
     // const { getScoreGrading } = useResultGrading()
     return (
         <div>
-            <h3 className="mb-5">Grading Settings</h3>
+            {/* <h3 className="mb-5">Grading Settings</h3> */}
             <Container>
                 <AdaptiveCard>
                     <div className="flex flex-col gap-4">

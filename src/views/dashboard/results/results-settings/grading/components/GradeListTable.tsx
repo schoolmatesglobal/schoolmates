@@ -10,43 +10,12 @@ import paginate from '@/utils/paginate'
 import sortBy from '@/utils/sortBy'
 import wildCardSearch from '@/utils/wildCardSearch'
 import cloneDeep from 'lodash/cloneDeep'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { TbPencil, TbTrash } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { GradeList } from '../util/constant'
 import { useResultGrading } from '../util/useResultGrading'
 import { toastUtil } from '@/utils/toastUtil'
-
-const ActionColumn = ({
-    onEdit,
-    onDelete,
-}: {
-    onEdit: () => void
-    onDelete: () => void
-}) => {
-    return (
-        <div className="flex items-center justify-end gap-5 ">
-            <Tooltip title="Edit">
-                <div
-                    className={`text-xl cursor-pointer select-none font-semibold`}
-                    role="button"
-                    onClick={onEdit}
-                >
-                    <TbPencil />
-                </div>
-            </Tooltip>
-            <Tooltip title="Delete">
-                <div
-                    className={`text-xl cursor-pointer select-none font-semibold`}
-                    role="button"
-                    onClick={onDelete}
-                >
-                    <TbTrash />
-                </div>
-            </Tooltip>
-        </div>
-    )
-}
 
 const GradeListTable = () => {
     const navigate = useNavigate()
@@ -74,13 +43,16 @@ const GradeListTable = () => {
 
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [toDeleteId, setToDeleteId] = useState('')
-    const [mounted, setMounted] = useState(false)
+    // const [mounted, setMounted] = useState(false)
+
+    const isMounted = useRef(false)
 
     const [gradeData, setGradeData] = useState<GradeList[] | undefined>([])
 
     const handleCancel = () => {
         setDeleteConfirmationOpen(false)
     }
+
     const handleDelete = (grade: any) => {
         setDeleteConfirmationOpen(true)
         setToDeleteId(grade.id)
@@ -225,20 +197,19 @@ const GradeListTable = () => {
     console.log({ gradeList, tableData, gradeData })
 
     useEffect(() => {
-        setMounted(true)
-        setTableData({
-            pageIndex: 1,
-            pageSize: 10,
-            query: '',
-            sort: {
-                order: '',
-                key: '',
-            },
-        })
-    }, [mounted])
+        if (!isMounted.current) {
+            isMounted.current = true
+            setTableData({
+                pageIndex: 1,
+                pageSize: 10,
+                query: '',
+                sort: { order: '', key: '' },
+            })
+        }
+    }, [])
 
     useEffect(() => {
-        if (mounted) {
+        if (isMounted.current) {
             if (sort?.key && sort?.order) {
                 const key = sort?.key as string
                 const order = sort?.order
@@ -275,10 +246,16 @@ const GradeListTable = () => {
         pageIndex,
         pageSize,
         filterValue?.value,
-        mounted,
+        isMounted,
     ])
 
-    console.log({ mounted, filterValue: filterValue?.value, query, grade })
+    console.log({
+        isMounted,
+        sort,
+        filterValue: filterValue?.value,
+        query,
+        grade,
+    })
 
     return (
         <>
@@ -290,8 +267,8 @@ const GradeListTable = () => {
                 columns={columns}
                 data={gradeData}
                 noData={!fetchingGradeList && gradeData?.length === 0}
-                skeletonAvatarColumns={[0]}
-                skeletonAvatarProps={{ width: 28, height: 28 }}
+                // skeletonAvatarColumns={[0]}
+                // skeletonAvatarProps={{ width: 28, height: 28 }}
                 loading={allFetching}
                 pagingData={{
                     total: gradeList?.length as number,
@@ -325,3 +302,34 @@ const GradeListTable = () => {
 }
 
 export default GradeListTable
+
+const ActionColumn = ({
+    onEdit,
+    onDelete,
+}: {
+    onEdit: () => void
+    onDelete: () => void
+}) => {
+    return (
+        <div className="flex items-center justify-end gap-5 ">
+            <Tooltip title="Edit">
+                <div
+                    className={`text-xl cursor-pointer select-none font-semibold`}
+                    role="button"
+                    onClick={onEdit}
+                >
+                    <TbPencil />
+                </div>
+            </Tooltip>
+            <Tooltip title="Delete">
+                <div
+                    className={`text-xl cursor-pointer select-none font-semibold`}
+                    role="button"
+                    onClick={onDelete}
+                >
+                    <TbTrash />
+                </div>
+            </Tooltip>
+        </div>
+    )
+}

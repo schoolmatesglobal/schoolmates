@@ -1,12 +1,10 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useSessionUser } from '@/store/authStore'
-// import useQuery from "@/utils/hooks/useQuery"
-import sortBy from '@/utils/sortBy'
-import { toSentenceCase } from '@/utils/logics'
+import { sortArray, toSentenceCase } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
+// import { sortArray } from './constant'
 import { useResultGradingStore } from './resultGradingStore'
-import { sortArray } from './constant'
 
 export const useResultGrading = () => {
     const apiServices = new APIServices()

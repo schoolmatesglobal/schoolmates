@@ -2,6 +2,16 @@ import { create } from 'zustand'
 import type { TableQueries } from '@/@types/common'
 import { filterOptions, OptionType } from './constant'
 
+type ResultGradingAction = {
+    setTableData: (payload: TableQueries) => void
+    setFilterValue: (payload: OptionType | null) => void
+}
+
+export type ResultGradingState = {
+    tableData: TableQueries
+    filterValue: OptionType | null
+}
+
 export const initialTableData: TableQueries = {
     pageIndex: 1,
     pageSize: 10,
@@ -10,16 +20,6 @@ export const initialTableData: TableQueries = {
         order: '',
         key: '',
     },
-}
-
-export type ResultGradingState = {
-    tableData: TableQueries
-    filterValue: OptionType | null
-}
-
-type ResultGradingAction = {
-    setTableData: (payload: TableQueries) => void
-    setFilterValue: (payload: OptionType | null) => void
 }
 
 const initialState: ResultGradingState = {

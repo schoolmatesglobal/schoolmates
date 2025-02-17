@@ -3,13 +3,14 @@ import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input, Skeleton } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { TbArrowNarrowLeft } from 'react-icons/tb'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useResultGrading } from './util/useResultGrading'
+import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 
 const GradingCreatePage = () => {
-    const { id } = useParams()
+    // const { id } = useParams()
 
     type GradeValues = {
         score_from?: string
@@ -21,11 +22,7 @@ const GradingCreatePage = () => {
     const navigate = useNavigate()
 
     const {
-        getScoreGrading: {
-            data: grade,
-            isFetching: fetchingGradeList,
-            refetch: refetchGradeList,
-        },
+        getScoreGrading: { refetch: refetchGradeList },
         postGrading: {
             mutate: mutatePostGrading,
             isPending: postGradingPending,
@@ -39,7 +36,7 @@ const GradingCreatePage = () => {
         remark: '',
     })
 
-    const filteredGrade = grade?.filteredGrade(id)
+    // const filteredGrade = grade?.filteredGrade(id)
 
     const [showError, setShowError] = useState(false)
 
@@ -88,18 +85,18 @@ const GradingCreatePage = () => {
         navigate('/results/settings/grading')
     }
 
-    const allFetching = fetchingGradeList || postGradingPending
+    const allFetching = postGradingPending
 
-    useEffect(() => {
-        setGradeValues({
-            score_from: filteredGrade?.score_from,
-            score_to: filteredGrade?.score_to,
-            grade: filteredGrade?.grade,
-            remark: filteredGrade?.remark,
-        })
-    }, [grade?.gradeList])
+    // useEffect(() => {
+    //     setGradeValues({
+    //         score_from: filteredGrade?.score_from,
+    //         score_to: filteredGrade?.score_to,
+    //         grade: filteredGrade?.grade,
+    //         remark: filteredGrade?.remark,
+    //     })
+    // }, [grade?.gradeList])
 
-    console.log({ filteredGrade })
+    // console.log({ filteredGrade })
 
     return (
         <div className="">
@@ -110,7 +107,7 @@ const GradingCreatePage = () => {
                             <p className="whitespace-nowrap">Score From</p>
                             <InputWithSkeleton
                                 loading={allFetching}
-                                noData={!filteredGrade?.score_from}
+                                // noData={false}
                             >
                                 <Input
                                     type="text"
@@ -136,7 +133,7 @@ const GradingCreatePage = () => {
                             <p className="whitespace-nowrap">Score To</p>
                             <InputWithSkeleton
                                 loading={allFetching}
-                                noData={!filteredGrade?.score_to}
+                                // noData={!filteredGrade?.score_to}
                             >
                                 <Input
                                     type="text"
@@ -161,7 +158,7 @@ const GradingCreatePage = () => {
                             <p className="whitespace-nowrap">Grade</p>
                             <InputWithSkeleton
                                 loading={allFetching}
-                                noData={!filteredGrade?.grade}
+                                // noData={!filteredGrade?.grade}
                             >
                                 <Input
                                     type="text"
@@ -188,7 +185,7 @@ const GradingCreatePage = () => {
                             <p className="whitespace-nowrap">Remark</p>
                             <InputWithSkeleton
                                 loading={allFetching}
-                                noData={!filteredGrade?.remark}
+                                // noData={!filteredGrade?.remark}
                             >
                                 <Input
                                     type="text"
@@ -246,26 +243,26 @@ const GradingCreatePage = () => {
 
 export default GradingCreatePage
 
-const InputWithSkeleton = ({
-    children,
-    loading,
-    noData,
-}: {
-    children: React.ReactNode
-    loading: boolean
-    noData: boolean
-}) => {
-    return (
-        <div className="">
-            {!loading && children}
-            {loading && (
-                <Skeleton
-                    width={'100%'}
-                    height={50}
-                    className="rounded-[10px]"
-                    animation={!noData}
-                />
-            )}
-        </div>
-    )
-}
+// const InputWithSkeleton = ({
+//     children,
+//     loading,
+//     noData = false,
+// }: {
+//     children: React.ReactNode
+//     loading: boolean
+//     noData?: boolean
+// }) => {
+//     return (
+//         <div className="">
+//             {!loading && children}
+//             {loading && (
+//                 <Skeleton
+//                     width={'100%'}
+//                     height={50}
+//                     className="rounded-[10px]"
+//                     animation={!noData}
+//                 />
+//             )}
+//         </div>
+//     )
+// }

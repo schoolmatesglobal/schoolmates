@@ -268,3 +268,15 @@ export type GetScoreGradingAPR = {
         attributes: GetScoreGradingD
     }[]
 }
+
+/////getExtraCurricular ///////
+export type GetExtraCurricularD = {
+    id: number
+    name: string
+}
+
+export type GetExtraCurricularAPR = {
+    status: string
+    message: string
+    data: GetExtraCurricularD[]
+}

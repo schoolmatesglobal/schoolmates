@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import authRoute from './authRoute'
 import othersRoute from './othersRoute'
 import type { Routes } from '@/@types/routes'
-import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
+// import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
 
 export const publicRoutes: Routes = [...authRoute]
 
@@ -21,7 +21,7 @@ export const protectedRoutes: Routes = [
     // },
     {
         key: 'results.settings.scores',
-        path: `${RESULTS_PREFIX_PATH}/settings/scores`,
+        path: `results/settings/scores`,
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/scores'),
         ),
@@ -37,7 +37,7 @@ export const protectedRoutes: Routes = [
     },
     {
         key: 'results.settings.sheet',
-        path: `${RESULTS_PREFIX_PATH}/settings/sheet`,
+        path: `results/settings/sheet`,
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/sheet'),
         ),
@@ -53,15 +53,24 @@ export const protectedRoutes: Routes = [
     },
     {
         key: 'results.settings.grading',
-        path: `${RESULTS_PREFIX_PATH}/settings/grading`,
+        path: `results/settings/grading`,
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/grading'),
         ),
         authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Grading Settings',
+                description: 'Result grading settings',
+                contained: true,
+            },
+            footer: true,
+        },
     },
+
     {
-        key: 'results.settings.gradingEdit',
-        path: `${RESULTS_PREFIX_PATH}/settings/grading/:id`,
+        key: 'results.settings.grading-edit',
+        path: `results/settings/grading/:id`,
         component: lazy(
             () =>
                 import(
@@ -79,8 +88,8 @@ export const protectedRoutes: Routes = [
         },
     },
     {
-        key: 'results.settings.gradingCreate',
-        path: `${RESULTS_PREFIX_PATH}/settings/grading-create`,
+        key: 'results.settings.grading-create',
+        path: `results/settings/grading-create`,
         component: lazy(
             () =>
                 import(
@@ -97,9 +106,47 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+
+    {
+        key: 'results.extra-curricular',
+        path: `results/extra-curricular`,
+        component: lazy(
+            () => import('@/views/dashboard/results/extra-curricular'),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Extra Curricular',
+                description: 'Result Extra Curricular settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+
+    {
+        key: 'results.extra-curricular-create',
+        path: `results/extra-curricular-create`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/results/extra-curricular/extra-curricular-create'
+                ),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Create Extra Curricular',
+                description: 'Create extra curricular details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+
     {
         key: 'results.action.compute',
-        path: `${RESULTS_PREFIX_PATH}/action/compute`,
+        path: `results/action/compute`,
         component: lazy(
             () => import('@/views/dashboard/results/results-compute'),
         ),
@@ -115,7 +162,7 @@ export const protectedRoutes: Routes = [
     // },
     {
         key: 'results.action.view',
-        path: `${RESULTS_PREFIX_PATH}/action/view`,
+        path: `results/action/view`,
         component: lazy(() => import('@/views/dashboard/results/results-view')),
         authority: ['admin', 'teacher', 'student'],
     },

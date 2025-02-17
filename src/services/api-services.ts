@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { User } from '@/@types/auth'
 import { backendAPI } from '@/config'
 import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
@@ -7,6 +8,7 @@ import {
     ComputeMidTermResultD,
     GetActivitiesAPR,
     GetEndOfTermResultsAPR,
+    GetExtraCurricularAPR,
     GetMidTermResultAPR,
     GetResultTypeAPR,
     GetSchoolAPR,
@@ -229,6 +231,47 @@ class APIServices extends Helpers {
     async updateGrading({ id, ...body }) {
         const { data } = await axios.patch(
             `${backendAPI}/grading/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    ////////// EXTRA-CURRICULARS ////////////
+    async getExtraCurricular(): Promise<GetExtraCurricularAPR> {
+        const { data } = await axios.get(`${backendAPI}/extra-curricular`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteExtraCurricular(id: string) {
+        const { data } = await axios.delete(
+            `${backendAPI}/delete-extra-curricular/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async addExtraCurricular(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/extra-curricular`,
             body,
             {
                 headers: {
