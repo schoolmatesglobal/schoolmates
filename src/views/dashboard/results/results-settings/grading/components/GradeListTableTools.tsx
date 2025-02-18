@@ -1,9 +1,10 @@
 import { Button, Select } from '@/components/ui'
 import cloneDeep from 'lodash/cloneDeep'
-import { filterOptions, OptionType } from '../util/constant'
+import { filterOptions } from '../util/constant'
 import { useResultGrading } from '../util/useResultGrading'
 import GradeListSearch from './GradeListSearch'
 import { useState } from 'react'
+import { OptionType } from '@/@types/common'
 
 const GradeListTableTools = () => {
     const { tableData, setTableData, filterValue, setFilterValue } =

@@ -22,3 +22,9 @@ export type TraslationFn = (
     key: string,
     fallback?: string | Record<string, string | number>,
 ) => string
+
+
+export interface OptionType {
+    value: string | undefined | null
+    label: string | undefined | null
+}

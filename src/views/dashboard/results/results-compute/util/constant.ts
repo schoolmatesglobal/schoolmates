@@ -1,3 +1,4 @@
+import { OptionType } from "@/@types/common"
 
 export type ComputedSubject = {
     id: number
@@ -10,10 +11,7 @@ export type ComputedActivity = {
     name: string | undefined
     value: string | undefined
 }
-export interface OptionType {
-    value: string | undefined | null
-    label: string | undefined | null
-}
+
 
 export interface abacusOptionState {
     name: OptionType | null

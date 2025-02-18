@@ -1,5 +1,5 @@
-import { OptionType } from '@/views/dashboard/results/results-compute/util/constant'
-import { ComputedActivity } from '@/views/dashboard/results/results-compute/util/store'
+import { ComputedActivity } from '@/views/dashboard/results/results-view/util/constant'
+// import { ComputedActivity } from '@/views/dashboard/results/results-compute/util/store'
 
 /////// getSchool
 export type GetSchoolD = {
@@ -279,4 +279,21 @@ export type GetExtraCurricularAPR = {
     status: string
     message: string
     data: GetExtraCurricularD[]
+}
+
+////// getSkills
+export type GetSkillsD = {
+    id: string
+    attributes: {
+        skill_type: string
+        attribute: {
+            name: string
+        }[]
+    }
+}
+
+export type GetSkillsAPR = {
+    status: string
+    message: string
+    data: GetSkillsD[]
 }

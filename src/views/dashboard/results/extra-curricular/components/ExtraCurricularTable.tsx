@@ -32,7 +32,7 @@ const ExtraCurricularTable = () => {
         },
         tableData,
         setTableData,
-        filterValue,
+        // filterValue,
     } = useExtraCurricular()
 
     const eCList = extraCurricularData?.eCList
@@ -41,7 +41,7 @@ const ExtraCurricularTable = () => {
 
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [toDeleteId, setToDeleteId] = useState('')
-    const [mounted, setMounted] = useState(false)
+    // const [mounted, setMounted] = useState(false)
 
     const [ECData, setECData] = useState<ECList[] | undefined>([])
 
@@ -161,23 +161,23 @@ const ExtraCurricularTable = () => {
     }, [])
 
     useEffect(() => {
-        if (!eCList) return;
-    
-        let data = [...eCList];
-    
+        if (!eCList) return
+
+        let data = [...eCList]
+
         // Handle sorting
         if (sort?.key && sort?.order) {
-            const key = sort.key as string;
+            const key = sort.key as string
             if (key === 'new_id') {
-                data.sort(sortBy(key, sort.order === 'desc'));
+                data.sort(sortBy(key, sort.order === 'desc'))
             }
         }
-    
+
         // Handle pagination
-        data = paginate(data, pageSize as number, pageIndex as number);
-        
-        setECData(data);
-    }, [eCList, sort?.key, sort?.order, pageIndex, pageSize]);
+        data = paginate(data, pageSize as number, pageIndex as number)
+
+        setECData(data)
+    }, [eCList, sort?.key, sort?.order, pageIndex, pageSize])
 
     // useEffect(() => {
     //     if (mounted) {
@@ -207,7 +207,7 @@ const ExtraCurricularTable = () => {
         sort,
         query,
         ECData,
-        mounted,
+        // mounted,
         pd: paginate(
             eCList as ECList[],
             pageSize as number,

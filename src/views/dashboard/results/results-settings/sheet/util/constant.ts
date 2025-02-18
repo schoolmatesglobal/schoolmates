@@ -1,3 +1,5 @@
+import { OptionType } from "@/@types/common"
+
 export type SheetSetting = {
     id?: string
     name?: string
@@ -5,10 +7,7 @@ export type SheetSetting = {
     compulsory?: boolean
 }
 
-export interface OptionType {
-    value: string | undefined | null
-    label: string | undefined | null
-}
+
 
 export interface OptionState {
     term: OptionType | null

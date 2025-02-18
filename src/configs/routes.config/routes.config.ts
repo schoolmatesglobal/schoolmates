@@ -143,6 +143,70 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    {
+        key: 'results.skills',
+        path: `results/skills`,
+        component: lazy(() => import('@/views/dashboard/results/skills')),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Skills',
+                description: 'Create skills details',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+
+    {
+        key: 'results.skills-create',
+        path: `results/skills-create`,
+        component: lazy(
+            () => import('@/views/dashboard/results/skills/skills-create'),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Create Skill Type',
+                description: 'Create Skill Type',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // {
+    //     key: 'results.skills-edit',
+    //     path: `results/skills-edit`,
+    //     component: lazy(
+    //         () => import('@/views/dashboard/results/skills/skills-edit'),
+    //     ),
+    //     authority: ['admin'],
+    //     meta: {
+    //         header: {
+    //             title: 'Edit Skill Type',
+    //             description: 'Edit Skill Type',
+    //             contained: true,
+    //         },
+    //         footer: false,
+    //     },
+    // },
+
+    {
+        key: 'results.skills-edit',
+        path: `results/skills/:id`,
+        component: lazy(
+            () => import('@/views/dashboard/results/skills/skills-edit'),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Edit Skill Type',
+                description: 'Edit Skill Type',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
 
     {
         key: 'results.action.compute',
@@ -152,28 +216,12 @@ export const protectedRoutes: Routes = [
         ),
         authority: ['teacher'],
     },
-    // {
-    //     key: 'results.action.precompute',
-    //     path: `${RESULTS_PREFIX_PATH}/action/pre-compute`,
-    //     component: lazy(
-    //         () => import('@/views/dashboard/results/results-compute/preschool'),
-    //     ),
-    //     authority: ['teacher'],
-    // },
     {
         key: 'results.action.view',
         path: `results/action/view`,
         component: lazy(() => import('@/views/dashboard/results/results-view')),
         authority: ['admin', 'teacher', 'student'],
     },
-    // {
-    //     key: 'results.action.preview',
-    //     path: `${RESULTS_PREFIX_PATH}/action/pre-view`,
-    //     component: lazy(
-    //         () => import('@/views/dashboard/results/results-view/preschool'),
-    //     ),
-    //     authority: ['admin', 'teacher', 'student'],
-    // },
     {
         key: 'results.broadsheet',
         path: '/results/broadsheet',

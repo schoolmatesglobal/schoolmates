@@ -151,6 +151,16 @@ const navigationConfig: NavigationTree[] = [
                 authority: ['admin'],
                 subMenu: [],
             },
+            {
+                key: 'results.skills',
+                path: `results/skills`,
+                title: 'Skills',
+                translateKey: 'nav.results.skills',
+                icon: 'skills',
+                type: NAV_ITEM_TYPE_ITEM,
+                authority: ['admin'],
+                subMenu: [],
+            },
         ],
     },
 ]

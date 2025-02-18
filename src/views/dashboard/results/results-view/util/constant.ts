@@ -1,3 +1,4 @@
+import { OptionType } from '@/@types/common'
 import { GetScoreGradingD } from '@/services/api-types'
 import { toSentenceCase } from '@/utils/logics'
 
@@ -12,10 +13,7 @@ export type ComputedActivity = {
     name: string | undefined
     value: string | undefined
 }
-export interface OptionType {
-    value: string | undefined | null
-    label: string | undefined | null
-}
+
 
 export interface abacusOptionState {
     name: OptionType | null

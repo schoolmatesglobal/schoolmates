@@ -6,7 +6,6 @@ import ExtraCurricularTable from './components/ExtraCurricularTable'
 const ExtraCurricularPage = () => {
     return (
         <div>
-            {/* <h3 className="mb-5">Extra Curricular</h3> */}
             <Container>
                 <AdaptiveCard>
                     <div className="flex flex-col gap-4">

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { TableQueries } from '@/@types/common'
-import { filterOptions, OptionType } from './constant'
+import type { OptionType, TableQueries } from '@/@types/common'
+import { filterOptions,  } from './constant'
 
 type ExtraCurricularAction = {
     setTableData: (payload: TableQueries) => void

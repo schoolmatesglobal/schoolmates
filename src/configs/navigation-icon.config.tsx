@@ -11,6 +11,7 @@ import {
     PiNotePencilDuotone,
     PiNoteDuotone,
     PiPersonSimpleBikeDuotone,
+    PiBrainDuotone,
 } from 'react-icons/pi'
 import type { JSX } from 'react'
 
@@ -29,6 +30,7 @@ const navigationIcon: NavigationIcons = {
     groupSingleMenu: <PiBookOpenUserDuotone />,
     groupCollapseMenu: <PiBookBookmarkDuotone />,
     groupMenu: <PiBagSimpleDuotone />,
+    skills: <PiBrainDuotone />,
 }
 
 export default navigationIcon

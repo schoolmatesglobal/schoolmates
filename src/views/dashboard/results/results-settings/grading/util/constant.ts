@@ -1,3 +1,5 @@
+import { OptionType } from "@/@types/common"
+
 export type GradeList = {
     grade: string
     score_from: string
@@ -7,10 +9,7 @@ export type GradeList = {
     id: string
 }
 
-export interface OptionType {
-    value: string | undefined | null
-    label: string | undefined | null
-}
+
 
 export const filterOptions: OptionType[] = [
     { value: 'remark', label: 'Remark' },

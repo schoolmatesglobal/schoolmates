@@ -14,6 +14,7 @@ import {
     GetSchoolAPR,
     GetScoreGradingAPR,
     GetScoreGradingD,
+    GetSkillsAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
     ReleaseResultD,
@@ -272,6 +273,111 @@ class APIServices extends Helpers {
     async addExtraCurricular(body: any) {
         const { data } = await axios.post(
             `${backendAPI}/extra-curricular`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    //////SKILLS
+    async postSkill(body: any) {
+        const { data } = await axios.post(`${backendAPI}/skills`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getSkills(): Promise<GetSkillsAPR> {
+        const { data } = await axios.get(`${backendAPI}/skills`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getSkill(id: string) {
+        const { data } = await axios.get(`${backendAPI}/skills/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteSkill(id: string) {
+        const { data } = await axios.delete(`${backendAPI}/skills/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async editSkill({ id, ...body }) {
+        const { data } = await axios.patch(`${backendAPI}/skills/${id}`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    ///////// REPORTS ///////////////
+    async getReports() {
+        const { data } = await axios.get(`${backendAPI}/reports`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getReport(id) {
+        const { data } = await axios.get(`${backendAPI}/reports/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteReport(id) {
+        const { data } = await axios.delete(`${backendAPI}/reports/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async editReport({ id, ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/reports/${id}`,
             body,
             {
                 headers: {
