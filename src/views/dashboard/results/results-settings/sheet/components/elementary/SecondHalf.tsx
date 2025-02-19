@@ -25,6 +25,10 @@ const SecondHalf = () => {
         () => sheetSettings?.find((s) => s.id === '4'),
         [sheetSettings, update],
     )
+    const abacusData = useMemo(
+        () => sheetSettings?.find((s) => s.id === '4.5'),
+        [sheetSettings, update],
+    )
     const extraCurricular = useMemo(
         () => sheetSettings?.find((s) => s.id === '5'),
         [sheetSettings, update],
@@ -140,6 +144,16 @@ const SecondHalf = () => {
                                         <div className="w-full">
                                             <img
                                                 src="/img/others/sheet_monitoring_data.jpg"
+                                                alt=""
+                                                className="w-full"
+                                            />
+                                        </div>
+                                    )}
+                                    {/* Abacus */}
+                                    {abacusData?.value === '1' && (
+                                        <div className="w-full">
+                                            <img
+                                                src="/img/others/sheet_abacus.jpg"
                                                 alt=""
                                                 className="w-full"
                                             />

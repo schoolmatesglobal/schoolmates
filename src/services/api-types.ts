@@ -297,3 +297,20 @@ export type GetSkillsAPR = {
     message: string
     data: GetSkillsD[]
 }
+
+////// getrEPORTS
+export type GetReportsD = {
+    id: string
+    attributes: {
+        report_type: string
+        attribute: {
+            name: string
+        }[]
+    }
+}
+
+export type GetReportsAPR = {
+    status: string
+    message: string
+    data: GetReportsD[]
+}

@@ -1,7 +1,7 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useSessionUser } from '@/store/authStore'
-import { toSentenceCase, uniqueArray } from '@/utils/logics'
+import { sortArray, toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { selectedStudentAtom, tagValuesAtom } from './store'
@@ -172,9 +172,34 @@ export const useCompute = () => {
                             grade: dt.score,
                         }
                     }) ?? []
-                // console.log({ getD: data, get })
+                const newPP =
+                    data.data[0].attributes?.psychomotor_performance?.map(
+                        (ps) => {
+                            return {
+                                ...ps,
+                                score: {
+                                    value: ps.score,
+                                    label: ps.score,
+                                },
+                            }
+                        },
+                    )
+                const newPR = data.data[0].attributes?.pupil_report?.map(
+                    (ps) => {
+                        return {
+                            ...ps,
+                            score: {
+                                value: ps.score,
+                                label: ps.score,
+                            },
+                        }
+                    },
+                )
+                console.log({ getD: data, get })
                 return {
                     ...data.data[0].attributes,
+                    psychomotor_performance: newPP,
+                    pupil_report: newPR,
                     results2: get,
                 }
             } else {
@@ -190,6 +215,48 @@ export const useCompute = () => {
                     },
                     extra_curricular_activities: [],
                 }
+            }
+        },
+    })
+
+    /// getReports
+    const getReports = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_RESULT_REPORTS'],
+        queryFn: () => apiServices.getReports(),
+        enabled: tagValues.period?.value === 'Second Half',
+        // enabled: tagValues.period?.value === 'Second Half',
+        select(data) {
+            const gsk = data.data?.map((gs) => {
+                return {
+                    report_type: gs?.attributes?.report_type,
+                    attribute: gs?.attributes?.attribute,
+                    id: String(gs.id),
+                }
+            })
+            const sorted = sortArray(gsk, 'id', 'asc', 'number')?.map(
+                (st, i) => {
+                    return {
+                        ...st,
+                        new_id: i + 1,
+                    }
+                },
+            )
+
+            const filteredSkills = (id?: string) => {
+                return gsk?.find((g) => g.id === id)
+            }
+
+            console.log({
+                gskData: data,
+                // filteredSkills,
+                gsk,
+                sorted,
+            })
+
+            return {
+                filteredSkills,
+                skillsList: sorted,
             }
         },
     })
@@ -267,5 +334,7 @@ export const useCompute = () => {
         getActivities,
         getEndOfTermResult,
         getResultType,
+        getReports,
+        user,
     }
 }

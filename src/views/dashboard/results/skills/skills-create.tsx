@@ -1,7 +1,7 @@
 import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Select } from '@/components/ui'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { OptionType } from '@/@types/common'
@@ -15,13 +15,35 @@ const SkillsCreate = () => {
     const navigate = useNavigate()
 
     const {
-        getSkills: { refetch: refetchSkills },
+        getSkills: { data: skillData, refetch: refetchSkills },
         postSkills: { mutate: mutatePostSkills, isPending: postSkillsPending },
         skillType,
         setSkillType,
         skillAttributes,
         setSkillAttributes,
     } = useSkills()
+
+    const filteredOption = useMemo(() => {
+        const newOptions = [...skillTypeOptions]
+        if (
+            skillData?.skillsList?.some(
+                (sk) => sk.skill_type?.toLowerCase() === 'psychomotor skills',
+            )
+        ) {
+            return newOptions.filter((op) => op.value !== 'psychomotor skills')
+        } else if (
+            skillData?.skillsList?.some(
+                (sk) =>
+                    sk.skill_type?.toLowerCase() === 'affective disposition',
+            )
+        ) {
+            return newOptions.filter(
+                (op) => op.value !== 'affective disposition',
+            )
+        } else {
+            return newOptions
+        }
+    }, [skillData?.skillsList])
 
     const [showError, setShowError] = useState(false)
 
@@ -78,7 +100,7 @@ const SkillsCreate = () => {
     }, [])
 
     // const allFetching = postSkillsPending
-    console.log({ skillType, skillAttributes })
+    console.log({ skillType, skillAttributes, filteredOption })
 
     return (
         <div>
@@ -93,7 +115,8 @@ const SkillsCreate = () => {
                                 menuPlacement="auto"
                                 isSearchable={false}
                                 placeholder="Select skill type"
-                                options={skillTypeOptions}
+                                options={filteredOption}
+                                // options={skillTypeOptions}
                                 className={classNames({
                                     'ring ring-red-500 focus:ring focus:ring-red-500 rounded-[10px]':
                                         !skillType && showError,

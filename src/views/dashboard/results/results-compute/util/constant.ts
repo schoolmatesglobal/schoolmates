@@ -1,4 +1,4 @@
-import { OptionType } from "@/@types/common"
+import { OptionType } from '@/@types/common'
 
 export type ComputedSubject = {
     id: number
@@ -11,7 +11,6 @@ export type ComputedActivity = {
     name: string | undefined
     value: string | undefined
 }
-
 
 export interface abacusOptionState {
     name: OptionType | null
@@ -438,7 +437,7 @@ export function findEmptyActivities(
     if (!activities?.length) return true
 
     if (!activitiesWithEmptyActivity?.length) return true
-   
+
     return false
 }
 
@@ -447,4 +446,12 @@ export const abacusOptions: OptionType[] = [
     { value: 'Fair', label: 'Fair' },
     { value: 'Good', label: 'Good' },
     { value: 'Excellent', label: 'Excellent' },
+]
+
+export const reportOptions: OptionType[] = [
+    { value: '1', label: '1' },
+    { value: '2', label: '2' },
+    { value: '3', label: '3' },
+    { value: '4', label: '4' },
+    { value: '5', label: '5' },
 ]

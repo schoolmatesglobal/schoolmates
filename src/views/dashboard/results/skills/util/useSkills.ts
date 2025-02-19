@@ -21,45 +21,6 @@ export const useSkills = () => {
 
     const user = useSessionUser((state) => state.user)
 
-    /// getExtraCurricular
-    const getExtraCurricular = useQuery({
-        ...queryOptions,
-        queryKey: ['GET_EXTRA_CURRICULAR'],
-        queryFn: () => apiServices.getExtraCurricular(),
-        enabled: !user?.is_preschool,
-        select(data) {
-            const gec = data.data?.map((gs) => {
-                return {
-                    name: toSentenceCase(gs?.name),
-                    id: String(gs.id),
-                }
-            })
-
-            const sorted = sortArray(gec, 'id', 'asc', 'number')?.map(
-                (st, i) => {
-                    return {
-                        ...st,
-                        new_id: i + 1,
-                    }
-                },
-            )
-
-            const filteredEC = (id?: string) => {
-                return gec?.find((g) => g.id === id)
-            }
-
-            // console.log({
-            //     gecData: data,
-            //     gec,
-            //     sorted,
-            // })
-
-            return {
-                filteredEC,
-                eCList: sorted,
-            }
-        },
-    })
 
     /// getSkills
     const getSkills = useQuery({
@@ -102,20 +63,14 @@ export const useSkills = () => {
         },
     })
 
-    //// postExtraCurricular
-    const postExtraCurricular = useMutation({
-        mutationFn: apiServices.addExtraCurricular,
-    })
+  
 
     //// postSkills
     const postSkills = useMutation({
         mutationFn: apiServices.postSkill,
     })
 
-    //// deleteExtraCurricular
-    const deleteExtraCurricular = useMutation({
-        mutationFn: apiServices.deleteExtraCurricular,
-    })
+   
 
     //// deleteSkills
     const deleteSkills = useMutation({
@@ -132,9 +87,9 @@ export const useSkills = () => {
         postSkills,
         deleteSkills,
         editSkill,
-        getExtraCurricular,
-        postExtraCurricular,
-        deleteExtraCurricular,
+        // getExtraCurricular,
+        // postExtraCurricular,
+        // deleteExtraCurricular,
         tableData,
         setTableData,
         filterValue,

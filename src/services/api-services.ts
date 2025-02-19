@@ -10,6 +10,7 @@ import {
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
     GetMidTermResultAPR,
+    GetReportsAPR,
     GetResultTypeAPR,
     GetSchoolAPR,
     GetScoreGradingAPR,
@@ -342,7 +343,18 @@ class APIServices extends Helpers {
     }
 
     ///////// REPORTS ///////////////
-    async getReports() {
+    async postReport(body: any) {
+        const { data } = await axios.post(`${backendAPI}/reports`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getReports(): Promise<GetReportsAPR> {
         const { data } = await axios.get(`${backendAPI}/reports`, {
             headers: {
                 'Content-Type': 'application/json',
@@ -353,7 +365,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getReport(id) {
+    async getReport(id: string) {
         const { data } = await axios.get(`${backendAPI}/reports/${id}`, {
             headers: {
                 'Content-Type': 'application/json',
@@ -364,7 +376,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    async deleteReport(id) {
+    async deleteReport(id: string) {
         const { data } = await axios.delete(`${backendAPI}/reports/${id}`, {
             headers: {
                 'Content-Type': 'application/json',

@@ -174,22 +174,6 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
-    // {
-    //     key: 'results.skills-edit',
-    //     path: `results/skills-edit`,
-    //     component: lazy(
-    //         () => import('@/views/dashboard/results/skills/skills-edit'),
-    //     ),
-    //     authority: ['admin'],
-    //     meta: {
-    //         header: {
-    //             title: 'Edit Skill Type',
-    //             description: 'Edit Skill Type',
-    //             contained: true,
-    //         },
-    //         footer: false,
-    //     },
-    // },
 
     {
         key: 'results.skills-edit',
@@ -202,6 +186,54 @@ export const protectedRoutes: Routes = [
             header: {
                 title: 'Edit Skill Type',
                 description: 'Edit Skill Type',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+
+    {
+        key: 'results.reports',
+        path: `results/reports`,
+        component: lazy(() => import('@/views/dashboard/results/reporting')),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Reports',
+                description: 'Create reports details',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'results.reports-create',
+        path: `results/reports-create`,
+        component: lazy(
+            () => import('@/views/dashboard/results/reporting/reports-create'),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Create Report Type',
+                description: 'Create Report Type',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+
+    {
+        key: 'results.reports-edit',
+        path: `results/reports/:id`,
+        component: lazy(
+            () => import('@/views/dashboard/results/reporting/reports-edit'),
+        ),
+        authority: ['admin'],
+        meta: {
+            header: {
+                title: 'Edit Report Type',
+                description: 'Edit Report Type',
                 contained: true,
             },
             footer: false,

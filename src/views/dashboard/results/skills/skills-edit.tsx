@@ -16,7 +16,6 @@ const SkillsEdit = () => {
         getSkills: {
             data: skillsData,
             refetch: refetchSkills,
-            isFetching: skillsFetching,
         },
         // postSkills: { mutate: mutatePostSkills, isPending: postSkillsPending },
         editSkill: { mutate: mutateEditSkill, isPending: editSkillPending },
@@ -116,6 +115,7 @@ const SkillsEdit = () => {
                         <div className="flex flex-col space-y-3">
                             <p className="whitespace-nowrap">Type</p>
                             <Select
+                                isDisabled
                                 instanceId="skill-table"
                                 size="md"
                                 menuPlacement="auto"

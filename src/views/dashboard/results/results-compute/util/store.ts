@@ -1,5 +1,10 @@
 import { atom } from 'jotai'
-import { GetResultTypeD, GetStudentByClassD } from '@/services/api-types'
+import {
+    GetEndOfTermResultsD,
+    GetMidTermResultD,
+    GetResultTypeD,
+    GetStudentByClassD,
+} from '@/services/api-types'
 import {
     abacusOptionState,
     ComputedActivity,
@@ -59,8 +64,18 @@ export const timesAbsentAtom = atom<string | undefined>((get) => {
     return (Number(schoolOpened) - Number(timesPresent)).toString()
 })
 export const hosCommentAtom = atom<string | undefined>('')
+export const psychomotorAtom = atom<abacusOptionState | undefined>({
+    name: null,
+})
 export const abacusAtom = atom<abacusOptionState | undefined>({
     name: null,
 })
 export const activitiesAtom = atom<ComputedSubject[] | undefined>([])
 export const extraActivitiesAtom = atom<ComputedActivity[] | undefined>([])
+// export const resultsAtom = atom<object | undefined>({})
+export const additionalCredsAtom = atom<Partial<GetMidTermResultD> | undefined>(
+    {},
+)
+export const additionalCredsAtom2 = atom<
+    Partial<GetEndOfTermResultsD> | undefined
+>({})

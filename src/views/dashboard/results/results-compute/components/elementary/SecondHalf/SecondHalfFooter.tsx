@@ -2,7 +2,7 @@ import { Button, Dialog } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toastUtil } from '@/utils/toastUtil'
 import { useAtomValue } from 'jotai'
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import {
     findEmptyActivities,
     findEmptyScoreSubjects,
@@ -10,6 +10,7 @@ import {
 import { useCompute } from '../../../util/hook'
 import {
     abacusAtom,
+    additionalCredsAtom2,
     computedSubjectsAtom2,
     extraActivitiesAtom,
     hosCommentAtom,
@@ -23,7 +24,7 @@ import {
 import { ConfirmDialog } from '@/components/shared'
 
 const SecondHalfFooter = () => {
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
     const [openModal, setOpenModal] = useState(false)
     const teacherComment = useAtomValue(teacherCommentAtom2)
     const hosComment = useAtomValue(hosCommentAtom)
@@ -36,6 +37,8 @@ const SecondHalfFooter = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
+    const additionalCreds = useAtomValue(additionalCredsAtom2)
+
     const {
         getEndOfTermResult: { refetch: refetchEndOfTermResult },
         addEndOfTermResult: {
@@ -43,6 +46,7 @@ const SecondHalfFooter = () => {
             isPending: isPendingEndOfTermResult,
             // isSucc
         },
+        user,
     } = useCompute()
 
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
@@ -56,11 +60,49 @@ const SecondHalfFooter = () => {
         }))
     }, [computedSubjects])
 
+    const pupilReport = useMemo(() => {
+        return (
+            additionalCreds?.pupil_report?.map((ac) => {
+                return {
+                    ...ac,
+                    score: ac?.score?.value,
+                }
+            }) ?? []
+        )
+    }, [additionalCreds?.pupil_report])
+
+    const psychomotorPerformance = useMemo(() => {
+        return (
+            additionalCreds?.psychomotor_performance?.map((ac) => {
+                return {
+                    ...ac,
+                    score: ac?.score?.value,
+                }
+            }) ?? []
+        )
+    }, [additionalCreds?.psychomotor_performance])
+
     const handleComputeClick = () => {
-        if (!timesPresent || !schoolOpened) {
+        if (
+            !additionalCreds?.school_opened ||
+            !additionalCreds?.times_present
+        ) {
             toastUtil(
                 'Fill Up Attendance',
                 `Please ensure all attendance field is filled`,
+                'warning',
+            )
+            return
+        }
+        if (
+            additionalCreds?.psychomotor_performance?.length === 0 ||
+            additionalCreds?.pupil_report?.length === 0 ||
+            pupilReport?.some((pr) => pr.score === undefined) ||
+            psychomotorPerformance?.some((pr) => pr.score === undefined)
+        ) {
+            toastUtil(
+                'Psychomotor / Pupil Report',
+                `Please select all values for student's report`,
                 'warning',
             )
             return
@@ -119,21 +161,25 @@ const SecondHalfFooter = () => {
                 period: tagValues.period?.value,
                 term: tagValues.term?.value,
                 session: tagValues.session?.value,
-                school_opened: schoolOpened,
-                times_present: timesPresent,
-                times_absent: timesAbsent,
+                school_opened: additionalCreds?.school_opened,
+                times_present: additionalCreds?.times_present,
+                times_absent: additionalCreds?.times_absent,
                 results: newResults(),
-                affective_disposition: [],
-                psychomotor_skills: [],
-                pupil_report: [],
-                psychomotor_performance: [],
+                affective_disposition:
+                    additionalCreds?.affective_disposition ?? [],
+                psychomotor_skills: additionalCreds?.psychomotor_skills ?? [],
+                pupil_report: pupilReport,
+                psychomotor_performance: psychomotorPerformance,
+                // additionalCreds?.psychomotor_performance ?? [],
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
                 hos_comment: hosComment,
                 hos_id: user.id,
-                performance_remark: '',
+                performance_remark: teacherComment,
                 abacus: {
-                    name: abacus?.name?.value,
+                    name: user?.campus?.includes('College')
+                        ? 'Good'
+                        : abacus?.name?.value,
                 },
                 extra_curricular_activities: extraActivities,
             },
@@ -158,6 +204,8 @@ const SecondHalfFooter = () => {
             },
         )
     }
+
+    console.log({ additionalCreds, pupilReport, psychomotorPerformance })
 
     return (
         <div className="w-full flex justify-end">

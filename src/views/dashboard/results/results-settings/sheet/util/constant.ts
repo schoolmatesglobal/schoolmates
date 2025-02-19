@@ -1,4 +1,4 @@
-import { OptionType } from "@/@types/common"
+import { OptionType } from '@/@types/common'
 
 export type SheetSetting = {
     id?: string
@@ -6,8 +6,6 @@ export type SheetSetting = {
     value?: string
     compulsory?: boolean
 }
-
-
 
 export interface OptionState {
     term: OptionType | null
@@ -47,6 +45,12 @@ export const settings: SheetSetting[] = [
     {
         id: '4',
         name: 'Monitoring data',
+        value: '1',
+        compulsory: false,
+    },
+    {
+        id: '4.5',
+        name: 'Abacus',
         value: '1',
         compulsory: false,
     },
