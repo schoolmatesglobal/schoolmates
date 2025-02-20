@@ -7,9 +7,11 @@ import {
     recommendedSearch,
     recommendedSearch2,
     recommendedSearch3,
+    recommendedSearch4,
     searchQueryPoolData,
     searchQueryPoolData2,
     searchQueryPoolData3,
+    searchQueryPoolData4,
 } from '@/mock/data/commonData'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
@@ -88,25 +90,28 @@ const _Search = ({ className }: { className?: string }) => {
     const rs = () => {
         if (userRole(user?.designation_id) === 'admin') {
             return recommendedSearch
+        } else if (userRole(user?.designation_id) === 'account') {
+            return recommendedSearch4
+        } else if (userRole(user?.designation_id) === 'principal') {
+            return recommendedSearch
         } else if (userRole(user?.designation_id) === 'teacher') {
             return recommendedSearch2
-        } else {
+        } else if (userRole(user?.designation_id) === 'superadmin') {
+            return recommendedSearch
+        } else if (userRole(user?.designation_id) === 'student') {
             return recommendedSearch3
         }
-
-        // else if (
-        //     userRole(user?.designation_id) === 'student' &&
-        //     !checkIsPreschool(user?.is_preschool)
-        // )
     }
-    const [searchResult, setSearchResult] = useState<SearchResult[]>(rs())
+    const [searchResult, setSearchResult] = useState<SearchResult[]>(
+        rs() as SearchResult[],
+    )
     const [noResult, setNoResult] = useState(false)
 
     const inputRef = useRef<HTMLInputElement>(null)
 
     const handleReset = () => {
         setNoResult(false)
-        setSearchResult(rs())
+        setSearchResult(rs() as SearchResult[])
     }
 
     const handleSearchOpen = () => {
@@ -122,7 +127,7 @@ const _Search = ({ className }: { className?: string }) => {
 
     async function handleDebounceFn(query: string) {
         if (!query) {
-            setSearchResult(rs())
+            setSearchResult(rs() as SearchResult[])
             return
         }
 
@@ -135,8 +140,14 @@ const _Search = ({ className }: { className?: string }) => {
         const sq = () => {
             if (userRole(user?.designation_id) === 'admin') {
                 return searchQueryPoolData
+            } else if (userRole(user?.designation_id) === 'account') {
+                return searchQueryPoolData4
+            } else if (userRole(user?.designation_id) === 'principal') {
+                return searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'teacher') {
                 return searchQueryPoolData2
+            } else if (userRole(user?.designation_id) === 'superadmin') {
+                return searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'student') {
                 return searchQueryPoolData3
             }

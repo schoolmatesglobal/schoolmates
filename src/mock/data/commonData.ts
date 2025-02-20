@@ -38,18 +38,18 @@ export const notificationListData = [
     //     status: '',
     //     readed: false,
     // },
-    {
-        id: '2152cd09-413a-44be-9d5a-b2b820c6a661',
-        target: 'Mrs. Shannon Obi',
-        description: 'sent a communication chat',
-        date: '4 hours ago',
-        image: 'thumb-4.jpg',
-        type: 0,
-        location: '',
-        locationLabel: '',
-        status: '',
-        readed: false,
-    },
+    // {
+    //     id: '2152cd09-413a-44be-9d5a-b2b820c6a661',
+    //     target: 'Mrs. Shannon Obi',
+    //     description: 'sent a communication chat',
+    //     date: '4 hours ago',
+    //     image: 'thumb-4.jpg',
+    //     type: 0,
+    //     location: '',
+    //     locationLabel: '',
+    //     status: '',
+    //     readed: false,
+    // },
     {
         id: '8ca04d2c-0262-417b-8a3d-4ade49939059',
         target: '',
@@ -79,168 +79,126 @@ export const notificationListData = [
 
 export const searchQueryPoolData = [
     {
-        key: 'results.settings',
-        path: `${RESULTS_PREFIX_PATH}/settings`,
-        title: 'Result Settings',
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'results.settings.scores',
+        path: `results/settings/scores`,
+        title: 'Result Score Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.settings.grading',
+        path: `results/settings/grading`,
+        title: 'Result Grading Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.settings.sheet',
+        path: `results/settings/sheet`,
+        title: 'Result Sheet Settings',
         icon: 'resultSettings',
         category: 'Results',
         categoryTitle: 'Result Settings',
     },
     {
         key: 'results.action.view',
-        path: `${RESULTS_PREFIX_PATH}/action/view`,
-        title: 'View',
+        path: `results/action/view`,
+        title: 'Result View',
         icon: 'resultAction',
         category: 'Results',
         categoryTitle: 'Result View',
     },
     {
-        key: 'results.broadsheet',
-        path: `${RESULTS_PREFIX_PATH}/broadsheet`,
-        title: 'Broad Sheet',
-        icon: 'broadSheet',
+        key: 'results.extra-curricular',
+        path: `results/extra-curricular`,
+        title: 'Extra Curricular',
+        icon: 'extraCurricular',
         category: 'Results',
-        categoryTitle: 'broadSheet',
+        categoryTitle: 'Result Settings',
     },
+    {
+        key: 'results.reports',
+        path: `results/reports`,
+        title: 'Reports',
+        icon: 'skills',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+]
+
+export const searchQueryPoolData2 = [
     {
         key: 'home',
         path: '/home',
         title: 'Home',
         icon: 'home',
         category: 'Home',
-        categoryTitle: 'Home Page',
+        categoryTitle: 'Home',
     },
-]
-// export const searchQueryPoolDatap = [
-//     {
-//         key: 'results.action.preview',
-//         path: `${RESULTS_PREFIX_PATH}/action/pre-view`,
-//         title: 'PreSchool Result View',
-//         icon: 'resultAction',
-//         category: 'Results',
-//         categoryTitle: 'PreSchool Result View',
-//     },
-//     {
-//         key: 'results.broadsheet',
-//         path: `${RESULTS_PREFIX_PATH}/broadsheet`,
-//         title: 'Broad Sheet',
-//         icon: 'broadSheet',
-//         category: 'Results',
-//         categoryTitle: 'broadSheet',
-//     },
-//     {
-//         key: 'home',
-//         path: '/home',
-//         title: 'Home',
-//         icon: 'home',
-//         category: 'Home',
-//         categoryTitle: 'Home Page',
-//     },
-// ]
-export const searchQueryPoolData2 = [
     {
         key: 'results.action.compute',
-        path: `${RESULTS_PREFIX_PATH}/action/compute`,
-        title: 'Compute',
+        path: `results/action/compute`,
+        title: 'Result Compute',
         icon: 'resultAction',
         category: 'Results',
         categoryTitle: 'Result Compute',
     },
     {
         key: 'results.action.view',
-        path: `${RESULTS_PREFIX_PATH}/action/view`,
-        title: 'View',
+        path: `results/action/view`,
+        title: 'Result View',
         icon: 'resultAction',
         category: 'Results',
         categoryTitle: 'Result View',
     },
-    {
-        key: 'results.broadsheet',
-        path: `${RESULTS_PREFIX_PATH}/broadsheet`,
-        title: 'Broad Sheet',
-        icon: 'broadSheet',
-        category: 'Results',
-        categoryTitle: 'broadSheet',
-    },
-    {
-        key: 'home',
-        path: '/home',
-        title: 'Home',
-        icon: 'home',
-        category: 'Home',
-        categoryTitle: 'Home Page',
-    },
+    // {
+    //     key: 'results.broadsheet',
+    //     path: `${RESULTS_PREFIX_PATH}/broadsheet`,
+    //     title: 'Broad Sheet',
+    //     icon: 'broadSheet',
+    //     category: 'Results',
+    //     categoryTitle: 'broadSheet',
+    // },
 ]
-// export const searchQueryPoolData2p = [
-//     {
-//         key: 'results.action.precompute',
-//         path: `${RESULTS_PREFIX_PATH}/action/pre-compute`,
-//         title: 'PreSchool Result Compute',
-//         icon: 'resultAction',
-//         category: 'Results',
-//         categoryTitle: 'PreSchool Compute',
-//     },
-//     {
-//         key: 'results.action.preview',
-//         path: `${RESULTS_PREFIX_PATH}/action/pre-view`,
-//         title: 'PreSchool Result View',
-//         icon: 'resultAction',
-//         category: 'Results',
-//         categoryTitle: 'PreSchool Result View',
-//     },
-//     {
-//         key: 'results.broadsheet',
-//         path: `${RESULTS_PREFIX_PATH}/broadsheet`,
-//         title: 'Broad Sheet',
-//         icon: 'broadSheet',
-//         category: 'Results',
-//         categoryTitle: 'broadSheet',
-//     },
-//     {
-//         key: 'home',
-//         path: '/home',
-//         title: 'Home',
-//         icon: 'home',
-//         category: 'Home',
-//         categoryTitle: 'Home Page',
-//     },
-// ]
+
 export const searchQueryPoolData3 = [
     {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
         key: 'results.action.view',
-        path: `${RESULTS_PREFIX_PATH}/action/view`,
-        title: 'View',
+        path: `results/action/view`,
+        title: 'Result View',
         icon: 'resultAction',
         category: 'Results',
         categoryTitle: 'Result View',
     },
+]
+export const searchQueryPoolData4 = [
     {
         key: 'home',
         path: '/home',
         title: 'Home',
         icon: 'home',
         category: 'Home',
-        categoryTitle: 'Home Page',
+        categoryTitle: 'Home',
     },
 ]
-// export const searchQueryPoolData3p = [
-//     {
-//         key: 'results.action.preview',
-//         path: `${RESULTS_PREFIX_PATH}/action/pre-view`,
-//         title: 'PreSchool Result View',
-//         icon: 'resultAction',
-//         category: 'Results',
-//         categoryTitle: 'PreSchool Result View',
-//     },
-//     {
-//         key: 'home',
-//         path: '/home',
-//         title: 'Home',
-//         icon: 'home',
-//         category: 'Home',
-//         categoryTitle: 'Home Page',
-//     },
-// ]
 
 ////////////////////////////////////
 
@@ -249,12 +207,20 @@ export const recommendedSearch: SearchResult[] = [
         title: 'Recommended',
         data: [
             {
-                key: 'results.settings',
-                path: `${RESULTS_PREFIX_PATH}/settings`,
-                title: 'Result Settings',
-                icon: 'resultSettings',
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home Page',
+            },
+            {
+                key: 'results.action.view',
+                path: `results/action/view`,
+                title: 'Result View',
+                icon: 'resultAction',
                 category: 'Results',
-                categoryTitle: 'Result Settings',
+                categoryTitle: 'Result View',
             },
         ],
     },
@@ -280,43 +246,61 @@ export const recommendedSearch2: SearchResult[] = [
         title: 'Recommended',
         data: [
             {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
                 key: 'results.action.compute',
-                path: `${RESULTS_PREFIX_PATH}/action/compute`,
-                title: 'Compute',
+                path: `results/action/compute`,
+                title: 'Result Compute',
                 icon: 'resultAction',
                 category: 'Results',
-                categoryTitle: 'Compute',
+                categoryTitle: 'Result Compute',
             },
         ],
     },
 ]
-// export const recommendedSearch2p: SearchResult[] = [
-//     {
-//         title: 'Recommended',
-//         data: [
-//             {
-//                 key: 'results.action.precompute',
-//                 path: `${RESULTS_PREFIX_PATH}/action/pre-compute`,
-//                 title: 'PreSchool Compute',
-//                 icon: 'resultAction',
-//                 category: 'Results',
-//                 categoryTitle: 'PreSchool Compute',
-//             },
-//         ],
-//     },
-// ]
+
 export const recommendedSearch3: SearchResult[] = [
     {
         title: 'Recommended',
         data: [
             {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
                 key: 'results.action.view',
-                path: `${RESULTS_PREFIX_PATH}/action/view`,
-                title: 'View Results',
+                path: `results/action/view`,
+                title: 'Result View',
                 icon: 'resultAction',
                 category: 'Results',
-                categoryTitle: 'View Results',
+                categoryTitle: 'Result View',
             },
+        ],
+    },
+]
+export const recommendedSearch4: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+          
         ],
     },
 ]

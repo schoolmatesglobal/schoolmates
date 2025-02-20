@@ -37,7 +37,7 @@ const navigationConfig: NavigationTree[] = [
         translateKey: 'nav.results',
         icon: 'groupMenu',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [],
+        authority: ['admin', 'teacher', 'student', 'principal', 'superadmin'],
         subMenu: [
             {
                 key: 'results.settings',
@@ -97,7 +97,13 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.results.result',
                 icon: 'resultCompute',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [],
+                authority: [
+                    'admin',
+                    'teacher',
+                    'student',
+                    'principal',
+                    'superadmin',
+                ],
                 subMenu: [
                     {
                         key: 'results.action.compute',
@@ -137,16 +143,16 @@ const navigationConfig: NavigationTree[] = [
                     // },
                 ],
             },
-            {
-                key: 'results.broadsheet',
-                path: `results/broadsheet`,
-                title: 'Broad Sheet',
-                translateKey: 'nav.results.broadsheet',
-                icon: 'broadSheet',
-                type: NAV_ITEM_TYPE_ITEM,
-                authority: ['admin', 'teacher', 'principal', 'superadmin'],
-                subMenu: [],
-            },
+            // {
+            //     key: 'results.broadsheet',
+            //     path: `results/broadsheet`,
+            //     title: 'Broad Sheet',
+            //     translateKey: 'nav.results.broadsheet',
+            //     icon: 'broadSheet',
+            //     type: NAV_ITEM_TYPE_ITEM,
+            //     authority: ['admin', 'teacher', 'principal', 'superadmin'],
+            //     subMenu: [],
+            // },
             {
                 key: 'results.extra-curricular',
                 path: `results/extra-curricular`,

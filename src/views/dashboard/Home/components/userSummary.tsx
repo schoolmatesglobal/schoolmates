@@ -80,7 +80,7 @@ const UserSummary = () => {
                             // className="px-[20px]"
                         />
                     </div>
-                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start w-full ">
+                    <div className="flex flex-col md:flex-row md:flex-wrap md:items-start w-full ">
                         <div className="mt-4 px-[0px] flex-[1]">
                             <SummaryRow
                                 title="Full Name:"
