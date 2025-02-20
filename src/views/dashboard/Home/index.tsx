@@ -8,6 +8,7 @@ const HomePage = () => {
         getSchoolQuery: { data: dataGs, isFetching: isFetchingGs },
     } = useHome()
     const user = useSessionUser((state) => state.user)
+   
     const setUser = useSessionUser((state) => state.setUser)
 
     useEffect(() => {

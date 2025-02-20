@@ -104,6 +104,7 @@ function AuthProvider({ children }: AuthProviderProps) {
 
             if (resp) {
                 handleSignIn({ accessToken: resp?.data?.token }, user)
+
                 redirect()
                 return {
                     status: 'success',
@@ -153,6 +154,10 @@ function AuthProvider({ children }: AuthProviderProps) {
             handleSignOut()
         } finally {
             navigatorRef.current?.navigate(appConfig.unAuthenticatedEntryPath)
+            // Perform a "silent" reload by re-navigating to the same path
+            setTimeout(() => {
+                window.location.href = window.location.pathname // Refreshes without full reload UX
+            }, 0)
         }
     }
     const oAuthSignIn = (
@@ -178,24 +183,7 @@ function AuthProvider({ children }: AuthProviderProps) {
         navigatorRef.current?.navigate(
             redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
         )
-        window.location.reload()
     }
-    // const redirect = () => {
-    //     const search = window.location.search
-    //     const params = new URLSearchParams(search)
-    //     const redirectUrl = params.get(REDIRECT_URL_KEY)
-
-    //     refetchSchoolQuery()
-
-    //     const finalRedirectUrl = redirectUrl || appConfig.authenticatedEntryPath
-
-    //     // Navigate to the desired path first, then reload the page
-    //     navigatorRef.current?.navigate(finalRedirectUrl)
-
-    //     setTimeout(() => {
-    //         window.location.reload()
-    //     }, 100)
-    // }
 
     return (
         <AuthContext.Provider

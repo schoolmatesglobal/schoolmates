@@ -30,6 +30,17 @@ export const useView = () => {
         },
     })
 
+    ////getClasses
+    const getClasses = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_CLASSES'],
+        queryFn: () => apiServices.getAllClasses(),
+        // enabled: user?.authority === ['admin'],
+        select: (data) => {
+            console.log({ gc: data })
+        },
+    })
+
     /////// getStudentByClassName/////////////
     const getStudentByClassName = useQuery({
         ...queryOptions,
@@ -274,6 +285,7 @@ export const useView = () => {
     console.log({ user })
 
     return {
+        getClasses,
         getStudentByClassName,
         getSubjectByClass,
         getMidTermResult,

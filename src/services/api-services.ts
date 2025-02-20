@@ -401,6 +401,18 @@ class APIServices extends Helpers {
 
         return data
     }
+
+    //////GET CLASSES ///////
+    async getAllClasses() {
+        const { data } = await axios.get(`${backendAPI}/class`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
 }
 
 export default APIServices
