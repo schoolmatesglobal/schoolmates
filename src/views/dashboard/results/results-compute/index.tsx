@@ -75,6 +75,20 @@ const ResultCompute = () => {
 
             {/* Elementary */}
             {tagValues?.period && <Elementary />}
+
+            {tagValues?.period && students && students.length === 0 && (
+                <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                    <div className="flex flex-col items-center space-y-3">
+                        <img
+                            src="/img/others/404.png"
+                            className="h-[100px] md:h-[150px] w-fit object-contain"
+                        />
+                        <p className="text-[16px] md:text-[20px] font-bold">
+                            No student(s) in class
+                        </p>
+                    </div>
+                </div>
+            )}
             {/* {<Elementary />} */}
         </div>
     )

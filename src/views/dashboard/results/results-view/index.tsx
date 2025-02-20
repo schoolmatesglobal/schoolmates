@@ -1,19 +1,23 @@
 import { Card } from '@/components/ui'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
-import ComputeHeader from './components/ComputeHeader'
+import ComputeHeader from './components/ViewHeader'
 import StudentRow from './components/StudentRow'
 import Elementary from './components/elementary'
-import { useView } from './util/hook'
-import { resultTypeAtom, subjectsLoadingAtom, tagValuesAtom } from './util/store'
+import { useView } from './util/useView'
+import {
+    resultTypeAtom,
+    subjectsLoadingAtom,
+    tagValuesAtom,
+} from './util/store'
 import { useThemeStore } from '@/store/themeStore'
+import ViewHeader from './components/ViewHeader'
 
 /** Example purpose only */
 const ResultView = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
     const { layout, setSideNavCollapse } = useThemeStore((state) => state)
-   
 
     const sideNavCollapse = layout.sideNavCollapse
 
@@ -43,7 +47,7 @@ const ResultView = () => {
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
             <Card>
-                <ComputeHeader />
+                <ViewHeader />
             </Card>
 
             {/* floating student row */}
@@ -73,7 +77,21 @@ const ResultView = () => {
             )}
 
             {/* Elementary */}
-            {tagValues?.period && <Elementary />}
+            {tagValues?.period && students && students.length > 0 && (
+                <Elementary />
+            )}
+
+            {tagValues?.period && students && students.length === 0 && (
+                <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                    <div className="flex flex-col items-center space-y-3">
+                        <img
+                            src="/img/others/404.png"
+                            className="h-[100px] md:h-[150px] w-fit object-contain"
+                        />
+                        <p className="text-[16px] md:text-[20px] font-bold">No student(s) in class</p>
+                    </div>
+                </div>
+            )}
             {/* {<Elementary />} */}
         </div>
     )

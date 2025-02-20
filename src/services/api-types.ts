@@ -314,3 +314,20 @@ export type GetReportsAPR = {
     message: string
     data: GetReportsD[]
 }
+
+//////getAllClassess
+
+export type GetAllClassesD = {
+    id: string;
+    attributes: {
+        campus: string;
+        class_name: string;
+        sub_class: string;
+    };
+};
+
+export type GetAllClassesAPR = {
+    status: string;
+    message: string;
+    data: GetAllClassesD[];
+};

@@ -4,7 +4,7 @@ import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
-import { useView } from '../../../util/hook'
+import { useView } from '../../../util/useView'
 import {
     assessment1Atom,
     resultStatusAtom,

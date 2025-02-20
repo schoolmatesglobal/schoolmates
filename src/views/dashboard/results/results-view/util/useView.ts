@@ -15,7 +15,17 @@ export const useView = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+    const clas = user?.class_assigned ? user?.class_assigned : user.class
+    const isAdminPrincipal =
+        user?.authority?.some(
+            (auth) =>
+                auth === 'admin' ||
+                auth === 'principal' ||
+                auth === 'superadmin',
+        ) ?? false
+    const isStudent =
+        user?.authority?.some((auth) => auth === 'student') ?? false
+    const classN = isAdminPrincipal ? tagValues?.class?.value : clas
 
     ////getResultType
     const getResultType = useQuery({
@@ -35,9 +45,16 @@ export const useView = () => {
         ...queryOptions,
         queryKey: ['GET_ALL_CLASSES'],
         queryFn: () => apiServices.getAllClasses(),
-        // enabled: user?.authority === ['admin'],
+        enabled: isAdminPrincipal,
         select: (data) => {
-            console.log({ gc: data })
+            const gac = data?.data?.map((gc) => {
+                return {
+                    value: gc.attributes.class_name,
+                    label: gc.attributes.class_name,
+                }
+            })
+            console.log({ gc: data, gac })
+            return gac
         },
     })
 
@@ -56,7 +73,7 @@ export const useView = () => {
                 }
             })
 
-            // console.log({ fm, sdata: data })
+            console.log({ fm, sdata: data })
 
             return fm
         },
@@ -282,7 +299,7 @@ export const useView = () => {
             }),
     })
 
-    console.log({ user })
+    console.log({ user, isAdminPrincipal, classN, tagValues })
 
     return {
         getClasses,
@@ -295,5 +312,8 @@ export const useView = () => {
         getResultType,
         releaseResult,
         withholdResult,
+        isAdminPrincipal,
+        isStudent,
+        user,
     }
 }

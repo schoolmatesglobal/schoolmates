@@ -9,7 +9,7 @@ import {
     recommendedSearch3,
     searchQueryPoolData,
     searchQueryPoolData2,
-    searchQueryPoolData3
+    searchQueryPoolData3,
 } from '@/mock/data/commonData'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
@@ -32,8 +32,8 @@ export type SearchData = {
 }
 
 export type SearchResult = {
-    title: string
-    data: SearchData[]
+    title?: string
+    data?: SearchData[]
 }
 
 const ListItem = (props: {
@@ -90,12 +90,14 @@ const _Search = ({ className }: { className?: string }) => {
             return recommendedSearch
         } else if (userRole(user?.designation_id) === 'teacher') {
             return recommendedSearch2
-        } else if (
-            userRole(user?.designation_id) === 'student' &&
-            !checkIsPreschool(user?.is_preschool)
-        ) {
+        } else {
             return recommendedSearch3
         }
+
+        // else if (
+        //     userRole(user?.designation_id) === 'student' &&
+        //     !checkIsPreschool(user?.is_preschool)
+        // )
     }
     const [searchResult, setSearchResult] = useState<SearchResult[]>(rs())
     const [noResult, setNoResult] = useState(false)
@@ -144,7 +146,7 @@ const _Search = ({ className }: { className?: string }) => {
             title.toLowerCase().includes(lowerCaseQuery),
         )
 
-        if (filteredResults.length === 0) {
+        if (filteredResults && filteredResults.length === 0) {
             setNoResult(true)
             setSearchResult([])
             return
@@ -211,15 +213,15 @@ const _Search = ({ className }: { className?: string }) => {
                     </div>
                     <div className="py-6 px-5">
                         <ScrollBar className=" max-h-[350px] overflow-y-auto">
-                            {searchResult.map((result) => (
-                                <div key={result.title} className="mb-4">
-                                    <h6 className="mb-3">{result.title}</h6>
-                                    {result.data.map((data, index) => (
+                            {searchResult?.map((result) => (
+                                <div key={result?.title} className="mb-4">
+                                    <h6 className="mb-3">{result?.title}</h6>
+                                    {result?.data?.map((data, index) => (
                                         <ListItem
-                                            key={data.title + index}
-                                            icon={data.icon}
-                                            label={data.title}
-                                            url={data.path}
+                                            key={data?.title + index}
+                                            icon={data?.icon}
+                                            label={data?.title}
+                                            url={data?.path}
                                             keyWord={
                                                 inputRef.current?.value || ''
                                             }

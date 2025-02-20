@@ -17,13 +17,18 @@ import {
     tagValuesAtom,
 } from '../util/store'
 import { TagComp } from '@/components/my_components/TagComp'
+import { useView } from '../util/useView'
 // import { TagComp } from './TagComp'
 
-
-const ComputeHeader: React.FC = () => {
+const ViewHeader: React.FC = () => {
     const user = useSessionUser((state) => state.user)
 
     const scoreType = useAtomValue(scoreTypeAtom)
+
+    const {
+        getClasses: { data: classes, isFetching: isFetchingClasses },
+        isAdminPrincipal,
+    } = useView()
 
     const [ptsModal, setPtsModal] = useAtom(ptsModalAtom)
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
@@ -31,7 +36,7 @@ const ComputeHeader: React.FC = () => {
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
-    // console.log({ resultType })
+    console.log({ classes })
 
     return (
         <div className="">
@@ -45,7 +50,11 @@ const ComputeHeader: React.FC = () => {
                             state="Default"
                         />
                         <TagComp
-                            value={toSentenceCase(classN)}
+                            value={
+                                isAdminPrincipal
+                                    ? tagValues.class?.label
+                                    : toSentenceCase(classN)
+                            }
                             defaultValue="Class"
                             state="Default"
                         />
@@ -94,6 +103,25 @@ const ComputeHeader: React.FC = () => {
             >
                 <h5 className="mb-4">Select Parameters</h5>
                 <div className="pt-[20px] border-t pb-[20px]">
+                    {isAdminPrincipal && (
+                        <div className="mb-[20px]">
+                            <p className="text-[15px] mb-[10px] px-[5px]">
+                                Class
+                            </p>
+                            <Select
+                                isSearchable={false}
+                                placeholder="Select Session"
+                                options={classes}
+                                value={ptsValues.class}
+                                onChange={(value) =>
+                                    setPtsValues({
+                                        ...ptsValues,
+                                        class: value,
+                                    })
+                                }
+                            />
+                        </div>
+                    )}
                     <div className="mb-[20px]">
                         <p className="text-[15px] mb-[10px] px-[5px]">
                             Session
@@ -176,6 +204,7 @@ const ComputeHeader: React.FC = () => {
                     <Button
                         variant="solid"
                         disabled={
+                            isAdminPrincipal && ptsValues?.class === null ||
                             ptsValues?.period === null ||
                             ptsValues?.term === null ||
                             ptsValues?.session === null ||
@@ -189,6 +218,7 @@ const ComputeHeader: React.FC = () => {
                                 term: ptsValues?.term,
                                 session: ptsValues?.session,
                                 assessment: ptsValues?.assessment,
+                                class: ptsValues?.class,
                             })
                             setPtsModal(false)
                         }}
@@ -201,4 +231,4 @@ const ComputeHeader: React.FC = () => {
     )
 }
 
-export default ComputeHeader
+export default ViewHeader

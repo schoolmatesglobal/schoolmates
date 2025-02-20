@@ -5,14 +5,15 @@ import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useState } from 'react'
 // import AvatarComp from './AvatarComp'
+import AvatarComp from '@/components/my_components/AvatarComp'
+import useResponsive from '@/utils/hooks/useResponsive'
 import {
     activeIdAtom,
     selectedStudentAtom,
     subjectsLoadingAtom,
+    tagValuesAtom,
 } from '../util/store'
-import { Affix } from '@/components/shared'
-import useResponsive from '@/utils/hooks/useResponsive'
-import AvatarComp from '@/components/my_components/AvatarComp'
+import { useView } from '../util/useView'
 
 type Props = {
     students: GetStudentByClassD[] | undefined
@@ -37,18 +38,31 @@ const StudentRow = ({ students, isFetching }: Props) => {
     const { larger } = useResponsive()
     // const { setSelectedStudent, activeId } = useResultComputeStore()
 
+    const { isStudent, user } = useView()
+
+    const newStudents = isStudent
+        ? students?.filter((st) => st.email_address === user.email_address)
+        : students
+
     const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
     const [activeId, setActiveId] = useAtom(activeIdAtom)
     const [hasShadow, setHasShadow] = useState(false)
+    const tagValues = useAtomValue(tagValuesAtom)
 
     const subjectsLoading = useAtomValue(subjectsLoadingAtom)
 
     useEffect(() => {
-        if (students?.length && !selectedStudent && !activeId) {
-            setSelectedStudent(students[0])
-            setActiveId(students[0].admission_number)
+        // if (students?.length && !selectedStudent && !activeId) {
+        if (students?.length) {
+            const st = students?.find(
+                (st) => st.email_address === user.email_address,
+            )
+
+            const newSt = isStudent ? st : students[0]
+            setSelectedStudent(newSt as GetStudentByClassD)
+            setActiveId(newSt?.admission_number)
         }
-    }, [students])
+    }, [students, tagValues?.class?.value, tagValues?.period?.value])
 
     const arrayLength = larger.lg ? 8 : 3
 
@@ -63,7 +77,7 @@ const StudentRow = ({ students, isFetching }: Props) => {
         }
     }, [])
 
-    // console.log({ subjectsLoadingAtom })
+    console.log({ selectedStudent, isStudent, user })
 
     return (
         <Card
@@ -72,13 +86,13 @@ const StudentRow = ({ students, isFetching }: Props) => {
             })}
         >
             <>
-                {Boolean(students) && (
+                {Boolean(newStudents) && (
                     <div
                         className={classNames(
                             'w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 px-2',
                         )}
                     >
-                        {students?.map((st, i) => {
+                        {newStudents?.map((st, i) => {
                             return (
                                 <div
                                     key={i}
@@ -125,7 +139,7 @@ const StudentRow = ({ students, isFetching }: Props) => {
                         })}
                     </div>
                 )}
-                {Boolean(students) === false && (
+                {Boolean(newStudents) === false && (
                     <div className="w-full flex items-center space-x-[20px] overflow-x-auto scrollbar-thin py-1 ">
                         {Array.from(new Array(arrayLength))?.map((_, i) => {
                             return (

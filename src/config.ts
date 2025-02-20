@@ -1,4 +1,4 @@
-import { ToastProps } from "./components/ui"
+import { ToastProps } from './components/ui'
 
 const url1 = 'https://staging.sapsms.com/api'
 const url2 = 'https://dashboard.sapsms.com/api'
@@ -31,8 +31,14 @@ export const queryOptions = {
 export const userRole = (id: string | undefined, sentenceCase?: boolean) => {
     if (id === '1') {
         return sentenceCase ? 'Admin' : 'admin'
+    } else if (id === '2') {
+        return sentenceCase ? 'Account' : 'account'
+    } else if (id === '3') {
+        return sentenceCase ? 'Principal' : 'principal'
     } else if (id === '4') {
         return sentenceCase ? 'Teacher' : 'teacher'
+    } else if (id === '6') {
+        return sentenceCase ? 'Superadmin' : 'superadmin'
     } else if (id === '7') {
         return sentenceCase ? 'Student' : 'student'
     }

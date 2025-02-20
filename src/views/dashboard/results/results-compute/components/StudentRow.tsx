@@ -37,7 +37,8 @@ const StudentRow = ({ students, isFetching }: Props) => {
     const subjectsLoading = useAtomValue(subjectsLoadingAtom)
 
     useEffect(() => {
-        if (students?.length && !selectedStudent && !activeId) {
+        // if (students?.length && !selectedStudent && !activeId) {
+        if (students?.length) {
             setSelectedStudent(students[0])
             setActiveId(students[0].admission_number)
         }

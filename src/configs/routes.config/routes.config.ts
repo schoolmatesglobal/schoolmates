@@ -25,7 +25,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/scores'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Score Settings',
@@ -41,7 +41,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/sheet'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Sheet Settings',
@@ -57,7 +57,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/grading'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Grading Settings',
@@ -77,7 +77,7 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grading/grading-edit'
                 ),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Edit Grading',
@@ -96,7 +96,7 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grading/grading-create'
                 ),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Create Grading',
@@ -113,7 +113,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/extra-curricular'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Extra Curricular',
@@ -133,7 +133,7 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/extra-curricular/extra-curricular-create'
                 ),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Create Extra Curricular',
@@ -147,7 +147,7 @@ export const protectedRoutes: Routes = [
         key: 'results.skills',
         path: `results/skills`,
         component: lazy(() => import('@/views/dashboard/results/skills')),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Skills',
@@ -164,7 +164,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/skills/skills-create'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Create Skill Type',
@@ -181,7 +181,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/skills/skills-edit'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Edit Skill Type',
@@ -196,7 +196,7 @@ export const protectedRoutes: Routes = [
         key: 'results.reports',
         path: `results/reports`,
         component: lazy(() => import('@/views/dashboard/results/reporting')),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Reports',
@@ -212,7 +212,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/reporting/reports-create'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Create Report Type',
@@ -229,7 +229,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/reporting/reports-edit'),
         ),
-        authority: ['admin'],
+        authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
                 title: 'Edit Report Type',
@@ -252,13 +252,13 @@ export const protectedRoutes: Routes = [
         key: 'results.action.view',
         path: `results/action/view`,
         component: lazy(() => import('@/views/dashboard/results/results-view')),
-        authority: ['admin', 'teacher', 'student'],
+        authority: ['admin', 'teacher', 'student', 'principal', 'superadmin'],
     },
     {
         key: 'results.broadsheet',
         path: '/results/broadsheet',
         component: lazy(() => import('@/views/dashboard/results/broadsheet')),
-        authority: [],
+        authority: ['admin', 'teacher', 'principal', 'superadmin'],
     },
     ...othersRoute,
 ]

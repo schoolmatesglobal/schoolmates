@@ -15,12 +15,14 @@ export const ptsValuesAtom = atom<OptionState>({
     term: null,
     period: null,
     assessment: null,
+    class: null,
 })
 export const tagValuesAtom = atom<OptionState>({
     session: null,
     term: null,
     period: null,
     assessment: null,
+    class: null,
 })
 export const activeIdAtom = atom<string | null | undefined>(null)
 export const resultTypeAtom = atom<GetResultTypeD | undefined>(undefined)

@@ -24,6 +24,7 @@ export interface OptionState {
     term: OptionType | null
     period: OptionType | null
     assessment: OptionType | null
+    class: OptionType | null
 }
 
 export interface SubjectType {

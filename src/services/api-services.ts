@@ -7,6 +7,7 @@ import {
     ComputeEndOfTermResultD,
     ComputeMidTermResultD,
     GetActivitiesAPR,
+    GetAllClassesAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
     GetMidTermResultAPR,
@@ -21,6 +22,7 @@ import {
     ReleaseResultD,
 } from './api-types'
 import Helpers from './helpers'
+import { OptionType } from '@/@types/common'
 
 class APIServices extends Helpers {
     async login(body: SignInFormSchema) {
@@ -62,7 +64,7 @@ class APIServices extends Helpers {
     }
 
     async getStudentByClass(
-        className: User['class'],
+        className: string | OptionType | null | undefined,
     ): Promise<GetStudentByClassAPR> {
         const { data } = await axios.get(
             `${backendAPI}/studentbyclass/${className}`,
@@ -78,7 +80,7 @@ class APIServices extends Helpers {
     }
 
     async getSubjectByClass(
-        className: User['class'],
+        className: string | OptionType | null | undefined,
     ): Promise<GetSubjectByClassAPR> {
         const { data } = await axios.get(`${backendAPI}/subject/${className}`, {
             headers: {
@@ -403,7 +405,7 @@ class APIServices extends Helpers {
     }
 
     //////GET CLASSES ///////
-    async getAllClasses() {
+    async getAllClasses(): Promise<GetAllClassesAPR> {
         const { data } = await axios.get(`${backendAPI}/class`, {
             headers: {
                 'Content-Type': 'application/json',

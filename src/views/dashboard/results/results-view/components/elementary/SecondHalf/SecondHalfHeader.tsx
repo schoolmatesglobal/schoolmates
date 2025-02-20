@@ -5,7 +5,7 @@ import {
     selectedStudentAtom,
 } from '../../../util/store'
 import { useAtom, useAtomValue } from 'jotai'
-import { useView } from '../../../util/hook'
+import { useView } from '../../../util/useView'
 import { Button, Skeleton } from '@/components/ui'
 import { IoPrintOutline } from 'react-icons/io5'
 import { TagComp } from '@/components/my_components/TagComp'

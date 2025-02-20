@@ -19,7 +19,7 @@ import {
     ratings,
     results,
 } from '../../../util/constant'
-import { useView } from '../../../util/hook'
+import { useView } from '../../../util/useView'
 import {
     abacusAtom,
     assessment1Atom2,

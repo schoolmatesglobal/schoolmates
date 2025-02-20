@@ -3,7 +3,7 @@ import { Button, Skeleton } from '@/components/ui'
 import { useAtom, useAtomValue } from 'jotai'
 import React, { useEffect } from 'react'
 import { IoPrintOutline } from 'react-icons/io5'
-import { useView } from '../../../util/hook'
+import { useView } from '../../../util/useView'
 import {
     resultStatusAtom,
     resultStatusCheckAtom,
