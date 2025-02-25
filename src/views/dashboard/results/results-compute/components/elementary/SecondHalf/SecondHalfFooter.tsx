@@ -7,7 +7,7 @@ import {
     findEmptyActivities,
     findEmptyScoreSubjects,
 } from '../../../util/constant'
-import { useCompute } from '../../../util/hook'
+import { useCompute } from '../../../util/useCompute'
 import {
     abacusAtom,
     additionalCredsAtom2,

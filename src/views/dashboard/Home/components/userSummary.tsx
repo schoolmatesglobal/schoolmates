@@ -5,6 +5,7 @@ import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
 import useResponsive from '@/utils/hooks/useResponsive'
 import { toSentenceCase } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { PiUserDuotone } from 'react-icons/pi'
 
 const SummaryRow = ({
@@ -43,7 +44,8 @@ const SummaryRow = ({
 }
 
 const UserSummary = () => {
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
+    const { isStudent, user, mergedClass } = useDesignation()
 
     const avatarProps = {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
@@ -105,8 +107,10 @@ const UserSummary = () => {
                                 value={userRole(user?.designation_id, true)}
                             />
                             <SummaryRow
-                                title="Department:"
-                                value={user?.department}
+                                title={isStudent ? 'Class' : 'Department:'}
+                                value={
+                                    isStudent ? mergedClass : user?.department
+                                }
                             />
                             <SummaryRow title="Campus:" value={user?.campus} />
                         </div>

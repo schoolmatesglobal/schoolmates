@@ -4,7 +4,7 @@ import { toastUtil } from '@/utils/toastUtil'
 import { useAtomValue } from 'jotai'
 import { useCallback, useState } from 'react'
 import { findEmptyScoreSubjects } from '../../../util/constant'
-import { useCompute } from '../../../util/hook'
+import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
     selectedStudentAtom,
@@ -137,7 +137,7 @@ const FirstHalfFooter = () => {
                     </div>
                 </div>
             </Dialog> */}
-              <ConfirmDialog
+            <ConfirmDialog
                 confirmButtonProps={{
                     loading: isPendingMidtermResult,
                 }}

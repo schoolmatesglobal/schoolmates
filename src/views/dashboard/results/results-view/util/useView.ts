@@ -6,26 +6,29 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { selectedStudentAtom, tagValuesAtom } from './store'
 import { GetEndOfTermResultsD, GetMidTermResultD } from '@/services/api-types'
+import { useDesignation } from '@/utils/useDesignation'
 
 export const useView = () => {
     const apiServices = new APIServices()
 
-    const user = useSessionUser((state) => state.user)
+    const { mergedClass, isAdminPrincipal, isStudent, user } = useDesignation()
+
+    // const user = useSessionUser((state) => state.user)
 
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
-    const clas = user?.class_assigned ? user?.class_assigned : user.class
-    const isAdminPrincipal =
-        user?.authority?.some(
-            (auth) =>
-                auth === 'admin' ||
-                auth === 'principal' ||
-                auth === 'superadmin',
-        ) ?? false
-    const isStudent =
-        user?.authority?.some((auth) => auth === 'student') ?? false
-    const classN = isAdminPrincipal ? tagValues?.class?.value : clas
+    // const clas = user?.class_assigned ? user?.class_assigned : user.class
+    // const isAdminPrincipal =
+    //     user?.authority?.some(
+    //         (auth) =>
+    //             auth === 'admin' ||
+    //             auth === 'principal' ||
+    //             auth === 'superadmin',
+    //     ) ?? false
+    // const isStudent =
+    //     user?.authority?.some((auth) => auth === 'student') ?? false
+    const classN = isAdminPrincipal ? tagValues?.class?.value : mergedClass
 
     ////getResultType
     const getResultType = useQuery({
@@ -112,19 +115,25 @@ export const useView = () => {
     const getMidTermResult = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_MIDTERM_COMPUTE',
+            'GET_MIDTERM',
             selectedStudent?.id,
             tagValues.term?.value,
             tagValues?.session?.value,
         ],
         queryFn: () =>
-            apiServices.getMidTermResult(
-                selectedStudent?.id,
-                tagValues.term?.value,
-                tagValues?.session?.value,
-            ),
+            isStudent
+                ? apiServices.getMidTermResult(
+                      user?.id as string,
+                      tagValues.term?.value,
+                      tagValues?.session?.value,
+                  )
+                : apiServices.getStaffMidTermResult(
+                      selectedStudent?.id,
+                      tagValues.term?.value,
+                      tagValues?.session?.value,
+                  ),
         enabled: Boolean(
-            selectedStudent?.id &&
+            (selectedStudent?.id || user?.id) &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value,
             // &&
@@ -145,7 +154,7 @@ export const useView = () => {
                             grade: dt.score,
                         }
                     }) ?? []
-                // console.log({ mdata: data, uniqueRes })
+                console.log({ mdata: data, uniqueRes })
                 return {
                     ...data.data[0].attributes,
                     results2: gmt,
@@ -170,19 +179,25 @@ export const useView = () => {
     const getEndOfTermResult = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_END_OF_TERM_RESULT_COMPUTE',
+            'GET_END_OF_TERM_RESULT',
             selectedStudent?.id,
             tagValues?.term?.value,
             tagValues?.session?.value,
         ],
         queryFn: () =>
-            apiServices.getEndOfTermResults(
-                selectedStudent?.id,
-                tagValues?.term?.value,
-                tagValues?.session?.value,
-            ),
+            isStudent
+                ? apiServices.getEndOfTermResults(
+                      user?.id as string,
+                      tagValues?.term?.value,
+                      tagValues?.session?.value,
+                  )
+                : apiServices.getStaffEndOfTermResults(
+                      selectedStudent?.id,
+                      tagValues?.term?.value,
+                      tagValues?.session?.value,
+                  ),
         enabled: Boolean(
-            selectedStudent?.id &&
+            (selectedStudent?.id || user?.id) &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
                 tagValues?.period?.value === 'Second Half',
@@ -299,7 +314,7 @@ export const useView = () => {
             }),
     })
 
-    console.log({ user, isAdminPrincipal, classN, tagValues })
+    // console.log({ user, isAdminPrincipal, classN, tagValues })
 
     return {
         getClasses,

@@ -108,6 +108,23 @@ class APIServices extends Helpers {
 
         return data
     }
+    async getStaffMidTermResult(
+        studentId: string | undefined | null,
+        term: string | undefined | null,
+        session: string | undefined | null,
+    ): Promise<GetMidTermResultAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/staff/midtermresult/${studentId}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
 
     async addMidTermResult(body: ComputeMidTermResultD) {
         const { data } = await axios.post(`${backendAPI}/midTermResult`, body, {
@@ -138,6 +155,24 @@ class APIServices extends Helpers {
     ): Promise<GetEndOfTermResultsAPR> {
         const { data } = await axios.get(
             `${backendAPI}/endtermresult/${student_id}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getStaffEndOfTermResults(
+        student_id: string | undefined | null,
+        term: string | undefined | null,
+        session: string | undefined | null,
+    ): Promise<GetEndOfTermResultsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/staff/endtermresult/${student_id}/${term}/${session}`,
             {
                 headers: {
                     'Content-Type': 'application/json',

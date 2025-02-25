@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import ComputeHeader from './components/ComputeHeader'
 import Elementary from './components/elementary'
 import StudentRow from './components/StudentRow'
-import { useCompute } from './util/hook'
+import { useCompute } from './util/useCompute'
 import { resultTypeAtom, tagValuesAtom } from './util/store'
 
 /** Example purpose only */

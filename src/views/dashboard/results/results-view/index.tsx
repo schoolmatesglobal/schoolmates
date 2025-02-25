@@ -12,6 +12,7 @@ import {
 } from './util/store'
 import { useThemeStore } from '@/store/themeStore'
 import ViewHeader from './components/ViewHeader'
+import { useDesignation } from '@/utils/useDesignation'
 
 /** Example purpose only */
 const ResultView = () => {
@@ -22,6 +23,8 @@ const ResultView = () => {
     const sideNavCollapse = layout.sideNavCollapse
 
     const setResultType = useSetAtom(resultTypeAtom)
+
+    const { isStudent } = useDesignation()
 
     const {
         getStudentByClassName: {
@@ -52,7 +55,7 @@ const ResultView = () => {
 
             {/* floating student row */}
             <>
-                {tagValues?.period && (
+                {tagValues?.period && !isStudent && (
                     <StudentRow
                         students={students}
                         isFetching={isFetchingStudents}
@@ -88,7 +91,9 @@ const ResultView = () => {
                             src="/img/others/404.png"
                             className="h-[100px] md:h-[150px] w-fit object-contain"
                         />
-                        <p className="text-[16px] md:text-[20px] font-bold">No student(s) in class</p>
+                        <p className="text-[16px] md:text-[20px] font-bold">
+                            No student(s) in class
+                        </p>
                     </div>
                 </div>
             )}

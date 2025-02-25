@@ -1,11 +1,11 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { useSessionUser } from '@/store/authStore'
+import { GetMidTermResultD } from '@/services/api-types'
 import { sortArray, toSentenceCase, uniqueArray } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { selectedStudentAtom, tagValuesAtom } from './store'
-import { GetMidTermResultD } from '@/services/api-types'
 
 export const useCompute = () => {
     const apiServices = new APIServices()
@@ -13,12 +13,17 @@ export const useCompute = () => {
     // let staleTm1 = 0
     // let staleTm2 = 30 * 60 * 1000
 
-    const user = useSessionUser((state) => state.user)
+    const { mergedClass: classN, isStudent, user } = useDesignation()
+
+    // const user = useSessionUser((state) => state.user)
+
+    // const isStudent =
+    //     user?.authority?.some((auth) => auth === 'student') ?? false
 
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+    // const classN = user?.class_assigned ? user?.class_assigned : user.class
 
     ////getResultType
     const getResultType = useQuery({
@@ -87,17 +92,23 @@ export const useCompute = () => {
     const getMidTermResult = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_MIDTERM_COMPUTE',
+            'GET_MIDTERM',
             selectedStudent?.id,
             tagValues.term?.value,
             tagValues?.session?.value,
         ],
         queryFn: () =>
-            apiServices.getMidTermResult(
-                selectedStudent?.id,
-                tagValues.term?.value,
-                tagValues?.session?.value,
-            ),
+            isStudent
+                ? apiServices.getMidTermResult(
+                      selectedStudent?.id,
+                      tagValues.term?.value,
+                      tagValues?.session?.value,
+                  )
+                : apiServices.getStaffMidTermResult(
+                      selectedStudent?.id,
+                      tagValues.term?.value,
+                      tagValues?.session?.value,
+                  ),
         enabled: Boolean(
             selectedStudent?.id &&
                 tagValues?.term?.value &&
@@ -144,17 +155,23 @@ export const useCompute = () => {
     const getEndOfTermResult = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_END_OF_TERM_RESULT_COMPUTE',
+            'GET_END_OF_TERM_RESULT',
             selectedStudent?.id,
             tagValues?.term?.value,
             tagValues?.session?.value,
         ],
         queryFn: () =>
-            apiServices.getEndOfTermResults(
-                selectedStudent?.id,
-                tagValues?.term?.value,
-                tagValues?.session?.value,
-            ),
+            isStudent
+                ? apiServices.getEndOfTermResults(
+                      selectedStudent?.id,
+                      tagValues?.term?.value,
+                      tagValues?.session?.value,
+                  )
+                : apiServices.getStaffEndOfTermResults(
+                      selectedStudent?.id,
+                      tagValues?.term?.value,
+                      tagValues?.session?.value,
+                  ),
         enabled: Boolean(
             selectedStudent?.id &&
                 tagValues?.term?.value &&
@@ -321,7 +338,7 @@ export const useCompute = () => {
         },
     })
 
-    // console.log({ selectedStudent, tagValues })
+    console.log({ isStudent })
 
     return {
         getStudentByClassName,

@@ -5,6 +5,7 @@ import React from 'react'
 import { subjectsLoadingAtom2 } from '../util/store'
 import { useAtomValue } from 'jotai'
 import classNames from '@/utils/classNames'
+import { useDesignation } from '@/utils/useDesignation'
 
 const SchoolHeader = ({
     user,
@@ -12,10 +13,12 @@ const SchoolHeader = ({
     placeholder,
 }: {
     user: User
-    selectedStudent: GetStudentByClassD | null
+    selectedStudent: GetStudentByClassD | User | null
     placeholder: string
 }) => {
     const subjectsLoading = useAtomValue(subjectsLoadingAtom2)
+
+    // const { isStudent } = useDesignation()
 
     return (
         <div className="w-full border border-black grid grid-cols-9 py-5 px-5 bg-lime-200/20">

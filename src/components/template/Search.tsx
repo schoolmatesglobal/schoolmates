@@ -100,6 +100,8 @@ const _Search = ({ className }: { className?: string }) => {
             return recommendedSearch
         } else if (userRole(user?.designation_id) === 'student') {
             return recommendedSearch3
+        } else {
+            return recommendedSearch
         }
     }
     const [searchResult, setSearchResult] = useState<SearchResult[]>(
@@ -150,6 +152,8 @@ const _Search = ({ className }: { className?: string }) => {
                 return searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'student') {
                 return searchQueryPoolData3
+            } else {
+                searchQueryPoolData
             }
         }
 

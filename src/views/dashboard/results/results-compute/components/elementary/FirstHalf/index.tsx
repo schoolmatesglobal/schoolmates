@@ -2,7 +2,7 @@ import { Card, Input, Skeleton } from '@/components/ui'
 import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
-import { useCompute } from '../../../util/hook'
+import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
     resultStatusAtom,

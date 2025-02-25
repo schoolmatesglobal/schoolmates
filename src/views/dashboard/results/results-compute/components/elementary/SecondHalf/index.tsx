@@ -4,7 +4,7 @@ import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo } from 'react'
 import { abacusOptions, reportOptions } from '../../../util/constant'
-import { useCompute } from '../../../util/hook'
+import { useCompute } from '../../../util/useCompute'
 import {
     abacusAtom,
     computedSubjectsAtom2,
@@ -557,7 +557,8 @@ const SecondHalf = () => {
                         </div>
 
                         {/* Abacus */}
-                        {!user?.campus?.toLowerCase()?.includes('college') && (
+                        {/* {!user?.campus?.toLowerCase()?.includes('college') && ( */}
+                        {
                             <div className="pt-5 pb-5 border-b">
                                 <h5 className="mb-5">Abacus: </h5>
                                 <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
@@ -600,7 +601,7 @@ const SecondHalf = () => {
                                         )}
                                 </div>
                             </div>
-                        )}
+                        }
 
                         {/* Extra curricular */}
                         <div className="pt-5 pb-5 border-b">

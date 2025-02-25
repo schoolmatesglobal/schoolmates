@@ -77,7 +77,7 @@ const StudentRow = ({ students, isFetching }: Props) => {
         }
     }, [])
 
-    console.log({ selectedStudent, isStudent, user })
+    // console.log({ selectedStudent, isStudent, user })
 
     return (
         <Card

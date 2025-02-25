@@ -61,6 +61,8 @@ export type User = {
     id?: string | number
     sch_id?: string
     campus?: string
+    gender?: string
+    admission_number?: string
     designation_id?: string | undefined
     department?: string
     surname?: string

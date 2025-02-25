@@ -5,7 +5,7 @@ import { toastUtil } from '@/utils/toastUtil'
 import { useAtom, useAtomValue } from 'jotai'
 import { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { useCompute } from '../../../util/hook'
+import { useCompute } from '../../../util/useCompute'
 import {
     resultStatusAtom,
     resultStatusCheckAtom,
@@ -71,9 +71,9 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
         [setResultChecked],
     )
 
-    useEffect(() => {
-        setResultChecked(resultStatus === 'released')
-    }, [resultStatus])
+    // useEffect(() => {
+    //     setResultChecked(resultStatus === 'released')
+    // }, [resultStatus])
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -86,7 +86,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                             : 'Student'}
                         {"'s Result"}
                     </h4>
-                    {subjectsLoading ? (
+                    {/* {subjectsLoading ? (
                         <Skeleton
                             width={50}
                             height={28}
@@ -113,7 +113,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                             }`}
                             onChange={handleSwitchChange}
                         />
-                    )}
+                    )} */}
                 </div>
                 {subjectsLoading ? (
                     <Skeleton width={120} height={20} />

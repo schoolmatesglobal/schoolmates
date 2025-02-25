@@ -5,7 +5,7 @@ import { toastUtil } from '@/utils/toastUtil'
 import { useAtom, useAtomValue } from 'jotai'
 import { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { useCompute } from '../../../util/hook'
+import { useCompute } from '../../../util/useCompute'
 import {
     resultStatusAtom2,
     resultStatusCheckAtom2,
@@ -21,59 +21,59 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom2)
-    const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom2)
+    // const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom2)
 
-    const { releaseResult, withholdResult, getEndOfTermResult } = useCompute()
+    // const { releaseResult, withholdResult, getEndOfTermResult } = useCompute()
 
-    const handleResultMutation = (
-        action: 'release' | 'withhold',
-        successMessage: string,
-        errorMessage: string,
-    ) => {
-        const mutation =
-            action === 'release' ? releaseResult.mutate : withholdResult.mutate
-        mutation(undefined, {
-            onSuccess: () => {
-                getEndOfTermResult.refetch()
-                setTimeout(() => {
-                    toastUtil(
-                        action === 'release'
-                            ? 'Result Released'
-                            : 'Result Withheld',
-                        successMessage,
-                        'success',
-                    )
-                }, 2000)
-            },
-            onError: () => {
-                setTimeout(() => {
-                    toastUtil('Result Not Released', errorMessage, 'danger')
-                }, 2000)
-            },
-        })
-    }
+    // const handleResultMutation = (
+    //     action: 'release' | 'withhold',
+    //     successMessage: string,
+    //     errorMessage: string,
+    // ) => {
+    //     const mutation =
+    //         action === 'release' ? releaseResult.mutate : withholdResult.mutate
+    //     mutation(undefined, {
+    //         onSuccess: () => {
+    //             getEndOfTermResult.refetch()
+    //             setTimeout(() => {
+    //                 toastUtil(
+    //                     action === 'release'
+    //                         ? 'Result Released'
+    //                         : 'Result Withheld',
+    //                     successMessage,
+    //                     'success',
+    //                 )
+    //             }, 2000)
+    //         },
+    //         onError: () => {
+    //             setTimeout(() => {
+    //                 toastUtil('Result Not Released', errorMessage, 'danger')
+    //             }, 2000)
+    //         },
+    //     })
+    // }
 
-    const handleSwitchChange = useCallback(
-        (checked: boolean) => {
-            setResultChecked(checked)
-            checked
-                ? handleResultMutation(
-                      'release',
-                      'Second half result released successfully',
-                      'Second half result release failed',
-                  )
-                : handleResultMutation(
-                      'withhold',
-                      'second half result withheld successfully',
-                      'second half result withholding failed',
-                  )
-        },
-        [setResultChecked],
-    )
+    // const handleSwitchChange = useCallback(
+    //     (checked: boolean) => {
+    //         setResultChecked(checked)
+    //         checked
+    //             ? handleResultMutation(
+    //                   'release',
+    //                   'Second half result released successfully',
+    //                   'Second half result release failed',
+    //               )
+    //             : handleResultMutation(
+    //                   'withhold',
+    //                   'second half result withheld successfully',
+    //                   'second half result withholding failed',
+    //               )
+    //     },
+    //     [setResultChecked],
+    // )
 
-    useEffect(() => {
-        setResultChecked(resultStatus === 'released')
-    }, [resultStatus])
+    // useEffect(() => {
+    //     setResultChecked(resultStatus === 'released')
+    // }, [resultStatus])
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -86,7 +86,7 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                             : 'Student'}
                         {"'s Result"}
                     </h4>
-                    {subjectsLoading ? (
+                    {/* {subjectsLoading ? (
                         <Skeleton
                             width={50}
                             height={28}
@@ -113,7 +113,7 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                             }`}
                             onChange={handleSwitchChange}
                         />
-                    )}
+                    )} */}
                 </div>
                 {subjectsLoading ? (
                     <Skeleton width={120} height={20} />
