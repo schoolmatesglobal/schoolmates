@@ -331,3 +331,35 @@ export type GetAllClassesAPR = {
     message: string;
     data: GetAllClassesD[];
 };
+
+///////getCummulativeScore
+
+export type GetCummulativeScoreD = {
+    subject: string;
+    "First Term": number;
+    "Second Term": number;
+    "Third Term": number;
+    "Total Score": number;
+    "Average Score": number;
+    "Remark": string;
+    "Rank": number;
+    "Class Average": number;
+    "Highest": string;
+    "Lowest": string;
+};
+
+export type GetCummulativeScoreAPR = {
+    status: string;
+    message: string;
+    data: GetCummulativeScoreD[];
+};
+
+
+/////getYearlyClassAverage
+export type GetYearlyClassAverageAPR = {
+    status: string;
+    "Class Average": number;
+    "Student Average": number;
+    "Grade": string;
+};
+

@@ -8,6 +8,7 @@ import {
     ComputeMidTermResultD,
     GetActivitiesAPR,
     GetAllClassesAPR,
+    GetCummulativeScoreAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
     GetMidTermResultAPR,
@@ -19,6 +20,7 @@ import {
     GetSkillsAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
+    GetYearlyClassAverageAPR,
     ReleaseResultD,
 } from './api-types'
 import Helpers from './helpers'
@@ -165,6 +167,39 @@ class APIServices extends Helpers {
 
         return data
     }
+
+    async getCummulativeScores({
+        student_id,
+        term,
+        period,
+        session,
+    }): Promise<GetCummulativeScoreAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/cumulativescore/${student_id}/${period}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getYearlyClassAverage({ student_id, class_name, session }): Promise<GetYearlyClassAverageAPR> {
+        const { data } = await axios.get(
+          `${backendAPI}/end-term-class-average/${student_id}/${class_name}/${session}`,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${super.getToken()}`,
+            },
+          }
+        );
+    
+        return data;
+      }
 
     async getStaffEndOfTermResults(
         student_id: string | undefined | null,

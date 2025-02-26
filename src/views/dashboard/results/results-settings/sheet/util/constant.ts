@@ -73,6 +73,56 @@ export const settings: SheetSetting[] = [
         compulsory: true,
     },
 ]
+export const settingsEnd: SheetSetting[] = [
+    {
+        id: '1',
+        name: 'Academic Session',
+        value: '1',
+        compulsory: true,
+    },
+    {
+        id: '2',
+        name: 'Academic Rating Point',
+        value: '1',
+        compulsory: true,
+    },
+    {
+        id: '3',
+        name: 'Grade Point',
+        value: '1',
+        compulsory: false,
+    },
+    {
+        id: '4',
+        name: 'Monitoring data',
+        value: '1',
+        compulsory: false,
+    },
+    {
+        id: '4.5',
+        name: 'Abacus',
+        value: '1',
+        compulsory: false,
+    },
+    {
+        id: '5',
+        name: 'Extra Curricular Activities',
+        value: '1',
+        compulsory: false,
+    },
+    {
+        id: '6',
+        name: 'Cummulative Chart Report',
+        value: '1',
+        compulsory: false,
+    },
+    {
+        id: '7',
+        name: 'Comments',
+        value: '1',
+        compulsory: true,
+    },
+]
 export const settings2: SheetSetting[] = [
     {
         id: '1',

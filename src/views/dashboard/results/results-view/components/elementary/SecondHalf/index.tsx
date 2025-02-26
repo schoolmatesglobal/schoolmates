@@ -67,24 +67,19 @@ const SecondHalf = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
-    // const data = results?.map((rs) => {
-    //     return {
-    //         name: abbreviateSubject(rs.name),
-    //         data: rs.total,
-    //     }
-    // })
+    const { isStudent, user } = useDesignation()
 
-    const { user } = useSessionUser()
+    // const { user } = useSessionUser()
 
     const {
-        getStudentByClassName: {
-            data: students,
-            // isFetching: isFetchingStudents,
-        },
-        getResultType: {
-            data: resultTypeData,
-            // isFetching: isFetchingResultType,
-        },
+        // getStudentByClassName: {
+        //     data: students,
+        //     // isFetching: isFetchingStudents,
+        // },
+        // getResultType: {
+        //     data: resultTypeData,
+        //     // isFetching: isFetchingResultType,
+        // },
         getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
         getMidTermResult: {
             data: midtermResults,
@@ -176,8 +171,6 @@ const SecondHalf = () => {
         documentTitle: `Schoolmates_result`,
     })
 
-    const { isStudent } = useDesignation()
-
     const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =
         newSelectedStudent?.gender?.toLowerCase() === 'male'
@@ -217,9 +210,9 @@ const SecondHalf = () => {
         return ensureMonitoring(endOfTermResults?.psychomotor_performance)
     }, [endOfTermResults?.psychomotor_performance])
 
-    const newPsychSkill = useMemo(() => {
-        return ensureMonitoring(endOfTermResults?.psychomotor_skills)
-    }, [endOfTermResults?.psychomotor_skills])
+    // const newPsychSkill = useMemo(() => {
+    //     return ensureMonitoring(endOfTermResults?.psychomotor_skills)
+    // }, [endOfTermResults?.psychomotor_skills])
 
     const newPupilReport = useMemo(() => {
         return ensureMonitoring(endOfTermResults?.pupil_report)
@@ -443,16 +436,16 @@ const SecondHalf = () => {
                                                 titleWrap={false}
                                             />
                                             <Block
-                                                title="POSITION"
+                                                title="GRADE"
                                                 value="---"
-                                                // value="13th"
+                                                // value="Passed"
                                                 className="col-span-1"
                                                 titleWrap={false}
                                             />
                                             <Block
-                                                title="STATUS"
+                                                title="POSITION"
                                                 value="---"
-                                                // value="Passed"
+                                                // value="13th"
                                                 className="col-span-1"
                                                 titleWrap={false}
                                             />
@@ -1062,7 +1055,7 @@ const SecondHalf = () => {
                                                         </Title>
                                                     </div>
                                                     {/* Details */}
-                                                    {endOfTermResults?.psychomotor_performance?.map(
+                                                    {newPsychDev?.map(
                                                         (pd, i) => {
                                                             return (
                                                                 <div
@@ -1183,7 +1176,7 @@ const SecondHalf = () => {
                                                         </Title>
                                                     </div>
                                                     {/* Details */}
-                                                    {endOfTermResults?.pupil_report?.map(
+                                                    {newPupilReport?.map(
                                                         (ad, i) => {
                                                             return (
                                                                 <div

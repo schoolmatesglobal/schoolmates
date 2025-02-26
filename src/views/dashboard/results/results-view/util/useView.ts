@@ -5,7 +5,12 @@ import { toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { selectedStudentAtom, tagValuesAtom } from './store'
-import { GetEndOfTermResultsD, GetMidTermResultD } from '@/services/api-types'
+import {
+    GetCummulativeScoreD,
+    GetEndOfTermResultsD,
+    GetMidTermResultD,
+    GetYearlyClassAverageAPR,
+} from '@/services/api-types'
 import { useDesignation } from '@/utils/useDesignation'
 
 export const useView = () => {
@@ -180,7 +185,7 @@ export const useView = () => {
         ...queryOptions,
         queryKey: [
             'GET_END_OF_TERM_RESULT',
-            selectedStudent?.id,
+            isStudent ? user?.id : selectedStudent?.id,
             tagValues?.term?.value,
             tagValues?.session?.value,
         ],
@@ -237,6 +242,96 @@ export const useView = () => {
                     abacus: {
                         name: null,
                     },
+                }
+                return newR
+            }
+        },
+    })
+
+    //////getCummulativeScores /////////////
+    const getCummulativeScores = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_CUMMULATIVE_SCORES',
+            isStudent ? user?.id : selectedStudent?.id,
+            tagValues?.term?.value,
+            tagValues?.period?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getCummulativeScores({
+                student_id: isStudent ? user?.id : selectedStudent?.id,
+                term: tagValues?.term?.value,
+                period: tagValues?.period?.value,
+                session: tagValues?.session?.value,
+            }),
+        enabled: Boolean(
+            (selectedStudent?.id || user?.id) &&
+                tagValues?.term?.value === 'Third Term' &&
+                tagValues?.session?.value &&
+                tagValues?.period?.value === 'Second Half',
+        ),
+        select: (data) => {
+            if (data.data.length > 0) {
+                const uniqueRes = uniqueArray(data?.data, 'subject')
+                const gcs =
+                    uniqueRes.map((dt, i) => {
+                        return {
+                            ...dt,
+                            id: i + 1,
+                            subject: toSentenceCase(dt.subject),
+                            Remark: toSentenceCase(dt.Remark),
+                        }
+                    }) ?? []
+                console.log({
+                    gcsData: data,
+                    gcs,
+                })
+                return gcs
+            } else {
+                const newR: Partial<GetCummulativeScoreD> | never[] = []
+                return newR
+            }
+        },
+    })
+
+    ////getYearlyClassAverage ////////
+    const getYearlyClassAverage = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_YEARLY_CLASS_AVERAGE',
+            isStudent ? user?.id : selectedStudent?.id,
+            classN,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getYearlyClassAverage({
+                student_id: isStudent ? user?.id : selectedStudent?.id,
+                class_name: classN,
+                session: tagValues?.session?.value,
+            }),
+        enabled: Boolean(
+            (selectedStudent?.id || user?.id) &&
+                tagValues?.term?.value === 'Third Term' &&
+                tagValues?.session?.value &&
+                classN,
+        ),
+        select: (data) => {
+            console.log({ gycData: data })
+            if (data) {
+                const newR: GetYearlyClassAverageAPR = {
+                    status: data.status,
+                    'Class Average': data['Class Average'],
+                    'Student Average': data['Student Average'],
+                    Grade: data.Grade,
+                }
+                return newR
+            } else {
+                const newR: GetYearlyClassAverageAPR = {
+                    status: 'N/A',
+                    'Class Average': 0,
+                    'Student Average': 0,
+                    Grade: 'N/A',
                 }
                 return newR
             }
@@ -323,6 +418,8 @@ export const useView = () => {
         getMidTermResult,
         getActivities,
         getEndOfTermResult,
+        getCummulativeScores,
+        getYearlyClassAverage,
         getScoreGrading,
         getResultType,
         releaseResult,
