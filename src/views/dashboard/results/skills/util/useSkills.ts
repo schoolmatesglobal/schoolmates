@@ -1,7 +1,7 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useSessionUser } from '@/store/authStore'
-import { sortArray, toSentenceCase } from '@/utils/logics'
+import { sortArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useSkillsStore } from './skillsStore'
 

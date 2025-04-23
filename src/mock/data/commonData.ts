@@ -1,5 +1,4 @@
 import { SearchResult } from '@/components/template/Search'
-import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
 
 export const notificationListData = [
     // {
@@ -77,6 +76,7 @@ export const notificationListData = [
     },
 ]
 
+// For Admin
 export const searchQueryPoolData = [
     {
         key: 'home',
@@ -111,6 +111,14 @@ export const searchQueryPoolData = [
         categoryTitle: 'Result Settings',
     },
     {
+        key: 'results.settings.grade-point',
+        path: `results/settings/grade-point`,
+        title: 'Result Grade Point Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
         key: 'results.action.view',
         path: `results/action/view`,
         title: 'Result View',
@@ -135,7 +143,7 @@ export const searchQueryPoolData = [
         categoryTitle: 'Result Settings',
     },
 ]
-
+// For Teacher
 export const searchQueryPoolData2 = [
     {
         key: 'home',
@@ -170,7 +178,7 @@ export const searchQueryPoolData2 = [
     //     categoryTitle: 'broadSheet',
     // },
 ]
-
+// For Student
 export const searchQueryPoolData3 = [
     {
         key: 'home',
@@ -189,6 +197,7 @@ export const searchQueryPoolData3 = [
         categoryTitle: 'Result View',
     },
 ]
+// For Principal
 export const searchQueryPoolData4 = [
     {
         key: 'home',

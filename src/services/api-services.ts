@@ -11,6 +11,8 @@ import {
     GetCummulativeScoreAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
+    GetGradePointD,
+    GetGradePointsAPR,
     GetMidTermResultAPR,
     GetReportsAPR,
     GetResultTypeAPR,
@@ -187,19 +189,23 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getYearlyClassAverage({ student_id, class_name, session }): Promise<GetYearlyClassAverageAPR> {
+    async getYearlyClassAverage({
+        student_id,
+        class_name,
+        session,
+    }): Promise<GetYearlyClassAverageAPR> {
         const { data } = await axios.get(
-          `${backendAPI}/end-term-class-average/${student_id}/${class_name}/${session}`,
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${super.getToken()}`,
+            `${backendAPI}/end-term-class-average/${student_id}/${class_name}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
             },
-          }
-        );
-    
-        return data;
-      }
+        )
+
+        return data
+    }
 
     async getStaffEndOfTermResults(
         student_id: string | undefined | null,
@@ -313,6 +319,50 @@ class APIServices extends Helpers {
                 },
             },
         )
+
+        return data
+    }
+
+    //////// GRADE POINT /////
+    async getGradePoints(): Promise<GetGradePointsAPR> {
+        const { data } = await axios.get(`${backendAPI}/gpa`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async postGradePoint(body: any) {
+        const { data } = await axios.post(`${backendAPI}/gpa`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateGradePoint({ id, body }) {
+        const { data } = await axios.patch(`${backendAPI}/gpa/${id}`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+    async deleteGradePoint(id: string) {
+        const { data } = await axios.delete(`${backendAPI}/gpa/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
 
         return data
     }

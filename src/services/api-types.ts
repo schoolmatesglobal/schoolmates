@@ -269,6 +269,24 @@ export type GetScoreGradingAPR = {
     }[]
 }
 
+///////getGradePoint //////
+export type GetGradePointsD = {
+    id: number;
+    sch_id: string;
+    campus: string;
+    min_mark: string;
+    max_mark: string;
+    remark: string;
+    grade_point: string;
+    key_range: string;
+};
+
+export type GetGradePointsAPR = {
+    status: boolean;
+    message: string;
+    data: GetGradePointsD[];
+};
+
 /////getExtraCurricular ///////
 export type GetExtraCurricularD = {
     id: number

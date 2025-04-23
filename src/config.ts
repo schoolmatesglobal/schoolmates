@@ -12,12 +12,10 @@ export const backendAPI = (function () {
         window.location.href.includes('https://portal.schoolmateglobal.com')
     ) {
         return url2
-    } else if (
-        window.location.href.includes('https://schoolmates.vercel.app/')
-    ) {
-        return url1
+    } else if (window.location.href.includes('https://sm-result.vercel.app/')) {
+        return url2
     } else {
-        return url1
+        return url2
     }
 })()
 
@@ -28,9 +26,7 @@ export const isProductionCheck = (function () {
         window.location.href.includes('https://portal.schoolmateglobal.com')
     ) {
         return true
-    } else if (
-        window.location.href.includes('https://schoolmates.vercel.app/')
-    ) {
+    } else if (window.location.href.includes('https://sm-result.vercel.app/')) {
         return true
     } else {
         return false

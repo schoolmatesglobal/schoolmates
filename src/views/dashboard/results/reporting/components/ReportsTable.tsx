@@ -6,16 +6,15 @@ import DataTable, {
     OnSortParam,
 } from '@/components/shared/DataTable'
 import { Tooltip } from '@/components/ui'
+import { sortArray, toSentenceCase } from '@/utils/logics'
 import paginate from '@/utils/paginate'
-import sortBy from '@/utils/sortBy'
 import { toastUtil } from '@/utils/toastUtil'
 import cloneDeep from 'lodash/cloneDeep'
 import { useEffect, useMemo, useState } from 'react'
 import { TbPencil, TbTrash } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { SkillsList } from '../util/constant'
-import { useReports, useSkills } from '../util/useReports'
-import { sortArray, toSentenceCase } from '@/utils/logics'
+import { useReports } from '../util/useReports'
 
 const ReportsTable = () => {
     const navigate = useNavigate()

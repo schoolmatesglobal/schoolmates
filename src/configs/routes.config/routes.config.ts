@@ -7,18 +7,14 @@ import type { Routes } from '@/@types/routes'
 export const publicRoutes: Routes = [...authRoute]
 
 export const protectedRoutes: Routes = [
+    // Home Dashboard
     {
         key: 'home',
         path: '/home',
         component: lazy(() => import('@/views/dashboard/Home')),
         authority: [],
     },
-    // {
-    //     key: 'home',
-    //     path: '/home',
-    //     component: lazy(() => import('@/views/Home')),
-    //     authority: [],
-    // },
+    // Result Score Settings
     {
         key: 'results.settings.scores',
         path: `results/settings/scores`,
@@ -35,22 +31,7 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
-    {
-        key: 'results.settings.sheet',
-        path: `results/settings/sheet`,
-        component: lazy(
-            () => import('@/views/dashboard/results/results-settings/sheet'),
-        ),
-        authority: ['admin', 'principal', 'superadmin'],
-        meta: {
-            header: {
-                title: 'Sheet Settings',
-                description: 'Manage result sheet appearance',
-                contained: true,
-            },
-            footer: true,
-        },
-    },
+    // Result Grading Settings
     {
         key: 'results.settings.grading',
         path: `results/settings/grading`,
@@ -67,7 +48,6 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
-
     {
         key: 'results.settings.grading-edit',
         path: `results/settings/grading/:id`,
@@ -106,6 +86,84 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Result Sheet Settings
+    {
+        key: 'results.settings.sheet',
+        path: `results/settings/sheet`,
+        component: lazy(
+            () => import('@/views/dashboard/results/results-settings/sheet'),
+        ),
+        authority: ['admin', 'principal', 'superadmin'],
+        meta: {
+            header: {
+                title: 'Sheet Settings',
+                description: 'Manage result sheet appearance',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+
+    // Result Grade Point
+    {
+        key: 'results.settings.grade-point',
+        path: `results/settings/grade-point`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/results/results-settings/grade-point'
+                ),
+        ),
+        authority: ['admin', 'principal', 'superadmin'],
+        meta: {
+            header: {
+                title: 'Grade Points',
+                description: 'Result grade points',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'results.settings.grade-point-edit',
+        path: `results/settings/grade-point/:id`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/results/results-settings/grade-point/edit'
+                ),
+        ),
+        authority: ['admin', 'principal', 'superadmin'],
+        meta: {
+            header: {
+                title: 'Edit Grade Point',
+                description: 'Update result grade point',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'results.settings.grade-point-create',
+        path: `results/settings/grade-point-create`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/results/results-settings/grade-point/create'
+                ),
+        ),
+        authority: ['admin', 'principal', 'superadmin'],
+        meta: {
+            header: {
+                title: 'Create Grade Point',
+                description: 'Create result grade point',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+
+    // Extra curricular
 
     {
         key: 'results.extra-curricular',

@@ -1,11 +1,9 @@
 import { User } from '@/@types/auth'
 import { Avatar } from '@/components/ui'
 import { GetStudentByClassD } from '@/services/api-types'
-import React from 'react'
-import { subjectsLoadingAtom2 } from '../util/store'
-import { useAtomValue } from 'jotai'
 import classNames from '@/utils/classNames'
-import { useDesignation } from '@/utils/useDesignation'
+import { useAtomValue } from 'jotai'
+import { subjectsLoadingAtom2 } from '../util/store'
 
 const SchoolHeader = ({
     user,

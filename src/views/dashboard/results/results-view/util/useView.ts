@@ -48,6 +48,8 @@ export const useView = () => {
         },
     })
 
+    const studentId = isStudent ? user?.id : selectedStudent?.id
+
     ////getClasses
     const getClasses = useQuery({
         ...queryOptions,
@@ -121,7 +123,8 @@ export const useView = () => {
         ...queryOptions,
         queryKey: [
             'GET_MIDTERM',
-            selectedStudent?.id,
+            studentId,
+            // selectedStudent?.id,
             tagValues.term?.value,
             tagValues?.session?.value,
         ],

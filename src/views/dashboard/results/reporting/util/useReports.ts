@@ -35,6 +35,7 @@ export const useReports = () => {
                     id: String(gs.id),
                 }
             })
+            
             const sorted = sortArray(gsk, 'id', 'asc', 'number')?.map(
                 (st, i) => {
                     return {

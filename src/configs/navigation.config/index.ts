@@ -1,13 +1,13 @@
 import {
-    NAV_ITEM_TYPE_TITLE,
-    NAV_ITEM_TYPE_ITEM,
     NAV_ITEM_TYPE_COLLAPSE,
+    NAV_ITEM_TYPE_ITEM,
+    NAV_ITEM_TYPE_TITLE,
 } from '@/constants/navigation.constant'
 
 import type { NavigationTree } from '@/@types/navigation'
-import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
 
 const navigationConfig: NavigationTree[] = [
+    // Home Dashboard
     {
         key: 'home',
         path: '/home',
@@ -29,7 +29,7 @@ const navigationConfig: NavigationTree[] = [
             },
         ],
     },
-
+    // Results
     {
         key: 'results',
         path: '',
@@ -39,6 +39,7 @@ const navigationConfig: NavigationTree[] = [
         type: NAV_ITEM_TYPE_TITLE,
         authority: ['admin', 'teacher', 'student', 'principal', 'superadmin'],
         subMenu: [
+            // Result Settings
             {
                 key: 'results.settings',
                 path: `results/settings`,
@@ -48,6 +49,7 @@ const navigationConfig: NavigationTree[] = [
                 type: NAV_ITEM_TYPE_COLLAPSE,
                 authority: ['admin', 'principal', 'superadmin'],
                 subMenu: [
+                    // Score Settings
                     {
                         key: 'results.settings.scores',
                         path: `results/settings/scores`,
@@ -58,6 +60,7 @@ const navigationConfig: NavigationTree[] = [
                         authority: ['admin', 'principal', 'superadmin'],
                         subMenu: [],
                     },
+                    // Grading Settings
                     {
                         key: 'results.settings.grading',
                         path: `results/settings/grading`,
@@ -68,6 +71,7 @@ const navigationConfig: NavigationTree[] = [
                         authority: ['admin', 'principal', 'superadmin'],
                         subMenu: [],
                     },
+                    // Sheet Settings
                     {
                         key: 'results.settings.sheet',
                         path: `results/settings/sheet`,
@@ -78,18 +82,20 @@ const navigationConfig: NavigationTree[] = [
                         authority: ['admin', 'principal', 'superadmin'],
                         subMenu: [],
                     },
-                    // {
-                    //     key: 'results.settings.extra-curricular',
-                    //     path: `results/settings/extra-curricular`,
-                    //     title: 'Extra Curricular',
-                    //     translateKey: 'nav.results.settings.extra-curricular',
-                    //     icon: 'resultCompute',
-                    //     type: NAV_ITEM_TYPE_ITEM,
-                    //     authority: ['admin'],
-                    //     subMenu: [],
-                    // },
+                    // Grade Point
+                    {
+                        key: 'results.settings.grade-point',
+                        path: `results/settings/grade-point`,
+                        title: 'Grade Point',
+                        translateKey: 'nav.results.settings.grade-point',
+                        icon: 'resultCompute',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: ['admin', 'principal', 'superadmin'],
+                        subMenu: [],
+                    },
                 ],
             },
+            // Result Action
             {
                 key: 'results.result',
                 path: '',
@@ -143,16 +149,18 @@ const navigationConfig: NavigationTree[] = [
                     // },
                 ],
             },
-            // {
-            //     key: 'results.broadsheet',
-            //     path: `results/broadsheet`,
-            //     title: 'Broad Sheet',
-            //     translateKey: 'nav.results.broadsheet',
-            //     icon: 'broadSheet',
-            //     type: NAV_ITEM_TYPE_ITEM,
-            //     authority: ['admin', 'teacher', 'principal', 'superadmin'],
-            //     subMenu: [],
-            // },
+            // Broad Sheet
+            {
+                key: 'results.broadsheet',
+                path: `results/broadsheet`,
+                title: 'Broad Sheet',
+                translateKey: 'nav.results.broadsheet',
+                icon: 'broadSheet',
+                type: NAV_ITEM_TYPE_ITEM,
+                authority: ['admin', 'teacher', 'principal', 'superadmin'],
+                subMenu: [],
+            },
+            // Extra Curricular
             {
                 key: 'results.extra-curricular',
                 path: `results/extra-curricular`,
@@ -163,16 +171,7 @@ const navigationConfig: NavigationTree[] = [
                 authority: ['admin', 'principal', 'superadmin'],
                 subMenu: [],
             },
-            // {
-            //     key: 'results.skills',
-            //     path: `results/skills`,
-            //     title: 'Skills',
-            //     translateKey: 'nav.results.skills',
-            //     icon: 'skills',
-            //     type: NAV_ITEM_TYPE_ITEM,
-            //     authority: ['admin'],
-            //     subMenu: [],
-            // },
+            //    Reports
             {
                 key: 'results.reports',
                 path: `results/reports`,

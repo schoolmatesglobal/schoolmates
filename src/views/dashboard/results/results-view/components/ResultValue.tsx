@@ -7,7 +7,6 @@ const Value = ({
     className,
     valueWrap = true,
     hasTwoValueRows,
-    isLoading,
 }: {
     text: string | number | undefined | null
     className?: string
