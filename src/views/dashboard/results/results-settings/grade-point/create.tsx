@@ -1,205 +1,140 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Controller, useForm } from 'react-hook-form'
+import { TbArrowNarrowLeft } from 'react-icons/tb'
+import { useNavigate } from 'react-router-dom'
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
-import { useState } from 'react'
-import { TbArrowNarrowLeft } from 'react-icons/tb'
-import { useNavigate } from 'react-router-dom'
+import { GradePointSchema, gradePointValidationSchema } from './util/schemas'
 import { useResultGradePoint } from './util/useResultGradePoint'
 
 const GradingCreatePage = () => {
-    // const { id } = useParams()
-
-    type GradeValues = {
-        min_mark: string
-        max_mark: string
-        grade_point?: string
-        key_range?: string
-        remark: string
-    }
-
     const navigate = useNavigate()
 
     const {
         getGradePoint: { refetch: refetchGradePoint },
-        postGradePoint: {
-            mutate: mutatePostGradePoint,
-            isPending: postGradePointPending,
-        },
+        postGradePoint: { mutate: mutatePostGradePoint, isPending },
     } = useResultGradePoint()
 
-    const [gradeValues, setGradeValues] = useState<GradeValues>({
-        min_mark: '',
-        max_mark: '',
-        grade_point: '',
-        key_range: '',
-        remark: '',
+    const {
+        control,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<GradePointSchema>({
+        defaultValues: {
+            min_mark: '',
+            max_mark: '',
+            remark: '',
+        },
+        resolver: zodResolver(gradePointValidationSchema),
     })
 
-    // const filteredGrade = grade?.filteredGrade(id)
+    const handleCreate = (values: GradePointSchema) => {
+        const { min_mark, max_mark, remark } = values
 
-    const [showError, setShowError] = useState(false)
-
-    const handleCreate = () => {
-        // setDeleteConfirmationOpen(true)
-        if (
-            !gradeValues.min_mark ||
-            !gradeValues.max_mark ||
-            !gradeValues.remark
-        ) {
-            setShowError(true)
-            toastUtil(
-                'Missing Field',
-                `Please ensure all fields are filled`,
-                'warning',
-            )
-
-            return
+        const payload = {
+            min_mark: Number(min_mark),
+            max_mark: Number(max_mark),
+            grade_point: Number(max_mark),
+            key_range: `${min_mark} - ${max_mark}`,
+            remark,
         }
-        if (
-            Number(gradeValues.min_mark) < 0 ||
-            Number(gradeValues.min_mark) > 5 ||
-            Number(gradeValues.max_mark) < 0 ||
-            Number(gradeValues.max_mark) > 5
-        ) {
-            setShowError(true)
-            toastUtil(
-                'Incorrect Input',
-                `Both points should be between 0 to 5`,
-                'warning',
-            )
 
-            return
-        }
-        mutatePostGradePoint(
-            {
-                min_mark: Number(gradeValues.min_mark),
-                max_mark: Number(gradeValues.max_mark),
-                grade_point: Number(gradeValues.max_mark),
-                remark: gradeValues.remark,
-                key_range: `${gradeValues.min_mark} - ${gradeValues.max_mark}`,
+        mutatePostGradePoint(payload, {
+            onSuccess: () => {
+                refetchGradePoint()
+                toastUtil(
+                    'Grade Point Created',
+                    'Grade point created successfully',
+                    'success',
+                )
+                navigate('/results/settings/grade-point')
             },
-            {
-                onSuccess: () => {
-                    refetchGradePoint()
-                    toastUtil(
-                        `Grade Point Created`,
-                        `Grade point have been created successfully`,
-                        'success',
-                    )
-                    navigate('/results/settings/grade-point')
-                },
-                onError: (err) => {
-                    console.log({ err })
-                    toastUtil(
-                        `Grade Point Not Created`,
-                        `Grade point creation failed`,
-                        'danger',
-                    )
-                },
+            onError: (err) => {
+                console.error(err)
+                toastUtil('Error', 'Grade point creation failed', 'danger')
             },
-        )
+        })
     }
 
-    const handleBack = () => {
-        navigate('/results/settings/grade-point')
-    }
+    const handleBack = () => navigate('/results/settings/grade-point')
 
-    const allFetching = postGradePointPending
+    const renderInputField = (
+        name: keyof GradePointSchema,
+        label: string,
+        placeholder: string,
+        transform?: (val: string) => string,
+        pattern?: RegExp,
+    ) => (
+        <Controller
+            name={name}
+            control={control}
+            render={({ field }) => (
+                <div className="flex flex-col space-y-3">
+                    <p className="whitespace-nowrap">{label}</p>
+                    <InputWithSkeleton loading={isPending}>
+                        <Input
+                            type="text"
+                            placeholder={placeholder}
+                            value={field.value}
+                            className={classNames({
+                                'ring ring-red-500 focus:ring focus:ring-red-500':
+                                    errors[name],
+                            })}
+                            onChange={(e) => {
+                                let value = e.target.value
+                                if (transform) value = transform(value)
+                                if (pattern && !pattern.test(value)) return
+                                if (
+                                    (name === 'min_mark' ||
+                                        name === 'max_mark') &&
+                                    Number.isNaN(Number(value))
+                                )
+                                    return
 
-    // console.log({ filteredGrade })
+                                field.onChange(value)
+                            }}
+                        />
+                        {errors[name]?.message && (
+                            <p className="text-[13px] text-red-600 mt-[10px] whitespace-nowrap">
+                                {errors[name]?.message}
+                            </p>
+                        )}
+                    </InputWithSkeleton>
+                </div>
+            )}
+        />
+    )
 
     return (
-        <div className="">
+        <form className="" onSubmit={handleSubmit(handleCreate)}>
             <div className="min-h-[calc(80vh-80px)]">
                 <Card className="pt-5 pb-10 px-5">
-                    <div className=" grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Min Point</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={false}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Min Point"
-                                    value={gradeValues.min_mark}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.min_mark && showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value = e.target.value
-                                        setShowError(false)
-                                        if (Number.isNaN(Number(value))) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            min_mark: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Max Point</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={!filteredGrade?.max_mark}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Max Point"
-                                    value={gradeValues.max_mark}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.max_mark && showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value = e.target.value
-                                        setShowError(false)
-                                        if (Number.isNaN(Number(value))) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            max_mark: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
-
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Remark</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={!filteredGrade?.remark}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Remark"
-                                    value={gradeValues.remark}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.remark && showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value =
-                                            e.target.value.toUpperCase() // Convert input to uppercase
-                                        // Allow only letters (A-Z, a-z) and symbols (+, -)
-                                        setShowError(false)
-                                        if (!/^[A-Za-z+-]*$/.test(value)) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            remark: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {renderInputField(
+                            'min_mark',
+                            'Min Point',
+                            'Enter Min Point',
+                        )}
+                        {renderInputField(
+                            'max_mark',
+                            'Max Point',
+                            'Enter Max Point',
+                        )}
+                        {renderInputField(
+                            'remark',
+                            'Remark',
+                            'Enter Remark',
+                            (val) => val.toUpperCase(),
+                            /^[A-Za-z+\-\s]*$/,
+                        )}
                     </div>
                 </Card>
             </div>
+
             <BottomStickyBar>
                 <Container>
                     <div className="flex items-center justify-between px-8">
@@ -212,46 +147,18 @@ const GradingCreatePage = () => {
                         >
                             Back
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                // className="md:min-w-[180px]"
-                                loading={postGradePointPending}
-                                onClick={handleCreate}
-                            >
-                                Create
-                            </Button>
-                        </div>
+                        <Button
+                            variant="solid"
+                            type="submit"
+                            loading={isPending}
+                        >
+                            Create
+                        </Button>
                     </div>
                 </Container>
             </BottomStickyBar>
-        </div>
+        </form>
     )
 }
 
 export default GradingCreatePage
-
-// const InputWithSkeleton = ({
-//     children,
-//     loading,
-//     noData = false,
-// }: {
-//     children: React.ReactNode
-//     loading: boolean
-//     noData?: boolean
-// }) => {
-//     return (
-//         <div className="">
-//             {!loading && children}
-//             {loading && (
-//                 <Skeleton
-//                     width={'100%'}
-//                     height={50}
-//                     className="rounded-[10px]"
-//                     animation={!noData}
-//                 />
-//             )}
-//         </div>
-//     )
-// }

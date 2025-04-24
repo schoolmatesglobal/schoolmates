@@ -13,19 +13,20 @@ export type schoolQueryType = {
     schname: string
     schphone: string
     schwebsite: string
-}
+} 
 
 export const useHome = () => {
     const apiServices = new APIServices()
 
-    const { token } = useToken()
+    // const { token } = useToken()
     const signedIn = useSessionUser((state) => state.session.signedIn)
 
     const getSchoolQuery = useQuery({
         ...queryOptions,
         queryKey: ['GET_SCHOOL'],
         queryFn: () => apiServices.getSchool(),
-        enabled: Boolean(token && signedIn),
+        enabled: Boolean(signedIn),
+        // enabled: Boolean(token && signedIn),
         select(data) {
             // const fdata = apiServices.formatData(data)
             const gs =

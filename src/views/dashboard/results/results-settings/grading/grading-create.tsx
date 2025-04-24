@@ -1,24 +1,17 @@
+import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
-import { Button, Card, Input, Skeleton } from '@/components/ui'
+import { Button, Card, Input } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
-import React, { useState } from 'react'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Controller, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
+import { GradingSchema, gradingValidationSchema } from './util/schemas'
 import { useResultGrading } from './util/useResultGrading'
-import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 
 const GradingCreatePage = () => {
-    // const { id } = useParams()
-
-    type GradeValues = {
-        score_from?: string
-        score_to?: string
-        grade?: string
-        remark?: string
-    }
-
     const navigate = useNavigate()
 
     const {
@@ -29,36 +22,23 @@ const GradingCreatePage = () => {
         },
     } = useResultGrading()
 
-    const [gradeValues, setGradeValues] = useState<GradeValues>({
-        score_from: '',
-        score_to: '',
-        grade: '',
-        remark: '',
+    const {
+        control,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<GradingSchema>({
+        defaultValues: {
+            score_from: '',
+            score_to: '',
+            grade: '',
+            remark: '',
+        },
+        resolver: zodResolver(gradingValidationSchema),
     })
 
-    // const filteredGrade = grade?.filteredGrade(id)
-
-    const [showError, setShowError] = useState(false)
-
-    const handleUpdate = () => {
-        // setDeleteConfirmationOpen(true)
-        if (
-            !gradeValues.score_from ||
-            !gradeValues.score_to ||
-            !gradeValues.grade ||
-            !gradeValues.remark
-        ) {
-            setShowError(true)
-            toastUtil(
-                'Missing Field',
-                `Please ensure all fields are filled`,
-                'warning',
-            )
-
-            return
-        }
+    const handleCreate = (values: GradingSchema) => {
         mutatePostGrading(
-            { ...gradeValues },
+            { ...values },
             {
                 onSuccess: () => {
                     refetchGradeList()
@@ -81,133 +61,90 @@ const GradingCreatePage = () => {
         )
     }
 
+    const renderInputField = (
+        name: keyof GradingSchema,
+        label: string,
+        placeholder: string,
+        transform?: (val: string) => string,
+        pattern?: RegExp,
+    ) => (
+        <Controller
+            name={name}
+            control={control}
+            render={({ field }) => (
+                <div className="flex flex-col space-y-3">
+                    <p className="whitespace-nowrap">{label}</p>
+                    <InputWithSkeleton loading={allFetching}>
+                        <Input
+                            type="text"
+                            placeholder={placeholder}
+                            value={field.value}
+                            className={classNames({
+                                'ring ring-red-500 focus:ring focus:ring-red-500':
+                                    errors[name],
+                            })}
+                            onChange={(e) => {
+                                let value = e.target.value
+                                if (transform) value = transform(value)
+                                if (pattern && !pattern.test(value)) return
+                                if (
+                                    (name === 'score_from' ||
+                                        name === 'score_to') &&
+                                    Number.isNaN(Number(value))
+                                )
+                                    return
+
+                                field.onChange(value)
+                            }}
+                        />
+                        {errors[name]?.message && (
+                            <p className="text-[13px] text-red-600 mt-[10px] whitespace-nowrap">
+                                {errors[name]?.message}
+                            </p>
+                        )}
+                    </InputWithSkeleton>
+                </div>
+            )}
+        />
+    )
+
     const handleBack = () => {
         navigate('/results/settings/grading')
     }
 
     const allFetching = postGradingPending
 
-    // useEffect(() => {
-    //     setGradeValues({
-    //         score_from: filteredGrade?.score_from,
-    //         score_to: filteredGrade?.score_to,
-    //         grade: filteredGrade?.grade,
-    //         remark: filteredGrade?.remark,
-    //     })
-    // }, [grade?.gradeList])
-
-    // console.log({ filteredGrade })
-
     return (
-        <div className="">
+        <form className="" onSubmit={handleSubmit(handleCreate)}>
             <div className="min-h-[calc(80vh-80px)]">
                 <Card className="pt-5 pb-10 px-5">
                     <div className=" grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Score From</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={false}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Score From"
-                                    value={gradeValues.score_from}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.score_from &&
-                                            showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value = e.target.value
-                                        if (Number.isNaN(Number(value))) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            score_from: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Score To</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={!filteredGrade?.score_to}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Score To"
-                                    value={gradeValues.score_to}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.score_to && showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value = e.target.value
-                                        if (Number.isNaN(Number(value))) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            score_to: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Grade</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={!filteredGrade?.grade}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Grade"
-                                    value={gradeValues.grade}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.grade && showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value =
-                                            e.target.value.toUpperCase() // Convert input to uppercase
-                                        // Allow only letters (A-Z, a-z) and symbols (+, -)
-                                        if (!/^[A-Za-z+-]*$/.test(value)) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            grade: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
-                        <div className="flex flex-col space-y-3 ">
-                            <p className="whitespace-nowrap">Remark</p>
-                            <InputWithSkeleton
-                                loading={allFetching}
-                                // noData={!filteredGrade?.remark}
-                            >
-                                <Input
-                                    type="text"
-                                    placeholder="Enter Remark"
-                                    value={gradeValues.remark}
-                                    className={classNames({
-                                        'ring ring-red-500 focus:ring focus:ring-red-500':
-                                            !gradeValues.remark && showError,
-                                    })}
-                                    onChange={(e) => {
-                                        const value =
-                                            e.target.value.toUpperCase() // Convert input to uppercase
-                                        // Allow only letters (A-Z, a-z) and symbols (+, -)
-                                        if (!/^[A-Za-z+-]*$/.test(value)) return
-                                        setGradeValues({
-                                            ...gradeValues,
-                                            remark: value,
-                                        })
-                                    }}
-                                />
-                            </InputWithSkeleton>
-                        </div>
+                        {renderInputField(
+                            'score_from',
+                            'Score From',
+                            'Enter Score From',
+                        )}
+                        {renderInputField(
+                            'score_to',
+                            'Score To',
+                            'Enter Score To',
+                        )}
+                        {renderInputField(
+                            'grade',
+                            'Grade',
+                            'Enter Grade',
+                            (val) => val.toUpperCase(),
+                            /^[A-Za-z0-9+\-\s]*$/,
+                        )}
+                        {renderInputField(
+                            'remark',
+                            'Remark',
+                            'Enter Remark',
+                            (val) => val.toUpperCase(),
+                            /^[A-Za-z+\-\s]*$/,
+                        )}
+
+                       
                     </div>
                 </Card>
             </div>
@@ -229,7 +166,7 @@ const GradingCreatePage = () => {
                                 type="submit"
                                 // className="md:min-w-[180px]"
                                 loading={postGradingPending}
-                                onClick={handleUpdate}
+                                // onClick={handleUpdate}
                             >
                                 Create
                             </Button>
@@ -237,32 +174,8 @@ const GradingCreatePage = () => {
                     </div>
                 </Container>
             </BottomStickyBar>
-        </div>
+        </form>
     )
 }
 
 export default GradingCreatePage
-
-// const InputWithSkeleton = ({
-//     children,
-//     loading,
-//     noData = false,
-// }: {
-//     children: React.ReactNode
-//     loading: boolean
-//     noData?: boolean
-// }) => {
-//     return (
-//         <div className="">
-//             {!loading && children}
-//             {loading && (
-//                 <Skeleton
-//                     width={'100%'}
-//                     height={50}
-//                     className="rounded-[10px]"
-//                     animation={!noData}
-//                 />
-//             )}
-//         </div>
-//     )
-// }

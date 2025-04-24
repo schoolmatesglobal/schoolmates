@@ -54,7 +54,7 @@ const SideNav = ({
     // const { getSchoolQuery } = useHome()
 
     const {
-        getSchoolQuery: { isFetching },
+        getSchoolQuery: { isLoading, isFetching },
     } = useHome()
 
     const user = useSessionUser((state) => state.user)
@@ -67,7 +67,7 @@ const SideNav = ({
 
     const userAuthority = useSessionUser((state) => state.user.authority)
 
-    // console.log({ user })
+    console.log({ isLoading, isFetching })
 
     return (
         <div
@@ -87,7 +87,7 @@ const SideNav = ({
                 <div className="cursor-pointer flex items-center">
                     {user?.school?.schlogo ? (
                         <div className="flex  items-center justify-center px-[20px] space-x-[10px]">
-                            {isFetching ? (
+                            {isLoading ? (
                                 <Skeleton
                                     variant="circle"
                                     height={sideNavCollapse ? 30 : 40}
@@ -103,7 +103,7 @@ const SideNav = ({
                             )}
                             {!sideNavCollapse && (
                                 <>
-                                    {isFetching ? (
+                                    {isLoading ? (
                                         <div className="w-full ">
                                             <Skeleton
                                                 width={200}
@@ -143,7 +143,7 @@ const SideNav = ({
                         routeKey={currentRouteKey}
                         direction={direction}
                         translationSetup={translationSetup}
-                        userAuthority={userAuthority || []}
+                        userAuthority={userAuthority as string[]}
                     />
                 </ScrollBar>
             </div>

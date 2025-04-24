@@ -55,7 +55,7 @@ export type User = {
     userName?: string
     email?: string
     email_address?: string
-    authority?: string[] | undefined[]
+    authority?: string[]
     accountUserName?: string
     address?: string
     id?: string | number
