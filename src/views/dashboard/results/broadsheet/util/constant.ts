@@ -19,8 +19,9 @@ export interface abacusOptionState {
 export interface OptionState {
     session: OptionType | null
     term: OptionType | null
-    period: OptionType | null
-    assessment: OptionType | null
+    period?: OptionType | null
+    assessment?: OptionType | null
+    class: OptionType | null
 }
 
 export interface SubjectType {

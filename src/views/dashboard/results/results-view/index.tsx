@@ -1,18 +1,16 @@
 import { Card } from '@/components/ui'
-import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+import { useThemeStore } from '@/store/themeStore'
+import { useDesignation } from '@/utils/useDesignation'
+import { useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
-import ComputeHeader from './components/ViewHeader'
 import StudentRow from './components/StudentRow'
+import ViewHeader from './components/ViewHeader'
 import Elementary from './components/elementary'
-import { useView } from './util/useView'
 import {
     resultTypeAtom,
-    subjectsLoadingAtom,
-    tagValuesAtom,
+    tagValuesAtom
 } from './util/store'
-import { useThemeStore } from '@/store/themeStore'
-import ViewHeader from './components/ViewHeader'
-import { useDesignation } from '@/utils/useDesignation'
+import { useView } from './util/useView'
 
 /** Example purpose only */
 const ResultView = () => {
