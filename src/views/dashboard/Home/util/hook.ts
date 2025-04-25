@@ -13,12 +13,12 @@ export type schoolQueryType = {
     schname: string
     schphone: string
     schwebsite: string
-} 
+}
 
 export const useHome = () => {
     const apiServices = new APIServices()
 
-    // const { token } = useToken()
+    const { token } = useToken()
     const signedIn = useSessionUser((state) => state.session.signedIn)
 
     const getSchoolQuery = useQuery({
@@ -40,7 +40,7 @@ export const useHome = () => {
         },
     })
 
-  
+    console.log({ token })
 
     return {
         getSchoolQuery,

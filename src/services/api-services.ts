@@ -8,6 +8,7 @@ import {
     ComputeMidTermResultD,
     GetActivitiesAPR,
     GetAllClassesAPR,
+    GetBroadSheetAPR,
     GetCummulativeScoreAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
@@ -524,7 +525,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    //////GET CLASSES ///////
+    //////CLASSES ///////
     async getAllClasses(): Promise<GetAllClassesAPR> {
         const { data } = await axios.get(`${backendAPI}/class`, {
             headers: {
@@ -532,6 +533,25 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    ////// BROADSHEET /////
+    async getBroadSheet(
+        class_name: string,
+        term: string,
+        session: string,
+    ): Promise<GetBroadSheetAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/broadsheet/${class_name}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }

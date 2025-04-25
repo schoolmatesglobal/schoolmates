@@ -1,0 +1,397 @@
+import { Card } from '@/components/ui'
+// import { fillMissingSubjects } from '@/utils/logics'
+import { StudentD, trimText } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
+import { useRef } from 'react'
+import { useReactToPrint } from 'react-to-print'
+import Heading from '../../../results-view/components/ResultHeading'
+import Title from '../../../results-view/components/ResultTitle'
+import { useBroadSheet } from '../../util/useBroadSheet'
+import SchoolHeader from '../SchoolHeader'
+import Header from './Header'
+import { getScoreRemark } from '../../../results-view/util/constant'
+
+const Elementary = () => {
+    const contentRef = useRef<HTMLDivElement>(null)
+    const handlePrint = useReactToPrint({
+        contentRef,
+        documentTitle: `Broadsheet`,
+    })
+
+    const { user } = useDesignation()
+
+    const classN = user?.class_assigned ? user?.class_assigned : user.class
+
+    const {
+        getBroadSheet: { data, isFetching },
+        getScoreGrading: {
+            data: scoreGradingData,
+            isFetching: isFetchingScoreGrading,
+        },
+    } = useBroadSheet()
+
+    const subs = data?.results.length === 0 ? [] : data?.results[0]?.results
+
+    const subs2 =
+        data?.results.length === 0
+            ? []
+            : data?.results[0]?.results?.map((bb) => {
+                  return bb.subject
+              })
+
+    function calculateTotalAndAverage(
+        student: {
+            totalScore?: number
+            averageScore?: number
+            totalSubjects?: number
+            grade?: string
+        } & StudentD,
+    ) {
+        const totalScoreSum = student.results.reduce(
+            (sum, result) => sum + result.total_score,
+            0,
+        )
+        const checkResult = student.results.filter(
+            (subject) => subject.total_score > 0,
+        )
+
+        const checkResultLength = checkResult?.length
+
+        const averageScore = totalScoreSum / checkResultLength
+        const totalSubjects = checkResultLength
+        student.totalScore = totalScoreSum
+        student.averageScore = Number(averageScore.toFixed(0))
+        student.totalSubjects = totalSubjects
+
+        student.results.sort((resultA, resultB) => {
+            const firstWordA = resultA.subject.split(' ')[0].toUpperCase()
+            const firstWordB = resultB.subject.split(' ')[0].toUpperCase()
+
+            if (firstWordA < firstWordB) {
+                return -1
+            }
+            if (firstWordA > firstWordB) {
+                return 1
+            }
+
+            return 0
+        })
+
+        // console.log({ totalSubjects, checkResultLength, r: student.results });
+
+        return student
+    }
+
+    function fillMissingSubjects(
+        studentsData: StudentD[] = [],
+        subjectRef: string[] = [],
+    ) {
+        studentsData.forEach((student) => {
+            const studentSubjects = student.results.map((result) =>
+                result?.subject?.toUpperCase(),
+            )
+
+            subjectRef.forEach((subject) => {
+                if (!studentSubjects.includes(subject?.toUpperCase())) {
+                    student.results.push({
+                        subject,
+                        total_score: 0,
+                    })
+                }
+            })
+        })
+    }
+
+    const updatedStudentsData =
+        data?.results?.length !== 0
+            ? data?.results?.map((rs) => {
+                  return calculateTotalAndAverage(rs)
+              })
+            : []
+
+    const fm =
+        data?.results?.length !== 0 && subs2?.length !== 0
+            ? fillMissingSubjects(
+                  data?.results as StudentD[],
+                  subs2 as string[],
+              )
+            : []
+
+    const allFetching = isFetching || isFetchingScoreGrading
+
+    console.log({
+        data,
+        subs,
+        subs2,
+        fm,
+        updatedStudentsData,
+        scoreGradingData,
+        // st: subs?.length !== 0 && subs[4]?.subject?.split(' ')?.length,
+    })
+
+    return (
+        <Card
+            header={{
+                content: (
+                    <Header
+                        subjectsLoading={allFetching}
+                        handlePrint={handlePrint}
+                    />
+                ),
+                bordered: false,
+            }}
+        >
+            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+                <div className="relative w-full">
+                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
+                        {data?.results?.length === 0 ? (
+                            <div className="w-full flex min-h-[50vh] md:min-h-[60vh] my-auto justify-center items-center">
+                                <div className="flex flex-col items-center space-y-3">
+                                    <img
+                                        src="/img/others/404.png"
+                                        className="h-[150px] md:h-[150px] w-fit object-contain"
+                                    />
+                                    <p className="text-[16px] md:text-[20px] font-bold">
+                                        No Record Found
+                                    </p>
+                                </div>
+                            </div>
+                        ) : (
+                            <div
+                                ref={contentRef}
+                                className="min-w-[1550px] p-[10px]"
+                            >
+                                <div className="border border-black">
+                                    <SchoolHeader user={user} classN={classN} />
+                                </div>
+                                <>
+                                    {/* Broad sheet Title */}
+                                    <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                        <Heading
+                                            text={`${classN ? classN?.toUpperCase() : `XXX-XXX`} - BROADSHEET`}
+                                        />
+                                    </div>
+                                    {!allFetching &&
+                                        subs?.length !== 0 &&
+                                        updatedStudentsData?.length !== 0 && (
+                                            <>
+                                                {
+                                                    <div className="w-full grid grid-cols-12">
+                                                        <Title className="px-0 py-0 text-[12px] col-span-1">
+                                                            <div className="flex flex-col w-full">
+                                                                <p className="bg-white flex items-center justify-center p-2 h-[150px]">
+                                                                    S/N
+                                                                </p>
+                                                            </div>
+                                                        </Title>
+                                                        <Title className="  px-0 py-0 text-[12px] w-full col-span-1">
+                                                            <div className="flex flex-col w-full">
+                                                                <p className="bg-white flex items-center justify-center p-2 h-[150px]">
+                                                                    NAMES
+                                                                </p>
+                                                            </div>
+                                                        </Title>
+                                                        <div className="flex  w-full col-span-7">
+                                                            {subs?.length !==
+                                                                0 &&
+                                                                subs?.map(
+                                                                    (
+                                                                        sub,
+                                                                        index,
+                                                                    ) => (
+                                                                        <Title
+                                                                            key={
+                                                                                index
+                                                                            }
+                                                                            className=" px-0 py-0 text-[12px] flex-[1] "
+                                                                        >
+                                                                            <div className="flex items-center justify-center w-full h-[150px]">
+                                                                                {sub.subject?.split(
+                                                                                    ' ',
+                                                                                )
+                                                                                    ?.length ===
+                                                                                    1 && (
+                                                                                    <div className="rotate-[-90deg] w-full relative flex justify-center items-center">
+                                                                                        <p className="bg-white absolute  w-full text-center flex items-center justify-center p-0  ">
+                                                                                            {trimText(
+                                                                                                sub.subject?.toUpperCase(),
+                                                                                                12,
+                                                                                            )}
+                                                                                        </p>
+                                                                                    </div>
+                                                                                )}
+                                                                                {sub.subject?.split(
+                                                                                    ' ',
+                                                                                )
+                                                                                    ?.length >
+                                                                                    1 && (
+                                                                                    <div className="rotate-[-90deg] w-full relative flex justify-center items-center">
+                                                                                        <div className="absolute">
+                                                                                            <p className="bg-white   text-center flex items-center justify-center p-0 w-full ">
+                                                                                                {trimText(
+                                                                                                    sub.subject
+                                                                                                        ?.split(
+                                                                                                            ' ',
+                                                                                                        )[0]
+                                                                                                        ?.toUpperCase(),
+                                                                                                    12,
+                                                                                                    '...',
+                                                                                                )}
+                                                                                            </p>
+                                                                                            <p className="bg-white whitespace-pre-wrap text-center flex items-center justify-center p-0 w-full ">
+                                                                                                {trimText(
+                                                                                                    sub.subject
+                                                                                                        ?.split(
+                                                                                                            ' ',
+                                                                                                        )[1]
+                                                                                                        ?.toUpperCase(),
+                                                                                                    12,
+                                                                                                    '...',
+                                                                                                )}
+                                                                                            </p>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                )}
+                                                                            </div>
+                                                                        </Title>
+                                                                    ),
+                                                                )}
+                                                        </div>
+                                                        <Title className="  px-0 py-0 text-[12px] col-span-1">
+                                                            <div className="flex flex-col w-full">
+                                                                <p className="bg-white p-2 h-[150px] flex items-center justify-center">
+                                                                    TOTAL
+                                                                </p>
+                                                            </div>
+                                                        </Title>
+                                                        <Title className="  px-0 py-0 text-[12px] col-span-1">
+                                                            <div className="flex flex-col w-full">
+                                                                <p className="bg-white p-2 h-[150px] flex items-center justify-center">
+                                                                    AVG.
+                                                                </p>
+                                                            </div>
+                                                        </Title>
+                                                        <Title className=" px-0 py-0 text-[12px] col-span-1">
+                                                            <div className="flex flex-col w-full">
+                                                                <p className="bg-white p-2 h-[150px] flex items-center justify-center">
+                                                                    GRADE
+                                                                </p>
+                                                            </div>
+                                                        </Title>
+                                                    </div>
+                                                }
+                                                {updatedStudentsData?.map(
+                                                    (us, i) => {
+                                                        return (
+                                                            <div
+                                                                key={i}
+                                                                className="w-full grid grid-cols-12"
+                                                            >
+                                                                <Title className="px-0 col-span-1 py-0 text-[12px] text-black ">
+                                                                    <div className="flex flex-col w-full">
+                                                                        <p className="bg-white flex items-center justify-center p-2 h-[50px]">
+                                                                            {i +
+                                                                                1}
+                                                                        </p>
+                                                                    </div>
+                                                                </Title>
+                                                                <Title className="col-span-1  px-0 py-0 text-[12px] text-black">
+                                                                    <div className="flex flex-col w-full">
+                                                                        <p className="bg-white flex items-center justify-center p-2 h-[50px]">
+                                                                            {us?.student_fullname?.toUpperCase()}
+                                                                        </p>
+                                                                    </div>
+                                                                </Title>
+                                                                <div className="flex w-full col-span-7">
+                                                                    {us?.results?.map(
+                                                                        (
+                                                                            sub,
+                                                                            index,
+                                                                        ) => (
+                                                                            <Title
+                                                                                key={
+                                                                                    index
+                                                                                }
+                                                                                className=" px-0 py-0 text-[12px] flex-[1]  text-black"
+                                                                            >
+                                                                                <div className="flex flex-col w-full">
+                                                                                    <p className="bg-white w-full flex items-center justify-center p-2 h-[50px]">
+                                                                                        {
+                                                                                            sub?.total_score
+                                                                                        }
+                                                                                    </p>
+                                                                                </div>
+                                                                            </Title>
+                                                                        ),
+                                                                    )}
+                                                                </div>
+                                                                <Title className="col-span-1  px-0 py-0 text-[12px] text-black">
+                                                                    <div className="flex flex-col w-full">
+                                                                        <p className="bg-white p-2 h-[50px] flex items-center justify-center">
+                                                                            {us?.results?.reduce(
+                                                                                (
+                                                                                    a,
+                                                                                    b,
+                                                                                ) =>
+                                                                                    a +
+                                                                                    b.total_score,
+                                                                                0,
+                                                                            )}
+                                                                        </p>
+                                                                    </div>
+                                                                </Title>
+                                                                <Title className="col-span-1  px-0 py-0 text-[12px] text-black">
+                                                                    <div className="flex flex-col w-full">
+                                                                        <p className="bg-white p-2 h-[50px] flex items-center justify-center">
+                                                                            {(
+                                                                                us?.results?.reduce(
+                                                                                    (
+                                                                                        a,
+                                                                                        b,
+                                                                                    ) =>
+                                                                                        a +
+                                                                                        b.total_score,
+                                                                                    0,
+                                                                                ) /
+                                                                                us
+                                                                                    ?.results
+                                                                                    ?.length
+                                                                            )?.toFixed(
+                                                                                2,
+                                                                            ) ??
+                                                                                '--'}
+                                                                        </p>
+                                                                    </div>
+                                                                </Title>
+                                                                <Title className="col-span-1 px-0 py-0 text-[12px] text-black ">
+                                                                    <div className="flex flex-col w-full">
+                                                                        <p className="bg-white p-2 h-[50px] flex items-center justify-center">
+                                                                            {scoreGradingData &&
+                                                                            scoreGradingData?.length >
+                                                                                0
+                                                                                ? getScoreRemark(
+                                                                                      scoreGradingData,
+                                                                                      50,
+                                                                                  )
+                                                                                      ?.grade
+                                                                                : '--'}
+                                                                        </p>
+                                                                    </div>
+                                                                </Title>
+                                                            </div>
+                                                        )
+                                                    },
+                                                )}
+                                            </>
+                                        )}
+                                </>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </Card>
+    )
+}
+
+export default Elementary

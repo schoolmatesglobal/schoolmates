@@ -381,3 +381,29 @@ export type GetYearlyClassAverageAPR = {
     "Grade": string;
 };
 
+///getBroadSheet //////
+export type GetBroadSheetD = {
+    student_id: number;
+    class_name: string;
+    student_fullname: string;
+    results: {
+      subject: string;
+      total_score: number;
+    }[];
+    student_average: string;
+    grade: string;
+  };
+  
+  export type GetBroadSheetTeacher = {
+    name: string;
+    signature: string | null;
+  };
+  
+  export type GetBroadSheetAPR = {
+    status: string;
+    message: string;
+    class_name: string;
+    data: GetBroadSheetD[];
+    teacher: GetBroadSheetTeacher[];
+  };
+

@@ -139,7 +139,7 @@ const FirstHalf = () => {
         >
             <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
                 <div className="relative w-full ">
-                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar -">
+                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
                         {isStudent && assessment1?.length === 0 ? (
                             <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                                 <div className="flex flex-col items-center space-y-3">

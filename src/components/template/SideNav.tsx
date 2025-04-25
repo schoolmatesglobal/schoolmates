@@ -106,10 +106,10 @@ const SideNav = ({
                                     {isLoading ? (
                                         <div className="w-full ">
                                             <Skeleton
-                                                width={200}
+                                                width={150}
                                                 className="mb-1"
                                             />
-                                            <Skeleton width={150} />
+                                            <Skeleton width={100} />
                                         </div>
                                     ) : (
                                         <p className="font-extrabold uppercase line-clamp-2 text-primary text-start text-[13px]/[15px] ">

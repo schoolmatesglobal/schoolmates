@@ -14,10 +14,13 @@ export const useDesignation = () => {
     const isStudent =
         user?.authority?.some((auth) => auth === 'student') ?? false
 
+    const isPreSchool = user?.is_preschool
+
     return {
         mergedClass,
         isAdminPrincipal,
         isStudent,
         user,
+        isPreSchool,
     }
 }

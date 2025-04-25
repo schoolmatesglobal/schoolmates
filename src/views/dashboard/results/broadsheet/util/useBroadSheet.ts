@@ -4,19 +4,21 @@ import { tagValuesAtom } from './store'
 import { useAtomValue } from 'jotai'
 import { queryOptions } from '@/config'
 import { useQuery } from '@tanstack/react-query'
+import { toSentenceCase, uniqueArray } from '@/utils/logics'
 // import useQuery from '@/utils/hooks/useQuery'
 
 export const useBroadSheet = () => {
     const apiServices = new APIServices()
 
-    const { mergedClass, isAdminPrincipal, isStudent, user } = useDesignation()
+    const { mergedClass, isAdminPrincipal, isStudent, user, isPreSchool } =
+        useDesignation()
 
     const tagValues = useAtomValue(tagValuesAtom)
 
     const classN = isAdminPrincipal ? tagValues?.class?.value : mergedClass
 
-      ////getClasses
-      const getClasses = useQuery({
+    ////getClasses
+    const getClasses = useQuery({
         ...queryOptions,
         queryKey: ['GET_ALL_CLASSES'],
         queryFn: () => apiServices.getAllClasses(),
@@ -33,10 +35,127 @@ export const useBroadSheet = () => {
         },
     })
 
+    ////getBroadsheet
+    const getBroadSheet = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_BROADSHEET',
+            classN,
+            tagValues?.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            apiServices.getBroadSheet(
+                classN as string,
+                tagValues?.term?.value as string,
+                tagValues?.session?.value as string,
+            ),
+        enabled: Boolean(
+            !isPreSchool &&
+                classN &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value,
+        ),
+        select: (data) => {
+            if (data?.data?.length > 0) {
+                const res = data?.data
+
+                res.forEach((sheet) => {
+                    sheet.student_fullname = sheet.student_fullname
+                        .replace(/\s+/g, ' ')
+                        .trim()
+
+                    // const uniqueSheet = uniqueArray(sheet?.results, 'subject')
+
+                    sheet?.results.sort((resultA, resultB) => {
+                        const firstWordA = resultA.subject
+                            .split(' ')[0]
+                            .toUpperCase()
+                        const firstWordB = resultB.subject
+                            .split(' ')[0]
+                            .toUpperCase()
+
+                        if (firstWordA < firstWordB) {
+                            return -1
+                        }
+                        if (firstWordA > firstWordB) {
+                            return 1
+                        }
+
+                        return 0
+                    })
+                })
+
+                res.sort((a, b) => {
+                    const nameA = a.student_fullname.toUpperCase()
+                    const nameB = b.student_fullname.toUpperCase()
+
+                    if (nameA < nameB) {
+                        return -1
+                    }
+                    if (nameA > nameB) {
+                        return 1
+                    }
+
+                    return 0
+                })
+
+                const res2 = res.map((sr, index) => {
+                    return {
+                        sn: index + 1,
+                        student_id: sr.student_id,
+                        student_fullname: sr.student_fullname,
+                        results: uniqueArray(sr.results, 'subject')?.filter(
+                            (fa) => Number(fa.total_score) !== 0,
+                        ),
+                    }
+                })
+
+                console.log({ data, res, res2 })
+
+                return {
+                    results: res2,
+                    class_name: data?.class_name,
+                    teacher: data?.teacher,
+                }
+            } else {
+                return {
+                    results: [],
+                    class_name: data?.class_name ?? '',
+                    teacher: data?.teacher ?? '',
+                }
+            }
+        },
+    })
+
+    ///// getScoreGrading
+    const getScoreGrading = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_SCORE_GRADING_BROADSHEET'],
+        queryFn: () => apiServices.getScoreGrading(),
+        enabled: !user?.is_preschool,
+        select(data) {
+            const gsd = data.data?.map((gs, i) => {
+                return {
+                    ...gs?.attributes,
+                    remark: toSentenceCase(gs?.attributes?.remark),
+                    new_id: i + 1,
+                    id: gs.id,
+                }
+            })
+            // console.log({ gsdData: data, gsd })
+            return gsd
+        },
+    })
+
+    console.log({ isPreSchool })
+
     return {
         isAdminPrincipal,
         isStudent,
         classN,
         getClasses,
+        getBroadSheet,
+        getScoreGrading,
     }
 }

@@ -103,3 +103,62 @@ export const sortArray = <T, K extends keyof T>(
         return 0 // If types are mixed, no sorting happens
     })
 }
+
+type Result = {
+    subject: string
+    total_score: number
+}
+
+type Student = {
+    results: Result[]
+}
+
+export function fillMissingSubjects(
+    studentsData: Student[],
+    subjectRef: string[],
+): void {
+    studentsData.forEach((student) => {
+        const studentSubjects = student.results.map((result) =>
+            result?.subject?.toUpperCase(),
+        )
+
+        subjectRef.forEach((subject) => {
+            if (!studentSubjects.includes(subject?.toUpperCase())) {
+                student.results.push({
+                    subject,
+                    total_score: 0,
+                })
+            }
+        })
+    })
+}
+
+export type StudentD = {
+    sn: number
+    student_fullname: string
+    student_id: number
+    results: {
+        subject: string
+        total_score: number
+    }[]
+}
+
+export const lettersCount = (text: string) => {
+    return text?.replace(/[^a-zA-Z]/g, '')?.length
+}
+
+export const trimText = (
+    text: string,
+    number: number,
+    dots: string = '...',
+) => {
+    if (text && number) {
+        const cond = lettersCount(text) > number
+
+        if (cond) {
+            return text?.slice(0, number) + dots
+        } else {
+            return text
+        }
+    }
+}

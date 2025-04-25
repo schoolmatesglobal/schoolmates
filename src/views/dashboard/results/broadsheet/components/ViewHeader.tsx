@@ -146,15 +146,11 @@ const ViewHeader: React.FC = () => {
                     </Button>
                     <Button
                         variant="solid"
-                        // disabled={
-                        //     (isAdminPrincipal && ptsValues?.class === null) ||
-                        //     ptsValues?.period === null ||
-                        //     ptsValues?.term === null ||
-                        //     ptsValues?.session === null ||
-                        //     (ptsValues.period?.value === 'First Half' &&
-                        //         scoreType?.has_two_assessment === 1 &&
-                        //         ptsValues?.assessment === null)
-                        // }
+                        disabled={
+                            (isAdminPrincipal && ptsValues?.class === null) ||
+                            ptsValues?.term === null ||
+                            ptsValues?.session === null
+                        }
                         onClick={() => {
                             setTagValues({
                                 // period: ptsValues?.period,
