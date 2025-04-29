@@ -179,14 +179,14 @@ const Elementary = () => {
                                                     <div className="w-full grid grid-cols-12">
                                                         <Title className="px-0 py-0 text-[12px] col-span-1">
                                                             <div className="flex flex-col w-full">
-                                                                <p className="bg-white flex items-center justify-center p-2 h-[150px]">
+                                                                <p className="bg-yellow-100/50 text-black flex items-center justify-center p-2 h-[150px]">
                                                                     S/N
                                                                 </p>
                                                             </div>
                                                         </Title>
                                                         <Title className="  px-0 py-0 text-[12px] w-full col-span-1">
                                                             <div className="flex flex-col w-full">
-                                                                <p className="bg-white flex items-center justify-center p-2 h-[150px]">
+                                                                <p className="bg-yellow-100/50 text-black flex items-center justify-center p-2 h-[150px]">
                                                                     NAMES
                                                                 </p>
                                                             </div>
@@ -203,7 +203,7 @@ const Elementary = () => {
                                                                             key={
                                                                                 index
                                                                             }
-                                                                            className=" px-0 py-0 text-[12px] flex-[1] "
+                                                                            className=" px-0 py-0 text-[12px] flex-[1] bg-yellow-100/50"
                                                                         >
                                                                             <div className="flex items-center justify-center w-full h-[150px]">
                                                                                 {sub.subject?.split(
@@ -212,7 +212,7 @@ const Elementary = () => {
                                                                                     ?.length ===
                                                                                     1 && (
                                                                                     <div className="rotate-[-90deg] w-full relative flex justify-center items-center">
-                                                                                        <p className="bg-white absolute  w-full text-center flex items-center justify-center p-0  ">
+                                                                                        <p className=" text-black absolute text-[12px]/[14px]  w-full text-center flex items-center justify-center p-0  ">
                                                                                             {trimText(
                                                                                                 sub.subject?.toUpperCase(),
                                                                                                 12,
@@ -227,7 +227,7 @@ const Elementary = () => {
                                                                                     1 && (
                                                                                     <div className="rotate-[-90deg] w-full relative flex justify-center items-center">
                                                                                         <div className="absolute">
-                                                                                            <p className="bg-white   text-center flex items-center justify-center p-0 w-full ">
+                                                                                            <p className=" text-black  text-[12px]/[14px] text-center flex items-center justify-center p-0 w-full ">
                                                                                                 {trimText(
                                                                                                     sub.subject
                                                                                                         ?.split(
@@ -238,7 +238,7 @@ const Elementary = () => {
                                                                                                     '...',
                                                                                                 )}
                                                                                             </p>
-                                                                                            <p className="bg-white whitespace-pre-wrap text-center flex items-center justify-center p-0 w-full ">
+                                                                                            <p className=" text-black text-[12px]/[14px] whitespace-pre-wrap text-center flex items-center justify-center p-0 w-full ">
                                                                                                 {trimText(
                                                                                                     sub.subject
                                                                                                         ?.split(
@@ -259,21 +259,21 @@ const Elementary = () => {
                                                         </div>
                                                         <Title className="  px-0 py-0 text-[12px] col-span-1">
                                                             <div className="flex flex-col w-full">
-                                                                <p className="bg-white p-2 h-[150px] flex items-center justify-center">
+                                                                <p className="bg-yellow-100/50 text-black p-2 h-[150px] flex items-center justify-center">
                                                                     TOTAL
                                                                 </p>
                                                             </div>
                                                         </Title>
                                                         <Title className="  px-0 py-0 text-[12px] col-span-1">
                                                             <div className="flex flex-col w-full">
-                                                                <p className="bg-white p-2 h-[150px] flex items-center justify-center">
+                                                                <p className="bg-yellow-100/50 text-black p-2 h-[150px] flex items-center justify-center">
                                                                     AVG.
                                                                 </p>
                                                             </div>
                                                         </Title>
                                                         <Title className=" px-0 py-0 text-[12px] col-span-1">
                                                             <div className="flex flex-col w-full">
-                                                                <p className="bg-white p-2 h-[150px] flex items-center justify-center">
+                                                                <p className="bg-yellow-100/50 text-black p-2 h-[150px] flex items-center justify-center">
                                                                     GRADE
                                                                 </p>
                                                             </div>
@@ -295,7 +295,7 @@ const Elementary = () => {
                                                                         </p>
                                                                     </div>
                                                                 </Title>
-                                                                <Title className="col-span-1  px-0 py-0 text-[12px] text-black">
+                                                                <Title className="col-span-1  px-0 py-0 text-[12px]/[14px] text-black">
                                                                     <div className="flex flex-col w-full">
                                                                         <p className="bg-white flex items-center justify-center p-2 h-[50px]">
                                                                             {us?.student_fullname?.toUpperCase()}
@@ -371,7 +371,23 @@ const Elementary = () => {
                                                                                 0
                                                                                 ? getScoreRemark(
                                                                                       scoreGradingData,
-                                                                                      50,
+                                                                                      (
+                                                                                          us?.results?.reduce(
+                                                                                              (
+                                                                                                  a,
+                                                                                                  b,
+                                                                                              ) =>
+                                                                                                  a +
+                                                                                                  b.total_score,
+                                                                                              0,
+                                                                                          ) /
+                                                                                          us
+                                                                                              ?.results
+                                                                                              ?.length
+                                                                                      )?.toFixed(
+                                                                                          2,
+                                                                                      ) ??
+                                                                                          0,
                                                                                   )
                                                                                       ?.grade
                                                                                 : '--'}
