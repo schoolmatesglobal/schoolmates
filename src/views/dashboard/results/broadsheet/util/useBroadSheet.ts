@@ -35,6 +35,27 @@ export const useBroadSheet = () => {
         },
     })
 
+    /////// getStudentByClassName/////////////
+    const getStudentByClassName = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_STUDENT_BROADSHEET', classN],
+        queryFn: () => apiServices.getStudentByClass(classN),
+        enabled: Boolean(classN),
+        select(data) {
+            const fm = data?.data?.map((dt, i) => {
+                return {
+                    ...dt.attributes,
+                    new_id: i + 1,
+                    id: dt.id,
+                }
+            })
+
+            console.log({ fm, sdata: data })
+
+            return fm
+        },
+    })
+
     ////getBroadsheet
     const getBroadSheet = useQuery({
         ...queryOptions,
@@ -157,5 +178,6 @@ export const useBroadSheet = () => {
         getClasses,
         getBroadSheet,
         getScoreGrading,
+        getStudentByClassName,
     }
 }

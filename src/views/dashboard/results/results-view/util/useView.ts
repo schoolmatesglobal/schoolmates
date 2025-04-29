@@ -14,7 +14,10 @@ import {
 import { useDesignation } from '@/utils/useDesignation'
 
 export const useView = () => {
+
+
     const apiServices = new APIServices()
+
 
     const { mergedClass, isAdminPrincipal, isStudent, user } = useDesignation()
 
@@ -33,6 +36,7 @@ export const useView = () => {
     //     ) ?? false
     // const isStudent =
     //     user?.authority?.some((auth) => auth === 'student') ?? false
+    
     const classN = isAdminPrincipal ? tagValues?.class?.value : mergedClass
 
     ////getResultType
