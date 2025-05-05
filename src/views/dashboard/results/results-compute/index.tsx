@@ -6,12 +6,16 @@ import Elementary from './components/elementary'
 import StudentRow from './components/StudentRow'
 import { useCompute } from './util/useCompute'
 import { resultTypeAtom, tagValuesAtom } from './util/store'
+import { useDesignation } from '@/utils/useDesignation'
+import PreSchool from './components/preschool'
 
 /** Example purpose only */
 const ResultCompute = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
     const setResultType = useSetAtom(resultTypeAtom)
+
+    const { isPreSchool } = useDesignation()
 
     const {
         getStudentByClassName: {
@@ -28,7 +32,7 @@ const ResultCompute = () => {
         setResultType(resultTypeData)
     }, [resultTypeData, isFetchingResultType])
 
-    // console.log({ resultTypeData })
+    console.log({ isPreSchool })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
@@ -46,7 +50,7 @@ const ResultCompute = () => {
                 )}
             </>
 
-            {/* {false && ( */}
+            {/* No parameters warning */}
             {!tagValues?.period && (
                 <Card>
                     <div className="min-h-[45vh] md:min-h-[60vh]">
@@ -61,21 +65,8 @@ const ResultCompute = () => {
                     </div>
                 </Card>
             )}
-            {/* {tagValues?.period && subjects.length === 0 && (
-                        <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
-                            <div className="flex flex-col items-center space-y-3">
-                                <img
-                                    src="/img/others/404.png"
-                                    className="h-[150px] md:h-[250px] w-fit object-contain"
-                                />
-                                <p className="text-[25px] font-bold">No Data</p>
-                            </div>
-                        </div>
-                    )} */}
 
-            {/* Elementary */}
-            {tagValues?.period && <Elementary />}
-
+            {/* No students warning */}
             {tagValues?.period && students && students.length === 0 && (
                 <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                     <div className="flex flex-col items-center space-y-3">
@@ -89,7 +80,14 @@ const ResultCompute = () => {
                     </div>
                 </div>
             )}
-            {/* {<Elementary />} */}
+
+            {/* Elementary */}
+            {isPreSchool ? (
+                <>{tagValues?.period && <PreSchool />}</>
+            ) : (
+                <>{tagValues?.period && <Elementary />}</>
+            )}
+            {/* {<Preschool />} */}
         </div>
     )
 }

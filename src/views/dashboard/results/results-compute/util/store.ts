@@ -43,14 +43,14 @@ export const scoreTypeAtom = atom<MaxScoreType>((get) => {
     }
 })
 
-// First Half //////
+// Elementary First Half //////
 export const resultStatusAtom = atom<string | undefined>('Not-computed')
 export const subjectsLoadingAtom = atom<boolean>(false)
 export const teacherCommentAtom = atom<string | undefined>('')
 export const computedSubjectsAtom = atom<ComputedSubject[] | undefined>([])
 export const resultStatusCheckAtom = atom<boolean>(false)
 
-// Second Half ///////
+// Elementary Second Half ///////
 export const resultStatusAtom2 = atom<string | undefined>('Not-computed')
 export const subjectsLoadingAtom2 = atom<boolean>(false)
 export const teacherCommentAtom2 = atom<string | undefined>('')
@@ -72,10 +72,45 @@ export const abacusAtom = atom<abacusOptionState | undefined>({
 })
 export const activitiesAtom = atom<ComputedSubject[] | undefined>([])
 export const extraActivitiesAtom = atom<ComputedActivity[] | undefined>([])
-// export const resultsAtom = atom<object | undefined>({})
 export const additionalCredsAtom = atom<Partial<GetMidTermResultD> | undefined>(
     {},
 )
 export const additionalCredsAtom2 = atom<
+    Partial<GetEndOfTermResultsD> | undefined
+>({})
+
+// Preschool First Half //////
+export const resultStatusPreAtom = atom<string | undefined>('Not-computed')
+export const subjectsLoadingPreAtom = atom<boolean>(false)
+export const teacherCommentPreAtom = atom<string | undefined>('')
+export const computedSubjectsPreAtom = atom<ComputedSubject[] | undefined>([])
+export const resultStatusCheckPreAtom = atom<boolean>(false)
+
+// Preschool Second Half ///////
+export const resultStatusPreAtom2 = atom<string | undefined>('Not-computed')
+export const subjectsLoadingPreAtom2 = atom<boolean>(false)
+export const teacherCommentPreAtom2 = atom<string | undefined>('')
+export const computedSubjectsPreAtom2 = atom<ComputedSubject[] | undefined>([])
+export const resultStatusCheckPreAtom2 = atom<boolean>(false)
+export const schoolOpenedPreAtom = atom<string | undefined>('0')
+export const timesPresentPreAtom = atom<string | undefined>('0')
+export const timesAbsentPreAtom = atom<string | undefined>((get) => {
+    const timesPresent = get(timesPresentAtom)
+    const schoolOpened = get(schoolOpenedAtom)
+    return (Number(schoolOpened) - Number(timesPresent)).toString()
+})
+export const hosCommentPreAtom = atom<string | undefined>('')
+export const psychomotorPreAtom = atom<abacusOptionState | undefined>({
+    name: null,
+})
+export const abacusPreAtom = atom<abacusOptionState | undefined>({
+    name: null,
+})
+export const activitiesPreAtom = atom<ComputedSubject[] | undefined>([])
+export const extraActivitiesPreAtom = atom<ComputedActivity[] | undefined>([])
+export const additionalCredsPreAtom = atom<
+    Partial<GetMidTermResultD> | undefined
+>({})
+export const additionalCredsPreAtom2 = atom<
     Partial<GetEndOfTermResultsD> | undefined
 >({})

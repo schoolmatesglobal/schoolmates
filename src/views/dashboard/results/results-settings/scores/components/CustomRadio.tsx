@@ -13,6 +13,7 @@ export const CustomRadio = ({
     title: string
     hasOnClick?: boolean
 }) => {
+    console.log({ id, settings })
     return (
         <div
             className="flex items-center space-x-[10px] cursor-pointer group"
@@ -28,7 +29,7 @@ export const CustomRadio = ({
                         'ring-[5px] group-hover:ring-[5px] ring-primary':
                             hasOnClick && settings === id,
                         'ring-primary ring-[5px] group-hover:ring-[5px] ':
-                            !hasOnClick && settings.includes(id),
+                            !hasOnClick && settings !== '1',
                     },
                 )}
             ></div>
@@ -36,7 +37,7 @@ export const CustomRadio = ({
                 className={classNames('group-hover:text-primary transition', {
                     'text-primary ': hasOnClick && settings === id,
                     'text-primary whitespace-nowrap':
-                        !hasOnClick && settings.includes(id),
+                        !hasOnClick && settings !== '1',
                 })}
             >
                 {title}

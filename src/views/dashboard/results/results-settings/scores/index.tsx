@@ -1,6 +1,6 @@
 import { Button, Card } from '@/components/ui'
 import { toastUtil } from '@/utils/toastUtil'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import CustomSettings1 from './components/CustomSettings1'
 import { CustomSettings2 } from './components/CustomSettings2'
 import { CustomSettings3 } from './components/CustomSettings3'
@@ -8,29 +8,82 @@ import { CustomSettings4 } from './components/CustomSettings4'
 import { CustomSettings5 } from './components/CustomSettings5'
 import DefaultSettings from './components/DefaultSettings'
 import { SettingsHeader } from './components/Header'
+import useScores from './util/useScores'
+import { useAtom } from 'jotai'
+import { settingsAtom } from './util/store'
 
 const ResultSettings = () => {
-    const [settings, setSettings] = useState('default')
+    // const [settings, setSettings] = useState('default')
+
+    const [settings, setSettings] = useAtom(settingsAtom)
+
+    const {
+        getScores: { data: scores },
+        postScoreSettings: {
+            isPending: postScoreSettingsPending,
+            mutate: mutatePostScoreSettings,
+        },
+        getScoreSettings: {
+            data: scoreSettings,
+            refetch: refetchScoreSettings,
+        },
+        user,
+    } = useScores()
+
+    const handleSaveSettings = () => {
+        mutatePostScoreSettings(
+            {
+                campus: user?.campus,
+                score_option_id: Number(settings),
+            },
+            {
+                onSuccess: () => {
+                    refetchScoreSettings()
+                    toastUtil(
+                        'Updated',
+                        'Settings updated successfully',
+                        'success',
+                    )
+                },
+                onError: (err) => {
+                    console.log({ err })
+                    toastUtil('Not Updated', 'Settings update failed', 'danger')
+                },
+            },
+        )
+    }
 
     const cardFooter = (
         <div className="flex justify-end">
             <Button
                 size="md"
                 variant="solid"
-                onClick={() => {
-                    toastUtil(
-                        "Updated",
-                        "Result updated successfully",
-                        'info',
-                    )
-                }}
+                loading={postScoreSettingsPending}
+                onClick={handleSaveSettings}
             >
                 Save Settings
             </Button>
         </div>
     )
 
-    console.log({ settings })
+    useEffect(() => {
+        const scoreId = (id: string) => {
+            switch (id) {
+                case '40 - 60':
+                    return '1'
+                case '20 - 20 - 60':
+                    return '2'
+                case '20 - 10 - 10 - 60':
+                    return '3'
+                default:
+                    return
+            }
+        }
+
+        setSettings(scoreId(scoreSettings?.label as string) ?? '1')
+    }, [scoreSettings?.label])
+
+    console.log({ settings, scores, user, scoreSettings })
 
     return (
         <div className="">
@@ -51,12 +104,12 @@ const ResultSettings = () => {
                 }}
             >
                 <div className="pt-5 pb-8">
-                    {settings === 'default' && <DefaultSettings />}
-                    {settings === 'custom1' && <CustomSettings1 />}
-                    {settings === 'custom2' && <CustomSettings2 />}
-                    {settings === 'custom3' && <CustomSettings3 />}
-                    {settings === 'custom4' && <CustomSettings4 />}
-                    {settings === 'custom5' && <CustomSettings5 />}
+                    {settings === '1' && <DefaultSettings />}
+                    {settings === '2' && <CustomSettings1 />}
+                    {settings === '3' && <CustomSettings2 />}
+                    {/* {settings === '4' && <CustomSettings3 />}
+                    {settings === '5' && <CustomSettings4 />}
+                    {settings === '6' && <CustomSettings5 />} */}
                 </div>
             </Card>
         </div>

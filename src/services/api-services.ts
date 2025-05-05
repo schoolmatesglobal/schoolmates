@@ -20,6 +20,8 @@ import {
     GetSchoolAPR,
     GetScoreGradingAPR,
     GetScoreGradingD,
+    GetScoresAPR,
+    GetScoreSettingsAPR,
     GetSkillsAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
@@ -545,6 +547,70 @@ class APIServices extends Helpers {
     ): Promise<GetBroadSheetAPR> {
         const { data } = await axios.get(
             `${backendAPI}/broadsheet/${class_name}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    //// GET PRESCHOOL SUBJECTS///
+    async getPreSchoolSubjectsByClass(
+        period: string,
+        term: string,
+        session: string,
+        className: string,
+    ) {
+        const { data } = await axios.get(
+            `${backendAPI}/preschoolsubjects/${period}/${term}/${session}/${className}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    /////SCORE SETTINGS////
+    async getScores(): Promise<GetScoresAPR> {
+        const { data } = await axios.get(`${backendAPI}/v2/result/settings`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async postScoreSettings(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/v2/result/settings/store`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getScoreSettings(
+        sch_id: string,
+        campus: string,
+    ): Promise<GetScoreSettingsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/v2/result/score/schol-settings?sch_id=${sch_id}&campus=${campus}`,
             {
                 headers: {
                     'Content-Type': 'application/json',

@@ -13,17 +13,35 @@ export const useCompute = () => {
     // let staleTm1 = 0
     // let staleTm2 = 30 * 60 * 1000
 
-    const { mergedClass: classN, isStudent, user } = useDesignation()
-
-    // const user = useSessionUser((state) => state.user)
-
-    // const isStudent =
-    //     user?.authority?.some((auth) => auth === 'student') ?? false
+    const {
+        mergedClass: classN,
+        isStudent,
+        user,
+        isPreSchool,
+    } = useDesignation()
 
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
-    // const classN = user?.class_assigned ? user?.class_assigned : user.class
+    ///// getPreschoolSubjects
+    const getPreschoolSubjects = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_PRE_SCHOOL_SUBJECTS_COMPUTE'],
+        enabled: Boolean(isPreSchool),
+        queryFn: () =>
+            apiServices.getPreSchoolSubjectsByClass(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+                classN as string,
+            ),
+
+        select: (data) => {
+            const gr = data?.data
+            console.log({ grdata: data, gr })
+            return gr
+        },
+    })
 
     ////getResultType
     const getResultType = useQuery({
@@ -32,7 +50,6 @@ export const useCompute = () => {
         queryFn: () => apiServices.getResultType(),
         select: (data) => {
             const gr = data?.data
-
             // console.log({ grdata: data, gr })
             return gr
         },
@@ -64,8 +81,7 @@ export const useCompute = () => {
         ...queryOptions,
         queryKey: ['GET_SUBJECTS_BY_CLASS_COMPUTE', classN],
         queryFn: () => apiServices.getSubjectByClass(classN),
-        enabled: Boolean(classN),
-
+        enabled: Boolean(classN) && !isPreSchool,
         select(data) {
             const uniqueSub = uniqueArray(
                 data?.data[0]?.attributes?.subject,
@@ -110,7 +126,8 @@ export const useCompute = () => {
                       tagValues?.session?.value,
                   ),
         enabled: Boolean(
-            selectedStudent?.id &&
+            !isPreSchool &&
+                selectedStudent?.id &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
                 tagValues.period?.value === 'First Half',
@@ -173,7 +190,8 @@ export const useCompute = () => {
                       tagValues?.session?.value,
                   ),
         enabled: Boolean(
-            selectedStudent?.id &&
+            !isPreSchool &&
+                selectedStudent?.id &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
                 tagValues?.period?.value === 'Second Half',

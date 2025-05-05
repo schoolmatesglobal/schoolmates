@@ -67,7 +67,7 @@ const SideNav = ({
 
     const userAuthority = useSessionUser((state) => state.user.authority)
 
-    console.log({ isLoading, isFetching })
+    // console.log({ isLoading, isFetching })
 
     return (
         <div

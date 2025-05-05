@@ -271,21 +271,21 @@ export type GetScoreGradingAPR = {
 
 ///////getGradePoint //////
 export type GetGradePointsD = {
-    id: number;
-    sch_id: string;
-    campus: string;
-    min_mark: string;
-    max_mark: string;
-    remark: string;
-    grade_point: string;
-    key_range: string;
-};
+    id: number
+    sch_id: string
+    campus: string
+    min_mark: string
+    max_mark: string
+    remark: string
+    grade_point: string
+    key_range: string
+}
 
 export type GetGradePointsAPR = {
-    status: boolean;
-    message: string;
-    data: GetGradePointsD[];
-};
+    status: boolean
+    message: string
+    data: GetGradePointsD[]
+}
 
 /////getExtraCurricular ///////
 export type GetExtraCurricularD = {
@@ -336,74 +336,98 @@ export type GetReportsAPR = {
 //////getAllClassess
 
 export type GetAllClassesD = {
-    id: string;
+    id: string
     attributes: {
-        campus: string;
-        class_name: string;
-        sub_class: string;
-    };
-};
+        campus: string
+        class_name: string
+        sub_class: string
+    }
+}
 
 export type GetAllClassesAPR = {
-    status: string;
-    message: string;
-    data: GetAllClassesD[];
-};
+    status: string
+    message: string
+    data: GetAllClassesD[]
+}
 
 ///////getCummulativeScore
 
 export type GetCummulativeScoreD = {
-    subject: string;
-    "First Term": number;
-    "Second Term": number;
-    "Third Term": number;
-    "Total Score": number;
-    "Average Score": number;
-    "Remark": string;
-    "Rank": number;
-    "Class Average": number;
-    "Highest": string;
-    "Lowest": string;
-};
+    subject: string
+    'First Term': number
+    'Second Term': number
+    'Third Term': number
+    'Total Score': number
+    'Average Score': number
+    Remark: string
+    Rank: number
+    'Class Average': number
+    Highest: string
+    Lowest: string
+}
 
 export type GetCummulativeScoreAPR = {
-    status: string;
-    message: string;
-    data: GetCummulativeScoreD[];
-};
-
+    status: string
+    message: string
+    data: GetCummulativeScoreD[]
+}
 
 /////getYearlyClassAverage
 export type GetYearlyClassAverageAPR = {
-    status: string;
-    "Class Average": number;
-    "Student Average": number;
-    "Grade": string;
-};
+    status: string
+    'Class Average': number
+    'Student Average': number
+    Grade: string
+}
 
 ///getBroadSheet //////
 export type GetBroadSheetD = {
-    student_id: number;
-    class_name: string;
-    student_fullname: string;
+    student_id: number
+    class_name: string
+    student_fullname: string
     results: {
-      subject: string;
-      total_score: number;
-    }[];
-    student_average: string;
-    grade: string;
-  };
-  
-  export type GetBroadSheetTeacher = {
-    name: string;
-    signature: string | null;
-  };
-  
-  export type GetBroadSheetAPR = {
-    status: string;
-    message: string;
-    class_name: string;
-    data: GetBroadSheetD[];
-    teacher: GetBroadSheetTeacher[];
-  };
+        subject: string
+        total_score: number
+    }[]
+    student_average: string
+    grade: string
+}
 
+export type GetBroadSheetTeacher = {
+    name: string
+    signature: string | null
+}
+
+export type GetBroadSheetAPR = {
+    status: string
+    message: string
+    class_name: string
+    data: GetBroadSheetD[]
+    teacher: GetBroadSheetTeacher[]
+}
+
+///// Scores Settings /////
+export type GetScoresD = {
+    id: number
+    label: string
+    is_default: number
+}
+
+export type GetScoresAPR = {
+    status: boolean
+    message: string
+    data: GetScoresD[]
+}
+
+export type GetScoreSettingsD = {
+    id: number
+    label: string
+    segments: string // this is a stringified array like "[20,20,60]"
+    is_default: number
+}
+
+export type GetScoreSettingsAPR = {
+    status: boolean
+    message: string
+    data: GetScoreSettingsD
+}

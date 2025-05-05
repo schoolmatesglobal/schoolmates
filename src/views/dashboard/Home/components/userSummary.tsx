@@ -53,7 +53,7 @@ const UserSummary = () => {
 
     const { smaller } = useResponsive()
 
-    console.log({ user })
+    // console.log({ user })
 
     return (
         <Card>

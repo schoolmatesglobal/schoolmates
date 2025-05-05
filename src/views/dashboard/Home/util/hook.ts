@@ -40,7 +40,7 @@ export const useHome = () => {
         },
     })
 
-    console.log({ token })
+    // console.log({ token })
 
     return {
         getSchoolQuery,

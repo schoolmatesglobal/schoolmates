@@ -196,7 +196,7 @@ const _Search = ({ className }: { className?: string }) => {
         handleSearchClose()
     }
 
-    console.log({ rs: rs() })
+    // console.log({ rs: rs() })
 
     return (
         <>

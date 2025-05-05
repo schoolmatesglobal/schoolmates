@@ -14,15 +14,15 @@ export const SettingsHeader = ({
             settings={settings}
             setSettings={setSettings}
             title={
-                settings === 'custom1'
+                settings === '2'
                     ? '20 - 20 - 60'
-                    : settings === 'custom2'
+                    : settings === '3'
                       ? '20 - 10 - 10 - 60'
-                      : settings === 'custom3'
+                      : settings === '4'
                         ? '10 - 20 - 10 - 60'
-                        : settings === 'custom4'
+                        : settings === '5'
                           ? '10 - 10 - 20 - 60'
-                          : settings === 'custom5'
+                          : settings === '6'
                             ? '10 - 10 - 10 - 10 - 60'
                             : 'Custom'
             }
@@ -34,47 +34,47 @@ export const SettingsHeader = ({
             <div className="flex items-center space-x-[25px]">
                 <CustomRadio
                     hasOnClick
-                    id="default"
+                    id="1"
                     settings={settings}
                     setSettings={setSettings}
-                    title={settings === 'default' ? '40 - 60' : 'Default'}
+                    title={settings === '1' ? '40 - 60' : 'Default'}
                 />
                 <Dropdown renderTitle={Toggle}>
                     <Dropdown.Item
-                        eventKey="custom1"
-                        active={settings === 'custom1'}
-                        onClick={() => setSettings('custom1')}
+                        eventKey="2"
+                        active={settings === '2'}
+                        onClick={() => setSettings('2')}
                     >
                         20 - 20 - 60
                     </Dropdown.Item>
                     <Dropdown.Item
-                        eventKey="custom2"
-                        active={settings === 'custom2'}
-                        onClick={() => setSettings('custom2')}
+                        eventKey="3"
+                        active={settings === '3'}
+                        onClick={() => setSettings('3')}
                     >
                         20 - 10 - 10 - 60
                     </Dropdown.Item>
-                    <Dropdown.Item
-                        eventKey="custom3"
-                        active={settings === 'custom3'}
-                        onClick={() => setSettings('custom3')}
+                    {/* <Dropdown.Item
+                        eventKey="4"
+                        active={settings === '4'}
+                        onClick={() => setSettings('4')}
                     >
                         10 - 20 - 10 - 60
                     </Dropdown.Item>
                     <Dropdown.Item
-                        eventKey="custom4"
-                        active={settings === 'custom4'}
-                        onClick={() => setSettings('custom4')}
+                        eventKey="5"
+                        active={settings === '5'}
+                        onClick={() => setSettings('5')}
                     >
                         10 - 10 - 20 - 60
                     </Dropdown.Item>
                     <Dropdown.Item
-                        eventKey="custom5"
-                        active={settings === 'custom5'}
-                        onClick={() => setSettings('custom5')}
+                        eventKey="6"
+                        active={settings === '6'}
+                        onClick={() => setSettings('6')}
                     >
                         10 - 10 - 10 - 10 - 60
-                    </Dropdown.Item>
+                    </Dropdown.Item> */}
                 </Dropdown>
             </div>
         </div>

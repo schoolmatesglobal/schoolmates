@@ -1,6 +1,6 @@
 import { Card, Spinner } from '@/components/ui'
 // import { fillMissingSubjects } from '@/utils/logics'
-import { StudentD, trimText } from '@/utils/logics'
+import { StudentD, toSentenceCase, trimText } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
@@ -48,10 +48,6 @@ const Elementary = () => {
     // const filteredResults = result
 
     const subs = results && results[0]?.results
-
-    // const subs2 = subs?.map((bb) => {
-    //     return bb.subject
-    // })
 
     function calculateTotalAndAverage(
         student: {
@@ -120,14 +116,6 @@ const Elementary = () => {
         return calculateTotalAndAverage(rs)
     })
 
-    // const fm =
-    //     data?.results?.length !== 0 && subs2?.length !== 0
-    //         ? fillMissingSubjects(
-    //               data?.results as StudentD[],
-    //               subs2 as string[],
-    //           )
-    //         : []
-
     const allFetching =
         isFetching || isFetchingScoreGrading || isFetchingStudent
 
@@ -194,8 +182,8 @@ const Elementary = () => {
                                                 text={`${classN ? classN?.toUpperCase() : `XXX-XXX`} - BROADSHEET`}
                                             />
                                         </div>
-                                        {!allFetching &&
-                                            subs?.length !== 0 &&
+
+                                        {subs?.length !== 0 &&
                                             updatedStudentsData?.length !==
                                                 0 && (
                                                 <>
@@ -424,6 +412,43 @@ const Elementary = () => {
                                                     )}
                                                 </>
                                             )}
+
+                                        {/* Comment */}
+                                        <div className="w-full grid grid-cols-12">
+                                            <Title className="col-span-12 text-black w-full px-5">
+                                                <div className="pt-8 pb-3 w-full">
+                                                    <div className=" w-full flex justify-between">
+                                                        {data?.teacher?.map(
+                                                            (ts, i) => {
+                                                                return (
+                                                                    <div
+                                                                        key={i}
+                                                                        className="flex flex-col items-center"
+                                                                    >
+                                                                        {ts.signature ? (
+                                                                            <img
+                                                                                src={
+                                                                                    ts.signature
+                                                                                }
+                                                                                alt=""
+                                                                                className="h-[70px] w-fit mix-blend-multiply "
+                                                                            />
+                                                                        ) : (
+                                                                            <div className="w-[100px] h-[70px]" />
+                                                                        )}
+                                                                        <p className="border-t-[2px] mt-[5px] border-black text-[17px]">
+                                                                            {toSentenceCase(
+                                                                                ts.name,
+                                                                            )}
+                                                                        </p>
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </Title>
+                                        </div>
                                     </>
                                 </div>
                             )}
