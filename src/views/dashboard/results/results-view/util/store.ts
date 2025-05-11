@@ -6,7 +6,11 @@ import {
     MaxScoreType,
     OptionState,
 } from './constant'
-import { GetResultTypeD, GetStudentByClassD } from '@/services/api-types'
+import {
+    GetResultTypeD,
+    GetScoreSettingsD,
+    GetStudentByClassD,
+} from '@/services/api-types'
 
 export const selectedStudentAtom = atom<GetStudentByClassD | null>(null)
 export const ptsModalAtom = atom<boolean>(false)
@@ -26,6 +30,7 @@ export const tagValuesAtom = atom<OptionState>({
 })
 export const activeIdAtom = atom<string | null | undefined>(null)
 export const resultTypeAtom = atom<GetResultTypeD | undefined>(undefined)
+export const scoreSettingsAtom = atom<GetScoreSettingsD | undefined>(undefined)
 export const scoreTypeAtom = atom<MaxScoreType>((get) => {
     const maxScore = get(resultTypeAtom)?.has_two_assessment === 1 ? 20 : 40
     const exam = get(resultTypeAtom)?.exam
@@ -44,6 +49,7 @@ export const subjectsLoadingAtom = atom<boolean>(false)
 export const teacherCommentAtom = atom<string | undefined>('')
 export const computedSubjectsAtom = atom<ComputedSubject[] | undefined>([])
 export const resultStatusCheckAtom = atom<boolean>(false)
+export const assessmentAtom = atom<ComputedSubject[] | undefined>([])
 export const assessment1Atom = atom<ComputedSubject[] | undefined>([])
 export const assessment2Atom = atom<ComputedSubject[] | undefined>([])
 export const assessment3Atom = atom<ComputedSubject[] | undefined>([])
@@ -72,5 +78,3 @@ export const abacusAtom = atom<abacusOptionState | undefined>({
 })
 export const activitiesAtom = atom<ComputedSubject[] | undefined>([])
 export const extraActivitiesAtom = atom<ComputedActivity[] | undefined>([])
-
-

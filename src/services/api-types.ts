@@ -116,7 +116,7 @@ export type ComputeMidTermResultD = {
     period: string | undefined | null
     term: string | undefined | null
     session: string | undefined | null
-    result_type: string | undefined
+    result_type: string | undefined | null
     results: { subject: string; score: string }[] | undefined
     teacher_comment: string | undefined
     teacher_id: string | number | undefined
@@ -422,7 +422,7 @@ export type GetScoresAPR = {
 export type GetScoreSettingsD = {
     id: number
     label: string
-    segments: string // this is a stringified array like "[20,20,60]"
+    segments: string | number[] // this is a stringified array like "[20,20,60]"
     is_default: number
 }
 

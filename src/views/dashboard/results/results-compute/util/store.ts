@@ -3,6 +3,7 @@ import {
     GetEndOfTermResultsD,
     GetMidTermResultD,
     GetResultTypeD,
+    GetScoreSettingsD,
     GetStudentByClassD,
 } from '@/services/api-types'
 import {
@@ -29,8 +30,10 @@ export const tagValuesAtom = atom<OptionState>({
     period: null,
     assessment: null,
 })
+
 export const activeIdAtom = atom<string | null | undefined>(null)
 export const resultTypeAtom = atom<GetResultTypeD | undefined>(undefined)
+export const scoreSettingsAtom = atom<GetScoreSettingsD | undefined>(undefined)
 
 export const scoreTypeAtom = atom<MaxScoreType>((get) => {
     const maxScore = get(resultTypeAtom)?.has_two_assessment === 1 ? 20 : 40

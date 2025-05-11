@@ -115,7 +115,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                         />
                     )} */}
                 </div>
-                {subjectsLoading ? (
+                {/* {subjectsLoading ? (
                     <Skeleton width={120} height={20} />
                 ) : (
                     <TagComp
@@ -134,7 +134,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                                   : 'Error'
                         }
                     />
-                )}
+                )} */}
             </div>
         </div>
     )

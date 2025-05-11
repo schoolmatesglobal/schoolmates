@@ -1,26 +1,24 @@
 import { Card } from '@/components/ui'
 import { useThemeStore } from '@/store/themeStore'
 import { useDesignation } from '@/utils/useDesignation'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
 import StudentRow from './components/StudentRow'
 import ViewHeader from './components/ViewHeader'
 import Elementary from './components/elementary'
-import {
-    resultTypeAtom,
-    tagValuesAtom
-} from './util/store'
+import { resultTypeAtom, scoreSettingsAtom, tagValuesAtom } from './util/store'
 import { useView } from './util/useView'
 
 /** Example purpose only */
 const ResultView = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
-    const { layout, setSideNavCollapse } = useThemeStore((state) => state)
+    // const { layout, setSideNavCollapse } = useThemeStore((state) => state)
 
-    const sideNavCollapse = layout.sideNavCollapse
+    // const sideNavCollapse = layout.sideNavCollapse
 
-    const setResultType = useSetAtom(resultTypeAtom)
+    // const setResultType = useSetAtom(resultTypeAtom)
+    const setScoreSettings = useSetAtom(scoreSettingsAtom)
 
     const { isStudent } = useDesignation()
 
@@ -29,21 +27,29 @@ const ResultView = () => {
             data: students,
             isFetching: isFetchingStudents,
         },
-        getResultType: {
-            data: resultTypeData,
-            isFetching: isFetchingResultType,
+        // getResultType: {
+        //     data: resultTypeData,
+        //     isFetching: isFetchingResultType,
+        // },
+        getScoreSettings: {
+            data: scoreSettingsData,
+            isFetching: isFetchingScoreSettings,
         },
     } = useView()
 
+    // useEffect(() => {
+    //     setResultType(resultTypeData)
+    // }, [resultTypeData, isFetchingResultType])
+
     useEffect(() => {
-        setResultType(resultTypeData)
-    }, [resultTypeData, isFetchingResultType])
+        setScoreSettings(scoreSettingsData)
+    }, [scoreSettingsData, isFetchingScoreSettings])
 
     // useEffect(() => {
     //     setSideNavCollapse(true)
     // }, [])
 
-    console.log({ tagValues })
+    // console.log({ tagValues })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">

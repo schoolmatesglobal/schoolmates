@@ -610,7 +610,42 @@ class APIServices extends Helpers {
         campus: string,
     ): Promise<GetScoreSettingsAPR> {
         const { data } = await axios.get(
-            `${backendAPI}/v2/result/score/schol-settings?sch_id=${sch_id}&campus=${campus}`,
+            `${backendAPI}/v2/result/score/school-settings?sch_id=${sch_id}&campus=${campus}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getFirstAssessment(
+        studentId: string | undefined | null,
+        term: string | undefined | null,
+        session: string | undefined | null,
+    ): Promise<GetMidTermResultAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/result/firstassesment/${studentId}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+    async getSecondAssessment(
+        studentId: string | undefined | null,
+        term: string | undefined | null,
+        session: string | undefined | null,
+    ): Promise<GetMidTermResultAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/result/secondassesment/${studentId}/${term}/${session}`,
             {
                 headers: {
                     'Content-Type': 'application/json',

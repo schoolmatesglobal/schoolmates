@@ -1,50 +1,40 @@
 import { Card, Skeleton } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
-import { useView } from '../../../util/useView'
+import { mergedArrays } from '../../../util/constant'
 import {
-    assessment1Atom,
+    assessmentAtom,
     resultStatusAtom,
-    scoreTypeAtom,
+    resultStatusCheckAtom,
+    scoreSettingsAtom,
     selectedStudentAtom,
     subjectsLoadingAtom,
     tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
+import { useView } from '../../../util/useView'
 import Block from '../../ResultBlock'
 import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import FirstHalfHeader from './FirstHalfHeader'
-import { mergedArrays } from '../../../util/constant'
-import { useDesignation } from '@/utils/useDesignation'
 
 const FirstHalf = () => {
-    const scoreType = useAtomValue(scoreTypeAtom)
     const setResultStatus = useSetAtom(resultStatusAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom)
-    const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom)
-    const [assessment1, setAssessment1] = useAtom(assessment1Atom)
+    const setTeacherComment = useSetAtom(teacherCommentAtom)
+    const [assessment, setAssessment] = useAtom(assessmentAtom)
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
+    const resultChecked = useAtomValue(resultStatusCheckAtom)
 
     const resultStatus = useAtomValue(resultStatusAtom)
+    const scoreSettings = useAtomValue(scoreSettingsAtom)
 
-    const { mergedClass, isAdminPrincipal, isStudent, user } = useDesignation()
-
-    const {
-        getStudentByClassName: {
-            data: students,
-            // isFetching: isFetchingStudents,
-        },
-        getResultType: {
-            data: resultTypeData,
-            // isFetching: isFetchingResultType,
-        },
-    } = useView()
+    const { isStudent, user } = useDesignation()
 
     // const { user } = useSessionUser()
     const {
@@ -53,11 +43,31 @@ const FirstHalf = () => {
             data: midtermResults,
             isFetching: isFetchingMidtermResults,
         },
+        getFirstAssessmentResult: {
+            data: firstAssessmentResults,
+            isFetching: isFetchingFirstAssessmentResults,
+        },
+        getSecondAssessmentResult: {
+            data: secondAssessmentResults,
+            isFetching: isFetchingSecondAssessmentResults,
+        },
         releaseResult,
         withholdResult,
     } = useView()
 
+    const resultData =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? firstAssessmentResults
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? secondAssessmentResults
+              : midtermResults
+
     const contentRef = useRef<HTMLDivElement>(null) // Reference for the content to print
+
+    const maxScore =
+        scoreSettings?.segments && scoreSettings?.segments?.length <= 2
+            ? 40
+            : 20
 
     const handlePrint = useReactToPrint({
         contentRef,
@@ -73,14 +83,16 @@ const FirstHalf = () => {
     const allFetchings =
         isFetchingSubjects ||
         isFetchingMidtermResults ||
+        isFetchingFirstAssessmentResults ||
+        isFetchingSecondAssessmentResults ||
         releaseResult.isPending ||
         withholdResult.isPending
 
-    // const merged = mergedArrays('first', subjects, assessment1)
+    // const merged = mergedArrays('first', subjects, assessment)
 
     const merged = useMemo(() => {
-        return mergedArrays('first', subjects, assessment1) ?? []
-    }, [subjects, assessment1])
+        return mergedArrays('first', subjects, assessment) ?? []
+    }, [subjects, assessment])
 
     const totalMarks = useMemo(() => {
         return (
@@ -106,21 +118,20 @@ const FirstHalf = () => {
                 setSubjectsLoading(false)
             }, 500)
         }
-        setAssessment1(midtermResults?.results2)
-        setTeacherComment(midtermResults?.teacher_comment)
-        setResultStatus(midtermResults?.status)
+        setAssessment(resultData?.results2)
+        setTeacherComment(resultData?.teacher_comment)
+        setResultStatus(resultData?.status)
         // setSchoolLogoUrl(user?.school?.schlogo)
-    }, [selectedStudent, midtermResults?.results2, allFetchings])
+    }, [selectedStudent, resultData?.results2, resultChecked, allFetchings])
 
     console.log({
         user,
-        // data,
         selectedStudent,
         tagValues,
-        assessment1,
+        assessment,
         midtermResults,
+        resultData,
         subjects,
-        resultTypeData,
         merged,
         resultStatus,
     })
@@ -138,9 +149,9 @@ const FirstHalf = () => {
             }}
         >
             <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
-                <div className="relative w-full ">
+                <div className="relative w-full">
                     <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
-                        {isStudent && assessment1?.length === 0 ? (
+                        {isStudent && assessment?.length === 0 ? (
                             <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                                 <div className="flex flex-col items-center space-y-3">
                                     <img
@@ -226,8 +237,8 @@ const FirstHalf = () => {
                                             <Block
                                                 title="CLASS"
                                                 value={
-                                                    midtermResults?.class_name
-                                                        ? midtermResults?.class_name
+                                                    resultData?.class_name
+                                                        ? resultData?.class_name
                                                         : '---'
                                                 }
                                                 className="col-span-2"
@@ -251,7 +262,9 @@ const FirstHalf = () => {
                                             />
                                             <Block
                                                 title="TOTAL MARKS OBTAINABLE"
-                                                value={40 * subjectsLength}
+                                                value={
+                                                    maxScore * subjectsLength
+                                                }
                                                 className="col-span-3"
                                                 titleWrap={false}
                                             />
@@ -278,28 +291,27 @@ const FirstHalf = () => {
                                         {/* subjects column titles */}
                                         <div className="w-full grid grid-cols-12">
                                             {/* subjects */}
-                                            <Title className="text-black bg-yellow-100/50 col-span-6">
+                                            <Title className="text-black bg-yellow-100/50 col-span-8">
                                                 <p className="">SUBJECTS </p>
                                             </Title>
                                             {/* CA */}
-                                            <div className="col-span-6 grid grid-cols-4">
-                                                <Title className="text-black  col-span-1 px-0 py-0">
+                                            <div className="col-span-4 grid grid-cols-4">
+                                                <Title className="text-black  col-span-4 px-0 py-0">
                                                     <div className="flex flex-col w-full ">
                                                         <p className="bg-yellow-100/50">
                                                             CA
                                                         </p>
                                                         {/* <hr className="text-black bg-black h-[3px]" /> */}
                                                         <p className="bg-yellow-100/50 border-t-[2px] border-black">
-                                                            40
+                                                            {maxScore}
                                                         </p>
                                                     </div>
                                                 </Title>
-                                                <Title className="text-black  col-span-1 px-0 py-0">
+                                                {/* <Title className="text-black  col-span-1 px-0 py-0">
                                                     <div className="flex flex-col w-full ">
                                                         <p className="bg-yellow-100/50">
                                                             CA
                                                         </p>
-                                                        {/* <hr className="text-black bg-black h-[3px]" /> */}
                                                         <p className=" text-white border-t-[2px] border-black">
                                                             40
                                                         </p>
@@ -310,7 +322,6 @@ const FirstHalf = () => {
                                                         <p className="bg-yellow-100/50 ">
                                                             CA
                                                         </p>
-                                                        {/* <hr className="text-black bg-black h-[3px]" /> */}
                                                         <p className=" text-white border-t-[2px] border-black">
                                                             40
                                                         </p>
@@ -321,12 +332,11 @@ const FirstHalf = () => {
                                                         <p className="bg-yellow-100/50">
                                                             CA
                                                         </p>
-
                                                         <p className=" text-white border-t-[2px] border-black ">
                                                             40
                                                         </p>
                                                     </div>
-                                                </Title>
+                                                </Title> */}
                                             </div>
                                         </div>
                                         {/* subjects row values*/}
@@ -341,18 +351,18 @@ const FirstHalf = () => {
                                                         <Title
                                                             text={rs.subject}
                                                             titleWrap={false}
-                                                            className="col-span-6 px-2 text-black bg-lime-200/20 uppercase justify-start text-end"
+                                                            className="col-span-8 px-2 text-black bg-lime-200/20 uppercase justify-start text-end"
                                                         />
                                                         {/* CA value*/}
-                                                        <div className="col-span-6 grid grid-cols-4">
-                                                            <Title className="text-black  col-span-1 px-0 py-0">
-                                                                <p className="bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center ">
+                                                        <div className="col-span-4 grid grid-cols-4">
+                                                            <Title className="text-black  col-span-4 px-0 py-0">
+                                                                <p className=" text-[14px]/[15px] flex items-center w-full h-full justify-center ">
                                                                     {
                                                                         rs.assessment1
                                                                     }
                                                                 </p>
                                                             </Title>
-                                                            <Title className="text-black  col-span-1 px-0 py-0">
+                                                            {/* <Title className="text-black  col-span-1 px-0 py-0">
                                                                 <p className=" text-white text-[14px]/[15px] flex items-center w-full h-full justify-center">
                                                                     0
                                                                 </p>
@@ -366,7 +376,7 @@ const FirstHalf = () => {
                                                                 <p className=" text-white text-[14px]/[15px] flex items-center w-full h-full justify-center">
                                                                     0
                                                                 </p>
-                                                            </Title>
+                                                            </Title> */}
                                                         </div>
                                                     </div>
                                                 )
@@ -380,13 +390,13 @@ const FirstHalf = () => {
                                                             className="w-full grid grid-cols-12"
                                                         >
                                                             {/* subjects name */}
-                                                            <Skeleton className="col-span-6 border border-black h-[30px] rounded-none" />
+                                                            <Skeleton className="col-span-8 border border-black h-[30px] rounded-none" />
                                                             {/* CA value*/}
-                                                            <div className="col-span-6 grid grid-cols-4">
+                                                            <div className="col-span-4 grid grid-cols-4">
+                                                                <Skeleton className="col-span-4 border border-black h-[30px] rounded-none" />
+                                                                {/* <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
                                                                 <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
-                                                                <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
-                                                                <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
-                                                                <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                                <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" /> */}
                                                             </div>
                                                         </div>
                                                     )
@@ -403,14 +413,20 @@ const FirstHalf = () => {
                                                         >
                                                             {/* subjects name */}
                                                             <Skeleton
-                                                                className="col-span-6 border border-black h-[30px] rounded-none"
+                                                                className="col-span-8 border border-black h-[30px] rounded-none"
                                                                 animation={
                                                                     false
                                                                 }
                                                             />
                                                             {/* CA value*/}
-                                                            <div className="col-span-6 grid grid-cols-4">
+                                                            <div className="col-span-4 grid grid-cols-4">
                                                                 <Skeleton
+                                                                    className="col-span-4 border border-black h-[30px] rounded-none"
+                                                                    animation={
+                                                                        false
+                                                                    }
+                                                                />
+                                                                {/* <Skeleton
                                                                     className="col-span-1 border border-black h-[30px] rounded-none"
                                                                     animation={
                                                                         false
@@ -427,13 +443,7 @@ const FirstHalf = () => {
                                                                     animation={
                                                                         false
                                                                     }
-                                                                />
-                                                                <Skeleton
-                                                                    className="col-span-1 border border-black h-[30px] rounded-none"
-                                                                    animation={
-                                                                        false
-                                                                    }
-                                                                />
+                                                                /> */}
                                                             </div>
                                                         </div>
                                                     )
@@ -451,12 +461,12 @@ const FirstHalf = () => {
                                             <Title className="col-span-12 text-black w-full px-5">
                                                 <div className="pt-8 pb-3 w-full">
                                                     <p className="flex text-[17px] mb-3 font-normal italic  w-full">
-                                                        {midtermResults?.teacher_comment
-                                                            ? midtermResults?.teacher_comment
+                                                        {resultData?.teacher_comment
+                                                            ? resultData?.teacher_comment
                                                             : 'No comment'}
                                                     </p>
                                                     <div className=" w-full flex justify-between">
-                                                        {midtermResults?.teachers?.map(
+                                                        {resultData?.teachers?.map(
                                                             (ts, i) => {
                                                                 return (
                                                                     <div

@@ -2,9 +2,8 @@ import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import React from 'react'
-import { settingsAtom } from './store'
 import { useAtom } from 'jotai'
+import { settingsAtom } from './store'
 
 const useScores = () => {
     const apiServices = new APIServices()

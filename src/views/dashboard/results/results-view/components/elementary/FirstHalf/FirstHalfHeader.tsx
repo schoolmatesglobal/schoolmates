@@ -8,6 +8,7 @@ import {
     resultStatusAtom,
     resultStatusCheckAtom,
     selectedStudentAtom,
+    tagValuesAtom,
 } from '../../../util/store'
 import { useDesignation } from '@/utils/useDesignation'
 import { toastUtil } from '@/utils/toastUtil'
@@ -25,10 +26,35 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom)
     const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
-
+    const tagValues = useAtomValue(tagValuesAtom)
     const { isStudent } = useDesignation()
 
-    const { releaseResult, withholdResult, getMidTermResult } = useView()
+    const {
+        releaseResult,
+        withholdResult,
+        getMidTermResult: {
+            refetch: refetchMidTermResult,
+            data: midtermResults,
+            isFetching: isFetchingMidtermResults,
+        },
+        getFirstAssessmentResult: {
+            refetch: refetchFirstAssessmentResult,
+            data: firstAssessmentResults,
+            isFetching: isFetchingFirstAssessmentResults,
+        },
+        getSecondAssessmentResult: {
+            refetch: refetchSecondAssessmentResult,
+            data: secondAssessmentResults,
+            isFetching: isFetchingSecondAssessmentResults,
+        },
+    } = useView()
+
+    const resultData =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? firstAssessmentResults
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? secondAssessmentResults
+              : midtermResults
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -37,9 +63,18 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     ) => {
         const mutation =
             action === 'release' ? releaseResult.mutate : withholdResult.mutate
+
         mutation(undefined, {
             onSuccess: () => {
-                getMidTermResult.refetch()
+                refetchSecondAssessmentResult()
+                refetchFirstAssessmentResult()
+                refetchMidTermResult()
+                // if (tagValues.assessment?.value === 'First Assessment') {
+                // } else if (
+                //     tagValues.assessment?.value === 'Second Assessment'
+                // ) {
+                // } else {
+                // }
                 setTimeout(() => {
                     toastUtil(
                         action === 'release'
@@ -76,15 +111,11 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
         [setResultChecked],
     )
 
-    // useEffect(() => {
-    //     setResultChecked(resultStatus === 'released')
-    // }, [resultStatus])
-
-    // const { releaseResult, withholdResult, getMidTermResult } = useView()
-
     useEffect(() => {
         setResultChecked(resultStatus === 'released')
     }, [resultStatus])
+
+    console.log({ tagValues, resultChecked, resultStatus, resultData })
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">

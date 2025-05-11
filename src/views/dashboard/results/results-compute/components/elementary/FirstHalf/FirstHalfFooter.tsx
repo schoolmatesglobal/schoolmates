@@ -7,6 +7,8 @@ import { findEmptyScoreSubjects } from '../../../util/constant'
 import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
+    ptsValuesAtom,
+    scoreSettingsAtom,
     selectedStudentAtom,
     tagValuesAtom,
     teacherCommentAtom,
@@ -20,6 +22,8 @@ const FirstHalfFooter = () => {
     const computedSubjects = useAtomValue(computedSubjectsAtom)
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
+    // const ptsValues = useAtomValue(ptsValuesAtom)
+    const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
         addMidTermResult: {
@@ -27,9 +31,36 @@ const FirstHalfFooter = () => {
             mutate: mutateMidTermResult,
         },
         getMidTermResult: { refetch: refetchMidTermResult },
+        getFirstAssessmentResult: { refetch: refetchFirstAssessmentResult },
+        getSecondAssessmentResult: { refetch: refetchSecondAssessmentResult },
     } = useCompute()
 
+    const isDefaultScore = scoreSettings?.segments?.length === 2
+
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
+
+    const refetch = () => {
+        if (tagValues.assessment?.value === 'First Assessment') {
+            refetchFirstAssessmentResult()
+        } else if (tagValues.assessment?.value === 'Second Assessment') {
+            refetchSecondAssessmentResult()
+        } else {
+            refetchMidTermResult()
+        }
+    }
+
+    const toastMessage =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? 'First Assessment'
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? 'Second Assessment'
+              : 'Midterm'
+    const assessment =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? 'first_assesment'
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? 'second_assesment'
+              : 'midterm'
 
     const newResults = useCallback(() => {
         return computedSubjects?.map((x) => ({
@@ -39,14 +70,6 @@ const FirstHalfFooter = () => {
     }, [computedSubjects])
 
     const handleComputeClick = () => {
-        if (!teacherComment) {
-            toastUtil(
-                "No Teacher's Comment",
-                "Please add a teacher's comment.",
-                'warning',
-            )
-            return
-        }
         if (emptyScoreSubjects) {
             toastUtil(
                 'Empty Subject(s)',
@@ -55,6 +78,15 @@ const FirstHalfFooter = () => {
             )
             return
         }
+        if (!teacherComment) {
+            toastUtil(
+                "No Teacher's Comment",
+                "Please add a teacher's comment.",
+                'warning',
+            )
+            return
+        }
+
         setOpenModal(true)
     }
 
@@ -68,18 +100,18 @@ const FirstHalfFooter = () => {
                 period: tagValues.period?.value,
                 term: tagValues.term?.value,
                 session: tagValues.session?.value,
-                result_type: 'midterm',
+                result_type: assessment,
                 results: newResults(),
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
             },
             {
                 onSuccess: () => {
-                    refetchMidTermResult()
+                    refetch()
                     setOpenModal(false)
                     toastUtil(
                         'Computed Result',
-                        `First Half Result computed successfully`,
+                        `${toastMessage} Result computed successfully`,
                         'success',
                     )
                 },
@@ -87,13 +119,15 @@ const FirstHalfFooter = () => {
                     console.error({ error })
                     toastUtil(
                         'Computed Result',
-                        `First Half Result computation failed`,
+                        `${toastMessage} Result computation failed`,
                         'danger',
                     )
                 },
             },
         )
     }
+
+    console.log({ isDefaultScore, tagValues })
 
     return (
         <div className="w-full flex justify-end">

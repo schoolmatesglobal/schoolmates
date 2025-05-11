@@ -6,6 +6,8 @@ import React from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import {
     assessOptions,
+    assessOptions2,
+    assessOptions3,
     periodOptions,
     sessionOptions,
     termOptions,
@@ -13,6 +15,7 @@ import {
 import {
     ptsModalAtom,
     ptsValuesAtom,
+    scoreSettingsAtom,
     scoreTypeAtom,
     tagValuesAtom,
 } from '../util/store'
@@ -24,6 +27,7 @@ const ViewHeader: React.FC = () => {
     const user = useSessionUser((state) => state.user)
 
     const scoreType = useAtomValue(scoreTypeAtom)
+    const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
         getClasses: { data: classes, isFetching: isFetchingClasses },
@@ -36,7 +40,14 @@ const ViewHeader: React.FC = () => {
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
-    console.log({ classes })
+    const selectOptions =
+        scoreSettings?.segments?.length === 5
+            ? assessOptions3
+            : scoreSettings?.segments?.length === 4
+              ? assessOptions2
+              : assessOptions
+
+    console.log({ classes, scoreSettings, selectOptions, ptsValues })
 
     return (
         <div className="">
@@ -74,7 +85,8 @@ const ViewHeader: React.FC = () => {
                             state="Default"
                         />
                         {tagValues.period?.value === 'First Half' &&
-                            scoreType.has_two_assessment === 1 && (
+                            scoreSettings?.segments &&
+                            scoreSettings?.segments?.length > 2 && (
                                 <TagComp
                                     value={tagValues.assessment?.label}
                                     defaultValue="Assessment"
@@ -170,16 +182,19 @@ const ViewHeader: React.FC = () => {
                         />
                     </div>
                     {ptsValues.period?.value === 'First Half' &&
-                        scoreType?.has_two_assessment === 1 && (
+                        scoreSettings?.segments &&
+                        scoreSettings?.segments?.length > 2 && (
                             <div>
                                 <p className="text-[15px] mb-[10px] px-[5px]">
-                                    Assessment
+                                    Assessment{' '}
+                                    <span className="text-[12px]">
+                                        ({scoreSettings?.label})
+                                    </span>
                                 </p>
                                 <Select
-                                    // ref={periodRef}
                                     isSearchable={false}
                                     placeholder="Select Assessment"
-                                    options={assessOptions}
+                                    options={selectOptions}
                                     value={ptsValues.assessment}
                                     onChange={(value) =>
                                         setPtsValues({
@@ -204,13 +219,16 @@ const ViewHeader: React.FC = () => {
                     <Button
                         variant="solid"
                         disabled={
-                            isAdminPrincipal && ptsValues?.class === null ||
+                            (isAdminPrincipal && ptsValues?.class === null) ||
                             ptsValues?.period === null ||
                             ptsValues?.term === null ||
                             ptsValues?.session === null ||
-                            (ptsValues.period?.value === 'First Half' &&
-                                scoreType?.has_two_assessment === 1 &&
-                                ptsValues?.assessment === null)
+                            Boolean(
+                                ptsValues.period?.value === 'First Half' &&
+                                    scoreSettings?.segments &&
+                                    scoreSettings?.segments?.length > 2 &&
+                                    ptsValues?.assessment === null,
+                            )
                         }
                         onClick={() => {
                             setTagValues({

@@ -1,11 +1,11 @@
 import { Card } from '@/components/ui'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
 import ComputeHeader from './components/ComputeHeader'
 import Elementary from './components/elementary'
 import StudentRow from './components/StudentRow'
 import { useCompute } from './util/useCompute'
-import { resultTypeAtom, tagValuesAtom } from './util/store'
+import { resultTypeAtom, scoreSettingsAtom, tagValuesAtom } from './util/store'
 import { useDesignation } from '@/utils/useDesignation'
 import PreSchool from './components/preschool'
 
@@ -13,7 +13,8 @@ import PreSchool from './components/preschool'
 const ResultCompute = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
-    const setResultType = useSetAtom(resultTypeAtom)
+    // const setResultType = useSetAtom(resultTypeAtom)
+    const setScoreSettings = useSetAtom(scoreSettingsAtom)
 
     const { isPreSchool } = useDesignation()
 
@@ -22,15 +23,23 @@ const ResultCompute = () => {
             data: students,
             isFetching: isFetchingStudents,
         },
-        getResultType: {
-            data: resultTypeData,
-            isFetching: isFetchingResultType,
+        // getResultType: {
+        //     data: resultTypeData,
+        //     isFetching: isFetchingResultType,
+        // },
+        getScoreSettings: {
+            data: scoreSettingsData,
+            isFetching: isFetchingScoreSettings,
         },
     } = useCompute()
 
     useEffect(() => {
-        setResultType(resultTypeData)
-    }, [resultTypeData, isFetchingResultType])
+        setScoreSettings(scoreSettingsData)
+    }, [scoreSettingsData, isFetchingScoreSettings])
+
+    // useEffect(() => {
+    //     setResultType(resultTypeData)
+    // }, [resultTypeData, isFetchingResultType])
 
     console.log({ isPreSchool })
 

@@ -1,16 +1,13 @@
 import { Button, Card } from '@/components/ui'
 import { toastUtil } from '@/utils/toastUtil'
-import { useEffect, useState } from 'react'
+import { useAtom } from 'jotai'
+import { useEffect } from 'react'
 import CustomSettings1 from './components/CustomSettings1'
 import { CustomSettings2 } from './components/CustomSettings2'
-import { CustomSettings3 } from './components/CustomSettings3'
-import { CustomSettings4 } from './components/CustomSettings4'
-import { CustomSettings5 } from './components/CustomSettings5'
 import DefaultSettings from './components/DefaultSettings'
 import { SettingsHeader } from './components/Header'
-import useScores from './util/useScores'
-import { useAtom } from 'jotai'
 import { settingsAtom } from './util/store'
+import useScores from './util/useScores'
 
 const ResultSettings = () => {
     // const [settings, setSettings] = useState('default')
@@ -40,7 +37,7 @@ const ResultSettings = () => {
                 onSuccess: () => {
                     refetchScoreSettings()
                     toastUtil(
-                        'Updated',
+                        'Settings Updated',
                         'Settings updated successfully',
                         'success',
                     )

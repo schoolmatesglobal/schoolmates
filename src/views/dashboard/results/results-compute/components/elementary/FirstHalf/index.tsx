@@ -5,10 +5,13 @@ import { useEffect } from 'react'
 import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
+    ptsValuesAtom,
     resultStatusAtom,
+    scoreSettingsAtom,
     scoreTypeAtom,
     selectedStudentAtom,
     subjectsLoadingAtom,
+    tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
 import FirstHalfFooter from './FirstHalfFooter'
@@ -19,13 +22,18 @@ import FirstHalfHeader from './FirstHalfHeader'
 // } from '@/views/dashboard/Home/util/store'
 
 const FirstHalf = () => {
-    const scoreType = useAtomValue(scoreTypeAtom)
+    // const scoreType = useAtomValue(scoreTypeAtom)
     const setResultStatus = useSetAtom(resultStatusAtom)
+    // const ptsValues = useAtomValue(ptsValuesAtom)
+    const tagValues = useAtomValue(tagValuesAtom)
+    // const [tagValues, setTagValues] = useAtom(tagValuesAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom)
     const [computedSubjects, setComputedSubjects] =
         useAtom(computedSubjectsAtom)
     const selectedStudent = useAtomValue(selectedStudentAtom)
+
+    const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
         getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
@@ -33,13 +41,33 @@ const FirstHalf = () => {
             data: midtermResults,
             isFetching: isFetchingMidtermResults,
         },
+        getFirstAssessmentResult: {
+            data: firstAssessmentResults,
+            isFetching: isFetchingFirstAssessmentResults,
+        },
+        getSecondAssessmentResult: {
+            data: secondAssessmentResults,
+            isFetching: isFetchingSecondAssessmentResults,
+        },
+
         releaseResult,
         withholdResult,
     } = useCompute()
 
+  
+
+    const resultData = tagValues?.assessment?.value === "First Assessment" ? firstAssessmentResults : tagValues?.assessment?.value === "Second Assessment" ? secondAssessmentResults : midtermResults
+
+    const maxScore =
+        scoreSettings?.segments && scoreSettings?.segments?.length <= 2
+            ? 40
+            : 20
+
     const allFetchings =
         isFetchingSubjects ||
         isFetchingMidtermResults ||
+        isFetchingFirstAssessmentResults ||
+        isFetchingSecondAssessmentResults ||
         releaseResult.isPending ||
         withholdResult.isPending
 
@@ -48,12 +76,12 @@ const FirstHalf = () => {
     useEffect(() => {
         const adjustResults = () => {
             if (
-                midtermResults?.results2 !== undefined &&
-                midtermResults?.results2?.length > 0 &&
-                midtermResults?.results2?.length != subjects?.length
+                resultData?.results2 !== undefined &&
+                resultData?.results2?.length > 0 &&
+                resultData?.results2?.length != subjects?.length
             ) {
                 return subjects?.map((sb, i) => {
-                    const rs = midtermResults?.results2?.find(
+                    const rs = resultData?.results2?.find(
                         (rs) => rs.subject === sb.subject,
                     )
                     if (rs) {
@@ -73,13 +101,13 @@ const FirstHalf = () => {
                     }
                 })
             } else {
-                return midtermResults?.results2
+                return resultData?.results2
             }
         }
 
         const finalSubjects =
-            midtermResults?.results2 !== undefined &&
-            midtermResults.results2.length > 0
+            resultData?.results2 !== undefined &&
+            resultData.results2.length > 0
                 ? adjustResults
                 : subjects
 
@@ -92,16 +120,17 @@ const FirstHalf = () => {
             }, 500)
         }
         setComputedSubjects(finalSubjects)
-        setTeacherComment(midtermResults?.teacher_comment)
-        setResultStatus(midtermResults?.status)
-    }, [selectedStudent, midtermResults?.results2, allFetchings])
+        setTeacherComment(resultData?.teacher_comment)
+        setResultStatus(resultData?.status)
+    }, [selectedStudent, resultData?.results2, allFetchings])
 
-    // console.log({
-    //     midtermResults,
-    //     subjectsLoading,
-    //     computedSubjects,
-    //     allFetchings,
-    // })
+    console.log({
+        maxScore,
+        firstAssessmentResults,
+        midtermResults,
+        tagValues,
+        resultData
+    })
 
     return (
         <Card
@@ -122,12 +151,12 @@ const FirstHalf = () => {
                             <div className="mb-5 flex items-center space-x-[10px]">
                                 <h5 className="">Evaluation Report:</h5>
                                 <>
-                                    {scoreType?.maxScore && (
+                                    {maxScore && (
                                         <h5 className="text-yellow-500">
-                                            {scoreType?.maxScore}(mks)
+                                            {maxScore}(mks)
                                         </h5>
                                     )}
-                                    {!scoreType?.maxScore && (
+                                    {!maxScore && (
                                         <Skeleton width={50} height={20} />
                                     )}
                                 </>
@@ -166,7 +195,7 @@ const FirstHalf = () => {
                                                             return
                                                         if (
                                                             Number(value) >
-                                                            Number(40)
+                                                            Number(maxScore)
                                                         )
                                                             return
 

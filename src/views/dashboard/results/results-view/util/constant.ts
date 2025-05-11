@@ -1,5 +1,5 @@
 import { OptionType } from '@/@types/common'
-import { GetScoreGradingD } from '@/services/api-types'
+import { GetScoreGradingD, GetScoreSettingsD } from '@/services/api-types'
 import { toSentenceCase } from '@/utils/logics'
 
 export type ComputedSubject = {
@@ -13,7 +13,6 @@ export type ComputedActivity = {
     name: string | undefined
     value: string | undefined
 }
-
 
 export interface abacusOptionState {
     name: OptionType | null
@@ -115,6 +114,25 @@ export type MergedEntry = {
     id: number
     subject: string
     assessment1: number
+    exam: number
+    total: number
+    remark: string
+}
+export type MergedEntry2 = {
+    id: number
+    subject: string
+    assessment1: number
+    assessment2: number
+    exam: number
+    total: number
+    remark: string
+}
+export type MergedEntry3 = {
+    id: number
+    subject: string
+    assessment1: number
+    assessment2: number
+    assessment3: number
     exam: number
     total: number
     remark: string
@@ -273,6 +291,158 @@ export function mergedArrays(
                     id: subjectItem.id,
                     subject: subjectItem.subject,
                     assessment1,
+                    exam: examScore,
+                    total,
+                    remark,
+                }
+            })
+        return mg
+    }
+}
+
+export function mergedArrays2(
+    settings: number[] | undefined | string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    subject: any[] | undefined,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    exam: ComputedSubject[] | undefined,
+    test?: any[],
+    assess1?: any[],
+    assess2?: any[],
+    assess3?: any[],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+) {
+    if (settings?.length === 2) {
+        const mg: MergedEntry[] | undefined =
+            subject &&
+            subject.map((subjectItem) => {
+                const examItem =
+                    exam &&
+                    exam.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem =
+                    test &&
+                    test.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const assessment1 = testItem ? parseInt(testItem.score, 10) : 0
+                const examScore = examItem ? parseInt(examItem.score, 10) : 0
+                const total = assessment1 + examScore
+                const remark = total === 0 ? '---' : getRemark(total)
+
+                return {
+                    id: subjectItem.id,
+                    subject: subjectItem.subject,
+                    assessment1,
+                    exam: examScore,
+                    total,
+                    remark,
+                }
+            })
+        return mg
+    } else if (settings?.length === 3) {
+        const mg =
+            subject &&
+            subject.map((subjectItem) => {
+                const examItem =
+                    exam &&
+                    exam.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem1 =
+                    assess1 &&
+                    assess1.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem2 =
+                    assess2 &&
+                    assess2.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const assessment1 = testItem1
+                    ? parseInt(testItem1.score, 10)
+                    : 0
+                const assessment2 = testItem2
+                    ? parseInt(testItem2.score, 10)
+                    : 0
+                const examScore = examItem ? parseInt(examItem.score, 10) : 0
+                const total = assessment1 + assessment2 + examScore
+                const remark = total === 0 ? '---' : getRemark(total)
+
+                return {
+                    id: subjectItem.id,
+                    subject: subjectItem.subject,
+                    assessment1,
+                    assessment2,
+                    exam: examScore,
+                    total,
+                    remark,
+                }
+            })
+        return mg
+    } else if (settings?.length === 4) {
+        const mg =
+            subject &&
+            subject.map((subjectItem) => {
+                const examItem =
+                    exam &&
+                    exam.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem1 =
+                    assess1 &&
+                    assess1.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem2 =
+                    assess2 &&
+                    assess2.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem3 =
+                    assess3 &&
+                    assess3.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const assessment1 = testItem1
+                    ? parseInt(testItem1.score, 10)
+                    : 0
+                const assessment2 = testItem2
+                    ? parseInt(testItem2.score, 10)
+                    : 0
+                const assessment3 = testItem3
+                    ? parseInt(testItem3.score, 10)
+                    : 0
+                const examScore = examItem ? parseInt(examItem.score, 10) : 0
+                const total =
+                    assessment1 + assessment2 + assessment3 + examScore
+                const remark = total === 0 ? '---' : getRemark(total)
+
+                return {
+                    id: subjectItem.id,
+                    subject: subjectItem.subject,
+                    assessment1,
+                    assessment2,
+                    assessment3,
                     exam: examScore,
                     total,
                     remark,
