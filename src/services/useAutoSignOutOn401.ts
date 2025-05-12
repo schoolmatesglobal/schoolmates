@@ -15,8 +15,7 @@ export function useAutoSignOutOn401(errors: Array<unknown>) {
         })
 
         if (has401) {
-            //   const redirectPath = window.location.pathname + window.location.search
-            //   signOut2(redirectPath) // If `signOut2` accepts redirect
+           
             signOut2()
         } else if (has429) {
             toastUtil(

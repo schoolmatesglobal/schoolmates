@@ -161,19 +161,14 @@ function AuthProvider({ children }: AuthProviderProps) {
         }
     }
     const signOut2 = async (redirectUrl?: string) => {
-        try {
-            // await apiSignOut()
-            handleSignOut()
-        } finally {
-            const path = redirectUrl || window.location.pathname
-            navigatorRef.current?.navigate(
-                `${appConfig.unAuthenticatedEntryPath}?redirectUrl=${encodeURIComponent(path)}`,
-            )
-            // Perform a "silent" reload by re-navigating to the same path
-            // setTimeout(() => {
-            //     window.location.href = window.location.pathname // Refreshes without full reload UX
-            // }, 0)
-        }
+        const path = redirectUrl || window.location.pathname
+        setToken('')
+        setUser({})
+        setSessionSignedIn(false)
+        navigatorRef.current?.navigate(
+            `${appConfig.unAuthenticatedEntryPath}?redirectUrl=${encodeURIComponent(path)}`,
+        )
+        window.location.reload()
     }
     const oAuthSignIn = (
         callback: (payload: OauthSignInCallbackPayload) => void,
