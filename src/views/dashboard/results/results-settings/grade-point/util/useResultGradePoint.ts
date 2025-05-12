@@ -5,6 +5,7 @@ import { sortArray, toSentenceCase } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 // import { sortArray } from './constant'
 import { useResultGradingStore } from './resultGradePointStore'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 export const useResultGradePoint = () => {
     const apiServices = new APIServices()
@@ -67,6 +68,10 @@ export const useResultGradePoint = () => {
     const deleteGradePoint = useMutation({
         mutationFn: apiServices.deleteGradePoint,
     })
+
+    useAutoSignOutOn401([
+        getGradePoint.error,
+    ])
 
     return {
         updateGradePoint,

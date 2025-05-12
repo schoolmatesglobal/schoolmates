@@ -4,6 +4,7 @@ import { useSessionUser } from '@/store/authStore'
 import { sortArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useReportsStore } from './reportsStore'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 export const useReports = () => {
     const apiServices = new APIServices()
@@ -77,6 +78,8 @@ export const useReports = () => {
     const editSkill = useMutation({
         mutationFn: apiServices.editReport,
     })
+
+    useAutoSignOutOn401([getSkills.error])
 
     return {
         getSkills,

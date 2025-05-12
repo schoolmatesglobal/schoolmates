@@ -1,17 +1,17 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { useSessionUser } from '@/store/authStore'
-import { toSentenceCase, uniqueArray } from '@/utils/logics'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useAtomValue } from 'jotai'
-import { scoreSettingsAtom, selectedStudentAtom, tagValuesAtom } from './store'
 import {
     GetCummulativeScoreD,
     GetEndOfTermResultsD,
     GetMidTermResultD,
     GetYearlyClassAverageAPR,
 } from '@/services/api-types'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useAtomValue } from 'jotai'
+import { scoreSettingsAtom, selectedStudentAtom, tagValuesAtom } from './store'
 
 export const useView = () => {
     const apiServices = new APIServices()
@@ -231,6 +231,9 @@ export const useView = () => {
                 return newR
             }
         },
+        // throwOnError: (data) => {
+        //     console.log({ data })
+        // },
     })
 
     //////getFirstAssessmentResult ///////
@@ -581,6 +584,22 @@ export const useView = () => {
                 ],
             }),
     })
+
+    useAutoSignOutOn401([
+        getClasses.error,
+        getScoreSettings.error,
+        getStudentByClassName.error,
+        getSubjectByClass.error,
+        getMidTermResult.error,
+        getFirstAssessmentResult.error,
+        getSecondAssessmentResult.error,
+        getActivities.error,
+        getEndOfTermResult.error,
+        getCummulativeScores.error,
+        getYearlyClassAverage.error,
+        getScoreGrading.error,
+        getResultType.error,
+    ])
 
     // console.log({ user, isAdminPrincipal, classN, tagValues })
 

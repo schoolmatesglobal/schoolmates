@@ -4,6 +4,7 @@ import { useSessionUser } from '@/store/authStore'
 import { sortArray, toSentenceCase } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useExtraCurricularStore } from './extraCurricularStore'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 export const useExtraCurricular = () => {
     const apiServices = new APIServices()
@@ -62,6 +63,8 @@ export const useExtraCurricular = () => {
     const deleteExtraCurricular = useMutation({
         mutationFn: apiServices.deleteExtraCurricular,
     })
+
+    useAutoSignOutOn401([getExtraCurricular.error])
 
     return {
         getExtraCurricular,

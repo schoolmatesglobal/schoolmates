@@ -2,7 +2,7 @@ import Avatar from '@/components/ui/Avatar'
 import Dropdown from '@/components/ui/Dropdown'
 import withHeaderItem from '@/utils/hoc/withHeaderItem'
 import { useSessionUser } from '@/store/authStore'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { PiUserDuotone, PiSignOutDuotone } from 'react-icons/pi'
 import { useAuth } from '@/auth'
 import type { JSX } from 'react'
@@ -17,6 +17,7 @@ const dropdownItemList: DropdownList[] = []
 
 const _UserDropdown = () => {
     const user = useSessionUser((state) => state.user)
+
     // const { avatar, userName, email } = useSessionUser((state) => state.user)
 
     const { signOut } = useAuth()

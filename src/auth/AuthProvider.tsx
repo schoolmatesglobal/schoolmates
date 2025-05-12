@@ -160,6 +160,21 @@ function AuthProvider({ children }: AuthProviderProps) {
             }, 0)
         }
     }
+    const signOut2 = async (redirectUrl?: string) => {
+        try {
+            // await apiSignOut()
+            handleSignOut()
+        } finally {
+            const path = redirectUrl || window.location.pathname
+            navigatorRef.current?.navigate(
+                `${appConfig.unAuthenticatedEntryPath}?redirectUrl=${encodeURIComponent(path)}`,
+            )
+            // Perform a "silent" reload by re-navigating to the same path
+            // setTimeout(() => {
+            //     window.location.href = window.location.pathname // Refreshes without full reload UX
+            // }, 0)
+        }
+    }
     const oAuthSignIn = (
         callback: (payload: OauthSignInCallbackPayload) => void,
     ) => {
@@ -193,6 +208,7 @@ function AuthProvider({ children }: AuthProviderProps) {
                 signIn,
                 signUp,
                 signOut,
+                signOut2,
                 oAuthSignIn,
             }}
         >

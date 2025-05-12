@@ -4,6 +4,7 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtom } from 'jotai'
 import { settingsAtom } from './store'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 const useScores = () => {
     const apiServices = new APIServices()
@@ -50,6 +51,8 @@ const useScores = () => {
     const postScoreSettings = useMutation({
         mutationFn: apiServices.postScoreSettings,
     })
+
+    useAutoSignOutOn401([getScores.error, getScoreSettings.error])
 
     return {
         getScores,

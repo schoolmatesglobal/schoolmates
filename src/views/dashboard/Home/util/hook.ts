@@ -1,7 +1,7 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { useSessionUser, useToken } from '@/store/authStore'
-import queryKeys from '@/utils/queryKeys'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { useSessionUser } from '@/store/authStore'
 import { useQuery } from '@tanstack/react-query'
 
 export type schoolQueryType = {
@@ -18,7 +18,8 @@ export type schoolQueryType = {
 export const useHome = () => {
     const apiServices = new APIServices()
 
-    const { token } = useToken()
+
+    // const { token } = useToken()
     const signedIn = useSessionUser((state) => state.session.signedIn)
 
     const getSchoolQuery = useQuery({
@@ -40,7 +41,8 @@ export const useHome = () => {
         },
     })
 
-    // console.log({ token })
+
+    useAutoSignOutOn401([getSchoolQuery.error])
 
     return {
         getSchoolQuery,

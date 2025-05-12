@@ -6,6 +6,7 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { scoreSettingsAtom, selectedStudentAtom, tagValuesAtom } from './store'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 export const useCompute = () => {
     const apiServices = new APIServices()
@@ -67,24 +68,24 @@ export const useCompute = () => {
     })
 
     ///// getPreschoolSubjects
-    const getPreschoolSubjects = useQuery({
-        ...queryOptions,
-        queryKey: ['GET_PRE_SCHOOL_SUBJECTS_COMPUTE'],
-        enabled: Boolean(isPreSchool),
-        queryFn: () =>
-            apiServices.getPreSchoolSubjectsByClass(
-                tagValues.period?.value as string,
-                tagValues.term?.value as string,
-                tagValues.session?.value as string,
-                classN as string,
-            ),
+    // const getPreschoolSubjects = useQuery({
+    //     ...queryOptions,
+    //     queryKey: ['GET_PRE_SCHOOL_SUBJECTS_COMPUTE'],
+    //     enabled: Boolean(isPreSchool),
+    //     queryFn: () =>
+    //         apiServices.getPreSchoolSubjectsByClass(
+    //             tagValues.period?.value as string,
+    //             tagValues.term?.value as string,
+    //             tagValues.session?.value as string,
+    //             classN as string,
+    //         ),
 
-        select: (data) => {
-            const gr = data?.data
-            console.log({ grdata: data, gr })
-            return gr
-        },
-    })
+    //     select: (data) => {
+    //         const gr = data?.data
+    //         console.log({ grdata: data, gr })
+    //         return gr
+    //     },
+    // })
 
     ////getResultType
     const getResultType = useQuery({
@@ -526,7 +527,20 @@ export const useCompute = () => {
         },
     })
 
-    console.log({ isStudent })
+    // console.log({ isStudent })
+
+    useAutoSignOutOn401([
+        getScoreSettings.error,
+        getStudentByClassName.error,
+        getSubjectByClass.error,
+        getMidTermResult.error,
+        getFirstAssessmentResult.error,
+        getSecondAssessmentResult.error,
+        getActivities.error,
+        getEndOfTermResult.error,
+        getResultType.error,
+        getReports.error,
+    ])
 
     return {
         getScoreSettings,
@@ -535,14 +549,14 @@ export const useCompute = () => {
         getMidTermResult,
         getFirstAssessmentResult,
         getSecondAssessmentResult,
-        addEndOfTermResult,
-        addMidTermResult,
-        releaseResult,
-        withholdResult,
         getActivities,
         getEndOfTermResult,
         getResultType,
         getReports,
+        addEndOfTermResult,
+        addMidTermResult,
+        releaseResult,
+        withholdResult,
         user,
     }
 }

@@ -5,6 +5,7 @@ import { useAtomValue } from 'jotai'
 import { queryOptions } from '@/config'
 import { useQuery } from '@tanstack/react-query'
 import { toSentenceCase, uniqueArray } from '@/utils/logics'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 // import useQuery from '@/utils/hooks/useQuery'
 
 export const useBroadSheet = () => {
@@ -169,7 +170,13 @@ export const useBroadSheet = () => {
         },
     })
 
-    console.log({ isPreSchool })
+    // console.log({ isPreSchool })
+    useAutoSignOutOn401([
+        getBroadSheet.error,
+        getScoreGrading.error,
+        getStudentByClassName.error,
+        getClasses.error,
+    ])
 
     return {
         isAdminPrincipal,

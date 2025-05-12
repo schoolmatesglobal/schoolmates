@@ -34,7 +34,7 @@ import {
     tagValuesAtom,
     teacherCommentAtom2,
     timesAbsentAtom,
-    timesPresentAtom
+    timesPresentAtom,
 } from '../../../util/store'
 import { useView } from '../../../util/useView'
 import Block from '../../ResultBlock'
@@ -42,6 +42,10 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import SecondHalfHeader from './SecondHalfHeader'
+import { useAuth } from '@/auth'
+import axios, { AxiosError } from 'axios'
+import { REDIRECT_URL_KEY } from '@/constants/app.constant'
+import { useNavigate } from 'react-router-dom'
 
 const SecondHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -58,6 +62,7 @@ const SecondHalf = () => {
     const [extraActivities, setExtraActivities] = useAtom(extraActivitiesAtom)
     const [hosComment, setHosComment] = useAtom(hosCommentAtom)
     const timesAbsent = useAtomValue(timesAbsentAtom)
+   
 
     const [exam, setExam] = useAtom(examAtom)
     const [assessment1, setAssessment1] = useAtom(assessment1Atom2)
@@ -77,6 +82,8 @@ const SecondHalf = () => {
             })
             .filter((item): item is T => item !== undefined) // remove undefineds
     }
+
+    const navigate = useNavigate()
 
     // const { user } = useSessionUser()
 
@@ -138,13 +145,10 @@ const SecondHalf = () => {
 
     // const assessmentArray = []
     const assessmentArray = removeLastUsingMap(
-        scoreSettings?.segments as number[]
-    ) 
+        scoreSettings?.segments as number[],
+    )
 
-    const newMerged =
-        scoreSettings?.is_default === 1
-            ? merged2
-            : merged3
+    const newMerged = scoreSettings?.is_default === 1 ? merged2 : merged3
 
     const state = useMemo(() => {
         const series = [
@@ -229,7 +233,9 @@ const SecondHalf = () => {
         withholdResult.isPending
 
     const totalMarks = useMemo(() => {
-        return newMerged?.reduce((acc, item) => acc + Number(item.total), 0) ?? 0
+        return (
+            newMerged?.reduce((acc, item) => acc + Number(item.total), 0) ?? 0
+        )
     }, [newMerged])
 
     const subjectsLength = exam?.length ?? 0
@@ -301,20 +307,27 @@ const SecondHalf = () => {
             resultStatus !== 'released' ||
             resultStatus2 !== 'released')
 
+    const search = window.location.search
+    const params = new URLSearchParams(search)
+    const redirectUrl = params.get(REDIRECT_URL_KEY)
+
     console.log({
         // scoreType,
         exam,
         // subjects,
-        endOfTermResults,
-        assessment1,
-        midtermResults,
-        is40,
+        // endOfTermResults,
+        // assessment1,
+        // midtermResults,
+        // is40,
+        redirectUrl,
+        search,
+        params,
         // merged,
-        merged2,
-        merged3,
-        newMerged,
-        scoreSettings,
-        assessmentArray,
+        // merged2,
+        // merged3,
+        // newMerged,
+        // scoreSettings,
+        // assessmentArray,
         // bm: Boolean(merged),
         // extraActivities,
         // newActivities,
@@ -469,7 +482,9 @@ const SecondHalf = () => {
                                             />
                                             <Block
                                                 title="STUDENT'S AVERAGE"
-                                                value={(totalMarks/subjectsLength)?.toFixed(2)}
+                                                value={(
+                                                    totalMarks / subjectsLength
+                                                )?.toFixed(2)}
                                                 // value="65.13"
                                                 className="col-span-2"
                                                 titleWrap={false}
@@ -681,7 +696,8 @@ const SecondHalf = () => {
                                             </Title>
                                         </div>
                                         {/* subjects row values*/}
-                                        {!subjectsLoading && is40 &&
+                                        {!subjectsLoading &&
+                                            is40 &&
                                             merged2?.map((rs) => {
                                                 return (
                                                     <div
@@ -705,7 +721,6 @@ const SecondHalf = () => {
                                                                 }
                                                                 className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
-                                                          
                                                         </div>
                                                         {/* exam value */}
                                                         <Title
@@ -768,7 +783,8 @@ const SecondHalf = () => {
                                                     </div>
                                                 )
                                             })}
-                                        {!subjectsLoading && !is40  &&
+                                        {!subjectsLoading &&
+                                            !is40 &&
                                             merged3?.map((rs) => {
                                                 return (
                                                     <div
@@ -878,8 +894,6 @@ const SecondHalf = () => {
                                                     </div>
                                                 )
                                             })}
-
-
 
                                         {subjectsLoading &&
                                             Array.from(new Array(10))?.map(
@@ -1365,10 +1379,10 @@ const SecondHalf = () => {
                                         </div>
                                         <div className="w-full grid grid-cols-12">
                                             {[
-                                                'EXCELLENT',
-                                                'GOOD',
-                                                'FAIR',
                                                 'NEED IMPROVEMENT',
+                                                'FAIR',
+                                                'GOOD',
+                                                'EXCELLENT',
                                             ]?.map((ab, i) => {
                                                 const chk =
                                                     endOfTermResults?.abacus?.name?.toUpperCase()
@@ -1392,14 +1406,6 @@ const SecondHalf = () => {
                                                                         ab
                                                                     }
                                                                     checkboxClass="text-green-500"
-                                                                    // className={classNames(
-                                                                    //     'cursor-default',
-                                                                    //     {
-                                                                    //         'opacity-0':
-                                                                    //             at.name?.toLowerCase() ===
-                                                                    //             'extra',
-                                                                    //     },
-                                                                    // )}
                                                                 />
                                                             </div>
                                                         </div>
@@ -1415,6 +1421,7 @@ const SecondHalf = () => {
                                             <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                                 <Heading text="EXTRA CURRICULAR ACTIVITIES" />
                                             </div>
+
                                             {/* Details */}
                                             <div className="w-full grid grid-cols-12">
                                                 <div className="col-span-12 grid grid-cols-6">
@@ -1426,7 +1433,7 @@ const SecondHalf = () => {
                                                                     titleWrap={
                                                                         true
                                                                     }
-                                                                    className="col-span-1 px-2 text-black  uppercase"
+                                                                    className="col-span-1 px-2 text-black uppercase"
                                                                 >
                                                                     <div className="flex flex-col items-center justify-center space-y-2 py-6">
                                                                         <p
