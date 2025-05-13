@@ -7,9 +7,9 @@ import { settingsAtom } from './store'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 const useScores = () => {
+
     const apiServices = new APIServices()
 
-    const [settings, setSettings] = useAtom(settingsAtom)
 
     const {
         mergedClass: classN,

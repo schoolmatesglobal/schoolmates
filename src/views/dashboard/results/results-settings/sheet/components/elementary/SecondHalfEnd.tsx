@@ -1,203 +1,155 @@
 import { Card, Checkbox, Skeleton } from '@/components/ui'
-import { update } from 'lodash'
-import React, { useEffect, useMemo, useState } from 'react'
-import { settingsEnd } from '../../util/constant'
 import { useAtom } from 'jotai'
-import { sheetingSettingsAtom } from '../../util/store'
+import { useEffect, useMemo, useState } from 'react'
+import { settingsEnd } from '../../util/constant'
+import {
+    loadingAtom,
+    sheetingSettingsAtom2,
+    sheetingSettingsAtom3,
+} from '../../util/store'
+import useSheet from '../../util/useSheet'
 
 const SecondHalfEnd = () => {
-    const [sheetSettings, setSheetsettings] = useAtom(sheetingSettingsAtom)
+    const [sheetSettings, setSheetsettings] = useAtom(sheetingSettingsAtom3)
     const [update, setUpdate] = useState(0)
+    const [loading, setLoading] = useAtom(loadingAtom)
 
-    const academicSession = useMemo(
-        () => sheetSettings?.find((s) => s.id === '1'),
-        [sheetSettings, update],
-    )
-    const academicRating = useMemo(
-        () => sheetSettings?.find((s) => s.id === '2'),
-        [sheetSettings, update],
-    )
-    const gradePoint = useMemo(
-        () => sheetSettings?.find((s) => s.id === '3'),
-        [sheetSettings, update],
-    )
-    const monitoringData = useMemo(
-        () => sheetSettings?.find((s) => s.id === '4'),
-        [sheetSettings, update],
-    )
-    const abacusData = useMemo(
-        () => sheetSettings?.find((s) => s.id === '4.5'),
-        [sheetSettings, update],
-    )
-    const extraCurricular = useMemo(
-        () => sheetSettings?.find((s) => s.id === '5'),
-        [sheetSettings, update],
-    )
-    const chartReport = useMemo(
-        () => sheetSettings?.find((s) => s.id === '6'),
-        [sheetSettings, update],
-    )
-    const comments = useMemo(
-        () => sheetSettings?.find((s) => s.id === '7'),
-        [sheetSettings, update],
-    )
+    const {
+        getSheetSections: { data: sheetSections },
+    } = useSheet()
 
-    useEffect(() => {
-        setSheetsettings(settingsEnd)
-    }, [])
+    const settingById = (id: number) => sheetSettings?.find((s) => s.id === id)
 
-    console.log({
-        sheetSettings,
-        settingsEnd,
-        academicSession,
-        academicRating,
-        gradePoint,
-    })
+    const academicSession = useMemo(() => settingById(1), [sheetSettings])
+    const academicRating = useMemo(() => settingById(2), [sheetSettings])
+    const gradePoint = useMemo(() => settingById(3), [sheetSettings])
+    const monitoringData = useMemo(() => settingById(4), [sheetSettings])
+    const abacusData = useMemo(() => settingById(5), [sheetSettings])
+    const extraCurricular = useMemo(() => settingById(6), [sheetSettings])
+    const chartReport = useMemo(() => settingById(7), [sheetSettings])
+    const comments = useMemo(() => settingById(8), [sheetSettings])
+
+    const handleCheckboxChange = (
+        value: boolean,
+        setting: (typeof settingsEnd)[0],
+    ) => {
+        if (setting.compulsory) return
+
+        setLoading(true)
+        setTimeout(() => {
+            setSheetsettings((prev) => {
+                const filtered = (prev || []).filter(
+                    (s) => s.name !== setting.name,
+                )
+                return [...filtered, { ...setting, value: value ? '1' : '0' }]
+            })
+            setLoading(false)
+        }, 1000)
+    }
+
+    const renderImageSection = (condition: boolean, src: string) => {
+        if (!condition) return null
+        return (
+            <div className="w-full">
+                <img src={src} alt="" className="w-full" />
+            </div>
+        )
+    }
+
+    // useEffect(() => {
+    //     setSheetsettings(settingsEnd)
+    // }, [])
+
+    console.log({ sheetSettings, sheetSections })
+    // console.log({
+    //     sheetSettings,
+    //     settingsEnd,
+    //     academicSession,
+    //     academicRating,
+    //     gradePoint,
+    // })
     return (
         <Card className="min-h-[70vh]">
-            <div className="mb-5 grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
-                {settingsEnd?.map((st) => {
+            <div className="mb-5 grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6 lg:grid-cols-8 lg:gap-5 items-start">
+                {settingsEnd.map((st) => {
+                    const isChecked = sheetSettings?.some(
+                        (x) => x.name === st.name && x.value === '1',
+                    )
+
                     return (
                         <div
                             key={st.id}
-                            className="border rounded-[10px] py-3 px-5 col-span-2"
+                            className="border rounded-[10px]  col-span-2"
                         >
                             <Checkbox
-                                checked={sheetSettings?.some(
-                                    (x) =>
-                                        x.name === st.name && x.value === '1',
-                                )}
+                                checked={isChecked}
                                 checkboxClass="text-blue-500"
-                                className="w-full"
-                                disabled={st.compulsory}
+                                className="w-full py-3 px-5"
+                                disabled={st.compulsory || loading}
                                 onChange={(value) => {
-                                    if (st.compulsory) return
-                                    setUpdate((prev) => prev + 1)
-                                    setSheetsettings(() => {
-                                        const updatedSettings = (
-                                            sheetSettings || []
-                                        )?.filter(
-                                            (setting) =>
-                                                setting.name !== st.name,
-                                        )
-
-                                        updatedSettings.push({
-                                            ...st,
-                                            name: st.name,
-                                            value: value ? '1' : '0',
-                                        })
-
-                                        return updatedSettings
-                                    })
+                                    handleCheckboxChange(value, st)
                                 }}
                             >
-                                <p className="line-clamp-1">{st.name}</p>
+                                {/* <Skeleton className='w-[100px] xl:w-[150px] 2xl:w-[200px]' height={20} /> */}
+                                {loading ? (
+                                    <Skeleton
+                                        className="w-[100px] xl:w-[150px] 2xl:w-[200px]"
+                                        height={20}
+                                    />
+                                ) : (
+                                    <p className="line-clamp-1">{st.name}</p>
+                                )}
                             </Checkbox>
                         </div>
                     )
                 })}
             </div>
 
-            <div
-                key={update}
-                className="min-h-[50vh] md:min-h-[70vh] pb-[30px]"
-            >
-                <div className="relative w-full">
-                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar -">
-                        <div className="min-w-[1250px]  p-[10px]">
-                            {/* {false && ( */}
-                            {sheetSettings && sheetSettings?.length > 0 && (
-                                <div className="">
-                                    {/* Academic Session */}
-                                    {academicSession?.value === '1' && (
-                                        <div className="w-full">
-                                            <img
-                                                src="/img/others/sheet_academic_session_end.jpg"
-                                                alt=""
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-                                    {/* Academic Rating Point */}
-                                    {academicRating?.value === '1' &&
-                                        gradePoint?.value === '1' && (
-                                            <div className="w-full">
-                                                <img
-                                                    src="/img/others/sheet_academic_rating1.jpg"
-                                                    alt=""
-                                                    className="w-full"
-                                                />
-                                            </div>
-                                        )}
-                                    {academicRating?.value === '1' &&
-                                        gradePoint?.value === '0' && (
-                                            <div className="w-full">
-                                                <img
-                                                    src="/img/others/sheet_academic_rating2.jpg"
-                                                    alt=""
-                                                    className="w-full"
-                                                />
-                                            </div>
-                                        )}
-                                    {/* Monitoring data */}
-                                    {monitoringData?.value === '1' && (
-                                        <div className="w-full">
-                                            <img
-                                                src="/img/others/sheet_monitoring_data.jpg"
-                                                alt=""
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-                                    {/* Abacus */}
-                                    {abacusData?.value === '1' && (
-                                        <div className="w-full">
-                                            <img
-                                                src="/img/others/sheet_abacus.jpg"
-                                                alt=""
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-                                    {/* Extra Curricular Activities */}
-                                    {extraCurricular?.value === '1' && (
-                                        <div className="w-full">
-                                            <img
-                                                src="/img/others/sheet_extra_curricular.jpg"
-                                                alt=""
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-                                    {/* Chart Report */}
-                                    {chartReport?.value === '1' && (
-                                        <div className="w-full">
-                                            <img
-                                                src="/img/others/sheet_chart_report_end.jpg"
-                                                alt=""
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-                                    {/* Comments*/}
-                                    {comments?.value === '1' && (
-                                        <div className="w-full">
-                                            <img
-                                                src="/img/others/sheet_comments.jpg"
-                                                alt=""
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-                            {/* {true && ( */}
-                            {sheetSettings && sheetSettings?.length === 0 && (
-                                <div className="w-full">
-                                    <Skeleton width={'100%'} height={500} />
-                                </div>
-                            )}
-                        </div>
+            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+                <div className="relative w-full overflow-x-auto overflow-y-hidden scrollbar-track-slate-200 scrollbar-thumb-slate-600">
+                    <div className="min-w-[1250px] p-[10px]">
+                        {loading ? (
+                            <Skeleton width={'100%'} height={500} />
+                        ) : sheetSettings && sheetSettings?.length > 0 ? (
+                            <div>
+                                {renderImageSection(
+                                    academicSession?.value === '1',
+                                    '/img/others/sheet_academic_session.jpg',
+                                )}
+                                {renderImageSection(
+                                    academicRating?.value === '1' &&
+                                        gradePoint?.value === '1',
+                                    '/img/others/sheet_academic_rating1.jpg',
+                                )}
+                                {renderImageSection(
+                                    academicRating?.value === '1' &&
+                                        gradePoint?.value === '0',
+                                    '/img/others/sheet_academic_rating2.jpg',
+                                )}
+                                {renderImageSection(
+                                    monitoringData?.value === '1',
+                                    '/img/others/sheet_monitoring_data.jpg',
+                                )}
+                                {renderImageSection(
+                                    abacusData?.value === '1',
+                                    '/img/others/sheet_abacus.jpg',
+                                )}
+                                {renderImageSection(
+                                    extraCurricular?.value === '1',
+                                    '/img/others/sheet_extra_curricular.jpg',
+                                )}
+                                {renderImageSection(
+                                    chartReport?.value === '1',
+                                    '/img/others/sheet_chart_report.jpg',
+                                )}
+                                {renderImageSection(
+                                    comments?.value === '1',
+                                    '/img/others/sheet_comments.jpg',
+                                )}
+                            </div>
+                        ) : (
+                            <Skeleton width={'100%'} height={500} />
+                        )}
                     </div>
                 </div>
             </div>

@@ -1,8 +1,18 @@
 import { atom } from 'jotai'
-import { OptionState, SheetSetting } from './constant'
+import {
+    OptionState,
+    settings,
+    settings2,
+    settingsEnd,
+    SheetSetting,
+} from './constant'
 
-export const sheetingSettingsAtom = atom<SheetSetting[] | undefined>([])
-export const sheetingSettingsAtom2 = atom<SheetSetting[] | undefined>([])
+export const loadingAtom = atom<boolean>(false)
+export const sheetingSettingsAtom = atom<SheetSetting[] | undefined>(settings2)
+export const sheetingSettingsAtom2 = atom<SheetSetting[] | undefined>(settings)
+export const sheetingSettingsAtom3 = atom<SheetSetting[] | undefined>(
+    settingsEnd,
+)
 
 export const ptsModalAtom = atom<boolean>(false)
 export const ptsValuesAtom = atom<OptionState>({

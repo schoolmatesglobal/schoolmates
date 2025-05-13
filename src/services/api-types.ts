@@ -431,3 +431,35 @@ export type GetScoreSettingsAPR = {
     message: string
     data: GetScoreSettingsD
 }
+
+///// Sheet Settings /////
+export type GetSheetSectionsD = {
+    id: number
+    section: string
+}
+
+export type GetSheetSectionsAPR = {
+    status: boolean
+    message: string
+    data: GetSheetSectionsD[]
+}
+
+export type GetSheetSettingsSection = {
+    id: number;
+    section: string;
+  };
+  
+  export type GetSheetSettingsD = {
+    id: number;
+    sch_id: string;
+    campus: string;
+    period: string;
+    term: string;
+    sheet_sections: GetSheetSettingsSection[];
+  };
+  
+  export type GetSheetSettingsAPR = {
+    status: boolean;
+    message: string;
+    data: GetSheetSettingsD;
+  };

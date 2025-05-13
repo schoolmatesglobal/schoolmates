@@ -6,7 +6,9 @@ import Firsthalf from './Firsthalf'
 import SecondHalfEnd from './SecondHalfEnd'
 
 const Elementary = () => {
+
     const tagValues = useAtomValue(tagValuesAtom)
+    
     return (
         <div>
             {tagValues.period?.value === 'First Half' && <Firsthalf />}

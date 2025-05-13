@@ -22,6 +22,8 @@ import {
     GetScoreGradingD,
     GetScoresAPR,
     GetScoreSettingsAPR,
+    GetSheetSectionsAPR,
+    GetSheetSettingsAPR,
     GetSkillsAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
@@ -646,6 +648,53 @@ class APIServices extends Helpers {
     ): Promise<GetMidTermResultAPR> {
         const { data } = await axios.get(
             `${backendAPI}/result/secondassesment/${studentId}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    ///////Get sheet settings //////
+    async getSheetSections(): Promise<GetSheetSectionsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/v2/result/settings/sheet-sections`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getSheetSettings(
+        sch_id: string,
+        campus: string,
+    ): Promise<GetSheetSettingsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/v2/result/sheet/school-settings?sch_id=${sch_id}&campus=${campus}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async postSheetSettings(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/v2/result/settings/save-sheet-sections`,
+            body,
             {
                 headers: {
                     'Content-Type': 'application/json',

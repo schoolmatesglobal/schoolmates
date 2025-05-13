@@ -1,7 +1,7 @@
 import { OptionType } from '@/@types/common'
 
 export type SheetSetting = {
-    id?: string
+    id?: number
     name?: string
     value?: string
     compulsory?: boolean
@@ -25,49 +25,49 @@ export const periodOptions: OptionType[] = [
 
 export const settings: SheetSetting[] = [
     {
-        id: '1',
+        id: 1,
         name: 'Academic Session',
         value: '1',
         compulsory: true,
     },
     {
-        id: '2',
+        id: 2,
         name: 'Academic Rating Point',
         value: '1',
         compulsory: true,
     },
     {
-        id: '3',
+        id: 3,
         name: 'Grade Point',
         value: '1',
         compulsory: false,
     },
     {
-        id: '4',
+        id: 4,
         name: 'Monitoring data',
         value: '1',
         compulsory: false,
     },
     {
-        id: '4.5',
+        id: 5,
         name: 'Abacus',
         value: '1',
         compulsory: false,
     },
     {
-        id: '5',
+        id: 6,
         name: 'Extra Curricular Activities',
         value: '1',
         compulsory: false,
     },
     {
-        id: '6',
+        id: 7,
         name: 'Chart Report',
         value: '1',
         compulsory: false,
     },
     {
-        id: '7',
+        id: 8,
         name: 'Comments',
         value: '1',
         compulsory: true,
@@ -75,49 +75,49 @@ export const settings: SheetSetting[] = [
 ]
 export const settingsEnd: SheetSetting[] = [
     {
-        id: '1',
+        id: 1,
         name: 'Academic Session',
         value: '1',
         compulsory: true,
     },
     {
-        id: '2',
+        id: 2,
         name: 'Academic Rating Point',
         value: '1',
         compulsory: true,
     },
     {
-        id: '3',
+        id: 3,
         name: 'Grade Point',
         value: '1',
         compulsory: false,
     },
     {
-        id: '4',
+        id: 4,
         name: 'Monitoring data',
         value: '1',
         compulsory: false,
     },
     {
-        id: '4.5',
+        id: 5,
         name: 'Abacus',
         value: '1',
         compulsory: false,
     },
     {
-        id: '5',
+        id: 6,
         name: 'Extra Curricular Activities',
         value: '1',
         compulsory: false,
     },
     {
-        id: '6',
+        id: 7,
         name: 'Cummulative Chart Report',
         value: '1',
         compulsory: false,
     },
     {
-        id: '7',
+        id: 8,
         name: 'Comments',
         value: '1',
         compulsory: true,
@@ -125,13 +125,13 @@ export const settingsEnd: SheetSetting[] = [
 ]
 export const settings2: SheetSetting[] = [
     {
-        id: '1',
+        id: 1,
         name: 'Academic Session',
         value: '1',
         compulsory: true,
     },
     {
-        id: '2',
+        id: 2,
         name: 'Comments',
         value: '1',
         compulsory: true,
