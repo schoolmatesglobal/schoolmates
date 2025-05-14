@@ -18,7 +18,6 @@ import { useThemeStore } from '@/store/themeStore'
 import classNames from '@/utils/classNames'
 import { Link } from 'react-router-dom'
 import { Skeleton } from '../ui'
-import { useHome } from '@/views/dashboard/Home/util/hook'
 
 type SideNavProps = {
     translationSetup?: boolean
@@ -51,11 +50,6 @@ const SideNav = ({
         (state) => state.layout.sideNavCollapse,
     )
 
-    // const { getSchoolQuery } = useHome()
-
-    const {
-        getSchoolQuery: { isLoading, isFetching },
-    } = useHome()
 
     const user = useSessionUser((state) => state.user)
 
@@ -87,7 +81,7 @@ const SideNav = ({
                 <div className="cursor-pointer flex items-center">
                     {user?.school?.schlogo ? (
                         <div className="flex  items-center justify-center px-[20px] space-x-[10px]">
-                            {isLoading ? (
+                            {!user?.school?.schlogo ? (
                                 <Skeleton
                                     variant="circle"
                                     height={sideNavCollapse ? 30 : 40}
@@ -103,7 +97,7 @@ const SideNav = ({
                             )}
                             {!sideNavCollapse && (
                                 <>
-                                    {isLoading ? (
+                                    {!user?.school?.schname ? (
                                         <div className="w-full ">
                                             <Skeleton
                                                 width={150}

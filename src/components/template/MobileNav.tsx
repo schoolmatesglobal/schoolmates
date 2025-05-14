@@ -10,9 +10,8 @@ import { useThemeStore } from '@/store/themeStore'
 import withHeaderItem, { WithHeaderItemProps } from '@/utils/hoc/withHeaderItem'
 import classNames from 'classnames'
 import { Suspense, lazy, useState } from 'react'
-import Logo from './Logo'
 import { Skeleton } from '../ui'
-import { useHome } from '@/views/dashboard/Home/util/hook'
+import Logo from './Logo'
 
 const VerticalMenuContent = lazy(
     () => import('@/components/template/VerticalMenuContent'),
@@ -43,10 +42,6 @@ const MobileNav = ({
         setIsOpen(false)
     }
 
-    const {
-        getSchoolQuery: { isFetching },
-    } = useHome()
-
     const user = useSessionUser((state) => state.user)
 
     const direction = useThemeStore((state) => state.direction)
@@ -71,7 +66,7 @@ const MobileNav = ({
                     <div className="cursor-pointer flex items-center">
                         {user?.school?.schlogo ? (
                             <div className="flex  items-center justify-center pr-[20px] space-x-[10px]">
-                                {isFetching ? (
+                                {!user?.school?.schlogo ? (
                                     <Skeleton
                                         variant="circle"
                                         height={sideNavCollapse ? 30 : 40}
@@ -87,7 +82,7 @@ const MobileNav = ({
                                 )}
                                 {!sideNavCollapse && (
                                     <>
-                                        {isFetching ? (
+                                        {!user?.school?.schname ? (
                                             <div className="w-full ">
                                                 <Skeleton
                                                     width={200}

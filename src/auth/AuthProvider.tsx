@@ -17,7 +17,7 @@ import { useImperativeHandle, useRef } from 'react'
 import type { NavigateFunction } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import AuthContext from './AuthContext'
-import { useHome } from '@/views/dashboard/Home/util/hook'
+// import { useHome } from '@/views/dashboard/Home/util/hook'
 
 type AuthProviderProps = { children: ReactNode }
 
@@ -179,16 +179,12 @@ function AuthProvider({ children }: AuthProviderProps) {
         })
     }
 
-    const {
-        getSchoolQuery: { refetch: refetchSchoolQuery },
-    } = useHome()
-
     const redirect = () => {
         const search = window.location.search
         const params = new URLSearchParams(search)
         const redirectUrl = params.get(REDIRECT_URL_KEY)
 
-        refetchSchoolQuery()
+        // refetchSchoolQuery()
 
         navigatorRef.current?.navigate(
             redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
