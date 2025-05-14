@@ -155,9 +155,9 @@ function AuthProvider({ children }: AuthProviderProps) {
         } finally {
             navigatorRef.current?.navigate(appConfig.unAuthenticatedEntryPath)
             // Perform a "silent" reload by re-navigating to the same path
-            setTimeout(() => {
-                window.location.href = window.location.pathname // Refreshes without full reload UX
-            }, 0)
+            // setTimeout(() => {
+            //     window.location.href = window.location.pathname // Refreshes without full reload UX
+            // }, 0)
         }
     }
     const signOut2 = async (redirectUrl?: string) => {
@@ -168,7 +168,7 @@ function AuthProvider({ children }: AuthProviderProps) {
         navigatorRef.current?.navigate(
             `${appConfig.unAuthenticatedEntryPath}?redirectUrl=${encodeURIComponent(path)}`,
         )
-        window.location.reload()
+        // window.location.reload()
     }
     const oAuthSignIn = (
         callback: (payload: OauthSignInCallbackPayload) => void,
