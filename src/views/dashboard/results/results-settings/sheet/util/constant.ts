@@ -13,8 +13,8 @@ export interface OptionState {
 }
 
 export const termOptions: OptionType[] = [
-    { value: 'First Term', label: 'First Term' },
-    { value: 'Second Term', label: 'Second Term' },
+    { value: 'First Term', label: 'First/Second Term' },
+    // { value: 'Second Term', label: 'Second Term' },
     { value: 'Third Term', label: 'Third Term' },
 ]
 

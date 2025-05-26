@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button'
 import { Form, FormItem } from '@/components/ui/Form'
 import Input from '@/components/ui/Input'
 import classNames from '@/utils/classNames'
+import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
@@ -70,6 +71,7 @@ const SignInForm = (props: SignInFormProps) => {
 
             if (result?.status === 'failed') {
                 setMessage?.(result.message)
+                toastUtil('Login Error', result.message, 'danger')
             }
         }
 
@@ -103,10 +105,10 @@ const SignInForm = (props: SignInFormProps) => {
                     label="Password"
                     invalid={Boolean(errors.password)}
                     errorMessage={errors.password?.message}
-                    className={classNames(
-                        passwordHint && 'mb-0',
-                        errors.password?.message && 'mb-8',
-                    )}
+                    className={classNames('', {
+                        'mb-0': passwordHint,
+                        'mb-8': errors.password?.message,
+                    })}
                 >
                     <Controller
                         name="password"

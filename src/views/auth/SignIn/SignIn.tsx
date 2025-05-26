@@ -1,10 +1,9 @@
+import ActionLink from '@/components/shared/ActionLink'
 import Logo from '@/components/template/Logo'
 import Alert from '@/components/ui/Alert'
-import SignInForm from './components/SignInForm'
-import OauthSignIn from './components/OauthSignIn'
-import ActionLink from '@/components/shared/ActionLink'
-import useTimeOutMessage from '@/utils/hooks/useTimeOutMessage'
 import { useThemeStore } from '@/store/themeStore'
+import useTimeOutMessage from '@/utils/hooks/useTimeOutMessage'
+import SignInForm from './components/SignInForm'
 
 type SignInProps = {
     signUpUrl?: string
@@ -37,11 +36,11 @@ export const SignInBase = ({
                     Please enter your credentials to sign in!
                 </p>
             </div>
-            {message && (
+            {/* {message && (
                 <Alert showIcon className="mb-4" type="danger">
                     <span className="break-all">{message}</span>
                 </Alert>
-            )}
+            )} */}
             <SignInForm
                 disableSubmit={disableSubmit}
                 setMessage={setMessage}

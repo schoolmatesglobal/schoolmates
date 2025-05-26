@@ -13,7 +13,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { scoreSettingsAtom, selectedStudentAtom, tagValuesAtom } from './store'
 
-export const useView = () => {
+export const useView = (result_type: string, status?: string) => {
     const apiServices = new APIServices()
 
     const { mergedClass, isAdminPrincipal, isStudent, user, isPreSchool } =
@@ -165,6 +165,57 @@ export const useView = () => {
             // console.log({ mdata: data, fm })
 
             return fm
+        },
+    })
+
+    const sId = selectedStudent?.id || user?.id
+
+    ////// getDynamicResult ////////
+    const getDynamicResult = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_DYNAMIC_RESULT',
+            user?.sch_id,
+            sId,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            isStudent
+                ? apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      result_type,
+                      status,
+                  )
+                : apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      result_type,
+                      status,
+                  ),
+        enabled: Boolean(
+            sId &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value &&
+                tagValues?.session?.value && result_type 
+            // &&
+            // tagValues.period?.value === 'First Half',
+        ),
+        select: (data) => {
+            console.log({ dData: data })
+            return data
         },
     })
 
@@ -608,6 +659,7 @@ export const useView = () => {
         getScoreSettings,
         getStudentByClassName,
         getSubjectByClass,
+        getDynamicResult,
         getMidTermResult,
         getFirstAssessmentResult,
         getSecondAssessmentResult,

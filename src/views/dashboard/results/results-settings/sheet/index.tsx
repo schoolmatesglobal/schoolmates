@@ -12,7 +12,7 @@ const SheetSettingsPage = () => {
             <Card>
                 <SheetHeader />
             </Card>
-            {tagValues?.period && <Elementary />}
+            {tagValues?.period?.value && <Elementary />}
         </div>
     )
 }

@@ -1,22 +1,32 @@
-import { Card, Checkbox, Skeleton } from '@/components/ui'
-import { useAtom } from 'jotai'
-import { useEffect, useMemo, useState } from 'react'
-import { settingsEnd } from '../../util/constant'
+import { Button, Card, Checkbox, Skeleton } from '@/components/ui'
+import { useAtom, useAtomValue } from 'jotai'
+import { useEffect, useMemo } from 'react'
+import { settingsEnd, SheetSetting } from '../../util/constant'
 import {
     loadingAtom,
-    sheetingSettingsAtom2,
     sheetingSettingsAtom3,
+    tagValuesAtom,
 } from '../../util/store'
 import useSheet from '../../util/useSheet'
+import { toastUtil } from '@/utils/toastUtil'
 
 const SecondHalfEnd = () => {
     const [sheetSettings, setSheetsettings] = useAtom(sheetingSettingsAtom3)
-    const [update, setUpdate] = useState(0)
     const [loading, setLoading] = useAtom(loadingAtom)
-
+    const tagValues = useAtomValue(tagValuesAtom)
     const {
         getSheetSections: { data: sheetSections },
-    } = useSheet()
+        postSheetSettings: {
+            mutate: postSheetSettings,
+            isPending: postSheetSettingsPending,
+        },
+        getSheetSettings: {
+            data: sheetSettingsData,
+            refetch: refetchSheetSettings,
+            isPending: getSheetSettingsPending,
+        },
+        user,
+    } = useSheet('end')
 
     const settingById = (id: number) => sheetSettings?.find((s) => s.id === id)
 
@@ -36,15 +46,52 @@ const SecondHalfEnd = () => {
         if (setting.compulsory) return
 
         setLoading(true)
-        setTimeout(() => {
-            setSheetsettings((prev) => {
-                const filtered = (prev || []).filter(
-                    (s) => s.name !== setting.name,
-                )
-                return [...filtered, { ...setting, value: value ? '1' : '0' }]
-            })
-            setLoading(false)
-        }, 1000)
+
+        const filtered = sheetSettings?.filter(
+            (s) => s.name !== setting.name,
+        ) as SheetSetting[]
+
+        setSheetsettings([
+            ...filtered,
+            { ...setting, value: value ? '1' : '0' },
+        ])
+        setLoading(false)
+    }
+
+    const handlePostSheetSettings = () => {
+        const ps = sheetSettings
+            ?.filter((s) => s.value === '1')
+            ?.map((s) => s.id)
+
+        console.log({ ps, sheetSettings })
+        postSheetSettings(
+            {
+                campus: user?.campus,
+                period: tagValues.period?.value,
+                term: tagValues.term?.value,
+                sheet_ids: ps,
+            },
+            {
+                onSuccess: () => {
+                    refetchSheetSettings()
+                    toastUtil(
+                        'Sheet Settings Updated',
+                        'Sheet settings updated successfully',
+                        'success',
+                    )
+                    setLoading(false)
+                },
+                onError: (err) => {
+                    console.log({ err })
+                    toastUtil(
+                        'Not Updated',
+                        'Sheet settings update failed',
+                        'danger',
+                    )
+                    setLoading(false)
+                },
+            },
+        )
     }
 
     const renderImageSection = (condition: boolean, src: string) => {
@@ -56,9 +103,33 @@ const SecondHalfEnd = () => {
         )
     }
 
+    const cardFooter = (
+        <div className="flex justify-end">
+            <Button
+                size="md"
+                variant="solid"
+                loading={postSheetSettingsPending}
+                onClick={handlePostSheetSettings}
+            >
+                Save Sheet Settings
+            </Button>
+        </div>
+    )
+
     // useEffect(() => {
     //     setSheetsettings(settingsEnd)
     // }, [])
+
+    const allLoading =
+        postSheetSettingsPending || loading || getSheetSettingsPending
+
+    useEffect(() => {
+        if (Array.isArray(sheetSettingsData) && sheetSettingsData?.length > 0) {
+            setSheetsettings(sheetSettingsData)
+        } else {
+            setSheetsettings(settingsEnd)
+        }
+    }, [sheetSettingsData?.length])
 
     console.log({ sheetSettings, sheetSections })
     // console.log({
@@ -69,7 +140,13 @@ const SecondHalfEnd = () => {
     //     gradePoint,
     // })
     return (
-        <Card className="min-h-[70vh]">
+        <Card
+            className="min-h-[70vh]"
+            footer={{
+                content: cardFooter,
+                className: 'py-5 px-5',
+            }}
+        >
             <div className="mb-5 grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6 lg:grid-cols-8 lg:gap-5 items-start">
                 {settingsEnd.map((st) => {
                     const isChecked = sheetSettings?.some(
@@ -85,13 +162,13 @@ const SecondHalfEnd = () => {
                                 checked={isChecked}
                                 checkboxClass="text-blue-500"
                                 className="w-full py-3 px-5"
-                                disabled={st.compulsory || loading}
+                                disabled={st.compulsory || allLoading}
                                 onChange={(value) => {
                                     handleCheckboxChange(value, st)
                                 }}
                             >
                                 {/* <Skeleton className='w-[100px] xl:w-[150px] 2xl:w-[200px]' height={20} /> */}
-                                {loading ? (
+                                {allLoading ? (
                                     <Skeleton
                                         className="w-[100px] xl:w-[150px] 2xl:w-[200px]"
                                         height={20}
@@ -108,7 +185,7 @@ const SecondHalfEnd = () => {
             <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
                 <div className="relative w-full overflow-x-auto overflow-y-hidden scrollbar-track-slate-200 scrollbar-thumb-slate-600">
                     <div className="min-w-[1250px] p-[10px]">
-                        {loading ? (
+                        {allLoading ? (
                             <Skeleton width={'100%'} height={500} />
                         ) : sheetSettings && sheetSettings?.length > 0 ? (
                             <div>

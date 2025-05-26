@@ -677,9 +677,11 @@ class APIServices extends Helpers {
     async getSheetSettings(
         sch_id: string,
         campus: string,
+        term: string,
+        period: string,
     ): Promise<GetSheetSettingsAPR> {
         const { data } = await axios.get(
-            `${backendAPI}/v2/result/sheet/school-settings?sch_id=${sch_id}&campus=${campus}`,
+            `${backendAPI}/v2/result/sheet/school-settings?sch_id=${sch_id}&campus=${campus}&term=${term}&period=${period}`,
             {
                 headers: {
                     'Content-Type': 'application/json',
@@ -695,6 +697,32 @@ class APIServices extends Helpers {
         const { data } = await axios.post(
             `${backendAPI}/v2/result/settings/save-sheet-sections`,
             body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    //////// DYNAMIC RESULTS /////////
+
+    async getDynamicResult(
+        sch_id: string,
+        campus: string,
+        student_id: string,
+        period: string,
+        term: string,
+        session: string,
+        class_name: string,
+        result_type: string,
+        status?: string,
+    ) {
+        const { data } = await axios.get(
+            `${backendAPI}/get-result?sch_id=${sch_id}&campus=${campus}&student_id=${student_id}&period=${period}&term=${term}&session=${session}&class=${class_name}&result_type=${result_type}&status=${status}`,
             {
                 headers: {
                     'Content-Type': 'application/json',

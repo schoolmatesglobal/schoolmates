@@ -51,9 +51,10 @@ const FirstHalf = () => {
             data: secondAssessmentResults,
             isFetching: isFetchingSecondAssessmentResults,
         },
+        getDynamicResult: { data: mdR, isFetching: isFetchingMdR },
         releaseResult,
         withholdResult,
-    } = useView()
+    } = useView('midterm', '')
 
     const resultData =
         tagValues?.assessment?.value === 'First Assessment'
