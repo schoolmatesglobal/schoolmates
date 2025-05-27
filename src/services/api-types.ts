@@ -445,21 +445,107 @@ export type GetSheetSectionsAPR = {
 }
 
 export type GetSheetSettingsSection = {
-    id: number;
-    section: string;
-  };
-  
-  export type GetSheetSettingsD = {
-    id: number;
-    sch_id: string;
-    campus: string;
-    period: string;
-    term: string;
-    sheet_sections: GetSheetSettingsSection[];
-  };
-  
-  export type GetSheetSettingsAPR = {
-    status: boolean;
-    message: string;
-    data: GetSheetSettingsD;
-  };
+    id: number
+    section: string
+}
+
+export type GetSheetSettingsD = {
+    id: number
+    sch_id: string
+    campus: string
+    period: string
+    term: string
+    sheet_sections: GetSheetSettingsSection[]
+}
+
+export type GetSheetSettingsAPR = {
+    status: boolean
+    message: string
+    data: GetSheetSettingsD
+}
+
+//////DYNAMIC RESULT ///////
+export type GetDynamicResultD = {
+    students: {
+        id: number
+        attributes: {
+            campus: string
+            campus_type: string
+            surname: string
+            firstname: string
+            middlename: string
+            admission_number: string
+            username: string
+            genotype: string
+            blood_group: string
+            gender: string
+            dob: string
+            age: number
+            nationality: string
+            state: string
+            session_admitted: string
+            class: string
+            class_sub_class: string
+            present_class: string
+            sub_class: string
+            image: string
+            home_address: string
+            phone_number: string
+            email_address: string
+            status: string
+        }
+    }[]
+    subjects: {
+        attributes: {
+            campus: string
+            class: string
+            subject: {
+                id: number
+                name: string
+            }[]
+        }
+    }[]
+    results: {
+        id: string
+        attributes: {
+            student_id: string
+            student_fullname: string
+            admission_number: string
+            class_name: string
+            period: string
+            term: string
+            session: string
+            result_type: string
+            results: {
+                subject: string
+                score: string
+            }[]
+            computed_midterm: string
+            teacher_comment: string
+            teachers: {
+                name: string
+                signature: string
+            }[]
+            status: string
+        }
+    }[]
+    grading: {
+        id: string
+        attributes: {
+            score_from: string
+            score_to: string
+            grade: string
+            remark: string
+        }
+    }[]
+    extra_curricular: {
+        id: number
+        name: string
+    }[]
+}
+
+export type GetDynamicResultAPR = {
+    status: boolean
+    message: string
+    data: GetDynamicResultD
+}

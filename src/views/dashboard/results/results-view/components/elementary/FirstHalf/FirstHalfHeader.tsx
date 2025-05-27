@@ -24,37 +24,60 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     handlePrint,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
-    const resultStatus = useAtomValue(resultStatusAtom)
+    const [resultStatus, setResultStatus] = useAtom(resultStatusAtom)
     const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
     const tagValues = useAtomValue(tagValuesAtom)
     const { isStudent } = useDesignation()
+    // const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
 
     const {
         releaseResult,
         withholdResult,
-        getMidTermResult: {
-            refetch: refetchMidTermResult,
-            data: midtermResults,
-            isFetching: isFetchingMidtermResults,
+        getDynamicMidTermResult: {
+            data: mdR,
+            // isFetching: isFetchingMdR,
+            refetch: refetchMdR,
         },
-        getFirstAssessmentResult: {
-            refetch: refetchFirstAssessmentResult,
-            data: firstAssessmentResults,
-            isFetching: isFetchingFirstAssessmentResults,
+        getDynamicFirstAssessResult: {
+            data: fdR,
+            // isFetching: isFetchingFdR,
+            refetch: refetchFdR,
         },
-        getSecondAssessmentResult: {
-            refetch: refetchSecondAssessmentResult,
-            data: secondAssessmentResults,
-            isFetching: isFetchingSecondAssessmentResults,
+        getDynamicSecondAssessResult: {
+            data: sdR,
+            // isFetching: isFetchingSdR,
+            refetch: refetchSdR,
         },
+        getDynamicThirdAssessResult: {
+            data: tdR,
+            // isFetching: isFetchingTdR,
+            refetch: refetchTdR,
+        },
+        // getMidTermResult: {
+        //     refetch: refetchMidTermResult,
+        //     data: midtermResults,
+        //     isFetching: isFetchingMidtermResults,
+        // },
+        // getFirstAssessmentResult: {
+        //     refetch: refetchFirstAssessmentResult,
+        //     data: firstAssessmentResults,
+        //     isFetching: isFetchingFirstAssessmentResults,
+        // },
+        // getSecondAssessmentResult: {
+        //     refetch: refetchSecondAssessmentResult,
+        //     data: secondAssessmentResults,
+        //     isFetching: isFetchingSecondAssessmentResults,
+        // },
     } = useView()
 
     const resultData =
         tagValues?.assessment?.value === 'First Assessment'
-            ? firstAssessmentResults
+            ? fdR?.results
             : tagValues?.assessment?.value === 'Second Assessment'
-              ? secondAssessmentResults
-              : midtermResults
+              ? sdR?.results
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.results
+                : mdR?.results
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -66,9 +89,10 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
 
         mutation(undefined, {
             onSuccess: () => {
-                refetchSecondAssessmentResult()
-                refetchFirstAssessmentResult()
-                refetchMidTermResult()
+                refetchFdR()
+                refetchSdR()
+                refetchTdR()
+                refetchMdR()
                 // if (tagValues.assessment?.value === 'First Assessment') {
                 // } else if (
                 //     tagValues.assessment?.value === 'Second Assessment'
@@ -108,14 +132,21 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                       'First half result withholding failed',
                   )
         },
-        [setResultChecked],
+        [selectedStudent],
     )
 
     useEffect(() => {
         setResultChecked(resultStatus === 'released')
-    }, [resultStatus])
+        setResultStatus(resultData?.status)
+    }, [resultStatus, selectedStudent, resultData?.status])
 
-    console.log({ tagValues, resultChecked, resultStatus, resultData })
+    console.log({
+        tagValues,
+        resultChecked,
+        resultStatus,
+        resultData,
+        selectedStudent,
+    })
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">

@@ -2,31 +2,22 @@ import { Card, Input, Skeleton } from '@/components/ui'
 import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
-import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
-    ptsValuesAtom,
     resultStatusAtom,
     scoreSettingsAtom,
-    scoreTypeAtom,
     selectedStudentAtom,
     subjectsLoadingAtom,
     tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
+import { useCompute } from '../../../util/useCompute'
 import FirstHalfFooter from './FirstHalfFooter'
 import FirstHalfHeader from './FirstHalfHeader'
-// import {
-//     resultTypeAtom,
-//     scoreTypeAtom,
-// } from '@/views/dashboard/Home/util/store'
 
 const FirstHalf = () => {
-    // const scoreType = useAtomValue(scoreTypeAtom)
     const setResultStatus = useSetAtom(resultStatusAtom)
-    // const ptsValues = useAtomValue(ptsValuesAtom)
     const tagValues = useAtomValue(tagValuesAtom)
-    // const [tagValues, setTagValues] = useAtom(tagValuesAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom)
     const [computedSubjects, setComputedSubjects] =
@@ -36,51 +27,75 @@ const FirstHalf = () => {
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
-        getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        getMidTermResult: {
-            data: midtermResults,
-            isFetching: isFetchingMidtermResults,
-        },
-        getFirstAssessmentResult: {
-            data: firstAssessmentResults,
-            isFetching: isFetchingFirstAssessmentResults,
-        },
-        getSecondAssessmentResult: {
-            data: secondAssessmentResults,
-            isFetching: isFetchingSecondAssessmentResults,
-        },
+        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
+        // getMidTermResult: {
+        //     data: midtermResults,
+        //     isFetching: isFetchingMidtermResults,
+        // },
+        // getFirstAssessmentResult: {
+        //     data: firstAssessmentResults,
+        //     isFetching: isFetchingFirstAssessmentResults,
+        // },
+        // getSecondAssessmentResult: {
+        //     data: secondAssessmentResults,
+        //     isFetching: isFetchingSecondAssessmentResults,
+        // },
+
+        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
+        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
+        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
 
         releaseResult,
         withholdResult,
     } = useCompute()
 
-  
+    const allSubjects =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? fdR?.subjects
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? sdR?.subjects
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.subjects
+                : mdR?.subjects
 
-    const resultData = tagValues?.assessment?.value === "First Assessment" ? firstAssessmentResults : tagValues?.assessment?.value === "Second Assessment" ? secondAssessmentResults : midtermResults
+    const resultData =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? fdR?.results
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? sdR?.results
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.results
+                : mdR?.results
 
     const maxScore =
-        scoreSettings?.segments && scoreSettings?.segments?.length <= 2
+        scoreSettings?.is_default === 1
             ? 40
-            : 20
+            : scoreSettings?.is_default === 0 &&
+                tagValues?.assessment?.value === 'First Assessment'
+              ? scoreSettings?.segments[0]
+              : tagValues?.assessment?.value === 'Second Assessment'
+                ? scoreSettings?.segments[1]
+                : tagValues?.assessment?.value === 'Third Assessment'
+                  ? scoreSettings?.segments[2]
+                  : 40
 
     const allFetchings =
-        isFetchingSubjects ||
-        isFetchingMidtermResults ||
-        isFetchingFirstAssessmentResults ||
-        isFetchingSecondAssessmentResults ||
+        isFetchingMdR ||
+        isFetchingFdR ||
+        isFetchingSdR ||
+        isFetchingTdR ||
         releaseResult.isPending ||
         withholdResult.isPending
-
-    // const maxScore = resultType?.has_two_assessment === 1 ? 20 : 40
 
     useEffect(() => {
         const adjustResults = () => {
             if (
                 resultData?.results2 !== undefined &&
                 resultData?.results2?.length > 0 &&
-                resultData?.results2?.length != subjects?.length
+                resultData?.results2?.length != allSubjects?.length
             ) {
-                return subjects?.map((sb, i) => {
+                return allSubjects?.map((sb, i) => {
                     const rs = resultData?.results2?.find(
                         (rs) => rs.subject === sb.subject,
                     )
@@ -106,10 +121,9 @@ const FirstHalf = () => {
         }
 
         const finalSubjects =
-            resultData?.results2 !== undefined &&
-            resultData.results2.length > 0
+            resultData?.results2 !== undefined && resultData.results2.length > 0
                 ? adjustResults
-                : subjects
+                : allSubjects
 
         if (allFetchings) {
             setSubjectsLoading(true)
@@ -126,10 +140,14 @@ const FirstHalf = () => {
 
     console.log({
         maxScore,
-        firstAssessmentResults,
-        midtermResults,
+        // firstAssessmentResults,
+        // midtermResults,
         tagValues,
-        resultData
+        resultData,
+        mdR,
+        fdR,
+        sdR,
+        tdR,
     })
 
     return (
@@ -187,15 +205,24 @@ const FirstHalf = () => {
                                                     onChange={({
                                                         target: { value },
                                                     }) => {
+                                                        const sanitizedValue =
+                                                            value.replace(
+                                                                /\s/g,
+                                                                '',
+                                                            ) // Remove all whitespace
+
                                                         if (
                                                             Number.isNaN(
-                                                                Number(value),
+                                                                Number(
+                                                                    sanitizedValue,
+                                                                ),
                                                             )
                                                         )
                                                             return
                                                         if (
-                                                            Number(value) >
-                                                            Number(maxScore)
+                                                            Number(
+                                                                sanitizedValue,
+                                                            ) > Number(maxScore)
                                                         )
                                                             return
 
@@ -206,7 +233,7 @@ const FirstHalf = () => {
                                                                     score:
                                                                         s.subject ===
                                                                         sb.subject
-                                                                            ? value
+                                                                            ? sanitizedValue
                                                                             : s.score,
                                                                 }),
                                                             )

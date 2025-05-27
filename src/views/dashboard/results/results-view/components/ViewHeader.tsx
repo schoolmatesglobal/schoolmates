@@ -47,7 +47,7 @@ const ViewHeader: React.FC = () => {
               ? assessOptions2
               : assessOptions
 
-    console.log({ classes, scoreSettings, selectOptions, ptsValues })
+    // console.log({ classes, scoreSettings, selectOptions, ptsValues })
 
     return (
         <div className="">

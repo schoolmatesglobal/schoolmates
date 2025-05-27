@@ -1,19 +1,18 @@
-import { Button, Dialog } from '@/components/ui'
+import { ConfirmDialog } from '@/components/shared'
+import { Button } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toastUtil } from '@/utils/toastUtil'
 import { useAtomValue } from 'jotai'
 import { useCallback, useState } from 'react'
 import { findEmptyScoreSubjects } from '../../../util/constant'
-import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
-    ptsValuesAtom,
     scoreSettingsAtom,
     selectedStudentAtom,
     tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
-import { ConfirmDialog } from '@/components/shared'
+import { useCompute } from '../../../util/useCompute'
 
 const FirstHalfFooter = () => {
     const user = useSessionUser((state) => state.user)
@@ -30,9 +29,10 @@ const FirstHalfFooter = () => {
             isPending: isPendingMidtermResult,
             mutate: mutateMidTermResult,
         },
-        getMidTermResult: { refetch: refetchMidTermResult },
-        getFirstAssessmentResult: { refetch: refetchFirstAssessmentResult },
-        getSecondAssessmentResult: { refetch: refetchSecondAssessmentResult },
+        getDynamicMidTermResult: { refetch: refetchMdR },
+        getDynamicFirstAssessResult: { refetch: refetchFdR },
+        getDynamicSecondAssessResult: { refetch: refetchSdR },
+        getDynamicThirdAssessResult: { refetch: refetchTdR },
     } = useCompute()
 
     const isDefaultScore = scoreSettings?.segments?.length === 2
@@ -41,11 +41,13 @@ const FirstHalfFooter = () => {
 
     const refetch = () => {
         if (tagValues.assessment?.value === 'First Assessment') {
-            refetchFirstAssessmentResult()
+            return refetchFdR()
         } else if (tagValues.assessment?.value === 'Second Assessment') {
-            refetchSecondAssessmentResult()
+            return refetchSdR()
+        } else if (tagValues.assessment?.value === 'Third Assessment') {
+            return refetchTdR()
         } else {
-            refetchMidTermResult()
+            return refetchMdR()
         }
     }
 
@@ -54,12 +56,16 @@ const FirstHalfFooter = () => {
             ? 'First Assessment'
             : tagValues?.assessment?.value === 'Second Assessment'
               ? 'Second Assessment'
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? 'Third Assessment'
               : 'Midterm'
     const assessment =
         tagValues?.assessment?.value === 'First Assessment'
             ? 'first_assesment'
             : tagValues?.assessment?.value === 'Second Assessment'
               ? 'second_assesment'
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? 'third_assesment'
               : 'midterm'
 
     const newResults = useCallback(() => {

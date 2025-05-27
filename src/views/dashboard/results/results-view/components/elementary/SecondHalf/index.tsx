@@ -1,4 +1,5 @@
 import { Card, Checkbox, Skeleton } from '@/components/ui'
+import { REDIRECT_URL_KEY } from '@/constants/app.constant'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
@@ -6,14 +7,16 @@ import type { ApexOptions } from 'apexcharts'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef } from 'react'
 import ReactApexChart from 'react-apexcharts'
+import { useNavigate } from 'react-router-dom'
 import { useReactToPrint } from 'react-to-print'
 import {
+    ComputedActivity,
     ensureEvenGrade,
+    ensureEvenGrade2,
     ensureMonitoring,
     ensureMultipleOfSix,
     getScoreRemark,
     keyRating,
-    mergedArrays,
     mergedArrays2,
 } from '../../../util/constant'
 import {
@@ -42,10 +45,6 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import SecondHalfHeader from './SecondHalfHeader'
-import { useAuth } from '@/auth'
-import axios, { AxiosError } from 'axios'
-import { REDIRECT_URL_KEY } from '@/constants/app.constant'
-import { useNavigate } from 'react-router-dom'
 
 const SecondHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -62,13 +61,12 @@ const SecondHalf = () => {
     const [extraActivities, setExtraActivities] = useAtom(extraActivitiesAtom)
     const [hosComment, setHosComment] = useAtom(hosCommentAtom)
     const timesAbsent = useAtomValue(timesAbsentAtom)
-   
 
     const [exam, setExam] = useAtom(examAtom)
     const [assessment1, setAssessment1] = useAtom(assessment1Atom2)
     const [assessment2, setAssessment2] = useAtom(assessment2Atom2)
     const [assessment3, setAssessment3] = useAtom(assessment3Atom2)
-    // const [assessment4, setAssessment4] = useAtom(assessment4Atom2)
+    const [assessment4, setAssessment4] = useAtom(assessment4Atom2)
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
@@ -88,34 +86,79 @@ const SecondHalf = () => {
     // const { user } = useSessionUser()
 
     const {
-        getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        getMidTermResult: {
-            data: midtermResults,
-            isFetching: isFetchingMidtermResults,
-        },
+        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
+        // getMidTermResult: {
+        //     data: midtermResults,
+        //     isFetching: isFetchingMidtermResults,
+        // },
         getEndOfTermResult: {
             data: endOfTermResults,
             isFetching: isFetchingEndOfTermResults,
         },
-        getFirstAssessmentResult: {
-            data: firstAssessmentResults,
-            isFetching: isFetchingFirstAssessmentResults,
-        },
-        getSecondAssessmentResult: {
-            data: secondAssessmentResults,
-            isFetching: isFetchingSecondAssessmentResults,
-        },
+        // getFirstAssessmentResult: {
+        //     data: firstAssessmentResults,
+        //     isFetching: isFetchingFirstAssessmentResults,
+        // },
+        // getSecondAssessmentResult: {
+        //     data: secondAssessmentResults,
+        //     isFetching: isFetchingSecondAssessmentResults,
+        // },
         getScoreGrading: {
             data: scoreGradingData,
             isFetching: isFetchingScoreGrading,
+        },
+        getGradePoint: {
+            data: gradePointData,
+            isFetching: isFetchingGradePoint,
+        },
+        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
+        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
+        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
+        getSheetSettings: {
+            data: sheetSettingsData,
+            isFetching: isFetchingSheetSettings,
         },
         releaseResult,
         withholdResult,
     } = useView()
 
+    const hasMonitoringData =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some(
+            (s) => s.name === 'Monitoring data' && s.value === '1',
+        )
+
+    const hasAbacus =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some((s) => s.name === 'Abacus' && s.value === '1')
+
+    const hasExtraActivities =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some(
+            (s) => s.name === 'Extra Curricular Activities' && s.value === '1',
+        )
+    const hasChatReport =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some(
+            (s) => s.name === 'Chart Report' && s.value === '1',
+        )
+           const hasGradePoint =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some(
+            (s) => s.name === 'Grade Point' && s.value === '1',
+        )
+
     // const merged = mergedArrays('second', subjects, assessment1, exam) ?? []
 
     const is40 = scoreSettings?.is_default === 1
+    const is2020 =
+        scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 3
+    const is201010 =
+        scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 4
+
+    const allSubjects =
+        scoreSettings?.is_default === 1 ? mdR?.subjects : fdR?.subjects
 
     // const merged = useMemo(() => {
     //     return mergedArrays('second', subjects, assessment1, exam) ?? []
@@ -124,31 +167,63 @@ const SecondHalf = () => {
         return (
             mergedArrays2(
                 scoreSettings?.segments,
-                subjects,
+                allSubjects,
                 exam,
                 assessment1,
             ) ?? []
         )
-    }, [subjects, assessment1, exam])
+    }, [allSubjects, assessment1, exam, scoreSettings?.segments])
     const merged3 = useMemo(() => {
         return (
             mergedArrays2(
                 scoreSettings?.segments,
-                subjects,
+                allSubjects,
                 exam,
                 undefined,
                 assessment2,
                 assessment3,
             ) ?? []
         )
-    }, [subjects, assessment1, exam])
+    }, [allSubjects, assessment2, assessment3, exam, scoreSettings?.segments])
+
+    const merged4 = useMemo(() => {
+        return mergedArrays2(
+            scoreSettings?.segments,
+            allSubjects,
+            exam,
+            undefined,
+            assessment2,
+            assessment3,
+            assessment4,
+        )
+    }, [
+        allSubjects,
+        assessment2,
+        assessment3,
+        assessment4,
+        exam,
+        scoreSettings?.segments,
+    ])
 
     // const assessmentArray = []
     const assessmentArray = removeLastUsingMap(
         scoreSettings?.segments as number[],
     )
 
-    const newMerged = scoreSettings?.is_default === 1 ? merged2 : merged3
+    // const newMerged = scoreSettings?.is_default === 1 ? merged2 : merged3
+
+    const newMerged =
+        scoreSettings?.is_default === 1
+            ? merged2
+            : scoreSettings?.is_default === 0 &&
+                scoreSettings?.segments?.length === 3
+              ? merged3
+              : scoreSettings?.is_default === 0 &&
+                  scoreSettings?.segments?.length === 4
+                ? merged4
+                : merged2
+    const allStudents =
+        scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
 
     const state = useMemo(() => {
         const series = [
@@ -225,10 +300,15 @@ const SecondHalf = () => {
             : '/img/avatars/femalePlaceholder.png'
 
     const allFetchings =
-        isFetchingSubjects ||
-        isFetchingMidtermResults ||
+        // isFetchingSubjects ||
+        isFetchingMdR ||
+        isFetchingFdR ||
+        isFetchingSdR ||
+        isFetchingTdR ||
         isFetchingEndOfTermResults ||
         isFetchingScoreGrading ||
+        isFetchingGradePoint ||
+        isFetchingSheetSettings ||
         releaseResult.isPending ||
         withholdResult.isPending
 
@@ -240,6 +320,30 @@ const SecondHalf = () => {
 
     const subjectsLength = exam?.length ?? 0
 
+    // const sorted = data.sort((a, b) => {
+    //     // Sort by value descending (1 before 0)
+    //     if (b.value !== a.value) {
+    //         return b.value - a.value
+    //     }
+    //     // If values are equal, sort alphabetically by name
+    //     return a.name.localeCompare(b.name)
+    // })
+
+    function sortItemsByValueAndName(
+        items: ComputedActivity[],
+    ): ComputedActivity[] {
+        return [...items].sort((a, b) => {
+            // const a1 = a?.name as string
+            // const b1 = b?.name as string
+            if (b.value !== a.value) {
+                return (
+                    parseInt(b?.value as string) - parseInt(a?.value as string)
+                ) // Sort "1" before "0"
+            }
+            // return a1.localeCompare(b1) // Sort alphabetically
+        })
+    }
+
     const newActivities = useMemo(() => {
         return ensureMultipleOfSix(extraActivities)
     }, [extraActivities])
@@ -247,6 +351,9 @@ const SecondHalf = () => {
     const newScoreGrades = useMemo(() => {
         return ensureEvenGrade(scoreGradingData)
     }, [scoreGradingData])
+    const newGradePoint = useMemo(() => {
+        return ensureEvenGrade2(gradePointData)
+    }, [gradePointData])
 
     const newPsychDev = useMemo(() => {
         return ensureMonitoring(endOfTermResults?.psychomotor_performance)
@@ -272,11 +379,13 @@ const SecondHalf = () => {
             }, 500)
         }
         setExam(endOfTermResults?.results2)
-        setAssessment1(midtermResults?.results2)
-        setAssessment2(firstAssessmentResults?.results2)
-        setAssessment3(secondAssessmentResults?.results2)
+        setAssessment1(mdR?.results?.results2)
+        setAssessment2(fdR?.results?.results2)
+        setAssessment3(sdR?.results?.results2)
+        setAssessment4(tdR?.results?.results2)
+
         setTeacherComment(endOfTermResults?.teacher_comment)
-        setResultStatus(midtermResults?.status)
+        setResultStatus(mdR?.results?.status)
         setResultStatus2(endOfTermResults?.status)
         setSchoolOpened(endOfTermResults?.school_opened)
         setTimesPresent(endOfTermResults?.times_present)
@@ -294,7 +403,7 @@ const SecondHalf = () => {
     }, [
         selectedStudent,
         endOfTermResults?.results2,
-        midtermResults?.results2,
+        mdR?.results?.results2,
         allFetchings,
     ])
 
@@ -313,8 +422,10 @@ const SecondHalf = () => {
 
     console.log({
         // scoreType,
+        sheetSettingsData,
         exam,
         // subjects,
+        allSubjects,
         // endOfTermResults,
         // assessment1,
         // midtermResults,
@@ -322,6 +433,8 @@ const SecondHalf = () => {
         redirectUrl,
         search,
         params,
+        allStudents,
+        extraActivities,
         // merged,
         // merged2,
         // merged3,
@@ -330,18 +443,28 @@ const SecondHalf = () => {
         // assessmentArray,
         // bm: Boolean(merged),
         // extraActivities,
-        // newActivities,
+        newActivities,
         // hideActivities,
         // scoreGradingData,
-        // newScoreGrades,
+        newScoreGrades,
         // newPsychDev,
         // newPsychSkill,
         // newPupilReport,
         resultStatus2,
         hideResult,
-        firstAssessmentResults,
-        secondAssessmentResults,
-        // merged2,
+        // firstAssessmentResults,
+        // secondAssessmentResults,
+        mdR,
+        fdR,
+        sdR,
+        tdR,
+        is40,
+        is2020,
+        is201010,
+        merged4,
+        merged3,
+        merged2,
+        newGradePoint,
     })
 
     return (
@@ -454,7 +577,9 @@ const SecondHalf = () => {
                                             />
                                             <Block
                                                 title="NO. IN CLASS"
-                                                value={'---'}
+                                                value={
+                                                    allStudents?.length || '---'
+                                                }
                                                 // value={studentsLength}
                                                 className="col-span-1"
                                                 titleWrap={false}
@@ -784,7 +909,7 @@ const SecondHalf = () => {
                                                 )
                                             })}
                                         {!subjectsLoading &&
-                                            !is40 &&
+                                            is2020 &&
                                             merged3?.map((rs) => {
                                                 return (
                                                     <div
@@ -817,21 +942,111 @@ const SecondHalf = () => {
                                                                 }
                                                                 className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
-                                                            {/* <Title className="text-black  col-span-1 px-0 py-0">
-                                                                <p className=" text-white text-[14px]/[15px] flex items-center w-full h-full justify-center">
-                                                                    {rs.assessment2}
-                                                                </p>
-                                                            </Title> */}
-                                                            {/* <Title className="text-black  col-span-1 px-0 py-0">
-                                                                <p className=" text-white text-[14px]/[15px] flex items-center w-full h-full justify-center">
+                                                        </div>
+                                                        {/* exam value */}
+                                                        <Title
+                                                            text={rs.exam}
+                                                            titleWrap={false}
+                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                        />
+                                                        {/* total value */}
+                                                        <Title
+                                                            text={rs.total}
+                                                            titleWrap={false}
+                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                        />
+                                                        {/* class average value */}
+                                                        <Title
+                                                            text={'---'}
+                                                            // text={rs.classAverage}
+                                                            titleWrap={false}
+                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                        />
+                                                        {/* grade value */}
+                                                        <Title
+                                                            // text={'---'}
+                                                            text={
+                                                                scoreGradingData &&
+                                                                scoreGradingData?.length >
                                                                     0
-                                                                </p>
-                                                            </Title> */}
-                                                            {/* <Title className="text-black  col-span-1 px-0 py-0">
-                                                                <p className=" text-white text-[14px]/[15px] flex items-center w-full h-full justify-center">
+                                                                    ? getScoreRemark(
+                                                                          scoreGradingData,
+                                                                          rs?.total,
+                                                                      )?.grade
+                                                                    : '---'
+                                                            }
+                                                            titleWrap={false}
+                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                        />
+                                                        {/* subject position value */}
+                                                        <Title
+                                                            text={'---'}
+                                                            // text={rs.subjectPosition}
+                                                            titleWrap={false}
+                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                        />
+                                                        {/* remark value */}
+                                                        <Title
+                                                            text={
+                                                                scoreGradingData &&
+                                                                scoreGradingData?.length >
                                                                     0
-                                                                </p>
-                                                            </Title> */}
+                                                                    ? getScoreRemark(
+                                                                          scoreGradingData,
+                                                                          rs?.total,
+                                                                      )?.remark
+                                                                    : '---'
+                                                            }
+                                                            // text={rs.Remark}
+                                                            titleWrap={false}
+                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                        />
+                                                    </div>
+                                                )
+                                            })}
+                                        {!subjectsLoading &&
+                                            is201010 &&
+                                            merged4?.map((rs) => {
+                                                return (
+                                                    <div
+                                                        key={rs.id}
+                                                        className="w-full grid grid-cols-12"
+                                                    >
+                                                        {/* subjects name */}
+                                                        <Title
+                                                            text={rs.subject}
+                                                            titleWrap={false}
+                                                            className="col-span-4 px-2 text-black bg-lime-200/20 uppercase justify-start text-end"
+                                                        />
+                                                        {/* CA value*/}
+                                                        <div className="col-span-2 flex">
+                                                            <Title
+                                                                text={
+                                                                    rs.assessment1
+                                                                }
+                                                                titleWrap={
+                                                                    false
+                                                                }
+                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                            />
+                                                            <Title
+                                                                text={
+                                                                    rs.assessment2
+                                                                }
+                                                                titleWrap={
+                                                                    false
+                                                                }
+                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                            />
+                                                            <Title
+                                                                text={
+                                                                    rs.assessment3
+                                                                }
+                                                                titleWrap={
+                                                                    false
+                                                                }
+                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                            />
                                                         </div>
                                                         {/* exam value */}
                                                         <Title
@@ -1021,7 +1236,9 @@ const SecondHalf = () => {
 
                                         {/* Academic rating */}
                                         <div className="w-full grid grid-cols-12">
-                                            <div className="col-span-6 flex flex-col">
+                                            <div className={classNames("col-span-6 flex flex-col", {
+                                                "col-span-12": !hasGradePoint
+                                            })}>
                                                 <Title
                                                     text="Academic Rating"
                                                     titleWrap={false}
@@ -1071,7 +1288,7 @@ const SecondHalf = () => {
                                                     )}
                                                 </div>
                                             </div>
-                                            <div className="col-span-6 flex flex-col">
+                                           {hasGradePoint && <div className="col-span-6 flex flex-col">
                                                 <Title
                                                     text="Grade Point (GP) - Rating"
                                                     titleWrap={false}
@@ -1079,7 +1296,7 @@ const SecondHalf = () => {
                                                 />
                                                 <div className="border border-black h-full">
                                                     {/* titles */}
-                                                    <div className="grid grid-cols-4 ">
+                                                    <div className="grid grid-cols-3 ">
                                                         <Title
                                                             text="Mark Range"
                                                             titleWrap={false}
@@ -1095,22 +1312,24 @@ const SecondHalf = () => {
                                                             titleWrap={false}
                                                             className="col-span-1 px-2 text-black  uppercase border-0"
                                                         />
-                                                        <Title
+                                                        {/* <Title
                                                             text="Key"
                                                             titleWrap={false}
                                                             className="col-span-1 px-2 text-black  uppercase border-0"
-                                                        />
+                                                        /> */}
                                                     </div>
                                                     {/* values */}
-                                                    {newScoreGrades?.map(
+                                                    {newGradePoint?.map(
                                                         (gp, i) => {
                                                             return (
                                                                 <div
                                                                     key={i}
-                                                                    className="grid grid-cols-4 "
+                                                                    className="grid grid-cols-3 "
                                                                 >
                                                                     <Title
-                                                                        text={`${gp.score_from} - ${gp.score_to}`}
+                                                                        text={
+                                                                            gp.key_range
+                                                                        }
                                                                         titleWrap={
                                                                             false
                                                                         }
@@ -1141,7 +1360,7 @@ const SecondHalf = () => {
                                                                     />
                                                                     <Title
                                                                         text={
-                                                                            '---'
+                                                                            gp.grade_point
                                                                         }
                                                                         titleWrap={
                                                                             false
@@ -1155,7 +1374,7 @@ const SecondHalf = () => {
                                                                             },
                                                                         )}
                                                                     />
-                                                                    <Title
+                                                                    {/* <Title
                                                                         text={
                                                                             '---'
                                                                         }
@@ -1170,17 +1389,17 @@ const SecondHalf = () => {
                                                                                     'extra',
                                                                             },
                                                                         )}
-                                                                    />
+                                                                    /> */}
                                                                 </div>
                                                             )
                                                         },
                                                     )}
                                                 </div>
-                                            </div>
+                                            </div>}
                                         </div>
                                     </>
                                     {/* Pupil's monitoring */}
-                                    <>
+                                    {hasMonitoringData && <>
                                         {/* Heading */}
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading text="PUPIL'S MONITORING DATA" />
@@ -1371,9 +1590,9 @@ const SecondHalf = () => {
                                                 </div>
                                             </div>
                                         </div>
-                                    </>
+                                    </>}
                                     {/* Abacus */}
-                                    <>
+                                   {hasAbacus && <>
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading text="ABACUS" />
                                         </div>
@@ -1413,9 +1632,9 @@ const SecondHalf = () => {
                                                 )
                                             })}
                                         </div>
-                                    </>
+                                    </>}
                                     {/* Extra Curricular Activities */}
-                                    {!hideActivities && (
+                                    {hasExtraActivities && !hideActivities && (
                                         <>
                                             {/* Heading */}
                                             <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
@@ -1425,60 +1644,58 @@ const SecondHalf = () => {
                                             {/* Details */}
                                             <div className="w-full grid grid-cols-12">
                                                 <div className="col-span-12 grid grid-cols-6">
-                                                    {newActivities?.map(
-                                                        (at, i) => {
-                                                            return (
-                                                                <Title
-                                                                    key={i}
-                                                                    titleWrap={
-                                                                        true
-                                                                    }
-                                                                    className="col-span-1 px-2 text-black uppercase"
-                                                                >
-                                                                    <div className="flex flex-col items-center justify-center space-y-2 py-6">
-                                                                        <p
-                                                                            className={classNames(
-                                                                                {
-                                                                                    'text-white':
-                                                                                        at.name?.toLowerCase() ===
-                                                                                        'extra',
-                                                                                },
-                                                                            )}
-                                                                        >
+                                                    {sortItemsByValueAndName(
+                                                        newActivities,
+                                                    )?.map((at, i) => {
+                                                        return (
+                                                            <Title
+                                                                key={i}
+                                                                titleWrap={true}
+                                                                className="col-span-1 px-2 text-black uppercase"
+                                                            >
+                                                                <div className="flex flex-col items-center justify-center space-y-2 py-6">
+                                                                    <p
+                                                                        className={classNames(
                                                                             {
-                                                                                at.name
-                                                                            }
-                                                                        </p>
-                                                                        <Checkbox
-                                                                            readOnly={
-                                                                                true
-                                                                            }
-                                                                            checked={Boolean(
-                                                                                Number(
-                                                                                    at.value,
-                                                                                ),
-                                                                            )}
-                                                                            checkboxClass="text-green-500"
-                                                                            className={classNames(
-                                                                                'cursor-default',
-                                                                                {
-                                                                                    'opacity-0':
-                                                                                        at.name?.toLowerCase() ===
-                                                                                        'extra',
-                                                                                },
-                                                                            )}
-                                                                        />
-                                                                    </div>
-                                                                </Title>
-                                                            )
-                                                        },
-                                                    )}
+                                                                                'text-white':
+                                                                                    at.name?.toLowerCase() ===
+                                                                                    'extra',
+                                                                            },
+                                                                        )}
+                                                                    >
+                                                                        {
+                                                                            at.name
+                                                                        }
+                                                                    </p>
+                                                                    <Checkbox
+                                                                        readOnly={
+                                                                            true
+                                                                        }
+                                                                        checked={Boolean(
+                                                                            Number(
+                                                                                at.value,
+                                                                            ),
+                                                                        )}
+                                                                        checkboxClass="text-green-500"
+                                                                        className={classNames(
+                                                                            'cursor-default',
+                                                                            {
+                                                                                'opacity-0':
+                                                                                    at.name?.toLowerCase() ===
+                                                                                    'extra',
+                                                                            },
+                                                                        )}
+                                                                    />
+                                                                </div>
+                                                            </Title>
+                                                        )
+                                                    })}
                                                 </div>
                                             </div>
                                         </>
                                     )}
                                     {/* Chart Report */}
-                                    <>
+                                    {hasChatReport && <>
                                         {/* Heading */}
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading text="CHART REPORT" />
@@ -1497,7 +1714,7 @@ const SecondHalf = () => {
                                                 className="w-full h-full"
                                             />
                                         </div>
-                                    </>
+                                    </>}
                                     {/* Class Teacher Comment */}
                                     <>
                                         {/* Heading */}

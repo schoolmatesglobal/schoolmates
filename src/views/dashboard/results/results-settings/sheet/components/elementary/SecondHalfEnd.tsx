@@ -147,6 +147,7 @@ const SecondHalfEnd = () => {
                 className: 'py-5 px-5',
             }}
         >
+            <p className="">Third Term</p>
             <div className="mb-5 grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6 lg:grid-cols-8 lg:gap-5 items-start">
                 {settingsEnd.map((st) => {
                     const isChecked = sheetSettings?.some(

@@ -38,37 +38,85 @@ const FirstHalf = () => {
 
     // const { user } = useSessionUser()
     const {
-        getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        getMidTermResult: {
-            data: midtermResults,
-            isFetching: isFetchingMidtermResults,
-        },
-        getFirstAssessmentResult: {
-            data: firstAssessmentResults,
-            isFetching: isFetchingFirstAssessmentResults,
-        },
-        getSecondAssessmentResult: {
-            data: secondAssessmentResults,
-            isFetching: isFetchingSecondAssessmentResults,
-        },
-        getDynamicResult: { data: mdR, isFetching: isFetchingMdR },
+        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
+        // getMidTermResult: {
+        //     data: midtermResults,
+        //     isFetching: isFetchingMidtermResults,
+        // },
+        // getFirstAssessmentResult: {
+        //     data: firstAssessmentResults,
+        //     isFetching: isFetchingFirstAssessmentResults,
+        // },
+        // getSecondAssessmentResult: {
+        //     data: secondAssessmentResults,
+        //     isFetching: isFetchingSecondAssessmentResults,
+        // },
+        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
+        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
+        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
+
         releaseResult,
         withholdResult,
-    } = useView('midterm', '')
+    } = useView()
+
+    // const allSubjects = subjects
+    const allStudents =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? fdR?.students
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? sdR?.students
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.students
+                : mdR?.students
+
+    const allSubjects =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? fdR?.subjects
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? sdR?.subjects
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.subjects
+                : mdR?.subjects
 
     const resultData =
         tagValues?.assessment?.value === 'First Assessment'
-            ? firstAssessmentResults
+            ? fdR?.results
             : tagValues?.assessment?.value === 'Second Assessment'
-              ? secondAssessmentResults
-              : midtermResults
+              ? sdR?.results
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.results
+                : mdR?.results
 
     const contentRef = useRef<HTMLDivElement>(null) // Reference for the content to print
 
+    // const maxScore =
+    //     scoreSettings?.segments && scoreSettings?.segments?.length <= 2
+    //         ? 40
+    //         : 20
     const maxScore =
-        scoreSettings?.segments && scoreSettings?.segments?.length <= 2
+        scoreSettings?.is_default === 1
             ? 40
-            : 20
+            : scoreSettings?.is_default === 0 &&
+                tagValues?.assessment?.value === 'First Assessment'
+              ? scoreSettings?.segments[0]
+              : tagValues?.assessment?.value === 'Second Assessment'
+                ? scoreSettings?.segments[1]
+                : tagValues?.assessment?.value === 'Third Assessment'
+                  ? scoreSettings?.segments[2]
+                  : 40
+
+    const assessmentTitle =
+        scoreSettings?.is_default === 1
+            ? 'ASSESSMENT REPORT'
+            : scoreSettings?.is_default === 0 &&
+                tagValues?.assessment?.value === 'First Assessment'
+              ? 'FIRST ASSESSMENT REPORT'
+              : tagValues?.assessment?.value === 'Second Assessment'
+                ? 'SECOND ASSESSMENT REPORT'
+                : tagValues?.assessment?.value === 'Third Assessment'
+                  ? 'THIRD ASSESSMENT REPORT'
+                  : 'ASSESSMENT REPORT'
 
     const handlePrint = useReactToPrint({
         contentRef,
@@ -82,18 +130,21 @@ const FirstHalf = () => {
             : '/img/avatars/femalePlaceholder.png'
 
     const allFetchings =
-        isFetchingSubjects ||
-        isFetchingMidtermResults ||
-        isFetchingFirstAssessmentResults ||
-        isFetchingSecondAssessmentResults ||
+        // isFetchingSubjects ||
+        isFetchingMdR ||
+        isFetchingFdR ||
+        isFetchingSdR ||
+        isFetchingTdR ||
+        // isFetchingFirstAssessmentResults ||
+        // isFetchingSecondAssessmentResults ||
         releaseResult.isPending ||
         withholdResult.isPending
 
     // const merged = mergedArrays('first', subjects, assessment)
 
     const merged = useMemo(() => {
-        return mergedArrays('first', subjects, assessment) ?? []
-    }, [subjects, assessment])
+        return mergedArrays('first', allSubjects as any[], assessment) ?? []
+    }, [allSubjects, assessment])
 
     const totalMarks = useMemo(() => {
         return (
@@ -126,15 +177,23 @@ const FirstHalf = () => {
     }, [selectedStudent, resultData?.results2, resultChecked, allFetchings])
 
     console.log({
-        user,
-        selectedStudent,
-        tagValues,
+        // user,
+        // selectedStudent,
+        // tagValues,
         assessment,
-        midtermResults,
+        // midtermResults,
         resultData,
-        subjects,
+        // subjects,
         merged,
         resultStatus,
+        mdR,
+        sdR,
+        allSubjects,
+        fdR,
+        scoreSettings,
+        allStudents,
+        // maxScore2,
+        // maxScore,
     })
 
     return (
@@ -247,7 +306,9 @@ const FirstHalf = () => {
                                             />
                                             <Block
                                                 title="NO. IN CLASS"
-                                                value={'---'}
+                                                value={
+                                                    allStudents?.length ?? '---'
+                                                }
                                                 // value={studentsLength}
                                                 className="col-span-1"
                                                 titleWrap={false}
@@ -264,7 +325,8 @@ const FirstHalf = () => {
                                             <Block
                                                 title="TOTAL MARKS OBTAINABLE"
                                                 value={
-                                                    maxScore * subjectsLength
+                                                    (maxScore as number) *
+                                                    subjectsLength
                                                 }
                                                 className="col-span-3"
                                                 titleWrap={false}
@@ -287,7 +349,7 @@ const FirstHalf = () => {
                                     <>
                                         {/* Heading */}
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
-                                            <Heading text="ASSESSMENT REPORT" />
+                                            <Heading text={assessmentTitle} />
                                         </div>
                                         {/* subjects column titles */}
                                         <div className="w-full grid grid-cols-12">

@@ -1,33 +1,30 @@
 import { Card, Checkbox, Input, Select, Skeleton } from '@/components/ui'
 // import { scoreTypeAtom } from '@/views/dashboard/Home/util/store'
+import { toSentenceCase } from '@/utils/logics'
 import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 import { abacusOptions, reportOptions } from '../../../util/constant'
-import { useCompute } from '../../../util/useCompute'
 import {
     abacusAtom,
+    additionalCredsAtom2,
     computedSubjectsAtom2,
     extraActivitiesAtom,
     hosCommentAtom,
-    additionalCredsAtom2,
     resultStatusAtom2,
-    schoolOpenedAtom,
     scoreTypeAtom,
     selectedStudentAtom,
     subjectsLoadingAtom2,
     teacherCommentAtom2,
-    timesAbsentAtom,
-    timesPresentAtom,
 } from '../../../util/store'
+import { useCompute } from '../../../util/useCompute'
 import SecondHalfFooter from './SecondHalfFooter'
 import SecondHalfHeader from './SecondHalfHeader'
-import { toSentenceCase } from '@/utils/logics'
 
 const SecondHalf = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
 
-    const scoreType = useAtomValue(scoreTypeAtom)
+    // const scoreType = useAtomValue(scoreTypeAtom)
 
     const setResultStatus = useSetAtom(resultStatusAtom2)
     // const [schoolOpened, setSchoolOpened] = useAtom(schoolOpenedAtom)
@@ -54,8 +51,14 @@ const SecondHalf = () => {
         releaseResult,
         withholdResult,
         getReports: { data: reportsData, isFetching: isFetchingReports },
+        getSheetSettings: {
+            data: sheetSettingsData,
+            isFetching: isFetchingSheetSettings,
+        },
         user,
     } = useCompute()
+
+    const examScore = 60
 
     const handleSocialChecks = (
         property: string,
@@ -101,31 +104,30 @@ const SecondHalf = () => {
         }
     }
 
-    // const psychomotorReports = useMemo(() => {
-    //     return (
-    //         reportsData?.skillsList?.find(
-    //             (sk) => sk.report_type?.toLowerCase() === 'psychomotor report',
-    //         )?.attribute ?? []
-    //     )
-    // }, [reportsData?.skillsList])
-
-    // const pupilReports = useMemo(() => {
-    //     return (
-    //         reportsData?.skillsList?.find(
-    //             (sk) =>
-    //                 sk.report_type?.toLowerCase() ===
-    //                 "pupil's monitoring report",
-    //         )?.attribute ?? []
-    //     )
-    // }, [reportsData?.skillsList])
-
     const allFetchings =
         isFetchingSubjects ||
+        isFetchingSheetSettings ||
         isFetchingEndOfTermResults ||
         isFetchingActivities ||
         isFetchingReports ||
         releaseResult.isPending ||
         withholdResult.isPending
+
+    const hasMonitoringData =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some(
+            (s) => s.name === 'Monitoring data' && s.value === '1',
+        )
+
+    const hasAbacus =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some((s) => s.name === 'Abacus' && s.value === '1')
+
+    const hasExtraActivities =
+        Array.isArray(sheetSettingsData) &&
+        sheetSettingsData.some(
+            (s) => s.name === 'Extra Curricular Activities' && s.value === '1',
+        )
 
     useEffect(() => {
         const adjustResults = () => {
@@ -203,6 +205,7 @@ const SecondHalf = () => {
         // getEndOfTermResults,
         // extraActivities,
         reportsData,
+        sheetSettingsData,
         // psychomotorReports,
         // pupilReports,
         additionalCreds,
@@ -216,7 +219,13 @@ const SecondHalf = () => {
                 bordered: false,
             }}
             footer={{
-                content: <SecondHalfFooter />,
+                content: (
+                    <SecondHalfFooter
+                        hasMonitoringData={hasMonitoringData}
+                        hasAbacus={hasAbacus}
+                        hasExtraActivities={hasExtraActivities}
+                    />
+                ),
                 bordered: false,
             }}
         >
@@ -338,21 +347,6 @@ const SecondHalf = () => {
                                             </div>
                                         )
                                     })}
-                                {/* {Boolean(computedSubjects) === false &&
-                                    Array.from(new Array(8))?.map((_, i) => {
-                                        return (
-                                            <div
-                                                key={i}
-                                                className="flex flex-col space-y-3 col-span-2"
-                                            >
-                                                <Skeleton animation={false} />
-                                                <Skeleton
-                                                    height={50}
-                                                    animation={false}
-                                                />
-                                            </div>
-                                        )
-                                    })} */}
                             </div>
                         </div>
                         {/* Evaluation report */}
@@ -360,14 +354,14 @@ const SecondHalf = () => {
                             <div className="mb-5 flex items-center space-x-[10px]">
                                 <h5 className="">Evaluation Report:</h5>
                                 <>
-                                    {scoreType?.exam && (
+                                    {
                                         <h5 className="text-yellow-500">
-                                            {scoreType?.exam}(mks)
+                                            {examScore}(mks)
                                         </h5>
-                                    )}
-                                    {!scoreType?.exam && (
+                                    }
+                                    {/* {!scoreType?.exam && (
                                         <Skeleton width={50} height={20} />
-                                    )}
+                                    )} */}
                                 </>
                             </div>
                             <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
@@ -397,15 +391,24 @@ const SecondHalf = () => {
                                                     onChange={({
                                                         target: { value },
                                                     }) => {
+                                                        const sanitizedValue =
+                                                            value.replace(
+                                                                /\s/g,
+                                                                '',
+                                                            ) // Remove all whitespace
                                                         if (
                                                             Number.isNaN(
-                                                                Number(value),
+                                                                Number(
+                                                                    sanitizedValue,
+                                                                ),
                                                             )
                                                         )
                                                             return
                                                         if (
-                                                            Number(value) >
-                                                            Number(60)
+                                                            Number(
+                                                                sanitizedValue,
+                                                            ) >
+                                                            Number(examScore)
                                                         )
                                                             return
 
@@ -416,7 +419,7 @@ const SecondHalf = () => {
                                                                     score:
                                                                         s.subject ===
                                                                         sb.subject
-                                                                            ? value
+                                                                            ? sanitizedValue
                                                                             : s.score,
                                                                 }),
                                                             )
@@ -460,106 +463,110 @@ const SecondHalf = () => {
                         </div>
 
                         {/* Psychomotor Performance / Pupil Report */}
-                        <div className="">
-                            {!subjectsLoading &&
-                                reportsData?.skillsList &&
-                                reportsData?.skillsList?.length > 0 &&
-                                reportsData?.skillsList?.map((report, i) => {
-                                    return (
-                                        <div
-                                            key={i}
-                                            className={classNames(
-                                                'pt-5 pb-5 border-b',
-                                                {
-                                                    '': i !== 0,
-                                                },
-                                            )}
-                                        >
-                                            <h5 className="mb-5">
-                                                {report?.report_type?.toLowerCase() ===
-                                                    "pupil's monitoring report" &&
-                                                user?.campus?.includes(
-                                                    'College',
-                                                )
-                                                    ? 'Affective Development'
-                                                    : toSentenceCase(
-                                                          report.report_type,
-                                                      )}
-                                            </h5>
-                                            <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
-                                                {report?.attribute?.map(
-                                                    (rd, i) => {
-                                                        return (
-                                                            <div
-                                                                key={i}
-                                                                className="flex flex-col space-y-3 col-span-2"
-                                                            >
-                                                                <p className="whitespace-nowrap">
-                                                                    {i + 1}.{' '}
-                                                                    {toSentenceCase(
-                                                                        rd.name,
-                                                                    )}
-                                                                </p>
-                                                                <Select
-                                                                    isSearchable={
-                                                                        false
-                                                                    }
-                                                                    placeholder="Please Select"
-                                                                    options={
-                                                                        reportOptions
-                                                                    }
-                                                                    value={
-                                                                        (additionalCreds &&
-                                                                            additionalCreds[
-                                                                                report.report_type
-                                                                                    .toLowerCase()
-                                                                                    .split(
-                                                                                        ' ',
-                                                                                    )
-                                                                                    .join(
-                                                                                        '_',
-                                                                                    )
-                                                                            ]?.find(
-                                                                                (
-                                                                                    x,
-                                                                                ) =>
-                                                                                    x.name ===
-                                                                                    rd.name,
-                                                                            )
-                                                                                ?.score) ||
-                                                                        ''
-                                                                    }
-                                                                    onChange={(
-                                                                        value,
-                                                                    ) => {
-                                                                        handleSocialChecks(
-                                                                            report.report_type
-                                                                                .toLowerCase()
-                                                                                .split(
-                                                                                    ' ',
-                                                                                )
-                                                                                .join(
-                                                                                    '_',
-                                                                                ),
-                                                                            rd.name,
-                                                                            value,
-                                                                        )
-                                                                    }}
-                                                                />
-                                                            </div>
+                        {hasMonitoringData && (
+                            <div className="">
+                                {!subjectsLoading &&
+                                    reportsData?.skillsList &&
+                                    reportsData?.skillsList?.length > 0 &&
+                                    reportsData?.skillsList?.map(
+                                        (report, i) => {
+                                            return (
+                                                <div
+                                                    key={i}
+                                                    className={classNames(
+                                                        'pt-5 pb-5 border-b',
+                                                        {
+                                                            '': i !== 0,
+                                                        },
+                                                    )}
+                                                >
+                                                    <h5 className="mb-5">
+                                                        {report?.report_type?.toLowerCase() ===
+                                                            "pupil's monitoring report" &&
+                                                        user?.campus?.includes(
+                                                            'College',
                                                         )
-                                                    },
-                                                )}
-                                            </div>
-                                        </div>
-                                    )
-                                })}
-                        </div>
-
+                                                            ? 'Affective Development'
+                                                            : toSentenceCase(
+                                                                  report.report_type,
+                                                              )}
+                                                    </h5>
+                                                    <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                                        {report?.attribute?.map(
+                                                            (rd, i) => {
+                                                                return (
+                                                                    <div
+                                                                        key={i}
+                                                                        className="flex flex-col space-y-3 col-span-2"
+                                                                    >
+                                                                        <p className="whitespace-nowrap">
+                                                                            {i +
+                                                                                1}
+                                                                            .{' '}
+                                                                            {toSentenceCase(
+                                                                                rd.name,
+                                                                            )}
+                                                                        </p>
+                                                                        <Select
+                                                                            isSearchable={
+                                                                                false
+                                                                            }
+                                                                            placeholder="Please Select"
+                                                                            options={
+                                                                                reportOptions
+                                                                            }
+                                                                            value={
+                                                                                (additionalCreds &&
+                                                                                    additionalCreds[
+                                                                                        report.report_type
+                                                                                            .toLowerCase()
+                                                                                            .split(
+                                                                                                ' ',
+                                                                                            )
+                                                                                            .join(
+                                                                                                '_',
+                                                                                            )
+                                                                                    ]?.find(
+                                                                                        (
+                                                                                            x,
+                                                                                        ) =>
+                                                                                            x.name ===
+                                                                                            rd.name,
+                                                                                    )
+                                                                                        ?.score) ||
+                                                                                ''
+                                                                            }
+                                                                            onChange={(
+                                                                                value,
+                                                                            ) => {
+                                                                                handleSocialChecks(
+                                                                                    report.report_type
+                                                                                        .toLowerCase()
+                                                                                        .split(
+                                                                                            ' ',
+                                                                                        )
+                                                                                        .join(
+                                                                                            '_',
+                                                                                        ),
+                                                                                    rd.name,
+                                                                                    value,
+                                                                                )
+                                                                            }}
+                                                                        />
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            )
+                                        },
+                                    )}
+                            </div>
+                        )}
 
                         {/* Abacus */}
-                        {/* {!user?.campus?.toLowerCase()?.includes('college') && ( */}
-                        {
+                        {hasAbacus && (
                             <div className="pt-5 pb-5 border-b">
                                 <h5 className="mb-5">Abacus: </h5>
                                 <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
@@ -602,94 +609,102 @@ const SecondHalf = () => {
                                         )}
                                 </div>
                             </div>
-                        }
+                        )}
 
                         {/* Extra curricular */}
-                        <div className="pt-5 pb-5 border-b">
-                            <h5 className="mb-5">
-                                Extra Curricular Activities:{' '}
-                            </h5>
-                            <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
-                                {!subjectsLoading &&
-                                    activities?.map((ac) => {
-                                        return (
-                                            <div
-                                                key={ac.new_id}
-                                                className="border rounded-[10px] py-3 px-5 col-span-2"
-                                            >
-                                                <Checkbox
-                                                    checked={extraActivities?.some(
-                                                        (x) =>
-                                                            x.name ===
-                                                                ac.name &&
-                                                            x.value === '1',
-                                                    )}
-                                                    checkboxClass="text-blue-500"
-                                                    className="w-full"
-                                                    onChange={(value) => {
-                                                        setExtraActivities(
-                                                            () => {
-                                                                const updatedActivities =
-                                                                    (
-                                                                        extraActivities ||
-                                                                        []
-                                                                    ).filter(
+                        {hasExtraActivities && (
+                            <div className="pt-5 pb-5 border-b">
+                                <h5 className="mb-5">
+                                    Extra Curricular Activities:{' '}
+                                </h5>
+                                <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    {!subjectsLoading &&
+                                        activities?.map((ac) => {
+                                            return (
+                                                <div
+                                                    key={ac.new_id}
+                                                    className="border rounded-[10px] py-3 px-5 col-span-2"
+                                                >
+                                                    <Checkbox
+                                                        checked={extraActivities?.some(
+                                                            (x) =>
+                                                                x.name ===
+                                                                    ac.name &&
+                                                                x.value === '1',
+                                                        )}
+                                                        checkboxClass="text-blue-500"
+                                                        className="w-full"
+                                                        onChange={(value) => {
+                                                            setExtraActivities(
+                                                                () => {
+                                                                    const updatedActivities =
                                                                         (
-                                                                            activity,
-                                                                        ) =>
-                                                                            activity.name !==
-                                                                            ac.name,
+                                                                            extraActivities ||
+                                                                            []
+                                                                        ).filter(
+                                                                            (
+                                                                                activity,
+                                                                            ) =>
+                                                                                activity.name !==
+                                                                                ac.name,
+                                                                        )
+
+                                                                    updatedActivities.push(
+                                                                        {
+                                                                            name: ac?.name,
+                                                                            value: value
+                                                                                ? '1'
+                                                                                : '0',
+                                                                        },
                                                                     )
 
-                                                                updatedActivities.push(
-                                                                    {
-                                                                        name: ac?.name,
-                                                                        value: value
-                                                                            ? '1'
-                                                                            : '0',
-                                                                    },
-                                                                )
-
-                                                                return updatedActivities
-                                                            },
-                                                        )
-                                                    }}
-                                                >
-                                                    {toSentenceCase(ac?.name)}
-                                                </Checkbox>
-                                            </div>
-                                        )
-                                    })}
-                                {subjectsLoading &&
-                                    Array.from(new Array(8))?.map((_, i) => {
-                                        return (
-                                            <div
-                                                key={i}
-                                                className="flex flex-col space-y-3 col-span-2"
-                                            >
-                                                <Skeleton
-                                                    height={50}
-                                                    animation={true}
-                                                />
-                                            </div>
-                                        )
-                                    })}
-                                {Boolean(activities) === false &&
-                                    Array.from(new Array(8))?.map((_, i) => {
-                                        return (
-                                            <div
-                                                key={i}
-                                                className="flex flex-col space-y-3 col-span-2"
-                                            >
-                                                <Skeleton
-                                                    height={50}
-                                                    animation={true}
-                                                />
-                                            </div>
-                                        )
-                                    })}
+                                                                    return updatedActivities
+                                                                },
+                                                            )
+                                                        }}
+                                                    >
+                                                        {toSentenceCase(
+                                                            ac?.name,
+                                                        )}
+                                                    </Checkbox>
+                                                </div>
+                                            )
+                                        })}
+                                    {subjectsLoading &&
+                                        Array.from(new Array(8))?.map(
+                                            (_, i) => {
+                                                return (
+                                                    <div
+                                                        key={i}
+                                                        className="flex flex-col space-y-3 col-span-2"
+                                                    >
+                                                        <Skeleton
+                                                            height={50}
+                                                            animation={true}
+                                                        />
+                                                    </div>
+                                                )
+                                            },
+                                        )}
+                                    {Boolean(activities) === false &&
+                                        Array.from(new Array(8))?.map(
+                                            (_, i) => {
+                                                return (
+                                                    <div
+                                                        key={i}
+                                                        className="flex flex-col space-y-3 col-span-2"
+                                                    >
+                                                        <Skeleton
+                                                            height={50}
+                                                            animation={true}
+                                                        />
+                                                    </div>
+                                                )
+                                            },
+                                        )}
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         {/* teacher's comment */}
                         <div className="pt-5 pb-5 border-b">

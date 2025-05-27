@@ -23,7 +23,7 @@ const SecondHalf = () => {
         getSheetSettings: {
             data: sheetSettingsData,
             refetch: refetchSheetSettings,
-            isPending: getSheetSettingsPending,
+            isFetching: getSheetSettingsPending,
         },
         user,
     } = useSheet()

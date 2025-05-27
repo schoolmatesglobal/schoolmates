@@ -14,7 +14,7 @@ const ResultCompute = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
     // const setResultType = useSetAtom(resultTypeAtom)
-    const setScoreSettings = useSetAtom(scoreSettingsAtom)
+    const [scoreSettings, setScoreSettings] = useAtom(scoreSettingsAtom)
 
     const { isPreSchool } = useDesignation()
 
@@ -31,7 +31,31 @@ const ResultCompute = () => {
             data: scoreSettingsData,
             isFetching: isFetchingScoreSettings,
         },
+        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
+        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
+        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
     } = useCompute()
+
+    const allLoading =
+        isFetchingMdR ||
+        // isFetchingStudents ||
+        isFetchingFdR ||
+        isFetchingSdR ||
+        isFetchingTdR
+
+    const allStudents =
+        tagValues?.assessment?.value === 'First Assessment'
+            ? fdR?.students
+            : tagValues?.assessment?.value === 'Second Assessment'
+              ? sdR?.students
+              : tagValues?.assessment?.value === 'Third Assessment'
+                ? tdR?.students
+                : mdR?.students
+
+    const allStudents2 =
+        scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
+    const alls = allStudents ?? allStudents2
 
     useEffect(() => {
         setScoreSettings(scoreSettingsData)
@@ -41,7 +65,8 @@ const ResultCompute = () => {
     //     setResultType(resultTypeData)
     // }, [resultTypeData, isFetchingResultType])
 
-    console.log({ isPreSchool })
+    // console.log({ isPreSchool })
+    console.log({ allStudents, allStudents2 })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
@@ -53,7 +78,7 @@ const ResultCompute = () => {
             <>
                 {tagValues?.period && (
                     <StudentRow
-                        students={students}
+                        students={alls}
                         isFetching={isFetchingStudents}
                     />
                 )}
@@ -76,7 +101,7 @@ const ResultCompute = () => {
             )}
 
             {/* No students warning */}
-            {tagValues?.period && students && students.length === 0 && (
+            {tagValues?.period && Array.isArray(alls) && alls.length === 0 && (
                 <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                     <div className="flex flex-col items-center space-y-3">
                         <img

@@ -16,7 +16,7 @@ import {
 import { useView } from '../util/useView'
 
 type Props = {
-    students: GetStudentByClassD[] | undefined
+    students: any[] | undefined
     isFetching: boolean
 }
 
@@ -53,12 +53,18 @@ const StudentRow = ({ students, isFetching }: Props) => {
 
     useEffect(() => {
         // if (students?.length && !selectedStudent && !activeId) {
-        if (students?.length) {
+        // if (isFetching) return
+        if (
+            Array.isArray(students) &&
+            students?.length > 0 &&
+            !selectedStudent
+        ) {
             const st = students?.find(
                 (st) => st.email_address === user.email_address,
             )
 
             const newSt = isStudent ? st : students[0]
+
             setSelectedStudent(newSt as GetStudentByClassD)
             setActiveId(newSt?.admission_number)
         }

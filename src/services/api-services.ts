@@ -10,6 +10,7 @@ import {
     GetAllClassesAPR,
     GetBroadSheetAPR,
     GetCummulativeScoreAPR,
+    GetDynamicResultAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
     GetGradePointD,
@@ -720,7 +721,7 @@ class APIServices extends Helpers {
         class_name: string,
         result_type: string,
         status?: string,
-    ) {
+    ): Promise<GetDynamicResultAPR> {
         const { data } = await axios.get(
             `${backendAPI}/get-result?sch_id=${sch_id}&campus=${campus}&student_id=${student_id}&period=${period}&term=${term}&session=${session}&class=${class_name}&result_type=${result_type}&status=${status}`,
             {

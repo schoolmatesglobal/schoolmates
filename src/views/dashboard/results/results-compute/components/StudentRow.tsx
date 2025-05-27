@@ -1,33 +1,31 @@
 import { Card, Skeleton } from '@/components/ui'
-import { GetStudentByClassD } from '@/services/api-types'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useState } from 'react'
 // import AvatarComp from './AvatarComp'
+import AvatarComp from '@/components/my_components/AvatarComp'
 import {
     activeIdAtom,
     selectedStudentAtom,
     subjectsLoadingAtom,
 } from '../util/store'
-import { Affix } from '@/components/shared'
-import useResponsive from '@/utils/hooks/useResponsive'
-import AvatarComp from '@/components/my_components/AvatarComp'
 
 type Props = {
-    students: GetStudentByClassD[] | undefined
+    // students: GetStudentByClassD[] | undefined
+    students: any[] | undefined
     isFetching: boolean
 }
 
-const Wrapper = ({ children }: { children: React.ReactNode }) => {
-    const { larger } = useResponsive()
+// const Wrapper = ({ children }: { children: React.ReactNode }) => {
+//     const { larger } = useResponsive()
 
-    if (larger.lg) {
-        return <Affix offset={65}>{children}</Affix>
-    } else {
-        return <div>{children}</div>
-    }
-}
+//     if (larger.lg) {
+//         return <Affix offset={65}>{children}</Affix>
+//     } else {
+//         return <div>{children}</div>
+//     }
+// }
 
 const StudentRow = ({ students, isFetching }: Props) => {
     const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
@@ -38,7 +36,11 @@ const StudentRow = ({ students, isFetching }: Props) => {
 
     useEffect(() => {
         // if (students?.length && !selectedStudent && !activeId) {
-        if (students?.length) {
+        if (
+            Array.isArray(students) &&
+            students?.length > 0 &&
+            !selectedStudent
+        ) {
             setSelectedStudent(students[0])
             setActiveId(students[0].admission_number)
         }

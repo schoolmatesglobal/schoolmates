@@ -23,7 +23,15 @@ import {
 } from '../../../util/store'
 import { ConfirmDialog } from '@/components/shared'
 
-const SecondHalfFooter = () => {
+const SecondHalfFooter = ({
+    hasMonitoringData,
+    hasAbacus,
+    hasExtraActivities,
+}: {
+    hasMonitoringData: boolean
+    hasAbacus: boolean
+    hasExtraActivities: boolean
+}) => {
     // const user = useSessionUser((state) => state.user)
     const [openModal, setOpenModal] = useState(false)
     const teacherComment = useAtomValue(teacherCommentAtom2)
@@ -95,7 +103,8 @@ const SecondHalfFooter = () => {
             return
         }
         if (
-            additionalCreds?.psychomotor_performance?.length === 0 ||
+            (hasMonitoringData &&
+                additionalCreds?.psychomotor_performance?.length === 0) ||
             additionalCreds?.pupil_report?.length === 0 ||
             pupilReport?.some((pr) => pr.score === undefined) ||
             psychomotorPerformance?.some((pr) => pr.score === undefined)
@@ -107,7 +116,7 @@ const SecondHalfFooter = () => {
             )
             return
         }
-        if (!abacus?.name) {
+        if (hasAbacus && !abacus?.name) {
             toastUtil(
                 'No Abacus Value',
                 `Please select an Abacus score`,
@@ -115,7 +124,7 @@ const SecondHalfFooter = () => {
             )
             return
         }
-        if (emptyActivities) {
+        if (hasExtraActivities && emptyActivities) {
             toastUtil(
                 'No Extra Curricular Activity',
                 `Please select atleast one activity`,
@@ -154,7 +163,7 @@ const SecondHalfFooter = () => {
     const handleDialogConfirm = () => {
         mutateEndOfTermResult(
             {
-                student_id: selectedStudent?.id,
+                student_id: String(selectedStudent?.id),
                 student_fullname: `${selectedStudent?.surname} ${selectedStudent?.firstname} ${selectedStudent?.middlename}`,
                 admission_number: selectedStudent?.admission_number,
                 class_name: selectedStudent?.class,
@@ -168,8 +177,8 @@ const SecondHalfFooter = () => {
                 affective_disposition:
                     additionalCreds?.affective_disposition ?? [],
                 psychomotor_skills: additionalCreds?.psychomotor_skills ?? [],
-                pupil_report: pupilReport,
-                psychomotor_performance: psychomotorPerformance,
+                pupil_report: pupilReport ?? [],
+                psychomotor_performance: psychomotorPerformance ?? [],
                 // additionalCreds?.psychomotor_performance ?? [],
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
@@ -181,7 +190,7 @@ const SecondHalfFooter = () => {
                         ? 'Good'
                         : abacus?.name?.value,
                 },
-                extra_curricular_activities: extraActivities,
+                extra_curricular_activities: extraActivities ?? [],
             },
             {
                 onSuccess: () => {

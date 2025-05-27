@@ -180,6 +180,33 @@ export function ensureEvenGrade(arr?: GetScoreGradingD[]) {
 
     return arr
 }
+export function ensureEvenGrade2(arr?: any[]) {
+    const extraItem = {
+        campus: 'extra',
+        grade_point: 'extra',
+        id: 'extra',
+        key_range: 'extra',
+        max_mark: 'extra',
+        min_mark: 'extra',
+        new_id: 99,
+        remark: 'extra',
+        sch_id: 'extra',
+    }
+
+    if (!arr || arr.length === 0) {
+        return Array.from({ length: 8 }, () => ({ ...extraItem }))
+    }
+
+    const remainder = arr.length % 8
+    if (remainder !== 0) {
+        const itemsToAdd = 8 - remainder
+        for (let i = 0; i < itemsToAdd; i++) {
+            arr.push({ ...extraItem })
+        }
+    }
+
+    return arr
+}
 export function ensureMonitoring(arr?: { name: string; score: string }[]) {
     const extraItem = {
         name: 'extra',
