@@ -138,7 +138,7 @@ export const useView = (secondHalfType: string = 'start') => {
     //     },
     // })
 
-    const studentId = isStudent ? user?.id : selectedStudent?.id
+    // const studentId = isStudent ? user?.id : selectedStudent?.id
 
     ////getClasses
     const getClasses = useQuery({
@@ -384,8 +384,8 @@ export const useView = (secondHalfType: string = 'start') => {
                 tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
-                isOneAssess &&
-                tagValues.period?.value === 'Second Half',
+                isOneAssess,
+            // && tagValues.period?.value === 'Second Half',
         ),
         select: (data) => {
             if (data.data) {
@@ -450,7 +450,7 @@ export const useView = (secondHalfType: string = 'start') => {
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
-                    midterm: {
+                    midterm: data?.data?.midterm && {
                         ...data?.data?.midterm[0]?.attributes,
                         results2: results3,
                     },
@@ -669,8 +669,8 @@ export const useView = (secondHalfType: string = 'start') => {
                 tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
-                !isOneAssess &&
-                tagValues?.period?.value === 'Second Half',
+                !isOneAssess,
+            // && tagValues?.period?.value === 'Second Half',
         ),
         select: (data) => {
             if (data.data) {
@@ -820,7 +820,7 @@ export const useView = (secondHalfType: string = 'start') => {
                 tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
-                isTwoAssess &&
+                !isOneAssess &&
                 tagValues.period?.value === 'First Half',
         ),
         select: (data) => {
@@ -941,7 +941,7 @@ export const useView = (secondHalfType: string = 'start') => {
                 tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
-                isTwoAssess &&
+                !isOneAssess &&
                 tagValues.period?.value === 'Second Half',
         ),
         select: (data) => {
@@ -1213,8 +1213,8 @@ export const useView = (secondHalfType: string = 'start') => {
                 tagValues?.term?.value &&
                 tagValues?.period?.value &&
                 tagValues?.session?.value &&
-                isThreeAssess &&
-                tagValues.period?.value === 'Second Half',
+                isThreeAssess,
+            // && tagValues.period?.value === 'Second Half',
         ),
         select: (data) => {
             if (data.data) {

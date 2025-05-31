@@ -33,27 +33,26 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     const {
         releaseResult,
         withholdResult,
-        getDynamicMidTermResult2: {
-            data: mdR,
-            // isFetching: isFetchingMdR,
-            refetch: refetchMdR,
-        },
+        getDynamicMidTermResult2: { data: mdR, refetch: refetchMdR },
+        getDynamicMidTermResult,
         getDynamicFirstAssessResult2: {
             data: fdR,
             // isFetching: isFetchingFdR,
             refetch: refetchFdR,
         },
+        getDynamicFirstAssessResult,
         getDynamicSecondAssessResult2: {
             data: sdR,
             // isFetching: isFetchingSdR,
             refetch: refetchSdR,
         },
-        getDynamicThirdAssessResult: {
+        getDynamicSecondAssessResult,
+        getDynamicThirdAssessResult2: {
             data: tdR,
             // isFetching: isFetchingTdR,
             refetch: refetchTdR,
         },
-      
+        getDynamicThirdAssessResult,
     } = useView()
 
     const resultData =
@@ -75,10 +74,14 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
 
         mutation(undefined, {
             onSuccess: () => {
-                refetchFdR()
-                refetchSdR()
-                refetchTdR()
                 refetchMdR()
+                getDynamicMidTermResult.refetch()
+                refetchFdR()
+                getDynamicFirstAssessResult.refetch()
+                refetchSdR()
+                getDynamicSecondAssessResult.refetch()
+                refetchTdR()
+                getDynamicThirdAssessResult.refetch()
                 // if (tagValues.assessment?.value === 'First Assessment') {
                 // } else if (
                 //     tagValues.assessment?.value === 'Second Assessment'
@@ -93,7 +96,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                         successMessage,
                         'success',
                     )
-                }, 2000)
+                }, 1000)
             },
             onError: () => {
                 setTimeout(() => {

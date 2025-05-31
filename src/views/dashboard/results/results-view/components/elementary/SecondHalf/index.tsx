@@ -5,7 +5,7 @@ import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import type { ApexOptions } from 'apexcharts'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
 import { useNavigate } from 'react-router-dom'
 import { useReactToPrint } from 'react-to-print'
@@ -59,6 +59,7 @@ const SecondHalf = () => {
     const setAssess1Status = useSetAtom(assess1StatusAtom)
     const setAssess2Status = useSetAtom(assess2StatusAtom)
     const setAssess3Status = useSetAtom(assess3StatusAtom)
+    const [fakeLoading, setFakeLoading] = useState(false)
 
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom2)
@@ -84,7 +85,8 @@ const SecondHalf = () => {
     const { isStudent, user } = useDesignation()
 
     function removeLastUsingMap<T>(arr: T[]): T[] {
-        return arr?.map((item, index) => {
+        return arr
+            ?.map((item, index) => {
                 if (index === arr.length - 1) return undefined // skip last item
                 return item
             })
@@ -106,7 +108,11 @@ const SecondHalf = () => {
             data: gradePointData,
             isFetching: isFetchingGradePoint,
         },
-        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicMidTermResult: {
+            data: mdR,
+            isFetching: isFetchingMdR,
+            refetch: refetchMdr,
+        },
         getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
         getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
         getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
@@ -305,7 +311,8 @@ const SecondHalf = () => {
         isFetchingGradePoint ||
         isFetchingSheetSettings ||
         releaseResult.isPending ||
-        withholdResult.isPending
+        withholdResult.isPending ||
+        fakeLoading
 
     const totalMarks = useMemo(() => {
         return (
@@ -374,6 +381,7 @@ const SecondHalf = () => {
             }, 500)
         }
         setExam(endOfTermResults?.results2)
+
         setAssessment1(mdR?.results?.midterm?.results2)
         setAssessment2(fdR?.results?.first_assesment?.results2)
         setAssessment3(sdR?.results?.second_assesment?.results2)
@@ -420,7 +428,15 @@ const SecondHalf = () => {
 
     const search = window.location.search
     const params = new URLSearchParams(search)
-    const redirectUrl = params.get(REDIRECT_URL_KEY)
+    // const redirectUrl = params.get(REDIRECT_URL_KEY)
+
+    useEffect(() => {
+        refetchMdr()
+        setFakeLoading(true)
+        setTimeout(() => {
+            setFakeLoading(false)
+        }, 1000)
+    }, [])
 
     console.log({
         // scoreType,

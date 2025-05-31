@@ -1,17 +1,17 @@
-import { Button, Dialog } from '@/components/ui'
+import { ConfirmDialog } from '@/components/shared'
+import { Button } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toastUtil } from '@/utils/toastUtil'
 import { useAtomValue } from 'jotai'
 import { useCallback, useState } from 'react'
 import { findEmptyScoreSubjects } from '../../../util/constant'
-import { useCompute } from '../../../util/useCompute'
 import {
     computedSubjectsAtom,
     selectedStudentAtom,
     tagValuesAtom,
     teacherCommentAtom,
 } from '../../../util/store'
-import { ConfirmDialog } from '@/components/shared'
+import { useCompute } from '../../../util/useCompute'
 
 const FirstHalfFooter = () => {
     const user = useSessionUser((state) => state.user)

@@ -40,7 +40,7 @@ const FirstHalfFooter = () => {
         getDynamicMidTermResult: mdr2,
         getDynamicMidTermResult2: mdr3,
         getDynamicFirstAssessResult: fdr2,
-        getDynamicFirstAssessResult2: fdr3,
+        getDynamicFirstAssessResult2: fdr3,  
         getDynamicSecondAssessResult: sdr2,
         getDynamicSecondAssessResult2: sdr3,
         getDynamicThirdAssessResult: tdr2,

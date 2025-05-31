@@ -38,7 +38,7 @@ const FirstHalf = () => {
 
     // const { user } = useSessionUser()
     const {
-        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicMidTermResult2: { data: mdR, isFetching: isFetchingMdR },
         getDynamicFirstAssessResult2: { data: fdR, isFetching: isFetchingFdR },
         getDynamicSecondAssessResult2: { data: sdR, isFetching: isFetchingSdR },
         getDynamicThirdAssessResult2: { data: tdR, isFetching: isFetchingTdR },

@@ -487,7 +487,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
                 tagValues?.session?.value &&
-                isTwoAssess,
+                !isOneAssess,
             // &&
             // tagValues.period?.value === 'First Half',
         ),
@@ -540,15 +540,15 @@ export const useCompute = (secondHalfType: string = 'start') => {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
                 }
-                // console.log({
-                //     dSData: data,
-                //     students,
-                //     subjects,
-                //     results: finalResult,
-                //     sId,
-                //     user,
-                //     selectedStudent,
-                // })
+                console.log({
+                    dSData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -614,6 +614,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
             // tagValues.period?.value === 'First Half',
         ),
         select: (data) => {
+            
             if (data.data) {
                 const students =
                     Array.isArray(data?.data?.students) &&
