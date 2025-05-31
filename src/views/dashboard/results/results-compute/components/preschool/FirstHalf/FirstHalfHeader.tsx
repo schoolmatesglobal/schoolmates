@@ -23,7 +23,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     const resultStatus = useAtomValue(resultStatusAtom)
     const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
 
-    const { releaseResult, withholdResult, getMidTermResult } = useCompute()
+    const { releaseResult, withholdResult, getDynamicMidTermResult } = useCompute()
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -34,7 +34,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
             action === 'release' ? releaseResult.mutate : withholdResult.mutate
         mutation(undefined, {
             onSuccess: () => {
-                getMidTermResult.refetch()
+                getDynamicMidTermResult.refetch()
                 setTimeout(() => {
                     toastUtil(
                         action === 'release'

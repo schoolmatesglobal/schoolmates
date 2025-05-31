@@ -90,7 +90,7 @@ const SecondHalfEnd = () => {
         //     // isFetching: isFetchingResultType,
         // },
         getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        getMidTermResult: {
+        getDynamicMidTermResult: {
             data: midtermResults,
             isFetching: isFetchingMidtermResults,
         },
@@ -279,9 +279,9 @@ const SecondHalfEnd = () => {
 
     const getTotalYearlyScores = () => {
         return cummulativeScoresData?.reduce((a, item) => {
-          return a + Number(item["Total Score"]);
-        }, 0);
-      };
+            return a + Number(item['Total Score'])
+        }, 0)
+    }
 
     const hideActivities = useMemo(() => {
         return newActivities?.every((na) => na.value === '0')
@@ -1237,28 +1237,25 @@ const SecondHalfEnd = () => {
                                             {/* end of year total */}
                                             <Title
                                                 text={
-                                                    getTotalYearlyScores() ?? "N/A"
+                                                    getTotalYearlyScores() ??
+                                                    'N/A'
                                                 }
                                                 titleWrap={false}
                                                 className="col-span-3 text-black bg-lime-200/20"
                                             />
                                             {/* end of class average */}
                                             <Title
-                                                text={
-                                                    yearlyClassAverageData?.[
-                                                        'Class Average'
-                                                    ]?.toFixed(2)
-                                                }
+                                                text={yearlyClassAverageData?.[
+                                                    'Class Average'
+                                                ]?.toFixed(2)}
                                                 titleWrap={false}
                                                 className="col-span-3 text-black bg-lime-200/20"
                                             />
                                             {/* end of year pupils average */}
                                             <Title
-                                                text={
-                                                    yearlyClassAverageData?.[
-                                                        'Student Average'
-                                                    ]?.toFixed(2)
-                                                }
+                                                text={yearlyClassAverageData?.[
+                                                    'Student Average'
+                                                ]?.toFixed(2)}
                                                 titleWrap={false}
                                                 className="col-span-3 text-black bg-lime-200/20"
                                             />

@@ -10,9 +10,16 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { GradingSchema, gradingValidationSchema } from './util/schemas'
 import { useResultGrading } from './util/useResultGrading'
+import { useView } from '../../results-view/util/useView'
+import { useCompute } from '../../results-compute/util/useCompute'
+import { useBroadSheet } from '../../broadsheet/util/useBroadSheet'
 
 const GradingCreatePage = () => {
     const navigate = useNavigate()
+
+    const { getScoreGrading: gsg2 } = useView()
+    const { getScoreGrading: gsg3 } = useBroadSheet()
+    // const { : gss3 } = useCompute()
 
     const {
         getScoreGrading: { refetch: refetchGradeList },
@@ -42,6 +49,8 @@ const GradingCreatePage = () => {
             {
                 onSuccess: () => {
                     refetchGradeList()
+                    gsg2.refetch()
+                    gsg3.refetch()
                     toastUtil(
                         `Result Grade Created`,
                         `Result grade have been updated successfully`,
@@ -143,8 +152,6 @@ const GradingCreatePage = () => {
                             (val) => val.toUpperCase(),
                             /^[A-Za-z+\-\s]*$/,
                         )}
-
-                       
                     </div>
                 </Card>
             </div>

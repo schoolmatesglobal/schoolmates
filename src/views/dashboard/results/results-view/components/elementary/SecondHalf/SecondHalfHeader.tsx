@@ -1,7 +1,12 @@
 import React, { useCallback, useEffect } from 'react'
 import {
+    assess1StatusAtom,
+    assess2StatusAtom,
+    assess3StatusAtom,
     assessment1Atom2,
     examAtom,
+    examStatusAtom,
+    midtermStatusAtom,
     resultStatusAtom,
     resultStatusAtom2,
     resultStatusCheckAtom,
@@ -26,13 +31,16 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     subjectsLoading,
     handlePrint,
 }) => {
-    const selectedStudent = useAtomValue(selectedStudentAtom)
-    const resultStatus = useAtomValue(resultStatusAtom)
-    const resultStatus2 = useAtomValue(resultStatusAtom2)
+    const midtermStatus = useAtomValue(midtermStatusAtom)
+    const examStatus = useAtomValue(examStatusAtom)
+    const assess1Status = useAtomValue(assess1StatusAtom)
+    const assess2Status = useAtomValue(assess2StatusAtom)
+    const assess3Status = useAtomValue(assess3StatusAtom)
+
     const [resultChecked2, setResultChecked2] = useAtom(resultStatusCheckAtom2)
     const { isStudent } = useDesignation()
-    const exam = useAtomValue(examAtom)
-    const assessment1 = useAtomValue(assessment1Atom2)
+    // const exam = useAtomValue(examAtom)
+    // const assessment1 = useAtomValue(assessment1Atom2)
     const { releaseResult, withholdResult, getEndOfTermResult } = useView()
 
     const handleResultMutation = (
@@ -82,10 +90,16 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     )
 
     useEffect(() => {
-        setResultChecked2(resultStatus2 === 'released')
-    }, [resultStatus2])
+        setResultChecked2(examStatus === 'released')
+    }, [examStatus])
 
-    // console.log({ exam, assessment1 })
+    // console.log({
+    //     midtermStatus,
+    //     examStatus,
+    //     assess1Status,
+    //     assess2Status,
+    //     assess3Status,
+    // })
 
     // useEffect(() => {
     //     setResultChecked(resultStatus === 'released')
@@ -120,15 +134,15 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                         <BiLock className="text-lg" />
                                     }
                                     disabled={
-                                        !resultStatus2 ||
+                                        !examStatus ||
                                         releaseResult.isPending ||
                                         withholdResult.isPending
                                     }
                                     checked={resultChecked2}
                                     switcherClass={`${
-                                        resultStatus2 === 'released'
+                                        examStatus === 'released'
                                             ? 'bg-green-500'
-                                            : resultStatus2 === 'not-released'
+                                            : examStatus === 'not-released'
                                               ? 'bg-yellow-500'
                                               : 'bg-gray-500'
                                     }`}
@@ -144,38 +158,104 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                             <Skeleton width={120} height={20} />
                         ) : (
                             <div className="flex items-center space-x-[10px]">
-                                <TagComp
-                                    value={
-                                        resultStatus === 'released'
-                                            ? 'Assess. Released'
-                                            : resultStatus === 'not-released'
-                                              ? 'Assess. Not Released'
-                                              : 'Assess. Withheld'
-                                    }
-                                    state={
-                                        resultStatus === 'released'
-                                            ? 'Success'
-                                            : resultStatus === 'not-released'
-                                              ? 'Warning'
-                                              : 'Error'
-                                    }
-                                />
-                                <TagComp
-                                    value={
-                                        resultStatus2 === 'released'
-                                            ? 'Exam Released'
-                                            : resultStatus2 === 'not-released'
-                                              ? 'Exam Not Released'
-                                              : 'Exam Withheld'
-                                    }
-                                    state={
-                                        resultStatus2 === 'released'
-                                            ? 'Success'
-                                            : resultStatus2 === 'not-released'
-                                              ? 'Warning'
-                                              : 'Error'
-                                    }
-                                />
+                                {midtermStatus && (
+                                    <TagComp
+                                        value={
+                                            midtermStatus === 'released'
+                                                ? 'Midterm Released'
+                                                : midtermStatus ===
+                                                    'not-released'
+                                                  ? 'Midterm Not Released'
+                                                  : 'Midterm Withheld'
+                                        }
+                                        state={
+                                            midtermStatus === 'released'
+                                                ? 'Success'
+                                                : midtermStatus ===
+                                                    'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
+                                {assess1Status && (
+                                    <TagComp
+                                        value={
+                                            assess1Status === 'released'
+                                                ? 'Assess. 1 Released'
+                                                : assess1Status ===
+                                                    'not-released'
+                                                  ? 'Assess. 1 Not Released'
+                                                  : 'Assess. 1 Withheld'
+                                        }
+                                        state={
+                                            assess1Status === 'released'
+                                                ? 'Success'
+                                                : assess1Status ===
+                                                    'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
+                                {assess2Status && (
+                                    <TagComp
+                                        value={
+                                            assess2Status === 'released'
+                                                ? 'Assess. 2 Released'
+                                                : assess2Status ===
+                                                    'not-released'
+                                                  ? 'Assess. 2 Not Released'
+                                                  : 'Assess. 2 Withheld'
+                                        }
+                                        state={
+                                            assess2Status === 'released'
+                                                ? 'Success'
+                                                : assess2Status ===
+                                                    'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
+                                {assess3Status && (
+                                    <TagComp
+                                        value={
+                                            assess3Status === 'released'
+                                                ? 'Assess. 3 Released'
+                                                : assess3Status ===
+                                                    'not-released'
+                                                  ? 'Assess. 3 Not Released'
+                                                  : 'Assess. 3 Withheld'
+                                        }
+                                        state={
+                                            assess3Status === 'released'
+                                                ? 'Success'
+                                                : assess3Status ===
+                                                    'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
+                                {examStatus && (
+                                    <TagComp
+                                        value={
+                                            examStatus === 'released'
+                                                ? 'Exam Released'
+                                                : examStatus === 'not-released'
+                                                  ? 'Exam Not Released'
+                                                  : 'Exam Withheld'
+                                        }
+                                        state={
+                                            examStatus === 'released'
+                                                ? 'Success'
+                                                : examStatus === 'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
                             </div>
                         )}
                     </>

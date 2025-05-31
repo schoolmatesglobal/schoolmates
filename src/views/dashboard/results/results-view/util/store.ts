@@ -1,3 +1,5 @@
+import { ScoreSettings } from '@/@types/common'
+import { GetResultTypeD, GetStudentByClassD } from '@/services/api-types'
 import { atom } from 'jotai'
 import {
     abacusOptionState,
@@ -6,11 +8,6 @@ import {
     MaxScoreType,
     OptionState,
 } from './constant'
-import {
-    GetResultTypeD,
-    GetScoreSettingsD,
-    GetStudentByClassD,
-} from '@/services/api-types'
 
 export const selectedStudentAtom = atom<GetStudentByClassD | null>(null)
 export const ptsModalAtom = atom<boolean>(false)
@@ -30,7 +27,7 @@ export const tagValuesAtom = atom<OptionState>({
 })
 export const activeIdAtom = atom<string | null | undefined>(null)
 export const resultTypeAtom = atom<GetResultTypeD | undefined>(undefined)
-export const scoreSettingsAtom = atom<GetScoreSettingsD | undefined>(undefined)
+export const scoreSettingsAtom = atom<ScoreSettings | undefined>(undefined)
 export const scoreTypeAtom = atom<MaxScoreType>((get) => {
     const maxScore = get(resultTypeAtom)?.has_two_assessment === 1 ? 20 : 40
     const exam = get(resultTypeAtom)?.exam
@@ -57,6 +54,11 @@ export const assessment4Atom = atom<ComputedSubject[] | undefined>([])
 
 // Second Half ///////
 export const resultStatusAtom2 = atom<string | undefined>('Not-computed')
+export const midtermStatusAtom = atom<string | undefined>('Not-computed')
+export const assess1StatusAtom = atom<string | undefined>('Not-computed')
+export const assess2StatusAtom = atom<string | undefined>('Not-computed')
+export const assess3StatusAtom = atom<string | undefined>('Not-computed')
+export const examStatusAtom = atom<string | undefined>('Not-computed')
 export const subjectsLoadingAtom2 = atom<boolean>(false)
 export const teacherCommentAtom2 = atom<string | undefined>('')
 export const examAtom = atom<ComputedSubject[] | undefined>([])

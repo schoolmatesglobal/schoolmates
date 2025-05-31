@@ -10,6 +10,7 @@ import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { GradePointSchema, gradePointValidationSchema } from './util/schemas'
 import { useResultGradePoint } from './util/useResultGradePoint'
+import { useView } from '../../results-view/util/useView'
 
 const GradingCreatePage = () => {
     const navigate = useNavigate()
@@ -18,6 +19,8 @@ const GradingCreatePage = () => {
         getGradePoint: { refetch: refetchGradePoint },
         postGradePoint: { mutate: mutatePostGradePoint, isPending },
     } = useResultGradePoint()
+
+    const { getGradePoint: ggp2 } = useView()
 
     const {
         control,
@@ -46,6 +49,7 @@ const GradingCreatePage = () => {
         mutatePostGradePoint(payload, {
             onSuccess: () => {
                 refetchGradePoint()
+                ggp2.refetch()
                 toastUtil(
                     'Grade Point Created',
                     'Grade point created successfully',

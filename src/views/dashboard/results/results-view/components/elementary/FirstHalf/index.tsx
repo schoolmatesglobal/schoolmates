@@ -38,23 +38,10 @@ const FirstHalf = () => {
 
     // const { user } = useSessionUser()
     const {
-        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        // getMidTermResult: {
-        //     data: midtermResults,
-        //     isFetching: isFetchingMidtermResults,
-        // },
-        // getFirstAssessmentResult: {
-        //     data: firstAssessmentResults,
-        //     isFetching: isFetchingFirstAssessmentResults,
-        // },
-        // getSecondAssessmentResult: {
-        //     data: secondAssessmentResults,
-        //     isFetching: isFetchingSecondAssessmentResults,
-        // },
         getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
-        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
-        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
-        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
+        getDynamicFirstAssessResult2: { data: fdR, isFetching: isFetchingFdR },
+        getDynamicSecondAssessResult2: { data: sdR, isFetching: isFetchingSdR },
+        getDynamicThirdAssessResult2: { data: tdR, isFetching: isFetchingTdR },
 
         releaseResult,
         withholdResult,
@@ -180,18 +167,19 @@ const FirstHalf = () => {
         // user,
         // selectedStudent,
         // tagValues,
-        assessment,
         // midtermResults,
-        resultData,
         // subjects,
-        merged,
-        resultStatus,
+        // assessment,
+        // resultData,
+        // merged,
+        // allSubjects,
+        // resultStatus,
+        // scoreSettings,
+        // allStudents,
         mdR,
         sdR,
-        allSubjects,
         fdR,
-        scoreSettings,
-        allStudents,
+        tdR,
         // maxScore2,
         // maxScore,
     })

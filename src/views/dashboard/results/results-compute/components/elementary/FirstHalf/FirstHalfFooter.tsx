@@ -13,6 +13,7 @@ import {
     teacherCommentAtom,
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
+import { useView } from '@/views/dashboard/results/results-view/util/useView'
 
 const FirstHalfFooter = () => {
     const user = useSessionUser((state) => state.user)
@@ -35,19 +36,38 @@ const FirstHalfFooter = () => {
         getDynamicThirdAssessResult: { refetch: refetchTdR },
     } = useCompute()
 
+    const {
+        getDynamicMidTermResult: mdr2,
+        getDynamicMidTermResult2: mdr3,
+        getDynamicFirstAssessResult: fdr2,
+        getDynamicFirstAssessResult2: fdr3,
+        getDynamicSecondAssessResult: sdr2,
+        getDynamicSecondAssessResult2: sdr3,
+        getDynamicThirdAssessResult: tdr2,
+        getDynamicThirdAssessResult2: tdr3,
+    } = useView()
+
     const isDefaultScore = scoreSettings?.segments?.length === 2
 
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
 
     const refetch = () => {
         if (tagValues.assessment?.value === 'First Assessment') {
-            return refetchFdR()
+            refetchFdR()
+            fdr2.refetch()
+            fdr3.refetch()
         } else if (tagValues.assessment?.value === 'Second Assessment') {
-            return refetchSdR()
+            refetchSdR()
+            sdr2.refetch()
+            sdr3.refetch()
         } else if (tagValues.assessment?.value === 'Third Assessment') {
-            return refetchTdR()
+            refetchTdR()
+            tdr2.refetch()
+            tdr3.refetch()
         } else {
-            return refetchMdR()
+            refetchMdR()
+            mdr2.refetch()
+            mdr3.refetch()
         }
     }
 
@@ -58,7 +78,7 @@ const FirstHalfFooter = () => {
               ? 'Second Assessment'
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? 'Third Assessment'
-              : 'Midterm'
+                : 'Midterm'
     const assessment =
         tagValues?.assessment?.value === 'First Assessment'
             ? 'first_assesment'
@@ -66,7 +86,7 @@ const FirstHalfFooter = () => {
               ? 'second_assesment'
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? 'third_assesment'
-              : 'midterm'
+                : 'midterm'
 
     const newResults = useCallback(() => {
         return computedSubjects?.map((x) => ({

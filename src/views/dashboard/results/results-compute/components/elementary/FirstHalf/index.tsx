@@ -27,20 +27,6 @@ const FirstHalf = () => {
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
-        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        // getMidTermResult: {
-        //     data: midtermResults,
-        //     isFetching: isFetchingMidtermResults,
-        // },
-        // getFirstAssessmentResult: {
-        //     data: firstAssessmentResults,
-        //     isFetching: isFetchingFirstAssessmentResults,
-        // },
-        // getSecondAssessmentResult: {
-        //     data: secondAssessmentResults,
-        //     isFetching: isFetchingSecondAssessmentResults,
-        // },
-
         getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
         getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
         getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },

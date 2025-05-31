@@ -8,6 +8,8 @@ import { useExtraCurricular } from './util/useExtraCurricular'
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
+import { useCompute } from '../results-compute/util/useCompute'
+import { useView } from '../results-view/util/useView'
 
 type ECValues = {
     name?: string
@@ -20,6 +22,8 @@ const ExtraCurricularCreate = () => {
         getExtraCurricular: { refetch: refetchExtraCurricular },
         postExtraCurricular: { mutate: mutatePostEC, isPending: postECPending },
     } = useExtraCurricular()
+    const { getActivities: ga2 } = useCompute()
+    const { getActivities: ga3 } = useView()
 
     const [gradeValues, setGradeValues] = useState<ECValues>({
         name: '',
@@ -42,6 +46,8 @@ const ExtraCurricularCreate = () => {
             {
                 onSuccess: () => {
                     refetchExtraCurricular()
+                    ga2.refetch()
+                    ga3.refetch()
                     toastUtil(
                         `Activity Created`,
                         `Activity have been updated successfully`,

@@ -16,6 +16,7 @@ import {
     settings,
     settingsEnd,
 } from '../../results-settings/sheet/util/constant'
+import { ScoreSettings } from '@/@types/common'
 
 export const useView = (secondHalfType: string = 'start') => {
     const apiServices = new APIServices()
@@ -25,26 +26,43 @@ export const useView = (secondHalfType: string = 'start') => {
     const { mergedClass, isAdminPrincipal, isStudent, user, isPreSchool } =
         useDesignation()
 
-    function convertToNumberArray(input: string): number[] {
-        return input
-            .split('-') // Split by dash
-            .map((s) => s.trim()) // Remove surrounding spaces
-            .map(Number) // Convert to numbers
-            .filter((n) => !isNaN(n)) // Filter out any invalid numbers
-    }
-
-    // const user = useSessionUser((state) => state.user)
+    // function convertToNumberArray(input: string): number[] {
+    //     return input
+    //         .split('-') // Split by dash
+    //         .map((s) => s.trim()) // Remove surrounding spaces
+    //         .map(Number) // Convert to numbers
+    //         .filter((n) => !isNaN(n)) // Filter out any invalid numbers
+    // }
 
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
-    const isDefaultScore = scoreSettings?.is_default === 1
+    // const user = useSessionUser((state) => state.user)
+
+    // const isDefaultScore = scoreSettings?.is_default === 1
+    const isOneAssess = scoreSettings?.is_default === 1
+    const isTwoAssess = scoreSettings?.assessment_type === 2
+    const isThreeAssess = scoreSettings?.assessment_type === 3
     // const isDefaultScore = scoreSettings?.segments?.length === 2
+
+    // console.log({ user, isOneAssess, isTwoAssess, isThreeAssess })
 
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
     const classN = isAdminPrincipal ? tagValues?.class?.value : mergedClass
 
+    const assessment =
+        tagValues?.period?.value === 'Second Half'
+            ? 'endterm'
+            : tagValues?.assessment?.value === 'First Assessment'
+              ? 'first_assesment'
+              : tagValues?.assessment?.value === 'Second Assessment'
+                ? 'second_assesment'
+                : tagValues?.assessment?.value === 'Third Assessment'
+                  ? 'third_assesment'
+                  : 'midterm'
+
+    // console.log({ assessment })
     ////// get score settings ////
     const getScoreSettings = useQuery({
         ...queryOptions,
@@ -56,28 +74,18 @@ export const useView = (secondHalfType: string = 'start') => {
             ),
         enabled: Boolean(!isPreSchool),
         select: (data) => {
-            // const gss = data?.data?.map((gs) => {
-            //     return {
-            //         ...gs,
-            //         segment: JSON.parse(gs?.segments as string) ?? ['40', '60'],
-            //     }
-            // })
+            const ktd = data?.data
 
-            const gss = {
-                ...data?.data,
-                segments: convertToNumberArray(data?.data?.label),
+            const res: ScoreSettings = {
+                id: ktd?.score_option?.id ?? 1,
+                assessment_type: ktd?.score_option?.assessment_type ?? 1,
+                is_default: ktd?.score_option?.is_default ?? 0,
+                label: ktd?.value ?? '40-60',
+                segments: ktd?.value?.split('-')?.map(Number) ?? [40, 60],
             }
+            // console.log({ kkkData: data, res })
 
-            // console.log({ kkkData: data, gss })
-
-            return (
-                gss ?? {
-                    id: null,
-                    label: null,
-                    is_default: null,
-                    segments: ['40', '60'],
-                }
-            )
+            return res
         },
     })
 
@@ -98,7 +106,12 @@ export const useView = (secondHalfType: string = 'start') => {
                 tagValues?.term?.value as string,
                 tagValues?.period?.value as string,
             ),
-        enabled: Boolean(!isPreSchool && user?.sch_id && user?.campus),
+        enabled: Boolean(
+            !isPreSchool &&
+                user?.sch_id &&
+                user?.campus &&
+                tagValues?.period?.value === 'Second Half',
+        ),
         select: (data) => {
             const dt = data?.data?.sheet_sections
             const newData = allSettings.map((s) => {
@@ -107,23 +120,23 @@ export const useView = (secondHalfType: string = 'start') => {
                     value: dt?.some((dt) => dt?.id === s?.id) ? '1' : '0',
                 }
             })
-            console.log({ kData: data, dt, allSettings, newData })
+            // console.log({ kData: data, dt, allSettings, newData })
             return newData ?? []
         },
     })
 
     ////getResultType
-    const getResultType = useQuery({
-        ...queryOptions,
-        queryKey: ['GET_RESULT_TYPE_VIEW'],
-        queryFn: () => apiServices.getResultType(),
-        select: (data) => {
-            const gr = data?.data
+    // const getResultType = useQuery({
+    //     ...queryOptions,
+    //     queryKey: ['GET_RESULT_TYPE_VIEW'],
+    //     queryFn: () => apiServices.getResultType(),
+    //     select: (data) => {
+    //         const gr = data?.data
 
-            // console.log({ grdata: data, gr })
-            return gr
-        },
-    })
+    //         // console.log({ grdata: data, gr })
+    //         return gr
+    //     },
+    // })
 
     const studentId = isStudent ? user?.id : selectedStudent?.id
 
@@ -195,13 +208,13 @@ export const useView = (secondHalfType: string = 'start') => {
         },
     })
 
-    const sId = selectedStudent?.id || user?.id
+    const sId = isStudent ? user?.id : selectedStudent?.id
 
-    ////// getDynamicResult ////////
-    const getDynamicMidTermResult = useQuery({
+    ////// getDynamicMidTermResult for 1st half ////////
+    const getDynamicMidTermResult2 = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_DYNAMIC_MIDTERM_RESULT',
+            'GET_DYNAMIC_MIDTERM_RESULT_FIRST',
             user?.sch_id,
             sId,
             tagValues.period?.value,
@@ -235,12 +248,11 @@ export const useView = (secondHalfType: string = 'start') => {
         enabled: Boolean(
             !isPreSchool &&
                 sId &&
+                tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
-                tagValues?.session?.value &&
-                isDefaultScore,
-            // &&
-            // tagValues.period?.value === 'First Half',
+                isOneAssess &&
+                tagValues.period?.value === 'First Half',
         ),
         select: (data) => {
             if (data.data) {
@@ -328,62 +340,276 @@ export const useView = (secondHalfType: string = 'start') => {
                 }
                 return { students: [], subjects: [], results: newR }
             }
-
-            // return data
         },
     })
 
-    ///////getMidTermResult /////////////////////////////
-    const getMidTermResult = useQuery({
+    ////// getDynamicMidTermResult for 2nd half ////////
+    const getDynamicMidTermResult = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_MIDTERM_VIEW',
-            studentId,
-            // selectedStudent?.id,
+            'GET_DYNAMIC_MIDTERM_RESULT',
+            user?.sch_id,
+            sId,
+            tagValues.period?.value,
             tagValues.term?.value,
             tagValues?.session?.value,
         ],
         queryFn: () =>
             isStudent
-                ? apiServices.getMidTermResult(
-                      user?.id as string,
-                      tagValues.term?.value,
-                      tagValues?.session?.value,
+                ? apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'midterm',
+                      'released',
                   )
-                : apiServices.getStaffMidTermResult(
-                      selectedStudent?.id,
-                      tagValues.term?.value,
-                      tagValues?.session?.value,
+                : apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'midterm',
+                      '',
                   ),
         enabled: Boolean(
-            (selectedStudent?.id || user?.id) &&
+            !isPreSchool &&
+                sId &&
+                tagValues?.period?.value &&
                 tagValues?.term?.value &&
-                tagValues?.session?.value,
-            // &&
-            // tagValues.period?.value === 'First Half',
+                tagValues?.session?.value &&
+                isOneAssess &&
+                tagValues.period?.value === 'Second Half',
         ),
         select: (data) => {
-            // console.log({ mData: data })
-            if (data.data.length > 0) {
-                const uniqueRes = uniqueArray(
-                    data?.data[0]?.attributes?.results,
-                    'subject',
-                )
-                const gmt =
-                    uniqueRes.map((dt, i) => {
-                        return {
-                            id: i + 1,
-                            subject: toSentenceCase(dt.subject),
-                            score: dt.score,
-                            grade: dt.score,
-                        }
-                    }) ?? []
-                const res = {
-                    ...data.data[0].attributes,
-                    results2: gmt,
+            if (data.data) {
+                const students =
+                    Array.isArray(data?.data?.students) &&
+                    data?.data?.students?.length > 0
+                        ? data?.data?.students?.map((st, i) => {
+                              return {
+                                  ...st.attributes,
+                                  new_id: i + 1,
+                                  id: st.id,
+                              }
+                          })
+                        : []
+                const subjects =
+                    Array.isArray(data?.data?.subjects) &&
+                    data?.data?.subjects?.length > 0
+                        ? uniqueArray(
+                              data?.data?.subjects[0]?.attributes?.subject,
+                              'name',
+                          )?.map((dt) => {
+                              return {
+                                  id: dt.id,
+                                  subject: toSentenceCase(dt.name),
+                                  score: '0',
+                                  grade: '0',
+                              }
+                          })
+                        : []
+
+                const results =
+                    Array.isArray(data?.data?.results) &&
+                    data?.data?.results?.length > 0
+                        ? uniqueArray(
+                              data?.data?.results[0]?.attributes?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+                const results3 =
+                    Array.isArray(data?.data?.midterm) &&
+                    data?.data?.midterm?.length > 0
+                        ? uniqueArray(
+                              data?.data?.midterm[0]?.attributes?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
+                const finalResult = {
+                    ...data?.data?.results[0]?.attributes,
+                    results2: results,
+                    midterm: {
+                        ...data?.data?.midterm[0]?.attributes,
+                        results2: results3,
+                    },
                 }
-                // console.log({ mData: data, uniqueRes, res })
-                return res
+
+                const grading =
+                    Array.isArray(data?.data?.grading) &&
+                    data?.data?.grading?.length > 0
+                        ? data?.data?.grading?.map((gr, i) => {
+                              return {
+                                  ...gr.attributes,
+                                  remark: toSentenceCase(gr.attributes.remark),
+                                  new_id: i + 1,
+                                  id: gr.id,
+                              }
+                          })
+                        : []
+                console.log({
+                    dMData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                    grading,
+                })
+                return { students, subjects, results: finalResult, grading }
+            } else {
+                const newR: Partial<GetMidTermResultD> & {
+                    results2?: {
+                        subject: string
+                        score: string
+                        id: number
+                        grade: string
+                    }[]
+                    midterm?: Partial<GetMidTermResultD> & {
+                        results2?: {
+                            subject: string
+                            score: string
+                            id: number
+                            grade: string
+                        }[]
+                    }
+                } = {
+                    results2: [],
+                    midterm: {},
+                }
+                return { students: [], subjects: [], results: newR }
+            }
+
+            // return data
+        },
+    })
+
+    //// getDynamicFirstAssessResult for 1st Half //////
+    const getDynamicFirstAssessResult2 = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_DYNAMIC_FIRST_ASSESS_RESULT_FIRST',
+            user?.sch_id,
+            sId,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            isStudent
+                ? apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'first_assesment',
+                      'released',
+                  )
+                : apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'first_assesment',
+                      '',
+                  ),
+        enabled: Boolean(
+            !isPreSchool &&
+                sId &&
+                tagValues?.period?.value &&
+                tagValues?.term?.value &&
+                tagValues?.session?.value &&
+                !isOneAssess &&
+                tagValues?.period?.value === 'First Half',
+        ),
+        select: (data) => {
+            if (data.data) {
+                const students =
+                    Array.isArray(data?.data?.students) &&
+                    data?.data?.students?.length > 0
+                        ? data?.data?.students?.map((st, i) => {
+                              return {
+                                  ...st.attributes,
+                                  new_id: i + 1,
+                                  id: st.id,
+                              }
+                          })
+                        : []
+                const subjects =
+                    Array.isArray(data?.data?.subjects) &&
+                    data?.data?.subjects?.length > 0
+                        ? uniqueArray(
+                              data?.data?.subjects[0]?.attributes?.subject,
+                              'name',
+                          )?.map((dt) => {
+                              return {
+                                  id: dt.id,
+                                  subject: toSentenceCase(dt.name),
+                                  score: '0',
+                                  grade: '0',
+                              }
+                          })
+                        : []
+
+                const results =
+                    Array.isArray(data?.data?.results) &&
+                    data?.data?.results?.length > 0
+                        ? uniqueArray(
+                              data?.data?.results[0]?.attributes?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
+                const finalResult = {
+                    ...data?.data?.results[0]?.attributes,
+                    results2: results,
+                }
+
+                console.log({
+                    dFData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
+                return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
                     results2?: {
@@ -395,15 +621,14 @@ export const useView = (secondHalfType: string = 'start') => {
                 } = {
                     results2: [],
                 }
-                return newR
+                return { students: [], subjects: [], results: newR }
             }
+
+            // return data
         },
-        // throwOnError: (data) => {
-        //     console.log({ data })
-        // },
     })
 
-    //// getDynamicFirstAssessResult //////
+    //// getDynamicFirstAssessResult for 2nd Half //////
     const getDynamicFirstAssessResult = useQuery({
         ...queryOptions,
         queryKey: [
@@ -441,12 +666,162 @@ export const useView = (secondHalfType: string = 'start') => {
         enabled: Boolean(
             !isPreSchool &&
                 sId &&
+                tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
+                !isOneAssess &&
+                tagValues?.period?.value === 'Second Half',
+        ),
+        select: (data) => {
+            if (data.data) {
+                const students =
+                    Array.isArray(data?.data?.students) &&
+                    data?.data?.students?.length > 0
+                        ? data?.data?.students?.map((st, i) => {
+                              return {
+                                  ...st.attributes,
+                                  new_id: i + 1,
+                                  id: st.id,
+                              }
+                          })
+                        : []
+                const subjects =
+                    Array.isArray(data?.data?.subjects) &&
+                    data?.data?.subjects?.length > 0
+                        ? uniqueArray(
+                              data?.data?.subjects[0]?.attributes?.subject,
+                              'name',
+                          )?.map((dt) => {
+                              return {
+                                  id: dt.id,
+                                  subject: toSentenceCase(dt.name),
+                                  score: '0',
+                                  grade: '0',
+                              }
+                          })
+                        : []
+
+                const results =
+                    Array.isArray(data?.data?.results) &&
+                    data?.data?.results?.length > 0
+                        ? uniqueArray(
+                              data?.data?.results[0]?.attributes?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
+                const results3 =
+                    Array.isArray(data?.data?.first_assesment) &&
+                    data?.data?.first_assesment?.length > 0
+                        ? uniqueArray(
+                              data?.data?.first_assesment[0]?.attributes
+                                  ?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
+                const finalResult = {
+                    ...data?.data?.results[0]?.attributes,
+                    results2: results,
+                    first_assesment: data?.data?.first_assesment && {
+                        ...data?.data?.first_assesment[0]?.attributes,
+                        results2: results3,
+                    },
+                }
+                console.log({
+                    dFData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
+                return { students, subjects, results: finalResult }
+            } else {
+                const newR: Partial<GetMidTermResultD> & {
+                    results2?: {
+                        subject: string
+                        score: string
+                        id: number
+                        grade: string
+                    }[]
+                    first_assesment?: Partial<GetMidTermResultD> & {
+                        results2?: {
+                            subject: string
+                            score: string
+                            id: number
+                            grade: string
+                        }[]
+                    }
+                } = {
+                    results2: [],
+                    first_assesment: {},
+                }
+                return { students: [], subjects: [], results: newR }
+            }
+
+            // return data
+        },
+    })
+
+    //// getDynamicSecondAssessResult for 1st half //////
+    const getDynamicSecondAssessResult2 = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_DYNAMIC_SECOND_ASSESS_RESULT_FIRST',
+            user?.sch_id,
+            sId,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            isStudent
+                ? apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'second_assesment',
+                      'released',
+                  )
+                : apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'second_assesment',
+                      '',
+                  ),
+        enabled: Boolean(
+            !isPreSchool &&
+                sId &&
+                tagValues?.period?.value &&
+                tagValues?.term?.value &&
                 tagValues?.session?.value &&
-                !isDefaultScore,
-            // &&
-            // tagValues.period?.value === 'First Half',
+                isTwoAssess &&
+                tagValues.period?.value === 'First Half',
         ),
         select: (data) => {
             if (data.data) {
@@ -497,15 +872,15 @@ export const useView = (secondHalfType: string = 'start') => {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
                 }
-                // console.log({
-                //     dFData: data,
-                //     students,
-                //     subjects,
-                //     results: finalResult,
-                //     sId,
-                //     user,
-                //     selectedStudent,
-                // })
+                console.log({
+                    dSData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -525,67 +900,7 @@ export const useView = (secondHalfType: string = 'start') => {
         },
     })
 
-    //////getFirstAssessmentResult ///////
-    const getFirstAssessmentResult = useQuery({
-        ...queryOptions,
-        queryKey: [
-            'GET_FIRST_ASSESSMENT_VIEW',
-            selectedStudent?.id,
-            tagValues.term?.value,
-            tagValues?.session?.value,
-        ],
-        queryFn: () =>
-            apiServices.getFirstAssessment(
-                selectedStudent?.id as string,
-                tagValues.term?.value as string,
-                tagValues?.session?.value as string,
-            ),
-        enabled: Boolean(
-            !isPreSchool &&
-                selectedStudent?.id &&
-                tagValues?.term?.value &&
-                tagValues?.session?.value &&
-                // tagValues.period?.value === 'First Half' &&
-                !isDefaultScore,
-        ),
-        select: (data) => {
-            // console.log({ ssdata: data })
-            if (data.data.length > 0) {
-                const uniqueRes = uniqueArray(
-                    data?.data[0]?.attributes?.results,
-                    'subject',
-                )
-                const gmt =
-                    uniqueRes.map((dt, i) => {
-                        return {
-                            id: i + 1,
-                            subject: toSentenceCase(dt.subject),
-                            score: dt.score,
-                            grade: dt.score,
-                        }
-                    }) ?? []
-                // console.log({ mdata: data, uniqueRes })
-                return {
-                    ...data.data[0].attributes,
-                    results2: gmt,
-                }
-            } else {
-                const newR: Partial<GetMidTermResultD> & {
-                    results2?: {
-                        subject: string
-                        score: string
-                        id: number
-                        grade: string
-                    }[]
-                } = {
-                    results2: [],
-                }
-                return newR
-            }
-        },
-    })
-
-    //// getDynamicSecondAssessResult //////
+    //// getDynamicSecondAssessResult for 2nd half //////
     const getDynamicSecondAssessResult = useQuery({
         ...queryOptions,
         queryKey: [
@@ -623,12 +938,162 @@ export const useView = (secondHalfType: string = 'start') => {
         enabled: Boolean(
             !isPreSchool &&
                 sId &&
+                tagValues?.period?.value &&
                 tagValues?.term?.value &&
                 tagValues?.session?.value &&
+                isTwoAssess &&
+                tagValues.period?.value === 'Second Half',
+        ),
+        select: (data) => {
+            if (data.data) {
+                const students =
+                    Array.isArray(data?.data?.students) &&
+                    data?.data?.students?.length > 0
+                        ? data?.data?.students?.map((st, i) => {
+                              return {
+                                  ...st.attributes,
+                                  new_id: i + 1,
+                                  id: st.id,
+                              }
+                          })
+                        : []
+                const subjects =
+                    Array.isArray(data?.data?.subjects) &&
+                    data?.data?.subjects?.length > 0
+                        ? uniqueArray(
+                              data?.data?.subjects[0]?.attributes?.subject,
+                              'name',
+                          )?.map((dt) => {
+                              return {
+                                  id: dt.id,
+                                  subject: toSentenceCase(dt.name),
+                                  score: '0',
+                                  grade: '0',
+                              }
+                          })
+                        : []
+
+                const results =
+                    Array.isArray(data?.data?.results) &&
+                    data?.data?.results?.length > 0
+                        ? uniqueArray(
+                              data?.data?.results[0]?.attributes?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
+                const results3 =
+                    Array.isArray(data?.data?.second_assesment) &&
+                    data?.data?.second_assesment?.length > 0
+                        ? uniqueArray(
+                              data?.data?.second_assesment[0]?.attributes
+                                  ?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
+                const finalResult = {
+                    ...data?.data?.results[0]?.attributes,
+                    results2: results,
+                    second_assesment: data?.data?.second_assesment && {
+                        ...data?.data?.second_assesment[0]?.attributes,
+                        results2: results3,
+                    },
+                }
+                console.log({
+                    dSData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
+                return { students, subjects, results: finalResult }
+            } else {
+                const newR: Partial<GetMidTermResultD> & {
+                    results2?: {
+                        subject: string
+                        score: string
+                        id: number
+                        grade: string
+                    }[]
+                    second_assesment?: Partial<GetMidTermResultD> & {
+                        results2?: {
+                            subject: string
+                            score: string
+                            id: number
+                            grade: string
+                        }[]
+                    }
+                } = {
+                    results2: [],
+                    second_assesment: {},
+                }
+                return { students: [], subjects: [], results: newR }
+            }
+
+            // return data
+        },
+    })
+
+    //// getDynamicThirdAssessResult for 1st half //////
+    const getDynamicThirdAssessResult2 = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_DYNAMIC_THIRD_ASSESS_RESULT_FIRST',
+            user?.sch_id,
+            sId,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues?.session?.value,
+        ],
+        queryFn: () =>
+            isStudent
+                ? apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'third_assesment',
+                      'released',
+                  )
+                : apiServices.getDynamicResult(
+                      user?.sch_id as string,
+                      user?.campus as string,
+                      sId as string,
+                      tagValues?.period?.value as string,
+                      tagValues?.term?.value as string,
+                      tagValues?.session?.value as string,
+                      classN as string,
+                      'third_assesment',
+                      '',
+                  ),
+        enabled: Boolean(
+            !isPreSchool &&
+                sId &&
+                tagValues?.term?.value &&
+                tagValues?.period?.value &&
                 tagValues?.session?.value &&
-                !isDefaultScore,
-            // &&
-            // tagValues.period?.value === 'First Half',
+                isThreeAssess &&
+                tagValues.period?.value === 'First Half',
         ),
         select: (data) => {
             if (data.data) {
@@ -679,15 +1144,15 @@ export const useView = (secondHalfType: string = 'start') => {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
                 }
-                // console.log({
-                //     dSData: data,
-                //     students,
-                //     subjects,
-                //     results: finalResult,
-                //     sId,
-                //     user,
-                //     selectedStudent,
-                // })
+                console.log({
+                    dTData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -707,67 +1172,7 @@ export const useView = (secondHalfType: string = 'start') => {
         },
     })
 
-    //////getSecondAssessmentResult /////
-    const getSecondAssessmentResult = useQuery({
-        ...queryOptions,
-        queryKey: [
-            'GET_SECOND_ASSESSMENT_VIEW',
-            selectedStudent?.id,
-            tagValues.term?.value,
-            tagValues?.session?.value,
-        ],
-        queryFn: () =>
-            apiServices.getSecondAssessment(
-                selectedStudent?.id as string,
-                tagValues.term?.value as string,
-                tagValues?.session?.value as string,
-            ),
-        enabled: Boolean(
-            !isPreSchool &&
-                selectedStudent?.id &&
-                tagValues?.term?.value &&
-                tagValues?.session?.value &&
-                // tagValues.period?.value === 'First Half' &&
-                !isDefaultScore,
-        ),
-        select: (data) => {
-            // console.log({ ssdata: data })
-            if (data.data.length > 0) {
-                const uniqueRes = uniqueArray(
-                    data?.data[0]?.attributes?.results,
-                    'subject',
-                )
-                const gmt =
-                    uniqueRes.map((dt, i) => {
-                        return {
-                            id: i + 1,
-                            subject: toSentenceCase(dt.subject),
-                            score: dt.score,
-                            grade: dt.score,
-                        }
-                    }) ?? []
-                // console.log({ mdata: data, uniqueRes })
-                return {
-                    ...data.data[0].attributes,
-                    results2: gmt,
-                }
-            } else {
-                const newR: Partial<GetMidTermResultD> & {
-                    results2?: {
-                        subject: string
-                        score: string
-                        id: number
-                        grade: string
-                    }[]
-                } = {
-                    results2: [],
-                }
-                return newR
-            }
-        },
-    })
-
-    //// getDynamicThirdAssessResult //////
+    //// getDynamicThirdAssessResult for 2nd half //////
     const getDynamicThirdAssessResult = useQuery({
         ...queryOptions,
         queryKey: [
@@ -806,11 +1211,10 @@ export const useView = (secondHalfType: string = 'start') => {
             !isPreSchool &&
                 sId &&
                 tagValues?.term?.value &&
+                tagValues?.period?.value &&
                 tagValues?.session?.value &&
-                tagValues?.session?.value &&
-                !isDefaultScore,
-            // &&
-            // tagValues.period?.value === 'First Half',
+                isThreeAssess &&
+                tagValues.period?.value === 'Second Half',
         ),
         select: (data) => {
             if (data.data) {
@@ -857,19 +1261,40 @@ export const useView = (secondHalfType: string = 'start') => {
                           })
                         : []
 
+                const results3 =
+                    Array.isArray(data?.data?.third_assesment) &&
+                    data?.data?.third_assesment?.length > 0
+                        ? uniqueArray(
+                              data?.data?.third_assesment[0]?.attributes
+                                  ?.results,
+                              'subject',
+                          )?.map((st, i) => {
+                              return {
+                                  id: i + 1,
+                                  subject: toSentenceCase(st.subject),
+                                  score: st.score,
+                                  grade: st.score,
+                              }
+                          })
+                        : []
+
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
+                    third_assesment: data?.data?.third_assesment && {
+                        ...data?.data?.third_assesment[0]?.attributes,
+                        results2: results3,
+                    },
                 }
-                // console.log({
-                //     dTData: data,
-                //     students,
-                //     subjects,
-                //     results: finalResult,
-                //     sId,
-                //     user,
-                //     selectedStudent,
-                // })
+                console.log({
+                    dTData: data,
+                    students,
+                    subjects,
+                    results: finalResult,
+                    sId,
+                    user,
+                    selectedStudent,
+                })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -879,8 +1304,17 @@ export const useView = (secondHalfType: string = 'start') => {
                         id: number
                         grade: string
                     }[]
+                    third_assesment?: Partial<GetMidTermResultD> & {
+                        results2?: {
+                            subject: string
+                            score: string
+                            id: number
+                            grade: string
+                        }[]
+                    }
                 } = {
                     results2: [],
+                    third_assesment: {},
                 }
                 return { students: [], subjects: [], results: newR }
             }
@@ -1093,11 +1527,11 @@ export const useView = (secondHalfType: string = 'start') => {
             // const filteredGrade = (id?: string) => {
             //     return gpd?.find((g) => Number(g.id) === Number(id))
             // }
-            console.log({
-                gpdData: data,
-                gpd,
-                sorted,
-            })
+            // console.log({
+            //     gpdData: data,
+            //     gpd,
+            //     sorted,
+            // })
 
             return sorted
         },
@@ -1119,7 +1553,7 @@ export const useView = (secondHalfType: string = 'start') => {
                     id: gs.id,
                 }
             })
-            console.log({ gsdData: data, gsd })
+            // console.log({ gsdData: data, gsd })
             return gsd
         },
     })
@@ -1131,6 +1565,7 @@ export const useView = (secondHalfType: string = 'start') => {
                 period: tagValues?.period?.value,
                 term: tagValues?.term?.value,
                 session: tagValues?.session?.value,
+                result_type: assessment,
                 students: [
                     {
                         student_id: selectedStudent?.id,
@@ -1146,6 +1581,7 @@ export const useView = (secondHalfType: string = 'start') => {
                 period: tagValues?.period?.value,
                 term: tagValues?.term?.value,
                 session: tagValues?.session?.value,
+                result_type: assessment,
                 students: [
                     {
                         student_id: selectedStudent?.id,
@@ -1159,39 +1595,43 @@ export const useView = (secondHalfType: string = 'start') => {
         getScoreSettings.error,
         getStudentByClassName.error,
         getSubjectByClass.error,
-        getMidTermResult.error,
-        getFirstAssessmentResult.error,
-        getSecondAssessmentResult.error,
+        // getFirstAssessmentResult.error,
+        // getSecondAssessmentResult.error,
         getActivities.error,
         getEndOfTermResult.error,
         getCummulativeScores.error,
         getYearlyClassAverage.error,
         getScoreGrading.error,
-        getResultType.error,
+        // getResultType.error,
     ])
 
     // console.log({ user, isAdminPrincipal, classN, tagValues })
 
     return {
         getClasses,
-getSheetSettings,
+        getSheetSettings,
         getScoreSettings,
         getStudentByClassName,
         getSubjectByClass,
         getDynamicMidTermResult,
-        getMidTermResult,
+        getDynamicMidTermResult2,
+
         getDynamicFirstAssessResult,
-        getFirstAssessmentResult,
+        getDynamicFirstAssessResult2,
+
         getDynamicSecondAssessResult,
-        getSecondAssessmentResult,
+        getDynamicSecondAssessResult2,
+
         getDynamicThirdAssessResult,
+        getDynamicThirdAssessResult2,
+
         getActivities,
         getEndOfTermResult,
         getCummulativeScores,
         getYearlyClassAverage,
         getScoreGrading,
         getGradePoint,
-        getResultType,
+        // getResultType,
         releaseResult,
         withholdResult,
         isAdminPrincipal,

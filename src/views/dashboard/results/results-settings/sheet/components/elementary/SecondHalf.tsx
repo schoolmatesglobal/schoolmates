@@ -9,6 +9,8 @@ import {
 } from '../../util/store'
 import useSheet from '../../util/useSheet'
 import { toastUtil } from '@/utils/toastUtil'
+import { useView } from '@/views/dashboard/results/results-view/util/useView'
+import { useCompute } from '@/views/dashboard/results/results-compute/util/useCompute'
 
 const SecondHalf = () => {
     const [sheetSettings, setSheetsettings] = useAtom(sheetingSettingsAtom2)
@@ -27,6 +29,9 @@ const SecondHalf = () => {
         },
         user,
     } = useSheet()
+
+    const { getSheetSettings: gss2 } = useView()
+    const { getSheetSettings: gss3 } = useCompute()
 
     const settingById = (id: number) => sheetSettings?.find((s) => s.id === id)
 
@@ -74,6 +79,8 @@ const SecondHalf = () => {
             {
                 onSuccess: () => {
                     refetchSheetSettings()
+                    gss2.refetch()
+                    gss3.refetch()
                     toastUtil(
                         'Sheet Settings Updated',
                         'Sheet settings updated successfully',
@@ -133,7 +140,7 @@ const SecondHalf = () => {
         // tagValues,
         sheetSettingsData,
         // user,
-        settings
+        settings,
     })
 
     return (

@@ -26,7 +26,7 @@ const FirstHalfFooter = () => {
             isPending: isPendingMidtermResult,
             mutate: mutateMidTermResult,
         },
-        getMidTermResult: { refetch: refetchMidTermResult },
+        getDynamicMidTermResult: { refetch: refetchDynamicMidTermResult },
     } = useCompute()
 
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
@@ -75,7 +75,7 @@ const FirstHalfFooter = () => {
             },
             {
                 onSuccess: () => {
-                    refetchMidTermResult()
+                    refetchDynamicMidTermResult()
                     setOpenModal(false)
                     toastUtil(
                         'Computed Result',

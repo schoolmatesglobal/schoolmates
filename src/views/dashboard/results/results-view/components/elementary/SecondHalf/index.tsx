@@ -21,13 +21,18 @@ import {
 } from '../../../util/constant'
 import {
     abacusAtom,
+    assess1StatusAtom,
+    assess2StatusAtom,
+    assess3StatusAtom,
     assessment1Atom2,
     assessment2Atom2,
     assessment3Atom2,
     assessment4Atom2,
     examAtom,
+    examStatusAtom,
     extraActivitiesAtom,
     hosCommentAtom,
+    midtermStatusAtom,
     resultStatusAtom,
     resultStatusAtom2,
     schoolOpenedAtom,
@@ -49,6 +54,12 @@ import SecondHalfHeader from './SecondHalfHeader'
 const SecondHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
     const setResultStatus2 = useSetAtom(resultStatusAtom2)
+    const setMidtermStatus = useSetAtom(midtermStatusAtom)
+    const setExamStatus = useSetAtom(examStatusAtom)
+    const setAssess1Status = useSetAtom(assess1StatusAtom)
+    const setAssess2Status = useSetAtom(assess2StatusAtom)
+    const setAssess3Status = useSetAtom(assess3StatusAtom)
+
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom2)
     const resultStatus = useAtomValue(resultStatusAtom)
@@ -73,36 +84,20 @@ const SecondHalf = () => {
     const { isStudent, user } = useDesignation()
 
     function removeLastUsingMap<T>(arr: T[]): T[] {
-        return arr
-            .map((item, index) => {
+        return arr?.map((item, index) => {
                 if (index === arr.length - 1) return undefined // skip last item
                 return item
             })
             .filter((item): item is T => item !== undefined) // remove undefineds
     }
 
-    const navigate = useNavigate()
-
     // const { user } = useSessionUser()
 
     const {
-        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        // getMidTermResult: {
-        //     data: midtermResults,
-        //     isFetching: isFetchingMidtermResults,
-        // },
         getEndOfTermResult: {
             data: endOfTermResults,
             isFetching: isFetchingEndOfTermResults,
         },
-        // getFirstAssessmentResult: {
-        //     data: firstAssessmentResults,
-        //     isFetching: isFetchingFirstAssessmentResults,
-        // },
-        // getSecondAssessmentResult: {
-        //     data: secondAssessmentResults,
-        //     isFetching: isFetchingSecondAssessmentResults,
-        // },
         getScoreGrading: {
             data: scoreGradingData,
             isFetching: isFetchingScoreGrading,
@@ -143,7 +138,7 @@ const SecondHalf = () => {
         sheetSettingsData.some(
             (s) => s.name === 'Chart Report' && s.value === '1',
         )
-           const hasGradePoint =
+    const hasGradePoint =
         Array.isArray(sheetSettingsData) &&
         sheetSettingsData.some(
             (s) => s.name === 'Grade Point' && s.value === '1',
@@ -379,14 +374,21 @@ const SecondHalf = () => {
             }, 500)
         }
         setExam(endOfTermResults?.results2)
-        setAssessment1(mdR?.results?.results2)
-        setAssessment2(fdR?.results?.results2)
-        setAssessment3(sdR?.results?.results2)
-        setAssessment4(tdR?.results?.results2)
+        setAssessment1(mdR?.results?.midterm?.results2)
+        setAssessment2(fdR?.results?.first_assesment?.results2)
+        setAssessment3(sdR?.results?.second_assesment?.results2)
+        setAssessment4(tdR?.results?.third_assesment?.results2)
 
         setTeacherComment(endOfTermResults?.teacher_comment)
         setResultStatus(mdR?.results?.status)
         setResultStatus2(endOfTermResults?.status)
+
+        setMidtermStatus(mdR?.results?.midterm?.status)
+        setAssess1Status(fdR?.results?.first_assesment?.status)
+        setAssess2Status(sdR?.results?.second_assesment?.status)
+        setAssess3Status(tdR?.results?.third_assesment?.status)
+        setExamStatus(endOfTermResults?.status)
+
         setSchoolOpened(endOfTermResults?.school_opened)
         setTimesPresent(endOfTermResults?.times_present)
         setAbacus({
@@ -422,19 +424,19 @@ const SecondHalf = () => {
 
     console.log({
         // scoreType,
-        sheetSettingsData,
+        // sheetSettingsData,
         exam,
         // subjects,
-        allSubjects,
+        // allSubjects,
         // endOfTermResults,
         // assessment1,
         // midtermResults,
         // is40,
-        redirectUrl,
-        search,
-        params,
-        allStudents,
-        extraActivities,
+        // redirectUrl,
+        // search,
+        // params,
+        // allStudents,
+        // extraActivities,
         // merged,
         // merged2,
         // merged3,
@@ -443,28 +445,28 @@ const SecondHalf = () => {
         // assessmentArray,
         // bm: Boolean(merged),
         // extraActivities,
-        newActivities,
+        // newActivities,
         // hideActivities,
         // scoreGradingData,
-        newScoreGrades,
+        // newScoreGrades,
         // newPsychDev,
         // newPsychSkill,
         // newPupilReport,
-        resultStatus2,
-        hideResult,
+        // resultStatus2,
+        // hideResult,
         // firstAssessmentResults,
         // secondAssessmentResults,
         mdR,
         fdR,
         sdR,
         tdR,
-        is40,
-        is2020,
-        is201010,
-        merged4,
-        merged3,
-        merged2,
-        newGradePoint,
+        // is40,
+        // is2020,
+        // is201010,
+        // merged4,
+        // merged3,
+        // merged2,
+        // newGradePoint,
     })
 
     return (
@@ -1236,9 +1238,15 @@ const SecondHalf = () => {
 
                                         {/* Academic rating */}
                                         <div className="w-full grid grid-cols-12">
-                                            <div className={classNames("col-span-6 flex flex-col", {
-                                                "col-span-12": !hasGradePoint
-                                            })}>
+                                            <div
+                                                className={classNames(
+                                                    'col-span-6 flex flex-col',
+                                                    {
+                                                        'col-span-12':
+                                                            !hasGradePoint,
+                                                    },
+                                                )}
+                                            >
                                                 <Title
                                                     text="Academic Rating"
                                                     titleWrap={false}
@@ -1288,93 +1296,100 @@ const SecondHalf = () => {
                                                     )}
                                                 </div>
                                             </div>
-                                           {hasGradePoint && <div className="col-span-6 flex flex-col">
-                                                <Title
-                                                    text="Grade Point (GP) - Rating"
-                                                    titleWrap={false}
-                                                    className="col-span-6 px-2 text-black bg-lime-200 uppercase"
-                                                />
-                                                <div className="border border-black h-full">
-                                                    {/* titles */}
-                                                    <div className="grid grid-cols-3 ">
-                                                        <Title
-                                                            text="Mark Range"
-                                                            titleWrap={false}
-                                                            className="col-span-1 px-2 text-black  uppercase border-0"
-                                                        />
-                                                        <Title
-                                                            text="Remark"
-                                                            titleWrap={false}
-                                                            className="col-span-1 px-2 text-black  uppercase border-0"
-                                                        />
-                                                        <Title
-                                                            text="Grade Point"
-                                                            titleWrap={false}
-                                                            className="col-span-1 px-2 text-black  uppercase border-0"
-                                                        />
-                                                        {/* <Title
+                                            {hasGradePoint && (
+                                                <div className="col-span-6 flex flex-col">
+                                                    <Title
+                                                        text="Grade Point (GP) - Rating"
+                                                        titleWrap={false}
+                                                        className="col-span-6 px-2 text-black bg-lime-200 uppercase"
+                                                    />
+                                                    <div className="border border-black h-full">
+                                                        {/* titles */}
+                                                        <div className="grid grid-cols-3 ">
+                                                            <Title
+                                                                text="Mark Range"
+                                                                titleWrap={
+                                                                    false
+                                                                }
+                                                                className="col-span-1 px-2 text-black  uppercase border-0"
+                                                            />
+                                                            <Title
+                                                                text="Remark"
+                                                                titleWrap={
+                                                                    false
+                                                                }
+                                                                className="col-span-1 px-2 text-black  uppercase border-0"
+                                                            />
+                                                            <Title
+                                                                text="Grade Point"
+                                                                titleWrap={
+                                                                    false
+                                                                }
+                                                                className="col-span-1 px-2 text-black  uppercase border-0"
+                                                            />
+                                                            {/* <Title
                                                             text="Key"
                                                             titleWrap={false}
                                                             className="col-span-1 px-2 text-black  uppercase border-0"
                                                         /> */}
-                                                    </div>
-                                                    {/* values */}
-                                                    {newGradePoint?.map(
-                                                        (gp, i) => {
-                                                            return (
-                                                                <div
-                                                                    key={i}
-                                                                    className="grid grid-cols-3 "
-                                                                >
-                                                                    <Title
-                                                                        text={
-                                                                            gp.key_range
-                                                                        }
-                                                                        titleWrap={
-                                                                            false
-                                                                        }
-                                                                        className={classNames(
-                                                                            'col-span-1 px-2 text-black  font-normal border-0',
-                                                                            {
-                                                                                'text-white':
-                                                                                    gp.remark ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    />
-                                                                    <Title
-                                                                        text={
-                                                                            gp.remark
-                                                                        }
-                                                                        titleWrap={
-                                                                            false
-                                                                        }
-                                                                        className={classNames(
-                                                                            'col-span-1 px-2 text-black  font-normal border-0',
-                                                                            {
-                                                                                'text-white':
-                                                                                    gp.remark ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    />
-                                                                    <Title
-                                                                        text={
-                                                                            gp.grade_point
-                                                                        }
-                                                                        titleWrap={
-                                                                            false
-                                                                        }
-                                                                        className={classNames(
-                                                                            'col-span-1 px-2 text-black  font-normal border-0',
-                                                                            {
-                                                                                'text-white':
-                                                                                    gp.remark ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    />
-                                                                    {/* <Title
+                                                        </div>
+                                                        {/* values */}
+                                                        {newGradePoint?.map(
+                                                            (gp, i) => {
+                                                                return (
+                                                                    <div
+                                                                        key={i}
+                                                                        className="grid grid-cols-3 "
+                                                                    >
+                                                                        <Title
+                                                                            text={
+                                                                                gp.key_range
+                                                                            }
+                                                                            titleWrap={
+                                                                                false
+                                                                            }
+                                                                            className={classNames(
+                                                                                'col-span-1 px-2 text-black  font-normal border-0',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        gp.remark ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        />
+                                                                        <Title
+                                                                            text={
+                                                                                gp.remark
+                                                                            }
+                                                                            titleWrap={
+                                                                                false
+                                                                            }
+                                                                            className={classNames(
+                                                                                'col-span-1 px-2 text-black  font-normal border-0',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        gp.remark ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        />
+                                                                        <Title
+                                                                            text={
+                                                                                gp.grade_point
+                                                                            }
+                                                                            titleWrap={
+                                                                                false
+                                                                            }
+                                                                            className={classNames(
+                                                                                'col-span-1 px-2 text-black  font-normal border-0',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        gp.remark ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        />
+                                                                        {/* <Title
                                                                         text={
                                                                             '---'
                                                                         }
@@ -1390,249 +1405,259 @@ const SecondHalf = () => {
                                                                             },
                                                                         )}
                                                                     /> */}
-                                                                </div>
-                                                            )
-                                                        },
-                                                    )}
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
                                                 </div>
-                                            </div>}
+                                            )}
                                         </div>
                                     </>
                                     {/* Pupil's monitoring */}
-                                    {hasMonitoringData && <>
-                                        {/* Heading */}
-                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
-                                            <Heading text="PUPIL'S MONITORING DATA" />
-                                        </div>
-                                        <div className="w-full grid grid-cols-12">
-                                            {/* psychomotor Performance */}
-                                            <div className="col-span-4 ">
-                                                <div className="flex flex-col">
-                                                    {/* Heading */}
-                                                    <div className="grid grid-cols-12">
-                                                        <Title className="text-black bg-yellow-100/50 col-span-10">
-                                                            <p className="h-[50px] flex justify-center items-center">
-                                                                PSYCHOMOTOR
-                                                                PERFORMANCE{' '}
-                                                            </p>
-                                                        </Title>
-                                                        <Title className="text-black bg-yellow-100/50 col-span-2">
-                                                            <p className="h-[50px] flex justify-center items-center">
-                                                                SCORE
-                                                            </p>
-                                                        </Title>
-                                                    </div>
-                                                    {/* Details */}
-                                                    {newPsychDev?.map(
-                                                        (pd, i) => {
-                                                            return (
-                                                                <div
-                                                                    key={i}
-                                                                    className="grid grid-cols-12"
-                                                                >
-                                                                    <Title
-                                                                        className={classNames(
-                                                                            'text-black  col-span-10',
-                                                                            {
-                                                                                'text-white':
-                                                                                    pd.name ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    >
-                                                                        <p className="py-2 flex w-full px-5 ">
-                                                                            {
-                                                                                pd.name
-                                                                            }
-                                                                        </p>
-                                                                    </Title>
-                                                                    <Title
-                                                                        className={classNames(
-                                                                            'text-black  col-span-2',
-                                                                            {
-                                                                                'text-white':
-                                                                                    pd.name ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    >
-                                                                        <p className="py-2">
-                                                                            {
-                                                                                pd.score
-                                                                            }
-                                                                        </p>
-                                                                    </Title>
-                                                                </div>
-                                                            )
-                                                        },
-                                                    )}
-                                                </div>
+                                    {hasMonitoringData && (
+                                        <>
+                                            {/* Heading */}
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading text="PUPIL'S MONITORING DATA" />
                                             </div>
-                                            {/* cKey To rating */}
-                                            <div className="col-span-4 ">
-                                                <div className="flex flex-col">
-                                                    {/* Heading */}
-                                                    <div className="grid grid-cols-12 bg-yellow-100/50 ">
-                                                        <Title className="text-black  col-span-12 ">
-                                                            <p className=" text-[14px]/[15px] h-[50px] flex justify-center items-center">
-                                                                KEY TO RATING ON{' '}
-                                                                <br />{' '}
-                                                                OBSERVABLE
-                                                                BEHAVIOUR
-                                                            </p>
-                                                        </Title>
-                                                    </div>
-                                                    {/* Details */}
-                                                    {keyRating?.map((kr) => {
-                                                        return (
-                                                            <div
-                                                                key={kr.id}
-                                                                className="grid grid-cols-12"
-                                                            >
-                                                                <Title
-                                                                    className={classNames(
-                                                                        'text-black font-normal col-span-10',
-                                                                        {
-                                                                            'text-white':
-                                                                                kr.name ===
-                                                                                'extra',
-                                                                        },
-                                                                    )}
-                                                                >
-                                                                    <p className="py-2 flex w-full px-5">
-                                                                        {/* {kr.grade} -{' '} */}
-                                                                        {
-                                                                            kr.name
-                                                                        }
-                                                                    </p>
-                                                                </Title>
-                                                                <Title
-                                                                    className={classNames(
-                                                                        'text-black font-normal col-span-2',
-                                                                        {
-                                                                            'text-white':
-                                                                                kr.name ===
-                                                                                'extra',
-                                                                        },
-                                                                    )}
-                                                                >
-                                                                    <p className="py-2">
-                                                                        {
-                                                                            kr.value
-                                                                        }
-                                                                    </p>
-                                                                </Title>
-                                                            </div>
-                                                        )
-                                                    })}
-                                                </div>
-                                            </div>
-                                            {/* Pupil's Monitoring Data */}
-                                            <div className="col-span-4 ">
-                                                <div className="flex flex-col">
-                                                    {/* Heading */}
-                                                    <div className="grid grid-cols-12">
-                                                        <Title className="text-black bg-yellow-100/50 col-span-10">
-                                                            <p className="h-[50px] flex justify-center items-center">
-                                                                {`PUPIL'S MONITORING DATA`}
-                                                            </p>
-                                                        </Title>
-                                                        <Title className="text-black bg-yellow-100/50 col-span-2">
-                                                            <p className="h-[50px] flex justify-center items-center">
-                                                                SCORE
-                                                            </p>
-                                                        </Title>
-                                                    </div>
-                                                    {/* Details */}
-                                                    {newPupilReport?.map(
-                                                        (ad, i) => {
-                                                            return (
-                                                                <div
-                                                                    key={i}
-                                                                    className="grid grid-cols-12"
-                                                                >
-                                                                    <Title
-                                                                        className={classNames(
-                                                                            'text-black  col-span-10',
-                                                                            {
-                                                                                'text-white':
-                                                                                    ad.name ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    >
-                                                                        <p className="py-2 flex w-full px-5">
-                                                                            {
-                                                                                ad.name
-                                                                            }
-                                                                        </p>
-                                                                    </Title>
-                                                                    <Title
-                                                                        className={classNames(
-                                                                            'text-black  col-span-2',
-                                                                            {
-                                                                                'text-white':
-                                                                                    ad.name ===
-                                                                                    'extra',
-                                                                            },
-                                                                        )}
-                                                                    >
-                                                                        <p className="py-2">
-                                                                            {
-                                                                                ad.score
-                                                                            }
-                                                                        </p>
-                                                                    </Title>
-                                                                </div>
-                                                            )
-                                                        },
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </>}
-                                    {/* Abacus */}
-                                   {hasAbacus && <>
-                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
-                                            <Heading text="ABACUS" />
-                                        </div>
-                                        <div className="w-full grid grid-cols-12">
-                                            {[
-                                                'NEED IMPROVEMENT',
-                                                'FAIR',
-                                                'GOOD',
-                                                'EXCELLENT',
-                                            ]?.map((ab, i) => {
-                                                const chk =
-                                                    endOfTermResults?.abacus?.name?.toUpperCase()
-                                                return (
-                                                    <Title
-                                                        key={i}
-                                                        className="text-black col-span-3 px-0 "
-                                                    >
-                                                        <div className="flex flex-col w-full ">
-                                                            <p className="py-2 bg-yellow-100/50">
-                                                                {ab}
-                                                            </p>
-                                                            {/* <hr className="text-black bg-black h-[2px]" /> */}
-                                                            <div className=" border-t-[2px] border-black py-2">
-                                                                <Checkbox
-                                                                    readOnly={
-                                                                        true
-                                                                    }
-                                                                    checked={
-                                                                        chk ===
-                                                                        ab
-                                                                    }
-                                                                    checkboxClass="text-green-500"
-                                                                />
-                                                            </div>
+                                            <div className="w-full grid grid-cols-12">
+                                                {/* psychomotor Performance */}
+                                                <div className="col-span-4 ">
+                                                    <div className="flex flex-col">
+                                                        {/* Heading */}
+                                                        <div className="grid grid-cols-12">
+                                                            <Title className="text-black bg-yellow-100/50 col-span-10">
+                                                                <p className="h-[50px] flex justify-center items-center">
+                                                                    PSYCHOMOTOR
+                                                                    PERFORMANCE{' '}
+                                                                </p>
+                                                            </Title>
+                                                            <Title className="text-black bg-yellow-100/50 col-span-2">
+                                                                <p className="h-[50px] flex justify-center items-center">
+                                                                    SCORE
+                                                                </p>
+                                                            </Title>
                                                         </div>
-                                                    </Title>
-                                                )
-                                            })}
-                                        </div>
-                                    </>}
+                                                        {/* Details */}
+                                                        {newPsychDev?.map(
+                                                            (pd, i) => {
+                                                                return (
+                                                                    <div
+                                                                        key={i}
+                                                                        className="grid grid-cols-12"
+                                                                    >
+                                                                        <Title
+                                                                            className={classNames(
+                                                                                'text-black  col-span-10',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        pd.name ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            <p className="py-2 flex w-full px-5 ">
+                                                                                {
+                                                                                    pd.name
+                                                                                }
+                                                                            </p>
+                                                                        </Title>
+                                                                        <Title
+                                                                            className={classNames(
+                                                                                'text-black  col-span-2',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        pd.name ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            <p className="py-2">
+                                                                                {
+                                                                                    pd.score
+                                                                                }
+                                                                            </p>
+                                                                        </Title>
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                {/* cKey To rating */}
+                                                <div className="col-span-4 ">
+                                                    <div className="flex flex-col">
+                                                        {/* Heading */}
+                                                        <div className="grid grid-cols-12 bg-yellow-100/50 ">
+                                                            <Title className="text-black  col-span-12 ">
+                                                                <p className=" text-[14px]/[15px] h-[50px] flex justify-center items-center">
+                                                                    KEY TO
+                                                                    RATING ON{' '}
+                                                                    <br />{' '}
+                                                                    OBSERVABLE
+                                                                    BEHAVIOUR
+                                                                </p>
+                                                            </Title>
+                                                        </div>
+                                                        {/* Details */}
+                                                        {keyRating?.map(
+                                                            (kr) => {
+                                                                return (
+                                                                    <div
+                                                                        key={
+                                                                            kr.id
+                                                                        }
+                                                                        className="grid grid-cols-12"
+                                                                    >
+                                                                        <Title
+                                                                            className={classNames(
+                                                                                'text-black font-normal col-span-10',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        kr.name ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            <p className="py-2 flex w-full px-5">
+                                                                                {/* {kr.grade} -{' '} */}
+                                                                                {
+                                                                                    kr.name
+                                                                                }
+                                                                            </p>
+                                                                        </Title>
+                                                                        <Title
+                                                                            className={classNames(
+                                                                                'text-black font-normal col-span-2',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        kr.name ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            <p className="py-2">
+                                                                                {
+                                                                                    kr.value
+                                                                                }
+                                                                            </p>
+                                                                        </Title>
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                {/* Pupil's Monitoring Data */}
+                                                <div className="col-span-4 ">
+                                                    <div className="flex flex-col">
+                                                        {/* Heading */}
+                                                        <div className="grid grid-cols-12">
+                                                            <Title className="text-black bg-yellow-100/50 col-span-10">
+                                                                <p className="h-[50px] flex justify-center items-center">
+                                                                    {`PUPIL'S MONITORING DATA`}
+                                                                </p>
+                                                            </Title>
+                                                            <Title className="text-black bg-yellow-100/50 col-span-2">
+                                                                <p className="h-[50px] flex justify-center items-center">
+                                                                    SCORE
+                                                                </p>
+                                                            </Title>
+                                                        </div>
+                                                        {/* Details */}
+                                                        {newPupilReport?.map(
+                                                            (ad, i) => {
+                                                                return (
+                                                                    <div
+                                                                        key={i}
+                                                                        className="grid grid-cols-12"
+                                                                    >
+                                                                        <Title
+                                                                            className={classNames(
+                                                                                'text-black  col-span-10',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        ad.name ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            <p className="py-2 flex w-full px-5">
+                                                                                {
+                                                                                    ad.name
+                                                                                }
+                                                                            </p>
+                                                                        </Title>
+                                                                        <Title
+                                                                            className={classNames(
+                                                                                'text-black  col-span-2',
+                                                                                {
+                                                                                    'text-white':
+                                                                                        ad.name ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            <p className="py-2">
+                                                                                {
+                                                                                    ad.score
+                                                                                }
+                                                                            </p>
+                                                                        </Title>
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </>
+                                    )}
+                                    {/* Abacus */}
+                                    {hasAbacus && (
+                                        <>
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading text="ABACUS" />
+                                            </div>
+                                            <div className="w-full grid grid-cols-12">
+                                                {[
+                                                    'NEED IMPROVEMENT',
+                                                    'FAIR',
+                                                    'GOOD',
+                                                    'EXCELLENT',
+                                                ]?.map((ab, i) => {
+                                                    const chk =
+                                                        endOfTermResults?.abacus?.name?.toUpperCase()
+                                                    return (
+                                                        <Title
+                                                            key={i}
+                                                            className="text-black col-span-3 px-0 "
+                                                        >
+                                                            <div className="flex flex-col w-full ">
+                                                                <p className="py-2 bg-yellow-100/50">
+                                                                    {ab}
+                                                                </p>
+                                                                {/* <hr className="text-black bg-black h-[2px]" /> */}
+                                                                <div className=" border-t-[2px] border-black py-2">
+                                                                    <Checkbox
+                                                                        readOnly={
+                                                                            true
+                                                                        }
+                                                                        checked={
+                                                                            chk ===
+                                                                            ab
+                                                                        }
+                                                                        checkboxClass="text-green-500"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                        </Title>
+                                                    )
+                                                })}
+                                            </div>
+                                        </>
+                                    )}
                                     {/* Extra Curricular Activities */}
                                     {hasExtraActivities && !hideActivities && (
                                         <>
@@ -1695,26 +1720,28 @@ const SecondHalf = () => {
                                         </>
                                     )}
                                     {/* Chart Report */}
-                                    {hasChatReport && <>
-                                        {/* Heading */}
-                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
-                                            <Heading text="CHART REPORT" />
-                                        </div>
-                                        <div className="w-full flex items-center justify-center  border border-black py-0">
-                                            <ReactApexChart
-                                                options={
-                                                    state.options as ApexOptions
-                                                }
-                                                series={
-                                                    state.series as ApexAxisChartSeries
-                                                }
-                                                type="bar"
-                                                height={450}
-                                                width={1250}
-                                                className="w-full h-full"
-                                            />
-                                        </div>
-                                    </>}
+                                    {hasChatReport && (
+                                        <>
+                                            {/* Heading */}
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading text="CHART REPORT" />
+                                            </div>
+                                            <div className="w-full flex items-center justify-center  border border-black py-0">
+                                                <ReactApexChart
+                                                    options={
+                                                        state.options as ApexOptions
+                                                    }
+                                                    series={
+                                                        state.series as ApexAxisChartSeries
+                                                    }
+                                                    type="bar"
+                                                    height={450}
+                                                    width={1250}
+                                                    className="w-full h-full"
+                                                />
+                                            </div>
+                                        </>
+                                    )}
                                     {/* Class Teacher Comment */}
                                     <>
                                         {/* Heading */}

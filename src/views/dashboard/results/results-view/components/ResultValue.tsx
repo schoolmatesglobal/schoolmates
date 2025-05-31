@@ -14,7 +14,7 @@ const Value = ({
     hasTwoValueRows?: boolean
 }) => {
     return (
-        <p
+        <div
             className={classNames(
                 ' text-black border-[0.5px] text-[13px] text-center whitespace-nowrap  border-black  flex justify-center h-full py-1 px-[5px] font-semibold',
                 className,
@@ -25,7 +25,7 @@ const Value = ({
             )}
         >
             {typeof text === 'string' ? toSentenceCase(text) : text}
-        </p>
+        </div>
     )
 }
 

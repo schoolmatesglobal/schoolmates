@@ -32,6 +32,18 @@ const ComputeHeader: React.FC = () => {
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
     const [tagValues, setTagValues] = useAtom(tagValuesAtom)
 
+    const maxScore =
+        scoreSettings?.is_default === 1
+            ? 40
+            : scoreSettings?.is_default === 0 &&
+                tagValues?.assessment?.value === 'First Assessment'
+              ? scoreSettings?.segments[0]
+              : tagValues?.assessment?.value === 'Second Assessment'
+                ? scoreSettings?.segments[1]
+                : tagValues?.assessment?.value === 'Third Assessment'
+                  ? scoreSettings?.segments[2]
+                  : 40
+
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
     const selectOptions =
@@ -79,10 +91,10 @@ const ComputeHeader: React.FC = () => {
                             state="Default"
                         />
                         {tagValues.period?.value === 'First Half' &&
-                            scoreSettings?.segments &&
+                            Array.isArray(scoreSettings?.segments) &&
                             scoreSettings?.segments?.length > 2 && (
                                 <TagComp
-                                    value={tagValues.assessment?.label}
+                                    value={`${tagValues.assessment?.label} - (${maxScore}Mks)`}
                                     defaultValue="Assessment"
                                     state="Default"
                                 />

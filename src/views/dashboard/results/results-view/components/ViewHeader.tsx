@@ -1,3 +1,4 @@
+import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Dialog, Select } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
@@ -16,17 +17,14 @@ import {
     ptsModalAtom,
     ptsValuesAtom,
     scoreSettingsAtom,
-    scoreTypeAtom,
-    tagValuesAtom,
+    tagValuesAtom
 } from '../util/store'
-import { TagComp } from '@/components/my_components/TagComp'
 import { useView } from '../util/useView'
 // import { TagComp } from './TagComp'
 
 const ViewHeader: React.FC = () => {
     const user = useSessionUser((state) => state.user)
 
-    const scoreType = useAtomValue(scoreTypeAtom)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
@@ -37,6 +35,18 @@ const ViewHeader: React.FC = () => {
     const [ptsModal, setPtsModal] = useAtom(ptsModalAtom)
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
     const [tagValues, setTagValues] = useAtom(tagValuesAtom)
+
+    const maxScore =
+        scoreSettings?.is_default === 1
+            ? 40
+            : scoreSettings?.is_default === 0 &&
+                tagValues?.assessment?.value === 'First Assessment'
+              ? scoreSettings?.segments[0]
+              : tagValues?.assessment?.value === 'Second Assessment'
+                ? scoreSettings?.segments[1]
+                : tagValues?.assessment?.value === 'Third Assessment'
+                  ? scoreSettings?.segments[2]
+                  : 40
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
@@ -85,10 +95,10 @@ const ViewHeader: React.FC = () => {
                             state="Default"
                         />
                         {tagValues.period?.value === 'First Half' &&
-                            scoreSettings?.segments &&
+                            Array.isArray(scoreSettings?.segments) &&
                             scoreSettings?.segments?.length > 2 && (
                                 <TagComp
-                                    value={tagValues.assessment?.label}
+                                    value={`${tagValues.assessment?.label} - (${maxScore}Mks)`}
                                     defaultValue="Assessment"
                                     state="Default"
                                 />

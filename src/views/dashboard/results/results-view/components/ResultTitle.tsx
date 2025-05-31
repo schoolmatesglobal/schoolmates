@@ -15,7 +15,7 @@ const Title = ({
     children?: React.ReactNode
 }) => {
     return (
-        <p
+        <div
             className={classNames(
                 'font-bold text-[14px] whitespace-nowrap text-center text-green-700 border-[0.5px] border-black  flex items-center justify-center py-1 px-[5px]',
                 className,
@@ -27,7 +27,7 @@ const Title = ({
             )}
         >
             {children ? children : text}
-        </p>
+        </div>
     )
 }
 

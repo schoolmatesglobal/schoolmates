@@ -23,8 +23,15 @@ export type TraslationFn = (
     fallback?: string | Record<string, string | number>,
 ) => string
 
-
 export interface OptionType {
     value: string | undefined | null
     label: string | undefined | null
+}
+
+export type ScoreSettings = {
+    id: number
+    assessment_type: number
+    is_default: number
+    label: string
+    segments: number[]
 }

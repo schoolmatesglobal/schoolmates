@@ -33,17 +33,17 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     const {
         releaseResult,
         withholdResult,
-        getDynamicMidTermResult: {
+        getDynamicMidTermResult2: {
             data: mdR,
             // isFetching: isFetchingMdR,
             refetch: refetchMdR,
         },
-        getDynamicFirstAssessResult: {
+        getDynamicFirstAssessResult2: {
             data: fdR,
             // isFetching: isFetchingFdR,
             refetch: refetchFdR,
         },
-        getDynamicSecondAssessResult: {
+        getDynamicSecondAssessResult2: {
             data: sdR,
             // isFetching: isFetchingSdR,
             refetch: refetchSdR,
@@ -53,21 +53,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
             // isFetching: isFetchingTdR,
             refetch: refetchTdR,
         },
-        // getMidTermResult: {
-        //     refetch: refetchMidTermResult,
-        //     data: midtermResults,
-        //     isFetching: isFetchingMidtermResults,
-        // },
-        // getFirstAssessmentResult: {
-        //     refetch: refetchFirstAssessmentResult,
-        //     data: firstAssessmentResults,
-        //     isFetching: isFetchingFirstAssessmentResults,
-        // },
-        // getSecondAssessmentResult: {
-        //     refetch: refetchSecondAssessmentResult,
-        //     data: secondAssessmentResults,
-        //     isFetching: isFetchingSecondAssessmentResults,
-        // },
+      
     } = useView()
 
     const resultData =
@@ -140,13 +126,13 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
         setResultStatus(resultData?.status)
     }, [resultStatus, selectedStudent, resultData?.status])
 
-    console.log({
-        tagValues,
-        resultChecked,
-        resultStatus,
-        resultData,
-        selectedStudent,
-    })
+    // console.log({
+    //     tagValues,
+    //     resultChecked,
+    //     resultStatus,
+    //     resultData,
+    //     selectedStudent,
+    // })
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">

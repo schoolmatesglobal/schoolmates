@@ -22,6 +22,7 @@ import {
     timesPresentAtom,
 } from '../../../util/store'
 import { ConfirmDialog } from '@/components/shared'
+import { useView } from '@/views/dashboard/results/results-view/util/useView'
 
 const SecondHalfFooter = ({
     hasMonitoringData,
@@ -52,10 +53,11 @@ const SecondHalfFooter = ({
         addEndOfTermResult: {
             mutate: mutateEndOfTermResult,
             isPending: isPendingEndOfTermResult,
-            // isSucc
         },
         user,
     } = useCompute()
+
+    const { getEndOfTermResult } = useView()
 
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
 
@@ -195,6 +197,7 @@ const SecondHalfFooter = ({
             {
                 onSuccess: () => {
                     refetchEndOfTermResult()
+                    getEndOfTermResult.refetch()
                     setOpenModal(false)
                     toastUtil(
                         `Result Computed`,

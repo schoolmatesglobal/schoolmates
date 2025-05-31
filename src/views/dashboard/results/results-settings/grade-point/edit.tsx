@@ -11,6 +11,7 @@ import { GradePointSchema, gradePointValidationSchema } from './util/schemas'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
+import { useView } from '../../results-view/util/useView'
 
 const GradingEditPage = () => {
     const { id } = useParams()
@@ -36,6 +37,8 @@ const GradingEditPage = () => {
             isPending: updateGradingPending,
         },
     } = useResultGradePoint()
+
+    const { getGradePoint: ggp2 } = useView()
 
     const filteredGrade = grade?.filteredGrade(id)
 
@@ -71,6 +74,7 @@ const GradingEditPage = () => {
                     // refetchEndOfTermResult()
                     // setOpenModal(false)
                     refetchGradeList()
+                    ggp2.refetch()
                     toastUtil(
                         `Grade Point Updated`,
                         `Grade Point have been updated successfully`,

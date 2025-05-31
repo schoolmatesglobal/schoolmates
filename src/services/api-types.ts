@@ -159,6 +159,7 @@ export type ReleaseResultD = {
     period: string | undefined | null
     term: string | undefined | null
     session: string | undefined | null
+    result_type: string | undefined | null
     students: { student_id: string | undefined | null }[]
 }
 
@@ -419,11 +420,22 @@ export type GetScoresAPR = {
     data: GetScoresD[]
 }
 
+// export type GetScoreSettingsD = {
+//     id: number
+//     label: string
+//     segments: string | number[] // this is a stringified array like "[20,20,60]"
+//     is_default: number
+// }
+
 export type GetScoreSettingsD = {
-    id: number
-    label: string
-    segments: string | number[] // this is a stringified array like "[20,20,60]"
-    is_default: number
+    score_option: {
+        id: number
+        label: string
+        segments: string // This is a stringified array like "[20,20,60]"
+        assessment_type: number
+        is_default: number
+    }
+    value: string // e.g., "30-10-60"
 }
 
 export type GetScoreSettingsAPR = {
@@ -529,6 +541,103 @@ export type GetDynamicResultD = {
             status: string
         }
     }[]
+    first_assesment?: {
+        id: string
+        attributes: {
+            student_id: string
+            student_fullname: string
+            admission_number: string
+            class_name: string
+            period: string
+            term: string
+            session: string
+            result_type: string
+            results: {
+                subject: string
+                score: string
+            }[]
+            computed_midterm: string
+            teacher_comment: string
+            teachers: {
+                name: string
+                signature: string
+            }[]
+            status: string
+        }
+    }[]
+    second_assesment?: {
+        id: string
+        attributes: {
+            student_id: string
+            student_fullname: string
+            admission_number: string
+            class_name: string
+            period: string
+            term: string
+            session: string
+            result_type: string
+            results: {
+                subject: string
+                score: string
+            }[]
+            computed_midterm: string
+            teacher_comment: string
+            teachers: {
+                name: string
+                signature: string
+            }[]
+            status: string
+        }
+    }[]
+    third_assesment?: {
+        id: string
+        attributes: {
+            student_id: string
+            student_fullname: string
+            admission_number: string
+            class_name: string
+            period: string
+            term: string
+            session: string
+            result_type: string
+            results: {
+                subject: string
+                score: string
+            }[]
+            computed_midterm: string
+            teacher_comment: string
+            teachers: {
+                name: string
+                signature: string
+            }[]
+            status: string
+        }
+    }[]
+    midterm?: {
+        id: string
+        attributes: {
+            student_id: string
+            student_fullname: string
+            admission_number: string
+            class_name: string
+            period: string
+            term: string
+            session: string
+            result_type: string
+            results: {
+                subject: string
+                score: string
+            }[]
+            computed_midterm: string
+            teacher_comment: string
+            teachers: {
+                name: string
+                signature: string
+            }[]
+            status: string
+        }
+    }[]
+
     grading: {
         id: string
         attributes: {

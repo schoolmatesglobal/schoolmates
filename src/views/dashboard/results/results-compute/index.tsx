@@ -1,20 +1,21 @@
+import { ScoreSettings } from '@/@types/common'
 import { Card } from '@/components/ui'
-import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+import { useDesignation } from '@/utils/useDesignation'
+import { useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
 import ComputeHeader from './components/ComputeHeader'
 import Elementary from './components/elementary'
-import StudentRow from './components/StudentRow'
-import { useCompute } from './util/useCompute'
-import { resultTypeAtom, scoreSettingsAtom, tagValuesAtom } from './util/store'
-import { useDesignation } from '@/utils/useDesignation'
 import PreSchool from './components/preschool'
+import StudentRow from './components/StudentRow'
+import { scoreSettingsAtom, tagValuesAtom } from './util/store'
+import { useCompute } from './util/useCompute'
 
 /** Example purpose only */
 const ResultCompute = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
     // const setResultType = useSetAtom(resultTypeAtom)
-    const [scoreSettings, setScoreSettings] = useAtom(scoreSettingsAtom)
+    const setScoreSettings = useSetAtom(scoreSettingsAtom)
 
     const { isPreSchool } = useDesignation()
 
@@ -31,42 +32,25 @@ const ResultCompute = () => {
             data: scoreSettingsData,
             isFetching: isFetchingScoreSettings,
         },
-        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
-        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
-        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
-        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
     } = useCompute()
 
-    const allLoading =
-        isFetchingMdR ||
-        // isFetchingStudents ||
-        isFetchingFdR ||
-        isFetchingSdR ||
-        isFetchingTdR
+    const scoreSet = scoreSettingsData as any
 
-    const allStudents =
-        tagValues?.assessment?.value === 'First Assessment'
-            ? fdR?.students
-            : tagValues?.assessment?.value === 'Second Assessment'
-              ? sdR?.students
-              : tagValues?.assessment?.value === 'Third Assessment'
-                ? tdR?.students
-                : mdR?.students
 
-    const allStudents2 =
-        scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
-    const alls = allStudents ?? allStudents2
+    // const allStudents2 =
+    //     scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
+    // const alls = allStudents ?? allStudents2
 
     useEffect(() => {
-        setScoreSettings(scoreSettingsData)
-    }, [scoreSettingsData, isFetchingScoreSettings])
+        setScoreSettings(scoreSet as ScoreSettings)
+    }, [scoreSet, isFetchingScoreSettings])
 
     // useEffect(() => {
     //     setResultType(resultTypeData)
     // }, [resultTypeData, isFetchingResultType])
 
     // console.log({ isPreSchool })
-    console.log({ allStudents, allStudents2 })
+    // console.log({ allStudents, allStudents2 })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
@@ -78,7 +62,8 @@ const ResultCompute = () => {
             <>
                 {tagValues?.period && (
                     <StudentRow
-                        students={alls}
+                        students={students}
+                        // students={alls}
                         isFetching={isFetchingStudents}
                     />
                 )}
@@ -101,19 +86,21 @@ const ResultCompute = () => {
             )}
 
             {/* No students warning */}
-            {tagValues?.period && Array.isArray(alls) && alls.length === 0 && (
-                <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
-                    <div className="flex flex-col items-center space-y-3">
-                        <img
-                            src="/img/others/404.png"
-                            className="h-[100px] md:h-[150px] w-fit object-contain"
-                        />
-                        <p className="text-[16px] md:text-[20px] font-bold">
-                            No student(s) in class
-                        </p>
+            {tagValues?.period &&
+                Array.isArray(students) &&
+                students.length === 0 && (
+                    <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                        <div className="flex flex-col items-center space-y-3">
+                            <img
+                                src="/img/others/404.png"
+                                className="h-[100px] md:h-[150px] w-fit object-contain"
+                            />
+                            <p className="text-[16px] md:text-[20px] font-bold">
+                                No student(s) in class
+                            </p>
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
 
             {/* Elementary */}
             {isPreSchool ? (

@@ -1,4 +1,5 @@
-import { Input, InputGroup } from '@/components/ui'
+import { InputGroup } from '@/components/ui'
+import InputCard from './InputCard'
 
 export const CustomSettings3 = () => {
     return (
@@ -25,30 +26,4 @@ export const CustomSettings3 = () => {
     )
 }
 
-const InputCard = ({
-    title,
-    subtitle,
-    value,
-}: {
-    title?: string
-    subtitle: string
-    value: number
-}) => {
-    const { Addon } = InputGroup
-    return (
-        <div className="flex flex-col items-start space-y-3 w-full">
-            {title && <h5 className="text-start w-full">{title}</h5>}
-            <div className="flex w-full border">
-                <Addon className="w-[130px] rounded-none flex justify-center whitespace-nowrap">
-                    {subtitle}
-                </Addon>
-                <Input
-                    disabled
-                    placeholder={subtitle}
-                    className="w-full rounded-none "
-                    defaultValue={value}
-                />
-            </div>
-        </div>
-    )
-}
+

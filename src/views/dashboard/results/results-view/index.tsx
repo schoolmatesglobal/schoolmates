@@ -7,6 +7,7 @@ import ViewHeader from './components/ViewHeader'
 import Elementary from './components/elementary'
 import { scoreSettingsAtom, tagValuesAtom } from './util/store'
 import { useView } from './util/useView'
+import { ScoreSettings } from '@/@types/common'
 
 /** Example purpose only */
 const ResultView = () => {
@@ -22,44 +23,23 @@ const ResultView = () => {
     const { isStudent } = useDesignation()
 
     const {
-        // getStudentByClassName: {
-        //     data: students,
-        //     isFetching: isFetchingStudents,
-        // },
+        getStudentByClassName: {
+            data: students,
+            isFetching: isFetchingStudents,
+        },
         getScoreSettings: {
             data: scoreSettingsData,
             isFetching: isFetchingScoreSettings,
         },
-        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
-        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
-        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
-        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
     } = useView()
 
-    const allLoading =
-        isFetchingMdR ||
-        // isFetchingStudents ||
-        isFetchingFdR ||
-        isFetchingSdR ||
-        isFetchingTdR
+    const scoreSet = scoreSettingsData as any
 
-    const allStudents =
-        tagValues?.assessment?.value === 'First Assessment'
-            ? fdR?.students
-            : tagValues?.assessment?.value === 'Second Assessment'
-              ? sdR?.students
-              : tagValues?.assessment?.value === 'Third Assessment'
-                ? tdR?.students
-                : mdR?.students
-
-    const allStudents2 =
-        scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
-    const alls = allStudents ?? allStudents2
     useEffect(() => {
-        setScoreSettings(scoreSettingsData)
-    }, [scoreSettingsData, isFetchingScoreSettings])
+        setScoreSettings(scoreSet as ScoreSettings)
+    }, [scoreSet, isFetchingScoreSettings])
 
-    console.log({ allStudents, allStudents2 })
+    // console.log({ scoreSet })
 
     return (
         <div className="flex flex-col space-y-2 md:space-y-3">
@@ -71,9 +51,9 @@ const ResultView = () => {
             <>
                 {tagValues?.period && !isStudent && (
                     <StudentRow
-                        // students={students}
-                        students={alls}
-                        isFetching={allLoading}
+                        students={students}
+                        // students={alls}
+                        isFetching={isFetchingStudents}
                     />
                 )}
             </>
@@ -95,23 +75,25 @@ const ResultView = () => {
             )}
 
             {/* Elementary */}
-            {tagValues?.period && Array.isArray(alls) && alls.length > 0 && (
-                <Elementary />
-            )}
+            {tagValues?.period &&
+                Array.isArray(students) &&
+                students.length > 0 && <Elementary />}
 
-            {tagValues?.period && Array.isArray(alls) && alls.length === 0 && (
-                <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
-                    <div className="flex flex-col items-center space-y-3">
-                        <img
-                            src="/img/others/404.png"
-                            className="h-[100px] md:h-[150px] w-fit object-contain"
-                        />
-                        <p className="text-[16px] md:text-[20px] font-bold">
-                            No student(s) in class
-                        </p>
+            {tagValues?.period &&
+                Array.isArray(students) &&
+                students.length === 0 && (
+                    <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                        <div className="flex flex-col items-center space-y-3">
+                            <img
+                                src="/img/others/404.png"
+                                className="h-[100px] md:h-[150px] w-fit object-contain"
+                            />
+                            <p className="text-[16px] md:text-[20px] font-bold">
+                                No student(s) in class
+                            </p>
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
             {/* {<Elementary />} */}
         </div>
     )

@@ -10,6 +10,8 @@ import CreatableSelect from 'react-select/creatable'
 // import { skillTypeOptions } from './util/constant'
 import { useReports } from './util/useReports'
 import classNames from '@/utils/classNames'
+import { useCompute } from '../results-compute/util/useCompute'
+import { useView } from '../results-view/util/useView'
 
 const SkillsCreate = () => {
     const navigate = useNavigate()
@@ -23,6 +25,9 @@ const SkillsCreate = () => {
         setSkillAttributes,
         user,
     } = useReports()
+
+    const { getReports: gr2 } = useCompute()
+    // const { : ga3 } = useView()
 
     const skillTypeOptions: OptionType[] = [
         {
@@ -82,6 +87,7 @@ const SkillsCreate = () => {
             {
                 onSuccess: () => {
                     refetchSkills()
+                    gr2.refetch()
                     toastUtil(
                         `Report Type Created`,
                         `Report Type have been created successfully`,

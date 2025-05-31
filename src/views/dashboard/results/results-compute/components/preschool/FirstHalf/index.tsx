@@ -29,7 +29,7 @@ const FirstHalf = () => {
 
     const {
         getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
-        getMidTermResult: {
+        getDynamicMidTermResult: {
             data: midtermResults,
             isFetching: isFetchingMidtermResults,
         },

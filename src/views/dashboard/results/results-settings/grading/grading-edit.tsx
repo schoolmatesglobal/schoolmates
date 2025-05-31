@@ -10,6 +10,8 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { GradingSchema, gradingValidationSchema } from './util/schemas'
 import { useResultGrading } from './util/useResultGrading'
+import { useView } from '../../results-view/util/useView'
+import { useBroadSheet } from '../../broadsheet/util/useBroadSheet'
 
 const GradingEditPage = () => {
     const { id } = useParams()
@@ -27,9 +29,10 @@ const GradingEditPage = () => {
             isPending: updateGradingPending,
         },
     } = useResultGrading()
+    const { getScoreGrading: gsg2 } = useView()
+    const { getScoreGrading: gsg3 } = useBroadSheet()
 
     const filteredGrade = grade?.filteredGrade(id)
-
 
     const {
         control,
@@ -53,6 +56,8 @@ const GradingEditPage = () => {
                     // refetchEndOfTermResult()
                     // setOpenModal(false)
                     refetchGradeList()
+                    gsg2.refetch()
+                    gsg3.refetch()
                     toastUtil(
                         `Result Grades Updated`,
                         `Result grades have been updated successfully`,
@@ -124,8 +129,6 @@ const GradingEditPage = () => {
     }
 
     const allFetching = fetchingGradeList || updateGradingPending
-
-
 
     console.log({ filteredGrade })
 
