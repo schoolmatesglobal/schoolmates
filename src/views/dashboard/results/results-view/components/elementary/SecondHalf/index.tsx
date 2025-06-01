@@ -96,9 +96,14 @@ const SecondHalf = () => {
     // const { user } = useSessionUser()
 
     const {
-        getEndOfTermResult: {
-            data: endOfTermResults,
-            isFetching: isFetchingEndOfTermResults,
+        // getEndOfTermResult: {
+        //     data: endOfTermResults,
+        //     isFetching: isFetchingEndOfTermResults,
+        // },
+        getDynamicEndTermResult: {
+            data: dynamicEndTermResults,
+            isFetching: isFetchingDynamicEndTermResults,
+            refetch: refetchEndOfTermResult,
         },
         getScoreGrading: {
             data: scoreGradingData,
@@ -108,14 +113,14 @@ const SecondHalf = () => {
             data: gradePointData,
             isFetching: isFetchingGradePoint,
         },
-        getDynamicMidTermResult: {
-            data: mdR,
-            isFetching: isFetchingMdR,
-            refetch: refetchMdr,
-        },
-        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
-        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
-        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
+        // getDynamicMidTermResult: {
+        //     data: mdR,
+        //     isFetching: isFetchingMdR,
+        //     refetch: refetchMdr,
+        // },
+        // getDynamicFirstAssessResult: { data: fdR2, isFetching: isFetchingFdR },
+        // getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
+        // getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
         getSheetSettings: {
             data: sheetSettingsData,
             isFetching: isFetchingSheetSettings,
@@ -123,6 +128,13 @@ const SecondHalf = () => {
         releaseResult,
         withholdResult,
     } = useView()
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const endOfTermResults = dynamicEndTermResults?.results as any
+    const mdR = endOfTermResults?.midterm
+    const fdR = endOfTermResults?.first_assesment
+    const sdR = endOfTermResults?.second_assesment
+    const tdR = endOfTermResults?.third_assesment
 
     const hasMonitoringData =
         Array.isArray(sheetSettingsData) &&
@@ -158,8 +170,8 @@ const SecondHalf = () => {
     const is201010 =
         scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 4
 
-    const allSubjects =
-        scoreSettings?.is_default === 1 ? mdR?.subjects : fdR?.subjects
+    const allSubjects = dynamicEndTermResults?.subjects
+    // scoreSettings?.is_default === 1 ? mdR?.subjects : fdR?.subjects
 
     // const merged = useMemo(() => {
     //     return mergedArrays('second', subjects, assessment1, exam) ?? []
@@ -223,8 +235,8 @@ const SecondHalf = () => {
                   scoreSettings?.segments?.length === 4
                 ? merged4
                 : merged2
-    const allStudents =
-        scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
+    const allStudents = dynamicEndTermResults?.students
+    // scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students
 
     const state = useMemo(() => {
         const series = [
@@ -302,11 +314,12 @@ const SecondHalf = () => {
 
     const allFetchings =
         // isFetchingSubjects ||
-        isFetchingMdR ||
-        isFetchingFdR ||
-        isFetchingSdR ||
-        isFetchingTdR ||
-        isFetchingEndOfTermResults ||
+        // isFetchingMdR ||
+        // isFetchingFdR ||
+        // isFetchingSdR ||
+        // isFetchingTdR ||
+        // isFetchingEndOfTermResults ||
+        isFetchingDynamicEndTermResults ||
         isFetchingScoreGrading ||
         isFetchingGradePoint ||
         isFetchingSheetSettings ||
@@ -380,21 +393,22 @@ const SecondHalf = () => {
                 setSubjectsLoading(false)
             }, 500)
         }
+
         setExam(endOfTermResults?.results2)
 
-        setAssessment1(mdR?.results?.midterm?.results2)
-        setAssessment2(fdR?.results?.first_assesment?.results2)
-        setAssessment3(sdR?.results?.second_assesment?.results2)
-        setAssessment4(tdR?.results?.third_assesment?.results2)
+        setAssessment1(mdR?.results2)
+        setAssessment2(fdR?.results2)
+        setAssessment3(sdR?.results2)
+        setAssessment4(tdR?.results2)
 
         setTeacherComment(endOfTermResults?.teacher_comment)
         setResultStatus(mdR?.results?.status)
         setResultStatus2(endOfTermResults?.status)
 
-        setMidtermStatus(mdR?.results?.midterm?.status)
-        setAssess1Status(fdR?.results?.first_assesment?.status)
-        setAssess2Status(sdR?.results?.second_assesment?.status)
-        setAssess3Status(tdR?.results?.third_assesment?.status)
+        setMidtermStatus(mdR?.status)
+        setAssess1Status(fdR?.status)
+        setAssess2Status(sdR?.status)
+        setAssess3Status(tdR?.status)
         setExamStatus(endOfTermResults?.status)
 
         setSchoolOpened(endOfTermResults?.school_opened)
@@ -426,12 +440,13 @@ const SecondHalf = () => {
             resultStatus !== 'released' ||
             resultStatus2 !== 'released')
 
-    const search = window.location.search
-    const params = new URLSearchParams(search)
+    // const search = window.location.search
+    // const params = new URLSearchParams(search)
     // const redirectUrl = params.get(REDIRECT_URL_KEY)
 
     useEffect(() => {
-        refetchMdr()
+        refetchEndOfTermResult()
+        // refetchMdr()
         setFakeLoading(true)
         setTimeout(() => {
             setFakeLoading(false)
@@ -442,6 +457,9 @@ const SecondHalf = () => {
         // scoreType,
         // sheetSettingsData,
         exam,
+        dynamicEndTermResults,
+        // endOfTermResults2,
+        endOfTermResults,
         // subjects,
         // allSubjects,
         // endOfTermResults,
@@ -454,7 +472,7 @@ const SecondHalf = () => {
         // allStudents,
         // extraActivities,
         // merged,
-        // merged2,
+        merged2,
         // merged3,
         // newMerged,
         // scoreSettings,
@@ -474,6 +492,7 @@ const SecondHalf = () => {
         // secondAssessmentResults,
         mdR,
         fdR,
+        // fdR2,
         sdR,
         tdR,
         // is40,
@@ -634,21 +653,33 @@ const SecondHalf = () => {
                                             />
                                             <Block
                                                 title="CLASS AVERAGE"
-                                                value="---"
+                                                value={
+                                                    endOfTermResults?.class_average
+                                                        ? endOfTermResults?.class_average
+                                                        : '---'
+                                                }
                                                 // value="Passed"
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
                                             <Block
                                                 title="GRADE"
-                                                value="---"
+                                                value={
+                                                    endOfTermResults?.class_grade
+                                                        ? endOfTermResults?.class_grade
+                                                        : '---'
+                                                }
                                                 // value="Passed"
                                                 className="col-span-1"
                                                 titleWrap={false}
                                             />
                                             <Block
                                                 title="POSITION"
-                                                value="---"
+                                                value={
+                                                    endOfTermResults?.position
+                                                        ? endOfTermResults?.position
+                                                        : '---'
+                                                }
                                                 // value="13th"
                                                 className="col-span-1"
                                                 titleWrap={false}
@@ -810,7 +841,7 @@ const SecondHalf = () => {
                                             {/* class average */}
                                             <Title className="text-black  col-span-1 px-0 py-0">
                                                 <p className="bg-yellow-100/50 text-[14px]/[15px] flex items-center w-full h-full justify-center">
-                                                    CLASS <br /> AVERAGE
+                                                    SUBJECT <br /> AVERAGE
                                                 </p>
                                             </Title>
                                             {/* grade */}
@@ -879,7 +910,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={'---'}
+                                                            text={
+                                                                rs.subject_average
+                                                            }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black bg-lime-200/20"
@@ -902,7 +935,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* subject position value */}
                                                         <Title
-                                                            text={'---'}
+                                                            text={
+                                                                rs.subject_position
+                                                            }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black bg-lime-200/20"
@@ -975,7 +1010,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={'---'}
+                                                            text={
+                                                                rs.subject_average
+                                                            }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black bg-lime-200/20"
@@ -998,7 +1035,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* subject position value */}
                                                         <Title
-                                                            text={'---'}
+                                                            text={
+                                                                rs.subject_position
+                                                            }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black bg-lime-200/20"
@@ -1080,7 +1119,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={'---'}
+                                                            text={
+                                                                rs.subject_average
+                                                            }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black bg-lime-200/20"
@@ -1103,7 +1144,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* subject position value */}
                                                         <Title
-                                                            text={'---'}
+                                                            text={
+                                                                rs.subject_position
+                                                            }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black bg-lime-200/20"

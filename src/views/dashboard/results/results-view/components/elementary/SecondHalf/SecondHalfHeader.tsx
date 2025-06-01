@@ -1,26 +1,20 @@
+import { TagComp } from '@/components/my_components/TagComp'
+import { Button, Skeleton, Switcher } from '@/components/ui'
+import { toastUtil } from '@/utils/toastUtil'
+import { useDesignation } from '@/utils/useDesignation'
+import { useAtom, useAtomValue } from 'jotai'
 import React, { useCallback, useEffect } from 'react'
+import { BiLock, BiLockOpen } from 'react-icons/bi'
+import { IoPrintOutline } from 'react-icons/io5'
 import {
     assess1StatusAtom,
     assess2StatusAtom,
     assess3StatusAtom,
-    assessment1Atom2,
-    examAtom,
     examStatusAtom,
     midtermStatusAtom,
-    resultStatusAtom,
-    resultStatusAtom2,
-    resultStatusCheckAtom,
     resultStatusCheckAtom2,
-    selectedStudentAtom,
 } from '../../../util/store'
-import { useAtom, useAtomValue } from 'jotai'
 import { useView } from '../../../util/useView'
-import { Button, Skeleton, Switcher } from '@/components/ui'
-import { IoPrintOutline } from 'react-icons/io5'
-import { TagComp } from '@/components/my_components/TagComp'
-import { useDesignation } from '@/utils/useDesignation'
-import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { toastUtil } from '@/utils/toastUtil'
 
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
@@ -41,7 +35,12 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     const { isStudent } = useDesignation()
     // const exam = useAtomValue(examAtom)
     // const assessment1 = useAtomValue(assessment1Atom2)
-    const { releaseResult, withholdResult, getEndOfTermResult } = useView()
+    const {
+        releaseResult,
+        withholdResult,
+        // getEndOfTermResult,
+        getDynamicEndTermResult,
+    } = useView()
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -52,7 +51,8 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
             action === 'release' ? releaseResult.mutate : withholdResult.mutate
         mutation(undefined, {
             onSuccess: () => {
-                getEndOfTermResult.refetch()
+                getDynamicEndTermResult.refetch()
+                // getEndOfTermResult.refetch()
                 setTimeout(() => {
                     toastUtil(
                         action === 'release'

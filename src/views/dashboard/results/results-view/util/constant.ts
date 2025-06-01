@@ -7,6 +7,8 @@ export type ComputedSubject = {
     subject: string
     score: string
     grade: string
+    subject_average: number | string
+    subject_position: number | string
 }
 
 export type ComputedActivity = {
@@ -369,6 +371,8 @@ export function mergedArrays2(
                     exam: examScore,
                     total,
                     remark,
+                    subject_average: examItem?.subject_average,
+                    subject_position: examItem?.subject_position,
                 }
             })
         return mg
@@ -415,6 +419,8 @@ export function mergedArrays2(
                     exam: examScore,
                     total,
                     remark,
+                    subject_average: examItem?.subject_average,
+                    subject_position: examItem?.subject_position,
                 }
             })
         return mg
@@ -473,6 +479,8 @@ export function mergedArrays2(
                     exam: examScore,
                     total,
                     remark,
+                    subject_average: examItem?.subject_average,
+                    subject_position: examItem?.subject_position,
                 }
             })
         return mg

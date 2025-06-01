@@ -531,6 +531,8 @@ export type GetDynamicResultD = {
             results: {
                 subject: string
                 score: string
+                subject_average?: number | string
+                subject_position?: number | string
             }[]
             computed_midterm: string
             teacher_comment: string

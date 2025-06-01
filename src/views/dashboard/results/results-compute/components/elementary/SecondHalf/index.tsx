@@ -42,11 +42,15 @@ const SecondHalf = () => {
     )
 
     const {
-        getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
+        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
         getActivities: { data: activities, isFetching: isFetchingActivities },
-        getEndOfTermResult: {
-            data: getEndOfTermResults,
-            isFetching: isFetchingEndOfTermResults,
+        // getEndOfTermResult: {
+        //     data: getEndOfTermResults,
+        //     isFetching: isFetchingEndOfTermResults,
+        // },
+        getDynamicEndTermResult: {
+            data: dynamicEndTermResults,
+            isFetching: isFetchingDynamicEndTermResults,
         },
         releaseResult,
         withholdResult,
@@ -57,6 +61,9 @@ const SecondHalf = () => {
         },
         user,
     } = useCompute()
+
+    const getEndOfTermResults = dynamicEndTermResults?.results
+    const subjects = dynamicEndTermResults?.subjects
 
     const examScore = 60
 
@@ -105,9 +112,9 @@ const SecondHalf = () => {
     }
 
     const allFetchings =
-        isFetchingSubjects ||
+        // isFetchingSubjects ||
         isFetchingSheetSettings ||
-        isFetchingEndOfTermResults ||
+        isFetchingDynamicEndTermResults ||
         isFetchingActivities ||
         isFetchingReports ||
         releaseResult.isPending ||
@@ -201,15 +208,16 @@ const SecondHalf = () => {
         // scoreType,
         // computedSubjects,
         // subjects,
-        // activities,
-        // getEndOfTermResults,
+        activities,
+        getEndOfTermResults,
+        dynamicEndTermResults,
         // extraActivities,
-        reportsData,
-        sheetSettingsData,
-        // psychomotorReports,
-        // pupilReports,
-        additionalCreds,
-        user,
+        // reportsData,
+        // sheetSettingsData,
+        // // psychomotorReports,
+        // // pupilReports,
+        // additionalCreds,
+        // user,
     })
 
     return (
