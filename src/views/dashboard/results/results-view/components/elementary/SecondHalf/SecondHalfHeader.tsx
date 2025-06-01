@@ -157,7 +157,7 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                         {subjectsLoading ? (
                             <Skeleton width={120} height={20} />
                         ) : (
-                            <div className="flex items-center space-x-[10px]">
+                            <div className="flex flex-col  space-y-[10px] md:items-end lg:space-y-0 lg:flex-row lg:items-center lg:space-x-[10px]">
                                 {midtermStatus && (
                                     <TagComp
                                         value={
