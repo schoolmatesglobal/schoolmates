@@ -49,7 +49,7 @@ const SecondHalfFooter = ({
     const additionalCreds = useAtomValue(additionalCredsAtom2)
 
     const {
-        getEndOfTermResult: { refetch: refetchEndOfTermResult },
+        getDynamicEndTermResult: { refetch: refetchEndOfTermResult },
         addEndOfTermResult: {
             mutate: mutateEndOfTermResult,
             isPending: isPendingEndOfTermResult,
@@ -57,7 +57,7 @@ const SecondHalfFooter = ({
         user,
     } = useCompute()
 
-    const { getEndOfTermResult } = useView()
+    const { getDynamicEndTermResult } = useView()
 
     const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
 
@@ -197,7 +197,7 @@ const SecondHalfFooter = ({
             {
                 onSuccess: () => {
                     refetchEndOfTermResult()
-                    getEndOfTermResult.refetch()
+                    getDynamicEndTermResult.refetch()
                     setOpenModal(false)
                     toastUtil(
                         `Result Computed`,

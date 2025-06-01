@@ -94,7 +94,7 @@ const SecondHalfEnd = () => {
             data: midtermResults,
             isFetching: isFetchingMidtermResults,
         },
-        getEndOfTermResult: {
+        getDynamicEndTermResult: {
             data: endOfTermResults,
             isFetching: isFetchingEndOfTermResults,
         },

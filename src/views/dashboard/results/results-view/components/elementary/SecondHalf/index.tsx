@@ -96,10 +96,6 @@ const SecondHalf = () => {
     // const { user } = useSessionUser()
 
     const {
-        // getEndOfTermResult: {
-        //     data: endOfTermResults,
-        //     isFetching: isFetchingEndOfTermResults,
-        // },
         getDynamicEndTermResult: {
             data: dynamicEndTermResults,
             isFetching: isFetchingDynamicEndTermResults,
@@ -113,14 +109,6 @@ const SecondHalf = () => {
             data: gradePointData,
             isFetching: isFetchingGradePoint,
         },
-        // getDynamicMidTermResult: {
-        //     data: mdR,
-        //     isFetching: isFetchingMdR,
-        //     refetch: refetchMdr,
-        // },
-        // getDynamicFirstAssessResult: { data: fdR2, isFetching: isFetchingFdR },
-        // getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
-        // getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
         getSheetSettings: {
             data: sheetSettingsData,
             isFetching: isFetchingSheetSettings,

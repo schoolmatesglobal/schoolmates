@@ -208,6 +208,7 @@ const SecondHalf = () => {
         // scoreType,
         // computedSubjects,
         // subjects,
+        reportsData,
         activities,
         getEndOfTermResults,
         dynamicEndTermResults,

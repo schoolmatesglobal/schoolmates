@@ -806,96 +806,6 @@ export const useCompute = (secondHalfType: string = 'start') => {
         },
     })
 
-    ////////getEndOfTermResult ///////
-    const getEndOfTermResult = useQuery({
-        ...queryOptions,
-        queryKey: [
-            'GET_END_OF_TERM_RESULT',
-            selectedStudent?.id,
-            tagValues?.term?.value,
-            tagValues?.session?.value,
-        ],
-        queryFn: () =>
-            isStudent
-                ? apiServices.getEndOfTermResults(
-                      selectedStudent?.id,
-                      tagValues?.term?.value,
-                      tagValues?.session?.value,
-                  )
-                : apiServices.getStaffEndOfTermResults(
-                      selectedStudent?.id,
-                      tagValues?.term?.value,
-                      tagValues?.session?.value,
-                  ),
-        enabled: Boolean(
-            !isPreSchool &&
-                selectedStudent?.id &&
-                tagValues?.term?.value &&
-                tagValues?.session?.value &&
-                tagValues?.period?.value === 'Second Half',
-        ),
-        select: (data) => {
-            if (data.data.length > 0) {
-                const uniqueRes = uniqueArray(
-                    data?.data[0]?.attributes?.results,
-                    'subject',
-                )
-                const get =
-                    uniqueRes?.map((dt, i) => {
-                        return {
-                            id: i + 1,
-                            subject: toSentenceCase(dt.subject),
-                            score: dt.score,
-                            grade: dt.score,
-                        }
-                    }) ?? []
-                const newPP =
-                    data.data[0].attributes?.psychomotor_performance?.map(
-                        (ps) => {
-                            return {
-                                ...ps,
-                                score: {
-                                    value: ps.score,
-                                    label: ps.score,
-                                },
-                            }
-                        },
-                    )
-                const newPR = data.data[0].attributes?.pupil_report?.map(
-                    (ps) => {
-                        return {
-                            ...ps,
-                            score: {
-                                value: ps.score,
-                                label: ps.score,
-                            },
-                        }
-                    },
-                )
-                // console.log({ getD: data, get })
-                return {
-                    ...data.data[0].attributes,
-                    psychomotor_performance: newPP,
-                    pupil_report: newPR,
-                    results2: get,
-                }
-            } else {
-                return {
-                    results2: [],
-                    teacher_comment: '',
-                    hos_comment: '',
-                    status: '',
-                    school_opened: '0',
-                    times_present: '0',
-                    abacus: {
-                        name: null,
-                    },
-                    extra_curricular_activities: [],
-                }
-            }
-        },
-    })
-
     /// getReports
     const getReports = useQuery({
         ...queryOptions,
@@ -1006,10 +916,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
         getScoreSettings.error,
         getStudentByClassName.error,
         getSubjectByClass.error,
-        // getFirstAssessmentResult.error,
-        // getSecondAssessmentResult.error,
         getActivities.error,
-        getEndOfTermResult.error,
         // getResultType.error,
         getReports.error,
     ])
@@ -1020,15 +927,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
         getStudentByClassName,
         getSubjectByClass,
         getDynamicMidTermResult,
-        // getFirstAssessmentResult,
         getDynamicFirstAssessResult,
-        // getSecondAssessmentResult,
         getDynamicSecondAssessResult,
         getDynamicThirdAssessResult,
         getActivities,
-        getEndOfTermResult,
         getDynamicEndTermResult,
-        // getResultType,
         getReports,
         addEndOfTermResult,
         addMidTermResult,

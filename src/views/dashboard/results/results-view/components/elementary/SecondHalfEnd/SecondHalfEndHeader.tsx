@@ -33,7 +33,7 @@ const SecondHalfEndHeader: React.FC<SecondHalfEndHeaderProps> = ({
     const { isStudent } = useDesignation()
     const exam = useAtomValue(examAtom)
     const assessment1 = useAtomValue(assessment1Atom2)
-    const { releaseResult, withholdResult, getEndOfTermResult } = useView()
+    const { releaseResult, withholdResult, getDynamicEndTermResult } = useView()
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -44,7 +44,7 @@ const SecondHalfEndHeader: React.FC<SecondHalfEndHeaderProps> = ({
             action === 'release' ? releaseResult.mutate : withholdResult.mutate
         mutation(undefined, {
             onSuccess: () => {
-                getEndOfTermResult.refetch()
+                getDynamicEndTermResult.refetch()
                 setTimeout(() => {
                     toastUtil(
                         action === 'release'

@@ -38,7 +38,6 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     const {
         releaseResult,
         withholdResult,
-        // getEndOfTermResult,
         getDynamicEndTermResult,
     } = useView()
 
@@ -52,7 +51,6 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
         mutation(undefined, {
             onSuccess: () => {
                 getDynamicEndTermResult.refetch()
-                // getEndOfTermResult.refetch()
                 setTimeout(() => {
                     toastUtil(
                         action === 'release'
