@@ -20,6 +20,8 @@ import {
 import { useCompute } from '../../../util/useCompute'
 import SecondHalfFooter from './SecondHalfFooter'
 import SecondHalfHeader from './SecondHalfHeader'
+import MySelect from '@/components/ui/Select/my-select'
+import { MdKeyboardArrowDown } from 'react-icons/md'
 
 const SecondHalf = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
@@ -503,6 +505,32 @@ const SecondHalf = () => {
                                                     <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                                         {report?.attribute?.map(
                                                             (rd, i) => {
+                                                                const val =
+                                                                    (additionalCreds &&
+                                                                        additionalCreds[
+                                                                            report.report_type
+                                                                                .toLowerCase()
+                                                                                .split(
+                                                                                    ' ',
+                                                                                )
+                                                                                .join(
+                                                                                    '_',
+                                                                                )
+                                                                        ]?.find(
+                                                                            (
+                                                                                x,
+                                                                            ) =>
+                                                                                x.name ===
+                                                                                rd.name,
+                                                                        )
+                                                                            ?.score) ||
+                                                                    ''
+
+                                                                console.log(
+                                                                    'val:',
+                                                                    val,
+                                                                    typeof val,
+                                                                )
                                                                 return (
                                                                     <div
                                                                         key={i}
@@ -516,52 +544,54 @@ const SecondHalf = () => {
                                                                                 rd.name,
                                                                             )}
                                                                         </p>
-                                                                        <Select
-                                                                            isSearchable={
-                                                                                false
-                                                                            }
-                                                                            placeholder="Please Select"
-                                                                            options={
-                                                                                reportOptions
-                                                                            }
-                                                                            value={
-                                                                                (additionalCreds &&
-                                                                                    additionalCreds[
-                                                                                        report.report_type
-                                                                                            .toLowerCase()
-                                                                                            .split(
-                                                                                                ' ',
-                                                                                            )
-                                                                                            .join(
-                                                                                                '_',
-                                                                                            )
-                                                                                    ]?.find(
-                                                                                        (
-                                                                                            x,
-                                                                                        ) =>
-                                                                                            x.name ===
+                                                                        <div className="relative cursor-pointer">
+                                                                            <div
+                                                                                className={classNames(
+                                                                                    'absolute inset-0',
+                                                                                    {},
+                                                                                )}
+                                                                            >
+                                                                                <Select
+                                                                                    isSearchable={
+                                                                                        false
+                                                                                    }
+                                                                                    placeholder="Please Select"
+                                                                                    options={
+                                                                                        reportOptions
+                                                                                    }
+                                                                                    value={
+                                                                                        val
+                                                                                    }
+                                                                                    onChange={(
+                                                                                        value,
+                                                                                    ) => {
+                                                                                        handleSocialChecks(
+                                                                                            report.report_type
+                                                                                                .toLowerCase()
+                                                                                                .split(
+                                                                                                    ' ',
+                                                                                                )
+                                                                                                .join(
+                                                                                                    '_',
+                                                                                                ),
                                                                                             rd.name,
-                                                                                    )
-                                                                                        ?.score) ||
-                                                                                ''
-                                                                            }
-                                                                            onChange={(
-                                                                                value,
-                                                                            ) => {
-                                                                                handleSocialChecks(
-                                                                                    report.report_type
-                                                                                        .toLowerCase()
-                                                                                        .split(
-                                                                                            ' ',
+                                                                                            value,
                                                                                         )
-                                                                                        .join(
-                                                                                            '_',
-                                                                                        ),
-                                                                                    rd.name,
-                                                                                    value,
-                                                                                )
-                                                                            }}
-                                                                        />
+                                                                                    }}
+                                                                                />
+                                                                            </div>
+                                                                            <div className="bg-[#F5F5F5] rounded-[10px] h-[45px] flex items-center px-[10px] justify-between">
+                                                                                <p className="">
+                                                                                    {typeof val ===
+                                                                                        'string' ||
+                                                                                    typeof val ===
+                                                                                        'number'
+                                                                                        ? val
+                                                                                        : 'N/A'}
+                                                                                </p>
+                                                                                <MdKeyboardArrowDown className="text-[25px]" />
+                                                                            </div>
+                                                                        </div>
                                                                     </div>
                                                                 )
                                                             },

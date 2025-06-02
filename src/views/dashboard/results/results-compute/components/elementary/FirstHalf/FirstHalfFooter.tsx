@@ -37,14 +37,11 @@ const FirstHalfFooter = () => {
     } = useCompute()
 
     const {
-        getDynamicMidTermResult: mdr2,
         getDynamicMidTermResult2: mdr3,
-        getDynamicFirstAssessResult: fdr2,
-        getDynamicFirstAssessResult2: fdr3,  
-        getDynamicSecondAssessResult: sdr2,
+        getDynamicFirstAssessResult2: fdr3,
         getDynamicSecondAssessResult2: sdr3,
-        getDynamicThirdAssessResult: tdr2,
         getDynamicThirdAssessResult2: tdr3,
+        getDynamicEndTermResult,
     } = useView()
 
     const isDefaultScore = scoreSettings?.segments?.length === 2
@@ -54,20 +51,20 @@ const FirstHalfFooter = () => {
     const refetch = () => {
         if (tagValues.assessment?.value === 'First Assessment') {
             refetchFdR()
-            fdr2.refetch()
             fdr3.refetch()
+            getDynamicEndTermResult.refetch()
         } else if (tagValues.assessment?.value === 'Second Assessment') {
             refetchSdR()
-            sdr2.refetch()
             sdr3.refetch()
+            getDynamicEndTermResult.refetch()
         } else if (tagValues.assessment?.value === 'Third Assessment') {
             refetchTdR()
-            tdr2.refetch()
             tdr3.refetch()
+            getDynamicEndTermResult.refetch()
         } else {
             refetchMdR()
-            mdr2.refetch()
             mdr3.refetch()
+            getDynamicEndTermResult.refetch()
         }
     }
 
