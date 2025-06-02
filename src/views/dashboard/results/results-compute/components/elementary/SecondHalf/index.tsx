@@ -64,7 +64,8 @@ const SecondHalf = () => {
         user,
     } = useCompute()
 
-    const getEndOfTermResults = dynamicEndTermResults?.results
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const getEndOfTermResults = dynamicEndTermResults?.results as any
     const subjects = dynamicEndTermResults?.subjects
 
     const examScore = 60
