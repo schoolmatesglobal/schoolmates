@@ -18,6 +18,7 @@ import {
     GetMidTermResultAPR,
     GetReportsAPR,
     GetResultTypeAPR,
+    GetResumptionDateAPR,
     GetSchoolAPR,
     GetScoreGradingAPR,
     GetScoreGradingD,
@@ -731,6 +732,33 @@ class APIServices extends Helpers {
                 },
             },
         )
+
+        return data
+    }
+
+    //// RESUMPTION DATES //////
+    async postResumptionDate(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/closingresumption`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getResumptionDate(): Promise<GetResumptionDateAPR> {
+        const { data } = await axios.get(`${backendAPI}/closingresumption`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
 
         return data
     }

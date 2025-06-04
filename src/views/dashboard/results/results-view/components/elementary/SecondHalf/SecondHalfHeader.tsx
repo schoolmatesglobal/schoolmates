@@ -10,9 +10,11 @@ import {
     assess1StatusAtom,
     assess2StatusAtom,
     assess3StatusAtom,
+    assess4StatusAtom,
     examStatusAtom,
     midtermStatusAtom,
     resultStatusCheckAtom2,
+    scoreSettingsAtom,
 } from '../../../util/store'
 import { useView } from '../../../util/useView'
 
@@ -30,16 +32,35 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     const assess1Status = useAtomValue(assess1StatusAtom)
     const assess2Status = useAtomValue(assess2StatusAtom)
     const assess3Status = useAtomValue(assess3StatusAtom)
+    const assess4Status = useAtomValue(assess4StatusAtom)
+
+    const scoreSettings = useAtomValue(scoreSettingsAtom)
+
+    const is40 = scoreSettings?.is_default === 1
+    const is2020 =
+        scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 3
+    const is201010 =
+        scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 4
+    const is10101010 =
+        scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 5
+
+    const StatusSkeletonArray = () => {
+        if (is40) {
+            return [0, 0]
+        } else if (is2020) {
+            return [0, 0, 0]
+        } else if (is201010) {
+            return [0, 0, 0, 0]
+        } else if (is10101010) {
+            return [0, 0, 0, 0, 0]
+        }
+    }
 
     const [resultChecked2, setResultChecked2] = useAtom(resultStatusCheckAtom2)
     const { isStudent } = useDesignation()
     // const exam = useAtomValue(examAtom)
     // const assessment1 = useAtomValue(assessment1Atom2)
-    const {
-        releaseResult,
-        withholdResult,
-        getDynamicEndTermResult,
-    } = useView()
+    const { releaseResult, withholdResult, getDynamicEndTermResult } = useView()
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -75,13 +96,13 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
             checked
                 ? handleResultMutation(
                       'release',
-                      'Second half result released successfully',
-                      'Second half result release failed',
+                      'Result released successfully',
+                      'Result release failed',
                   )
                 : handleResultMutation(
                       'withhold',
-                      'second half result withheld successfully',
-                      'second half result withholding failed',
+                      'Result withheld successfully',
+                      'Result withholding failed',
                   )
         },
         [setResultChecked2],
@@ -105,7 +126,7 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
-            <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row md:items-center md:justify-between">
+            <div className="w-full">
                 <div className="flex items-center space-x-[20px]">
                     <Button
                         size="md"
@@ -150,13 +171,24 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                         </>
                     )}
                 </div>
+            </div>
+            <div className="w-full mt-[20px]">
                 {!isStudent && (
                     <>
                         {subjectsLoading ? (
-                            <Skeleton width={120} height={20} />
+                            <div className="flex flex-wrap gap-[10px]">
+                                {StatusSkeletonArray()?.map((_, index) => (
+                                    <Skeleton
+                                        key={index}
+                                        width={130}
+                                        height={20}
+                                        className="mb-2"
+                                    />
+                                ))}
+                            </div>
                         ) : (
-                            <div className="flex flex-col  space-y-[10px] md:items-end lg:space-y-0 lg:flex-row lg:items-center lg:space-x-[10px]">
-                                {midtermStatus && (
+                            <div className="flex flex-wrap gap-[10px]">
+                                {is40 && midtermStatus && (
                                     <TagComp
                                         value={
                                             midtermStatus === 'released'
@@ -176,7 +208,13 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                         }
                                     />
                                 )}
-                                {assess1Status && (
+                                {is40 && !midtermStatus && (
+                                    <TagComp
+                                        value="Midterm Not Computed"
+                                        state="Error"
+                                    />
+                                )}
+                                {!is40 && assess1Status && (
                                     <TagComp
                                         value={
                                             assess1Status === 'released'
@@ -196,7 +234,13 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                         }
                                     />
                                 )}
-                                {assess2Status && (
+                                {!is40 && !assess1Status && (
+                                    <TagComp
+                                        value="Assess. 1 Not Computed"
+                                        state="Error"
+                                    />
+                                )}
+                                {!is40 && assess2Status && (
                                     <TagComp
                                         value={
                                             assess2Status === 'released'
@@ -216,7 +260,13 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                         }
                                     />
                                 )}
-                                {assess3Status && (
+                                {!is40 && !assess2Status && (
+                                    <TagComp
+                                        value="Assess. 2 Not Computed"
+                                        state="Error"
+                                    />
+                                )}
+                                {(is201010 || is10101010) && assess3Status && (
                                     <TagComp
                                         value={
                                             assess3Status === 'released'
@@ -236,6 +286,38 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                         }
                                     />
                                 )}
+                                {(is201010 || is10101010) && !assess3Status && (
+                                    <TagComp
+                                        value="Assess. 3 Not Computed"
+                                        state="Error"
+                                    />
+                                )}
+                                {is10101010 && assess4Status && (
+                                    <TagComp
+                                        value={
+                                            assess4Status === 'released'
+                                                ? 'Assess. 4 Released'
+                                                : assess4Status ===
+                                                    'not-released'
+                                                  ? 'Assess. 4 Not Released'
+                                                  : 'Assess. 4 Withheld'
+                                        }
+                                        state={
+                                            assess4Status === 'released'
+                                                ? 'Success'
+                                                : assess4Status ===
+                                                    'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
+                                {is10101010 && !assess4Status && (
+                                    <TagComp
+                                        value="Assess. 4 Not Computed"
+                                        state="Error"
+                                    />
+                                )}
                                 {examStatus && (
                                     <TagComp
                                         value={
@@ -252,6 +334,12 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                                   ? 'Warning'
                                                   : 'Error'
                                         }
+                                    />
+                                )}
+                                {!examStatus && (
+                                    <TagComp
+                                        value="Exam Not Computed"
+                                        state="Error"
                                     />
                                 )}
                             </div>

@@ -12,12 +12,14 @@ import {
     assessment2Atom,
     assessment2Atom2,
     assessment3Atom2,
+    assessment4Atom2,
     midTermAtom,
     settingsAtom,
 } from './util/store'
 import useScores from './util/useScores'
 import { useView } from '../../results-view/util/useView'
 import { useCompute } from '../../results-compute/util/useCompute'
+import { CustomSettings3 } from './components/CustomSettings3'
 
 const ResultSettings = () => {
     // const [settings, setSettings] = useState('default')
@@ -31,6 +33,7 @@ const ResultSettings = () => {
     const [assessment12, setAssessment12] = useAtom(assessment1Atom2)
     const [assessment22, setAssessment22] = useAtom(assessment2Atom2)
     const [assessment32, setAssessment32] = useAtom(assessment3Atom2)
+    const [assessment42, setAssessment42] = useAtom(assessment4Atom2)
 
     const {
         // getScores: { data: scores },
@@ -56,6 +59,7 @@ const ResultSettings = () => {
             string,
             {
                 validate: () => boolean
+                validate2?: () => boolean
                 value: string
                 successMessage: string
                 errorMessage: string
@@ -63,27 +67,47 @@ const ResultSettings = () => {
         > = {
             '1': {
                 validate: () => true,
+                validate2: () => true,
                 value: '40-60',
-                successMessage: 'Settings updated to 1 Assessment successfully',
-                errorMessage: 'Settings update to 1 Assessment failed',
+                successMessage: 'Updated to 1 Assessment successfully',
+                errorMessage: 'Update to 1 Assessment failed',
             },
             '2': {
                 validate: () =>
                     Number(assessment1) > 0 && Number(assessment2) > 0,
                 value: `${assessment1}-${assessment2}-${60}`,
-                successMessage:
-                    'Settings updated to 2 Assessments successfully',
-                errorMessage: 'Settings update to 2 Assessments failed',
+                successMessage: 'Updated to 2 Assessments successfully',
+                errorMessage: 'Update to 2 Assessments failed',
             },
             '3': {
                 validate: () =>
                     Number(assessment12) > 0 &&
                     Number(assessment22) > 0 &&
                     Number(assessment32) > 0,
+                validate2: () =>
+                    Number(assessment12) +
+                        Number(assessment22) +
+                        Number(assessment32) ===
+                    40,
                 value: `${assessment12}-${assessment22}-${assessment32}-${60}`,
-                successMessage:
-                    'Settings updated to 3 Assessments successfully',
-                errorMessage: 'Settings update to 3 Assessments failed',
+                successMessage: 'Updated to 3 Assessments successfully',
+                errorMessage: 'Update to 3 Assessments failed',
+            },
+            '4': {
+                validate: () =>
+                    Number(assessment12) > 0 &&
+                    Number(assessment22) > 0 &&
+                    Number(assessment32) > 0 &&
+                    Number(assessment42) > 0,
+                validate2: () =>
+                    Number(assessment12) +
+                        Number(assessment22) +
+                        Number(assessment32) +
+                        Number(assessment42) ===
+                    40,
+                value: `${assessment12}-${assessment22}-${assessment32}-${assessment42}-${60}`,
+                successMessage: 'Updated to 4 Assessments successfully',
+                errorMessage: 'Update to 4 Assessments failed',
             },
         }
 
@@ -95,6 +119,14 @@ const ResultSettings = () => {
             return toastUtil(
                 'Assessment(s) Invalid',
                 'No Assessment should be zero',
+                'warning',
+            )
+        }
+
+        if (config.validate2 && !config.validate2()) {
+            return toastUtil(
+                'Assessment(s) Invalid',
+                'Sum of Assessment(s) should be 40 mks',
                 'warning',
             )
         }
@@ -147,12 +179,17 @@ const ResultSettings = () => {
         if (scoreSettings?.assessment_type === 1) {
             setMidterm(String(scoreSettings?.segments?.[0] ?? 40))
         } else if (scoreSettings?.assessment_type === 2) {
-            setAssessment1(String(scoreSettings?.segments?.[0] ?? 20))
-            setAssessment2(String(scoreSettings?.segments?.[1] ?? 20))
+            setAssessment1(String(scoreSettings?.segments?.[0] ?? 0))
+            setAssessment2(String(scoreSettings?.segments?.[1] ?? 0))
         } else if (scoreSettings?.assessment_type === 3) {
-            setAssessment12(String(scoreSettings?.segments?.[0] ?? 20))
-            setAssessment22(String(scoreSettings?.segments?.[1] ?? 10))
-            setAssessment32(String(scoreSettings?.segments?.[2] ?? 10))
+            setAssessment12(String(scoreSettings?.segments?.[0] ?? 0))
+            setAssessment22(String(scoreSettings?.segments?.[1] ?? 0))
+            setAssessment32(String(scoreSettings?.segments?.[2] ?? 0))
+        } else if (scoreSettings?.assessment_type === 4) {
+            setAssessment12(String(scoreSettings?.segments?.[0] ?? 0))
+            setAssessment22(String(scoreSettings?.segments?.[1] ?? 0))
+            setAssessment32(String(scoreSettings?.segments?.[2] ?? 0))
+            setAssessment42(String(scoreSettings?.segments?.[3] ?? 0))
         }
     }, [scoreSettings?.assessment_type])
 
@@ -197,9 +234,11 @@ const ResultSettings = () => {
                     {settings === '3' && (
                         <CustomSettings2 loading={allLoading} />
                     )}
-                    {/* {settings === '4' && <CustomSettings3 />}
-                    {settings === '5' && <CustomSettings4 />}
-                    {settings === '6' && <CustomSettings5 />} */}
+                    {settings === '4' && (
+                        <CustomSettings3 loading={allLoading} />
+                    )}
+                    {/* {settings === '5' && <CustomSettings4 />} */}
+                    {/* {settings === '6' && <CustomSettings5 />}  */}
                 </div>
             </Card>
         </div>

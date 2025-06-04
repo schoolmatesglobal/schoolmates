@@ -20,7 +20,8 @@ export const SettingsHeader = ({
                     ? '2 Assessments'
                     : settings === '3'
                       ? '3 Assessments'
-                      : 'Custom'
+                      : settings === '4'
+                      ? '4 Assessments' :'Custom'
             }
             loading={loading}
         />
@@ -51,6 +52,13 @@ export const SettingsHeader = ({
                         onClick={() => setSettings('3')}
                     >
                         3 Assessments
+                    </Dropdown.Item>
+                    <Dropdown.Item
+                        eventKey="4"
+                        active={settings === '4'}
+                        onClick={() => setSettings('4')}
+                    >
+                        4 Assessments
                     </Dropdown.Item>
                     {/* <Dropdown.Item
                         eventKey="4"

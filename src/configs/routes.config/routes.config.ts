@@ -163,6 +163,25 @@ export const protectedRoutes: Routes = [
         },
     },
 
+    // Resumption
+    {
+        key: 'results.settings.resumption',
+        path: `results/settings/resumption`,
+        component: lazy(
+            () =>
+                import('@/views/dashboard/results/results-settings/resumption'),
+        ),
+        authority: ['admin', 'principal', 'superadmin'],
+        meta: {
+            header: {
+                title: 'Closure / Resumption Dates',
+                description: 'Closure / Resumption Dates Settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+
     // Extra curricular
 
     {

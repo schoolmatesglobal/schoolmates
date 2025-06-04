@@ -34,6 +34,7 @@ const FirstHalfFooter = () => {
         getDynamicFirstAssessResult: { refetch: refetchFdR },
         getDynamicSecondAssessResult: { refetch: refetchSdR },
         getDynamicThirdAssessResult: { refetch: refetchTdR },
+        getDynamicFourthAssessResult: { refetch: refetchFtdR },
     } = useCompute()
 
     const {
@@ -41,6 +42,7 @@ const FirstHalfFooter = () => {
         getDynamicFirstAssessResult2: fdr3,
         getDynamicSecondAssessResult2: sdr3,
         getDynamicThirdAssessResult2: tdr3,
+        getDynamicFourthAssessResult2: ftdr3,
         getDynamicEndTermResult,
     } = useView()
 
@@ -61,6 +63,10 @@ const FirstHalfFooter = () => {
             refetchTdR()
             tdr3.refetch()
             getDynamicEndTermResult.refetch()
+        } else if (tagValues.assessment?.value === 'Fourth Assessment') {
+            refetchFtdR()
+            ftdr3.refetch()
+            getDynamicEndTermResult.refetch()
         } else {
             refetchMdR()
             mdr3.refetch()
@@ -75,7 +81,9 @@ const FirstHalfFooter = () => {
               ? 'Second Assessment'
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? 'Third Assessment'
-                : 'Midterm'
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? 'Fourth Assessment'
+                  : 'Midterm'
     const assessment =
         tagValues?.assessment?.value === 'First Assessment'
             ? 'first_assesment'
@@ -83,7 +91,9 @@ const FirstHalfFooter = () => {
               ? 'second_assesment'
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? 'third_assesment'
-                : 'midterm'
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? 'fourth_assesment'
+                  : 'midterm'
 
     const newResults = useCallback(() => {
         return computedSubjects?.map((x) => ({
@@ -160,40 +170,6 @@ const FirstHalfFooter = () => {
                 </Button>
             </div>
 
-            {/* <Dialog
-                shouldCloseOnOverlayClick={false}
-                shouldCloseOnEsc={false}
-                isOpen={openModal}
-                onClose={() => setOpenModal(false)}
-            >
-                <div className="flex flex-col items-center">
-                    <h5 className="mb-4 w-full flex justify-center text-center text-[24px]">
-                        Compute First Half Result
-                    </h5>
-
-                    <img
-                        src="/img/others/warning2.png"
-                        alt="warning_image"
-                        className="w-[100px] h-[100px]"
-                    />
-                    <p className="text-[18px] mb-8 px-[5px] mt-2">
-                        Are you sure?
-                    </p>
-
-                    <div className="flex space-x-[20px] justify-center">
-                        <Button onClick={() => setOpenModal(false)}>
-                            Cancel
-                        </Button>
-                        <Button
-                            variant="solid"
-                            loading={isPendingMidtermResult}
-                            onClick={handleDialogConfirm}
-                        >
-                            Yes, Compute
-                        </Button>
-                    </div>
-                </div>
-            </Dialog> */}
             <ConfirmDialog
                 confirmButtonProps={{
                     loading: isPendingMidtermResult,

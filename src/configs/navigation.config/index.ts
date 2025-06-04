@@ -93,6 +93,17 @@ const navigationConfig: NavigationTree[] = [
                         authority: ['admin', 'principal', 'superadmin'],
                         subMenu: [],
                     },
+                    // Resumption Dates
+                    {
+                        key: 'results.settings.resumption',
+                        path: `results/settings/resumption`,
+                        title: 'Resumption Dates',
+                        translateKey: 'nav.results.settings.resumption',
+                        icon: 'resultCompute',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: ['admin', 'principal', 'superadmin'],
+                        subMenu: [],
+                    },
                 ],
             },
             // Result Action

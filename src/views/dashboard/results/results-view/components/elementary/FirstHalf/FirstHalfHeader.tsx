@@ -7,6 +7,7 @@ import { useView } from '../../../util/useView'
 import {
     resultStatusAtom,
     resultStatusCheckAtom,
+    scoreSettingsAtom,
     selectedStudentAtom,
     tagValuesAtom,
 } from '../../../util/store'
@@ -28,31 +29,39 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
     const tagValues = useAtomValue(tagValuesAtom)
     const { isStudent } = useDesignation()
+
+    const scoreSettings = useAtomValue(scoreSettingsAtom)
+
+    const isOneAssess = scoreSettings?.is_default === 1
+    const isTwoAssess = scoreSettings?.assessment_type === 2
+    const isThreeAssess = scoreSettings?.assessment_type === 3
+    const isFourAssess = scoreSettings?.assessment_type === 4
     // const [selectedStudent, setSelectedStudent] = useAtom(selectedStudentAtom)
 
     const {
         releaseResult,
         withholdResult,
         getDynamicMidTermResult2: { data: mdR, refetch: refetchMdR },
-        getDynamicMidTermResult,
         getDynamicFirstAssessResult2: {
             data: fdR,
             // isFetching: isFetchingFdR,
             refetch: refetchFdR,
         },
-        getDynamicFirstAssessResult,
         getDynamicSecondAssessResult2: {
             data: sdR,
             // isFetching: isFetchingSdR,
             refetch: refetchSdR,
         },
-        getDynamicSecondAssessResult,
         getDynamicThirdAssessResult2: {
             data: tdR,
             // isFetching: isFetchingTdR,
             refetch: refetchTdR,
         },
-        getDynamicThirdAssessResult,
+        getDynamicFourthAssessResult2: {
+            data: ftdR,
+            // isFetching: isFetchingFtdR,
+            refetch: refetchFtdR,
+        },
     } = useView()
 
     const resultData =
@@ -62,7 +71,10 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
               ? sdR?.results
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? tdR?.results
-                : mdR?.results
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? ftdR?.results
+                  : mdR?.results
+   
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -74,20 +86,21 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
 
         mutation(undefined, {
             onSuccess: () => {
-                refetchMdR()
-                getDynamicMidTermResult.refetch()
-                refetchFdR()
-                getDynamicFirstAssessResult.refetch()
-                refetchSdR()
-                getDynamicSecondAssessResult.refetch()
-                refetchTdR()
-                getDynamicThirdAssessResult.refetch()
-                // if (tagValues.assessment?.value === 'First Assessment') {
-                // } else if (
-                //     tagValues.assessment?.value === 'Second Assessment'
-                // ) {
-                // } else {
-                // }
+                if (isOneAssess) {
+                    refetchMdR()
+                } else if (isTwoAssess) {
+                    refetchFdR()
+                    refetchSdR()
+                } else if (isThreeAssess) {
+                    refetchFdR()
+                    refetchSdR()
+                    refetchTdR()
+                } else if (isFourAssess) {
+                    refetchFdR()
+                    refetchSdR()
+                    refetchTdR()
+                    refetchFtdR()
+                }
                 setTimeout(() => {
                     toastUtil(
                         action === 'release'
@@ -112,13 +125,13 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
             checked
                 ? handleResultMutation(
                       'release',
-                      'First half result released successfully',
-                      'First half result release failed',
+                      'Result released successfully',
+                      'Result release failed',
                   )
                 : handleResultMutation(
                       'withhold',
-                      'First half result withheld successfully',
-                      'First half result withholding failed',
+                      'Result withheld successfully',
+                      'Result withholding failed',
                   )
         },
         [selectedStudent],
@@ -129,13 +142,13 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
         setResultStatus(resultData?.status)
     }, [resultStatus, selectedStudent, resultData?.status])
 
-    // console.log({
-    //     tagValues,
-    //     resultChecked,
-    //     resultStatus,
-    //     resultData,
-    //     selectedStudent,
-    // })
+    console.log({
+        tagValues,
+        resultChecked,
+        resultStatus,
+        resultData,
+        selectedStudent,
+    })
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -190,22 +203,34 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                         {subjectsLoading ? (
                             <Skeleton width={120} height={20} />
                         ) : (
-                            <TagComp
-                                value={
-                                    resultStatus === 'released'
-                                        ? 'Result Released'
-                                        : resultStatus === 'not-released'
-                                          ? 'Not Released'
-                                          : 'Result Withheld'
-                                }
-                                state={
-                                    resultStatus === 'released'
-                                        ? 'Success'
-                                        : resultStatus === 'not-released'
-                                          ? 'Warning'
-                                          : 'Error'
-                                }
-                            />
+                            <div className="">
+                                {resultStatus && (
+                                    <TagComp
+                                        value={
+                                            resultStatus === 'released'
+                                                ? 'Result Released'
+                                                : resultStatus ===
+                                                    'not-released'
+                                                  ? 'Not Released'
+                                                  : 'Result Withheld'
+                                        }
+                                        state={
+                                            resultStatus === 'released'
+                                                ? 'Success'
+                                                : resultStatus ===
+                                                    'not-released'
+                                                  ? 'Warning'
+                                                  : 'Error'
+                                        }
+                                    />
+                                )}
+                                {!resultStatus && (
+                                    <TagComp
+                                        value={`Not Computed`}
+                                        state="Error"
+                                    />
+                                )}
+                            </div>
                         )}
                     </div>
                 )}

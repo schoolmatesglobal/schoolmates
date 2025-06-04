@@ -2,7 +2,7 @@ import { Card, Skeleton } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useReactToPrint } from 'react-to-print'
 import { mergedArrays } from '../../../util/constant'
 import {
@@ -31,18 +31,40 @@ const FirstHalf = () => {
     const tagValues = useAtomValue(tagValuesAtom)
     const resultChecked = useAtomValue(resultStatusCheckAtom)
 
-    const resultStatus = useAtomValue(resultStatusAtom)
+    const [fakeLoading, setFakeLoading] = useState(false)
+
+    // const resultStatus = useAtomValue(resultStatusAtom)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const { isStudent, user } = useDesignation()
 
     // const { user } = useSessionUser()
     const {
-        getDynamicMidTermResult2: { data: mdR, isFetching: isFetchingMdR },
-        getDynamicFirstAssessResult2: { data: fdR, isFetching: isFetchingFdR },
-        getDynamicSecondAssessResult2: { data: sdR, isFetching: isFetchingSdR },
-        getDynamicThirdAssessResult2: { data: tdR, isFetching: isFetchingTdR },
-
+        getDynamicMidTermResult2: {
+            data: mdR,
+            isFetching: isFetchingMdR,
+            refetch: refetchMdR,
+        },
+        getDynamicFirstAssessResult2: {
+            data: fdR,
+            isFetching: isFetchingFdR,
+            refetch: refetchFdR,
+        },
+        getDynamicSecondAssessResult2: {
+            data: sdR,
+            isFetching: isFetchingSdR,
+            refetch: refetchSdR,
+        },
+        getDynamicThirdAssessResult2: {
+            data: tdR,
+            isFetching: isFetchingTdR,
+            refetch: refetchTdR,
+        },
+        getDynamicFourthAssessResult2: {
+            data: ftdR,
+            isFetching: isFetchingFtdR,
+            refetch: refetchFtdR,
+        },
         releaseResult,
         withholdResult,
     } = useView()
@@ -55,7 +77,9 @@ const FirstHalf = () => {
               ? sdR?.students
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? tdR?.students
-                : mdR?.students
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? ftdR?.students
+                  : mdR?.students
 
     const allSubjects =
         tagValues?.assessment?.value === 'First Assessment'
@@ -64,19 +88,26 @@ const FirstHalf = () => {
               ? sdR?.subjects
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? tdR?.subjects
-                : mdR?.subjects
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? ftdR?.subjects
+                  : mdR?.subjects
 
-    const resultData =
+    const rs =
         tagValues?.assessment?.value === 'First Assessment'
             ? fdR?.results
             : tagValues?.assessment?.value === 'Second Assessment'
               ? sdR?.results
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? tdR?.results
-                : mdR?.results
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? ftdR?.results
+                  : mdR?.results
 
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const resultData = rs as any
     const contentRef = useRef<HTMLDivElement>(null) // Reference for the content to print
 
+    const is40 = scoreSettings?.is_default === 1
     // const maxScore =
     //     scoreSettings?.segments && scoreSettings?.segments?.length <= 2
     //         ? 40
@@ -91,7 +122,9 @@ const FirstHalf = () => {
                 ? scoreSettings?.segments[1]
                 : tagValues?.assessment?.value === 'Third Assessment'
                   ? scoreSettings?.segments[2]
-                  : 40
+                  : tagValues?.assessment?.value === 'Fourth Assessment'
+                    ? scoreSettings?.segments[3]
+                    : 40
 
     const assessmentTitle =
         scoreSettings?.is_default === 1
@@ -103,7 +136,9 @@ const FirstHalf = () => {
                 ? 'SECOND ASSESSMENT REPORT'
                 : tagValues?.assessment?.value === 'Third Assessment'
                   ? 'THIRD ASSESSMENT REPORT'
-                  : 'ASSESSMENT REPORT'
+                  : tagValues?.assessment?.value === 'Fourth Assessment'
+                    ? 'FOURTH ASSESSMENT REPORT'
+                    : 'ASSESSMENT REPORT'
 
     const handlePrint = useReactToPrint({
         contentRef,
@@ -117,15 +152,14 @@ const FirstHalf = () => {
             : '/img/avatars/femalePlaceholder.png'
 
     const allFetchings =
-        // isFetchingSubjects ||
         isFetchingMdR ||
         isFetchingFdR ||
         isFetchingSdR ||
         isFetchingTdR ||
-        // isFetchingFirstAssessmentResults ||
-        // isFetchingSecondAssessmentResults ||
+        isFetchingFtdR ||
         releaseResult.isPending ||
-        withholdResult.isPending
+        withholdResult.isPending ||
+        fakeLoading
 
     // const merged = mergedArrays('first', subjects, assessment)
 
@@ -162,6 +196,38 @@ const FirstHalf = () => {
         setResultStatus(resultData?.status)
         // setSchoolLogoUrl(user?.school?.schlogo)
     }, [selectedStudent, resultData?.results2, resultChecked, allFetchings])
+
+    useEffect(() => {
+        // refetchEndOfTermResult()
+        if (is40) {
+            refetchMdR()
+        } else if (
+            !is40 &&
+            tagValues?.assessment?.value === 'First Assessment'
+        ) {
+            refetchFdR()
+        } else if (
+            !is40 &&
+            tagValues?.assessment?.value === 'Second Assessment'
+        ) {
+            refetchSdR()
+        } else if (
+            !is40 &&
+            tagValues?.assessment?.value === 'Third Assessment'
+        ) {
+            refetchTdR()
+        } else if (
+            !is40 &&
+            tagValues?.assessment?.value === 'Fourth Assessment'
+        ) {
+            refetchFtdR()
+        }
+        // refetchMdr()
+        setFakeLoading(true)
+        setTimeout(() => {
+            setFakeLoading(false)
+        }, 1000)
+    }, [])
 
     console.log({
         // user,

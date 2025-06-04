@@ -615,6 +615,30 @@ export type GetDynamicResultD = {
             status: string
         }
     }[]
+    fourth_assesment?: {
+        id: string
+        attributes: {
+            student_id: string
+            student_fullname: string
+            admission_number: string
+            class_name: string
+            period: string
+            term: string
+            session: string
+            result_type: string
+            results: {
+                subject: string
+                score: string
+            }[]
+            computed_midterm: string
+            teacher_comment: string
+            teachers: {
+                name: string
+                signature: string
+            }[]
+            status: string
+        }
+    }[]
     midterm?: {
         id: string
         attributes: {
@@ -660,3 +684,21 @@ export type GetDynamicResultAPR = {
     message: string
     data: GetDynamicResultD
 }
+
+
+///// RESUMPTION DATES //////
+// Data attributes type
+export type GetResumptionDateD = {
+  id: string;
+  attributes: {
+    session_ends: string;
+    session_resumes: string;
+  };
+};
+
+// API response type
+export type GetResumptionDateAPR = {
+  status: boolean;
+  message: string;
+  data: GetResumptionDateD;
+};

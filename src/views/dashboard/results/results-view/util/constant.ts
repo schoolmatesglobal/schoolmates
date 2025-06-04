@@ -339,6 +339,8 @@ export function mergedArrays2(
     assess1?: any[],
     assess2?: any[],
     assess3?: any[],
+    assess4?: any[],
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ) {
     if (settings?.length === 2) {
@@ -476,6 +478,82 @@ export function mergedArrays2(
                     assessment1,
                     assessment2,
                     assessment3,
+                    exam: examScore,
+                    total,
+                    remark,
+                    subject_average: examItem?.subject_average,
+                    subject_position: examItem?.subject_position,
+                }
+            })
+        return mg
+    } else if (settings?.length === 5) {
+        const mg =
+            subject &&
+            subject.map((subjectItem) => {
+                const examItem =
+                    exam &&
+                    exam.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem1 =
+                    assess1 &&
+                    assess1.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem2 =
+                    assess2 &&
+                    assess2.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem3 =
+                    assess3 &&
+                    assess3.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const testItem4 =
+                    assess4 &&
+                    assess4.find(
+                        (t) =>
+                            t.subject.toLowerCase() ===
+                            subjectItem.subject.toLowerCase(),
+                    )
+                const assessment1 = testItem1
+                    ? parseInt(testItem1.score, 10)
+                    : 0
+                const assessment2 = testItem2
+                    ? parseInt(testItem2.score, 10)
+                    : 0
+                const assessment3 = testItem3
+                    ? parseInt(testItem3.score, 10)
+                    : 0
+                const assessment4 = testItem4
+                    ? parseInt(testItem4.score, 10)
+                    : 0
+
+                const examScore = examItem ? parseInt(examItem.score, 10) : 0
+                const total =
+                    assessment1 +
+                    assessment2 +
+                    assessment3 +
+                    assessment4 +
+                    examScore
+                const remark = total === 0 ? '---' : getRemark(total)
+
+                return {
+                    id: subjectItem.id,
+                    subject: subjectItem.subject,
+                    assessment1,
+                    assessment2,
+                    assessment3,
+                    assessment4,
                     exam: examScore,
                     total,
                     remark,

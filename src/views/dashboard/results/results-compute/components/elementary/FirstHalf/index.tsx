@@ -1,7 +1,7 @@
 import { Card, Input, Skeleton } from '@/components/ui'
 import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import {
     computedSubjectsAtom,
     resultStatusAtom,
@@ -23,15 +23,31 @@ const FirstHalf = () => {
     const [computedSubjects, setComputedSubjects] =
         useAtom(computedSubjectsAtom)
     const selectedStudent = useAtomValue(selectedStudentAtom)
+    const [fakeLoading, setFakeLoading] = useState(false)
 
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
-        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
-        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
-        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
-        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
-
+        getDynamicMidTermResult: {
+            data: mdR,
+            isFetching: isFetchingMdR,
+        },
+        getDynamicFirstAssessResult: {
+            data: fdR,
+            isFetching: isFetchingFdR,
+        },
+        getDynamicSecondAssessResult: {
+            data: sdR,
+            isFetching: isFetchingSdR,
+        },
+        getDynamicThirdAssessResult: {
+            data: tdR,
+            isFetching: isFetchingTdR,
+        },
+        getDynamicFourthAssessResult: {
+            data: ftdR,
+            isFetching: isFetchingFtdR,
+        },
         releaseResult,
         withholdResult,
     } = useCompute()
@@ -43,7 +59,9 @@ const FirstHalf = () => {
               ? sdR?.subjects
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? tdR?.subjects
-                : mdR?.subjects
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? ftdR?.subjects
+                  : mdR?.subjects
 
     const resultData =
         tagValues?.assessment?.value === 'First Assessment'
@@ -52,7 +70,9 @@ const FirstHalf = () => {
               ? sdR?.results
               : tagValues?.assessment?.value === 'Third Assessment'
                 ? tdR?.results
-                : mdR?.results
+                : tagValues?.assessment?.value === 'Fourth Assessment'
+                  ? ftdR?.results
+                  : mdR?.results
 
     const maxScore =
         scoreSettings?.is_default === 1
@@ -64,15 +84,26 @@ const FirstHalf = () => {
                 ? scoreSettings?.segments[1]
                 : tagValues?.assessment?.value === 'Third Assessment'
                   ? scoreSettings?.segments[2]
-                  : 40
+                  : tagValues?.assessment?.value === 'Fourth Assessment'
+                    ? scoreSettings?.segments[3]
+                    : 40
 
     const allFetchings =
         isFetchingMdR ||
         isFetchingFdR ||
         isFetchingSdR ||
         isFetchingTdR ||
+        isFetchingFtdR ||
         releaseResult.isPending ||
-        withholdResult.isPending
+        withholdResult.isPending 
+
+    // const is40 = scoreSettings?.is_default === 1
+    // const is2020 =
+    //     scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 3
+    // const is201010 =
+    //     scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 4
+    // const is10101010 =
+    //     scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 5
 
     useEffect(() => {
         const adjustResults = () => {
@@ -124,6 +155,8 @@ const FirstHalf = () => {
         setResultStatus(resultData?.status)
     }, [selectedStudent, resultData?.results2, allFetchings])
 
+
+
     console.log({
         maxScore,
         // firstAssessmentResults,
@@ -134,6 +167,7 @@ const FirstHalf = () => {
         fdR,
         sdR,
         tdR,
+        ftdR,
     })
 
     return (
