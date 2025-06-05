@@ -46,6 +46,8 @@ const ViewHeader: React.FC = () => {
                 ? scoreSettings?.segments[1]
                 : tagValues?.assessment?.value === 'Third Assessment'
                   ? scoreSettings?.segments[2]
+                  : tagValues?.assessment?.value === 'Fourth Assessment'
+                    ? scoreSettings?.segments[3]
                   : 40
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
@@ -123,11 +125,11 @@ const ViewHeader: React.FC = () => {
                 isOpen={ptsModal}
                 onClose={() => setPtsModal(false)}
             >
-                <h5 className="mb-4">Select Parameters</h5>
-                <div className="pt-[20px] border-t pb-[20px]">
+                <h5 className="mb-[10px] ">Select Parameters</h5>
+                <div className="py-[10px]  border-t">
                     {isAdminPrincipal && (
-                        <div className="mb-[20px]">
-                            <p className="text-[15px] mb-[10px] px-[5px]">
+                        <div className="mb-[10px] ">
+                            <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                                 Class
                             </p>
                             <Select
@@ -144,8 +146,8 @@ const ViewHeader: React.FC = () => {
                             />
                         </div>
                     )}
-                    <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">
+                    <div className="mb-[10px] ">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                             Session
                         </p>
                         <Select
@@ -161,8 +163,8 @@ const ViewHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">Term</p>
+                    <div className="mb-[10px] ">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">Term</p>
                         <Select
                             isSearchable={false}
                             placeholder="Select Term"
@@ -176,8 +178,8 @@ const ViewHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">Period</p>
+                    <div className="mb-[10px] ">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">Period</p>
                         <Select
                             isSearchable={false}
                             placeholder="Select Period"
@@ -195,7 +197,7 @@ const ViewHeader: React.FC = () => {
                         scoreSettings?.segments &&
                         scoreSettings?.segments?.length > 2 && (
                             <div>
-                                <p className="text-[15px] mb-[10px] px-[5px]">
+                                <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                                     Assessment{' '}
                                     <span className="text-[12px]">
                                         ({scoreSettings?.label})
@@ -216,7 +218,7 @@ const ViewHeader: React.FC = () => {
                             </div>
                         )}
                 </div>
-                <div className="text-right mt-6">
+                <div className="text-right mt-[10px] ">
                     <Button
                         className="ltr:mr-2 rtl:ml-2"
                         variant="plain"

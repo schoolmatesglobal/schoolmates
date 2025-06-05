@@ -119,10 +119,10 @@ const ComputeHeader: React.FC = () => {
                 isOpen={ptsModal}
                 onClose={() => setPtsModal(false)}
             >
-                <h5 className="mb-4">Select Parameters</h5>
-                <div className="pt-[20px] border-t pb-[20px]">
-                    <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">
+                <h5 className="mb-[10px] md:mb-[15px]">Select Parameters</h5>
+                <div className="py-[10px] md:py-[20px] border-t">
+                    <div className="mb-[10px] md:mb-[20px]">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                             Session
                         </p>
                         <Select
@@ -138,8 +138,10 @@ const ComputeHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">Term</p>
+                    <div className="mb-[10px] md:mb-[20px]">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
+                            Term
+                        </p>
                         <Select
                             isSearchable={false}
                             placeholder="Select Term"
@@ -153,8 +155,10 @@ const ComputeHeader: React.FC = () => {
                             }
                         />
                     </div>
-                    <div className="mb-[20px]">
-                        <p className="text-[15px] mb-[10px] px-[5px]">Period</p>
+                    <div className="mb-[10px] md:mb-[20px]">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
+                            Period
+                        </p>
                         <Select
                             isSearchable={false}
                             placeholder="Select Period"
@@ -172,7 +176,7 @@ const ComputeHeader: React.FC = () => {
                         scoreSettings?.segments &&
                         scoreSettings?.segments?.length > 2 && (
                             <div>
-                                <p className="text-[15px] mb-[10px] px-[5px]">
+                                <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                                     Assessment{' '}
                                     <span className="text-[12px]">
                                         ({scoreSettings?.label})
@@ -194,7 +198,7 @@ const ComputeHeader: React.FC = () => {
                             </div>
                         )}
                 </div>
-                <div className="text-right mt-6">
+                <div className="text-right mt-[10px] md:mt-[20px]">
                     <Button
                         className="ltr:mr-2 rtl:ml-2"
                         variant="plain"
