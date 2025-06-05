@@ -174,8 +174,8 @@ export const protectedRoutes: Routes = [
         authority: ['admin', 'principal', 'superadmin'],
         meta: {
             header: {
-                title: 'Closure / Resumption Dates',
-                description: 'Closure / Resumption Dates Settings',
+                title: 'Closing / Resumption Date',
+                description: 'Closing / Resumption Date Settings',
                 contained: true,
             },
             footer: true,

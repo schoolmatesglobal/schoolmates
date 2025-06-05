@@ -24,26 +24,7 @@ const CustomSettings1 = ({ loading }: { loading: boolean }) => {
         setter(sanitized)
     }
 
-    const handleChange = (
-        value: string,
-        which: 'assessment1' | 'assessment2',
-    ) => {
-        // Remove any non-digit characters
-        const numericValue = value.replace(/\D/g, '')
-        const parsedValue = parseInt(numericValue || '0', 10)
-
-        // Clamp the value between 0 and 40
-        const clampedValue = Math.min(parsedValue, 40)
-        const otherValue = 40 - clampedValue
-
-        if (which === 'assessment1') {
-            setAssessment1(clampedValue.toString())
-            setAssessment2(otherValue.toString())
-        } else {
-            setAssessment2(clampedValue.toString())
-            setAssessment1(otherValue.toString())
-        }
-    }
+   
 
     return (
         <div>
