@@ -7,9 +7,26 @@ const CustomSettings1 = ({ loading }: { loading: boolean }) => {
     const [assessment1, setAssessment1] = useAtom(assessment1Atom)
     const [assessment2, setAssessment2] = useAtom(assessment2Atom)
 
+    const sanitizeInput = (value: string): string => {
+        // Remove non-digit characters
+        const numeric = value.replace(/\D/g, '')
+        if (!numeric) return ''
+        // Clamp to max of 40
+        const num = Math.min(parseInt(numeric, 10), 40)
+        return num.toString()
+    }
+
+    const handleAssessmentChange = (
+        value: string,
+        setter: (val: string) => void,
+    ) => {
+        const sanitized = sanitizeInput(value)
+        setter(sanitized)
+    }
+
     const handleChange = (
         value: string,
-        which: 'assessment1' | 'assessment2'
+        which: 'assessment1' | 'assessment2',
     ) => {
         // Remove any non-digit characters
         const numericValue = value.replace(/\D/g, '')
@@ -38,13 +55,23 @@ const CustomSettings1 = ({ loading }: { loading: boolean }) => {
                         subtitle="Assess. 1"
                         value={assessment1}
                         loading={loading}
-                        onChange={(e) => handleChange(e.target.value, 'assessment1')}
+                        onChange={(e) =>
+                            handleAssessmentChange(
+                                e.target.value,
+                                setAssessment1,
+                            )
+                        }
                     />
                     <InputCard
                         subtitle="Assess. 2"
                         value={assessment2}
                         loading={loading}
-                        onChange={(e) => handleChange(e.target.value, 'assessment2')}
+                        onChange={(e) =>
+                            handleAssessmentChange(
+                                e.target.value,
+                                setAssessment2,
+                            )
+                        }
                     />
                 </InputGroup>
 
@@ -72,7 +99,8 @@ const CustomSettings1 = ({ loading }: { loading: boolean }) => {
             </div>
 
             <p className="w-full text-center mt-[30px]">
-                <span className="font-bold">NB:</span> Assess. 1 and Assess. 2 must add up to 40 Mks, and none should be zero.
+                <span className="font-bold">NB:</span> Assess. 1 and Assess. 2
+                must add up to 40 Mks, and none should be zero.
             </p>
         </div>
     )

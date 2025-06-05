@@ -75,6 +75,8 @@ const ResultSettings = () => {
             '2': {
                 validate: () =>
                     Number(assessment1) > 0 && Number(assessment2) > 0,
+                validate2: () =>
+                    Number(assessment1) + Number(assessment2) === 40,
                 value: `${assessment1}-${assessment2}-${60}`,
                 successMessage: 'Updated to 2 Assessments successfully',
                 errorMessage: 'Update to 2 Assessments failed',
