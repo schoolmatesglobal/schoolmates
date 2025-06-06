@@ -115,10 +115,14 @@ const SecondHalfFooter = ({
             //     psychomotorPerformance?.some((pr) => pr.score === undefined))
             (hasMonitoringData &&
                 additionalCreds?.psychomotor_performance?.length === 0) ||
-            (hasMonitoringData && additionalCreds?.pupil_report?.length === 0)
-            ||
-            (hasMonitoringData && pupilReport?.some((pr) => pr.score === undefined)) ||
-            (hasMonitoringData && psychomotorPerformance?.some((pr) => pr.score === undefined))
+            (hasMonitoringData &&
+                additionalCreds?.pupil_report?.length === 0) ||
+            (hasMonitoringData &&
+                (pupilReport?.some((pr) => pr.score === undefined) ||
+                    pupilReport?.length === 0)) ||
+            (hasMonitoringData &&
+                (psychomotorPerformance?.some((pr) => pr.score === undefined) || 
+                    psychomotorPerformance?.length === 0))
         ) {
             toastUtil(
                 'Psychomotor / Pupil Report',

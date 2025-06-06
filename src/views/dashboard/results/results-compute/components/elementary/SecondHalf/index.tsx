@@ -12,16 +12,13 @@ import {
     extraActivitiesAtom,
     hosCommentAtom,
     resultStatusAtom2,
-    scoreTypeAtom,
     selectedStudentAtom,
     subjectsLoadingAtom2,
-    teacherCommentAtom2,
+    teacherCommentAtom2
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
 import SecondHalfFooter from './SecondHalfFooter'
 import SecondHalfHeader from './SecondHalfHeader'
-import MySelect from '@/components/ui/Select/my-select'
-import { MdKeyboardArrowDown } from 'react-icons/md'
 
 const SecondHalf = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
