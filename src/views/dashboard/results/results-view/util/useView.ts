@@ -1112,6 +1112,7 @@ export const useView = (secondHalfType: string = 'start') => {
                             id: i + 1,
                             subject: toSentenceCase(dt.subject),
                             Remark: toSentenceCase(dt.Remark),
+                            // 'Average Score': dt['Average Score']?.toFixed(1),
                         }
                     }) ?? []
                 // console.log({

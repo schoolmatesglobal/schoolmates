@@ -12,6 +12,7 @@ import {
     settingsEnd,
 } from '../../results-settings/sheet/util/constant'
 import { ScoreSettings } from '@/@types/common'
+import _ from 'lodash'
 
 export const useCompute = (secondHalfType: string = 'start') => {
     const apiServices = new APIServices()
@@ -270,6 +271,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                           })
                         : []
 
+                const sortedSubjects = _?.sortBy(subjects, 'subject')
+
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -286,9 +289,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
                           })
                         : []
 
+                const sortedResults = _?.sortBy(results, 'subject')
+
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
-                    results2: results,
+                    results2: sortedResults,
                 }
 
                 const grading =
@@ -306,7 +311,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 console.log({
                     dMData: data,
                     students,
-                    subjects,
+                    subjects: sortedSubjects,
                     results: finalResult,
                     sId,
                     user,
@@ -405,6 +410,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                           })
                         : []
 
+                const sortedSubjects = _?.sortBy(subjects, 'subject')
+
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -420,13 +427,18 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
+                const sortedResults = _?.sortBy(results, 'subject')
 
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
-                    results2: results,
+                    results2: sortedResults,
                 }
 
-                return { students, subjects, results: finalResult }
+                return {
+                    students,
+                    subjects: sortedSubjects,
+                    results: finalResult,
+                }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
                     results2?: {
@@ -517,7 +529,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -533,10 +545,10 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
-                    results2: results,
+                    results2: sortedResults,
                 }
                 console.log({
                     dSData: data,
@@ -547,7 +559,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
                     user,
                     selectedStudent,
                 })
-                return { students, subjects, results: finalResult }
+                return {
+                    students,
+                    subjects: sortedSubjects,
+                    results: finalResult,
+                }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
                     results2?: {
@@ -638,7 +654,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -654,10 +670,10 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
-                    results2: results,
+                    results2: sortedResults,
                 }
                 // console.log({
                 //     dTData: data,
@@ -668,7 +684,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 //     user,
                 //     selectedStudent,
                 // })
-                return { students, subjects, results: finalResult }
+                return {
+                    students,
+                    subjects: sortedSubjects,
+                    results: finalResult,
+                }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
                     results2?: {
@@ -759,7 +779,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -775,10 +795,10 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
-                    results2: results,
+                    results2: sortedResults,
                 }
                 // console.log({
                 //     dFTData: data,
@@ -789,7 +809,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 //     user,
                 //     selectedStudent,
                 // })
-                return { students, subjects, results: finalResult }
+                return {
+                    students,
+                    subjects: sortedSubjects,
+                    results: finalResult,
+                }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
                     results2?: {
@@ -879,7 +903,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -895,10 +919,10 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-
+                const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
-                    results2: results,
+                    results2: sortedResults,
                 }
                 console.log({
                     dETData: data,
@@ -909,7 +933,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
                     user,
                     selectedStudent,
                 })
-                return { students, subjects, results: finalResult }
+                return {
+                    students,
+                    subjects: sortedSubjects,
+                    results: finalResult,
+                }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
                     results2?: {

@@ -2,10 +2,7 @@ import { TagComp } from '@/components/my_components/TagComp'
 import { Skeleton } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtomValue } from 'jotai'
-import {
-    resultStatusAtom2,
-    selectedStudentAtom
-} from '../../../util/store'
+import { resultStatusAtom2, selectedStudentAtom } from '../../../util/store'
 
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
@@ -16,7 +13,6 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const resultStatus = useAtomValue(resultStatusAtom2)
-    
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -29,54 +25,33 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                             : 'Student'}
                         {"'s Result"}
                     </h4>
-                    {/* {subjectsLoading ? (
-                        <Skeleton
-                            width={50}
-                            height={28}
-                            className="rounded-full"
-                        />
-                    ) : (
-                        <Switcher
-                            unCheckedContent={
-                                <BiLockOpen className="text-lg" />
-                            }
-                            checkedContent={<BiLock className="text-lg" />}
-                            disabled={
-                                !resultStatus ||
-                                releaseResult.isPending ||
-                                withholdResult.isPending
-                            }
-                            checked={resultChecked}
-                            switcherClass={`${
-                                resultStatus === 'released'
-                                    ? 'bg-green-500'
-                                    : resultStatus === 'not-released'
-                                      ? 'bg-yellow-500'
-                                      : 'bg-gray-500'
-                            }`}
-                            onChange={handleSwitchChange}
-                        />
-                    )} */}
                 </div>
                 {subjectsLoading ? (
                     <Skeleton width={120} height={20} />
                 ) : (
-                    <TagComp
-                        value={
-                            resultStatus === 'released'
-                                ? 'Released'
-                                : resultStatus === 'not-released'
-                                  ? 'Not Released'
-                                  : 'Withheld'
-                        }
-                        state={
-                            resultStatus === 'released'
-                                ? 'Success'
-                                : resultStatus === 'not-released'
-                                  ? 'Warning'
-                                  : 'Error'
-                        }
-                    />
+                    <div>
+                        {resultStatus && (
+                            <TagComp
+                                value={
+                                    resultStatus === 'released'
+                                        ? 'Released'
+                                        : resultStatus === 'not-released'
+                                          ? 'Not Released'
+                                          : 'Withheld'
+                                }
+                                state={
+                                    resultStatus === 'released'
+                                        ? 'Success'
+                                        : resultStatus === 'not-released'
+                                          ? 'Warning'
+                                          : 'Error'
+                                }
+                            />
+                        )}
+                        {!resultStatus && (
+                            <TagComp value={`Not Computed`} state="Error" />
+                        )}
+                    </div>
                 )}
             </div>
         </div>

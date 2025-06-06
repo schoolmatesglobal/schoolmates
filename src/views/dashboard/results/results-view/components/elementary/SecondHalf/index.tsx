@@ -1,13 +1,12 @@
 import { Card, Checkbox, Skeleton } from '@/components/ui'
-import { REDIRECT_URL_KEY } from '@/constants/app.constant'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { useResumption } from '@/views/dashboard/results/results-settings/resumption/util/useResumption'
 import type { ApexOptions } from 'apexcharts'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
-import { useNavigate } from 'react-router-dom'
 import { useReactToPrint } from 'react-to-print'
 import {
     ComputedActivity,
@@ -52,7 +51,7 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import SecondHalfHeader from './SecondHalfHeader'
-import { useResumption } from '@/views/dashboard/results/results-settings/resumption/util/useResumption'
+import _ from 'lodash'
 
 const SecondHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -175,7 +174,7 @@ const SecondHalf = () => {
     const is10101010 =
         scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 5
 
-    const allSubjects = dynamicEndTermResults?.subjects
+    const allSubjects = _.sortBy(dynamicEndTermResults?.subjects, 'subject')
     const merged2 = useMemo(() => {
         return (
             mergedArrays2(
@@ -962,20 +961,20 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                         </div>
                                                         {/* exam value */}
                                                         <Title
                                                             text={rs.exam}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* total value */}
                                                         <Title
                                                             text={rs.total}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* class average value */}
                                                         <Title
@@ -984,7 +983,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* grade value */}
                                                         <Title
@@ -1000,7 +999,7 @@ const SecondHalf = () => {
                                                                     : '---'
                                                             }
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* subject position value */}
                                                         <Title
@@ -1009,7 +1008,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* remark value */}
                                                         <Title
@@ -1025,7 +1024,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.Remark}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                     </div>
                                                 )
@@ -1053,7 +1052,7 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                             <Title
                                                                 text={
@@ -1062,20 +1061,20 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                         </div>
                                                         {/* exam value */}
                                                         <Title
                                                             text={rs.exam}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* total value */}
                                                         <Title
                                                             text={rs.total}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* class average value */}
                                                         <Title
@@ -1084,7 +1083,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* grade value */}
                                                         <Title
@@ -1100,7 +1099,7 @@ const SecondHalf = () => {
                                                                     : '---'
                                                             }
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* subject position value */}
                                                         <Title
@@ -1109,7 +1108,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* remark value */}
                                                         <Title
@@ -1125,7 +1124,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.Remark}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                     </div>
                                                 )
@@ -1153,7 +1152,7 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                             <Title
                                                                 text={
@@ -1162,7 +1161,7 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                             <Title
                                                                 text={
@@ -1171,20 +1170,20 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                         </div>
                                                         {/* exam value */}
                                                         <Title
                                                             text={rs.exam}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* total value */}
                                                         <Title
                                                             text={rs.total}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* class average value */}
                                                         <Title
@@ -1193,7 +1192,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* grade value */}
                                                         <Title
@@ -1209,7 +1208,7 @@ const SecondHalf = () => {
                                                                     : '---'
                                                             }
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* subject position value */}
                                                         <Title
@@ -1218,7 +1217,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* remark value */}
                                                         <Title
@@ -1234,7 +1233,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.Remark}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                     </div>
                                                 )
@@ -1262,7 +1261,7 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                             <Title
                                                                 text={
@@ -1271,7 +1270,7 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                             <Title
                                                                 text={
@@ -1280,7 +1279,7 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                             <Title
                                                                 text={
@@ -1289,20 +1288,20 @@ const SecondHalf = () => {
                                                                 titleWrap={
                                                                     false
                                                                 }
-                                                                className="flex-[1] text-black bg-lime-200/20 text-[14px]/[15px] flex items-center w-full h-full justify-center"
+                                                                className="flex-[1] text-black  text-[14px]/[15px] flex items-center w-full h-full justify-center"
                                                             />
                                                         </div>
                                                         {/* exam value */}
                                                         <Title
                                                             text={rs.exam}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* total value */}
                                                         <Title
                                                             text={rs.total}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* class average value */}
                                                         <Title
@@ -1311,7 +1310,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* grade value */}
                                                         <Title
@@ -1327,7 +1326,7 @@ const SecondHalf = () => {
                                                                     : '---'
                                                             }
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* subject position value */}
                                                         <Title
@@ -1336,7 +1335,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                         {/* remark value */}
                                                         <Title
@@ -1352,7 +1351,7 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.Remark}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black bg-lime-200/20"
+                                                            className="col-span-1 text-black "
                                                         />
                                                     </div>
                                                 )

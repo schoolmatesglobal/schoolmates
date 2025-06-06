@@ -1,8 +1,8 @@
 import { toSentenceCase } from '@/utils/logics'
 import { useAtomValue } from 'jotai'
-import {
-    selectedStudentAtom
-} from '../../../util/store'
+import { resultStatusAtom, selectedStudentAtom } from '../../../util/store'
+import { Skeleton } from '@/components/ui'
+import { TagComp } from '@/components/my_components/TagComp'
 
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
@@ -12,6 +12,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     subjectsLoading,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
+    const resultStatus = useAtomValue(resultStatusAtom)
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -25,6 +26,33 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                         {"'s Result"}
                     </h4>
                 </div>
+                {subjectsLoading ? (
+                    <Skeleton width={120} height={20} />
+                ) : (
+                    <div>
+                        {resultStatus && (
+                            <TagComp
+                                value={
+                                    resultStatus === 'released'
+                                        ? 'Released'
+                                        : resultStatus === 'not-released'
+                                          ? 'Not Released'
+                                          : 'Withheld'
+                                }
+                                state={
+                                    resultStatus === 'released'
+                                        ? 'Success'
+                                        : resultStatus === 'not-released'
+                                          ? 'Warning'
+                                          : 'Error'
+                                }
+                            />
+                        )}
+                        {!resultStatus && (
+                            <TagComp value={`Not Computed`} state="Error" />
+                        )}
+                    </div>
+                )}
             </div>
         </div>
     )

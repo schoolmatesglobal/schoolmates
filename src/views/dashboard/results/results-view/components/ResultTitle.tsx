@@ -8,7 +8,7 @@ const Title = ({
     hasTwoTitleRows,
     children,
 }: {
-    text?: string | number | undefined | null
+    text?: string | number | undefined | null | React.ReactNode
     className?: string
     titleWrap?: boolean
     hasTwoTitleRows?: boolean

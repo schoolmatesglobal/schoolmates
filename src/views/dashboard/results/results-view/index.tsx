@@ -1,3 +1,4 @@
+import { ScoreSettings } from '@/@types/common'
 import { Card } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
@@ -7,7 +8,6 @@ import ViewHeader from './components/ViewHeader'
 import Elementary from './components/elementary'
 import { scoreSettingsAtom, tagValuesAtom } from './util/store'
 import { useView } from './util/useView'
-import { ScoreSettings } from '@/@types/common'
 
 /** Example purpose only */
 const ResultView = () => {
@@ -18,7 +18,7 @@ const ResultView = () => {
     // const sideNavCollapse = layout.sideNavCollapse
 
     // const setResultType = useSetAtom(resultTypeAtom)
-    const [scoreSettings, setScoreSettings] = useAtom(scoreSettingsAtom)
+    const setScoreSettings = useSetAtom(scoreSettingsAtom)
 
     const { isStudent } = useDesignation()
 
@@ -33,6 +33,7 @@ const ResultView = () => {
         },
     } = useView()
 
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
     const scoreSet = scoreSettingsData as any
 
     useEffect(() => {

@@ -21,6 +21,7 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import FirstHalfHeader from './FirstHalfHeader'
+import _ from 'lodash'
 
 const FirstHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -81,7 +82,7 @@ const FirstHalf = () => {
                   ? ftdR?.students
                   : mdR?.students
 
-    const allSubjects =
+    const allSub =
         tagValues?.assessment?.value === 'First Assessment'
             ? fdR?.subjects
             : tagValues?.assessment?.value === 'Second Assessment'
@@ -91,7 +92,8 @@ const FirstHalf = () => {
                 : tagValues?.assessment?.value === 'Fourth Assessment'
                   ? ftdR?.subjects
                   : mdR?.subjects
-
+    //eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const allSubjects = _?.sortBy(allSub, 'subject') as any[]
     const rs =
         tagValues?.assessment?.value === 'First Assessment'
             ? fdR?.results
@@ -164,7 +166,7 @@ const FirstHalf = () => {
     // const merged = mergedArrays('first', subjects, assessment)
 
     const merged = useMemo(() => {
-        return mergedArrays('first', allSubjects as any[], assessment) ?? []
+        return mergedArrays('first', allSubjects, assessment) ?? []
     }, [allSubjects, assessment])
 
     const totalMarks = useMemo(() => {

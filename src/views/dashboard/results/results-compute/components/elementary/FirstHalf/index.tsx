@@ -14,6 +14,7 @@ import {
 import { useCompute } from '../../../util/useCompute'
 import FirstHalfFooter from './FirstHalfFooter'
 import FirstHalfHeader from './FirstHalfHeader'
+import _ from 'lodash'
 
 const FirstHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -28,22 +29,10 @@ const FirstHalf = () => {
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
-        getDynamicMidTermResult: {
-            data: mdR,
-            isFetching: isFetchingMdR,
-        },
-        getDynamicFirstAssessResult: {
-            data: fdR,
-            isFetching: isFetchingFdR,
-        },
-        getDynamicSecondAssessResult: {
-            data: sdR,
-            isFetching: isFetchingSdR,
-        },
-        getDynamicThirdAssessResult: {
-            data: tdR,
-            isFetching: isFetchingTdR,
-        },
+        getDynamicMidTermResult: { data: mdR, isFetching: isFetchingMdR },
+        getDynamicFirstAssessResult: { data: fdR, isFetching: isFetchingFdR },
+        getDynamicSecondAssessResult: { data: sdR, isFetching: isFetchingSdR },
+        getDynamicThirdAssessResult: { data: tdR, isFetching: isFetchingTdR },
         getDynamicFourthAssessResult: {
             data: ftdR,
             isFetching: isFetchingFtdR,
@@ -63,6 +52,7 @@ const FirstHalf = () => {
                   ? ftdR?.subjects
                   : mdR?.subjects
 
+    // const allSubjects = _?.sortBy(allSub, 'subject') ?? []
     const resultData =
         tagValues?.assessment?.value === 'First Assessment'
             ? fdR?.results
@@ -95,7 +85,7 @@ const FirstHalf = () => {
         isFetchingTdR ||
         isFetchingFtdR ||
         releaseResult.isPending ||
-        withholdResult.isPending 
+        withholdResult.isPending
 
     // const is40 = scoreSettings?.is_default === 1
     // const is2020 =
@@ -141,6 +131,7 @@ const FirstHalf = () => {
             resultData?.results2 !== undefined && resultData.results2.length > 0
                 ? adjustResults
                 : allSubjects
+        // const fs = _?.sortBy(finalSubjects, 'subject') ?? []
 
         if (allFetchings) {
             setSubjectsLoading(true)
@@ -155,12 +146,11 @@ const FirstHalf = () => {
         setResultStatus(resultData?.status)
     }, [selectedStudent, resultData?.results2, allFetchings])
 
-
-
     console.log({
         maxScore,
         // firstAssessmentResults,
         // midtermResults,
+        computedSubjects,
         tagValues,
         resultData,
         mdR,

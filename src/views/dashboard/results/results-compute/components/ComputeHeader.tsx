@@ -42,7 +42,9 @@ const ComputeHeader: React.FC = () => {
                 ? scoreSettings?.segments[1]
                 : tagValues?.assessment?.value === 'Third Assessment'
                   ? scoreSettings?.segments[2]
-                  : 40
+                  : tagValues?.assessment?.value === 'Fourth Assessment'
+                    ? scoreSettings?.segments[3]
+                    : 40
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 

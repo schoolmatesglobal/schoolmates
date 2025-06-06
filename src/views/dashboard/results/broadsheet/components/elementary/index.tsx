@@ -92,25 +92,7 @@ const Elementary = () => {
         return student
     }
 
-    // function fillMissingSubjects(
-    //     studentsData: StudentD[] = [],
-    //     subjectRef: string[] = [],
-    // ) {
-    //     studentsData.forEach((student) => {
-    //         const studentSubjects = student.results.map((result) =>
-    //             result?.subject?.toUpperCase(),
-    //         )
-
-    //         subjectRef.forEach((subject) => {
-    //             if (!studentSubjects.includes(subject?.toUpperCase())) {
-    //                 student.results.push({
-    //                     subject,
-    //                     total_score: 0,
-    //                 })
-    //             }
-    //         })
-    //     })
-    // }
+ 
 
     const updatedStudentsData = results?.map((rs) => {
         return calculateTotalAndAverage(rs)

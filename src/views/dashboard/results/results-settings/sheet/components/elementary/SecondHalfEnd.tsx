@@ -192,7 +192,7 @@ const SecondHalfEnd = () => {
                             <div>
                                 {renderImageSection(
                                     academicSession?.value === '1',
-                                    '/img/others/sheet_academic_session.jpg',
+                                    '/img/others/sheet_academic_session_end.jpg',
                                 )}
                                 {renderImageSection(
                                     academicRating?.value === '1' &&
