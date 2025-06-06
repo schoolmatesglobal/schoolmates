@@ -75,8 +75,8 @@ const SecondHalfFooter = ({
             additionalCreds?.pupil_report?.map((ac) => {
                 return {
                     ...ac,
-                    score: ac?.score,
-                    // score: ac?.score?.value,
+                    // score: ac?.score,
+                    score: ac?.score?.value || ac?.score,
                 }
             }) ?? []
         )
@@ -87,8 +87,8 @@ const SecondHalfFooter = ({
             additionalCreds?.psychomotor_performance?.map((ac) => {
                 return {
                     ...ac,
-                    score: ac?.score,
-                    // score: ac?.score?.value,
+                    // score: ac?.score,
+                    score: ac?.score?.value || ac?.score,
                 }
             }) ?? []
         )
@@ -107,18 +107,18 @@ const SecondHalfFooter = ({
             return
         }
         if (
-            (hasMonitoringData && psychomotorPerformance?.length === 0) ||
-            (hasMonitoringData && pupilReport?.length === 0) ||
-            (hasMonitoringData &&
-                pupilReport?.some((pr) => pr.score === undefined)) ||
-            (hasMonitoringData &&
-                psychomotorPerformance?.some((pr) => pr.score === undefined))
+            // (hasMonitoringData && psychomotorPerformance?.length === 0) ||
+            // (hasMonitoringData && pupilReport?.length === 0) ||
             // (hasMonitoringData &&
-            //     additionalCreds?.psychomotor_performance?.length === 0) ||
-            // additionalCreds?.pupil_report?.length === 0
-            // ||
-            // pupilReport?.some((pr) => pr.score === undefined) ||
-            // psychomotorPerformance?.some((pr) => pr.score === undefined)
+            //     pupilReport?.some((pr) => pr.score === undefined)) ||
+            // (hasMonitoringData &&
+            //     psychomotorPerformance?.some((pr) => pr.score === undefined))
+            (hasMonitoringData &&
+                additionalCreds?.psychomotor_performance?.length === 0) ||
+            (hasMonitoringData && additionalCreds?.pupil_report?.length === 0)
+            ||
+            (hasMonitoringData && pupilReport?.some((pr) => pr.score === undefined)) ||
+            (hasMonitoringData && psychomotorPerformance?.some((pr) => pr.score === undefined))
         ) {
             toastUtil(
                 'Psychomotor / Pupil Report',
