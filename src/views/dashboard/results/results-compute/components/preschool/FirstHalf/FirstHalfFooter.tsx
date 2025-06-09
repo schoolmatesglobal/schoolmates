@@ -64,7 +64,7 @@ const FirstHalfFooter = () => {
                 student_id: selectedStudent?.id,
                 student_fullname: `${selectedStudent?.surname} ${selectedStudent?.firstname} ${selectedStudent?.middlename}`,
                 admission_number: selectedStudent?.admission_number,
-                class_name: selectedStudent?.class,
+                class_name: selectedStudent?.present_class,
                 period: tagValues.period?.value,
                 term: tagValues.term?.value,
                 session: tagValues.session?.value,

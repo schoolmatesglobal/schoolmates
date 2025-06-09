@@ -71,6 +71,7 @@ export type User = {
     username?: string
     phoneno?: string
     class?: string
+    present_class?: string
     class_id?: string | number
     class_assigned?: string
     teacher_type?: string
