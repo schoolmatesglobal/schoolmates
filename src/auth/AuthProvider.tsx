@@ -69,6 +69,10 @@ function AuthProvider({ children }: AuthProviderProps) {
                 userName: userInput.username,
                 is_preschool: isPreschool,
                 authority: [authority],
+                authority2: [isPreschool ? 'preschool' : 'elementary'],
+                authority3: [
+                    userInput?.plan ? userInput?.plan : 'STARTER PLAN',
+                ],
             })
         }
     }

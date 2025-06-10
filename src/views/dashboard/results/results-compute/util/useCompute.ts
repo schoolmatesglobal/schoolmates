@@ -115,38 +115,6 @@ export const useCompute = (secondHalfType: string = 'start') => {
         },
     })
 
-    ///// getPreschoolSubjects
-    // const getPreschoolSubjects = useQuery({
-    //     ...queryOptions,
-    //     queryKey: ['GET_PRE_SCHOOL_SUBJECTS_COMPUTE'],
-    //     enabled: Boolean(isPreSchool),
-    //     queryFn: () =>
-    //         apiServices.getPreSchoolSubjectsByClass(
-    //             tagValues.period?.value as string,
-    //             tagValues.term?.value as string,
-    //             tagValues.session?.value as string,
-    //             classN as string,
-    //         ),
-
-    //     select: (data) => {
-    //         const gr = data?.data
-    //         console.log({ grdata: data, gr })
-    //         return gr
-    //     },
-    // })
-
-    ////getResultType
-    // const getResultType = useQuery({
-    //     ...queryOptions,
-    //     queryKey: ['GET_RESULT_TYPE_COMPUTE'],
-    //     queryFn: () => apiServices.getResultType(),
-    //     select: (data) => {
-    //         const gr = data?.data
-    //         // console.log({ grdata: data, gr })
-    //         return gr
-    //     },
-    // })
-
     /////// getStudentByClassName/////////////
     const getStudentByClassName = useQuery({
         ...queryOptions,
@@ -173,7 +141,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
         ...queryOptions,
         queryKey: ['GET_SUBJECTS_BY_CLASS_COMPUTE', classN],
         queryFn: () => apiServices.getSubjectByClass(classN),
-        enabled: Boolean(classN) && !isPreSchool,
+        enabled: Boolean(classN && !isPreSchool),
         select(data) {
             const uniqueSub = uniqueArray(
                 data?.data[0]?.attributes?.subject,
@@ -193,6 +161,67 @@ export const useCompute = (secondHalfType: string = 'start') => {
             // console.log({ mdata: data, fm })
 
             return fm
+        },
+    })
+
+    ////////// getPreschoolSubjects ////////
+    const getPreschoolSubjects = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_PRE_SCHOOL_SUBJECTS_COMPUTE',
+            classN,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues.session?.value,
+        ],
+        enabled: Boolean(
+            classN &&
+                isPreSchool &&
+                tagValues.period?.value &&
+                tagValues.term?.value &&
+                tagValues.session?.value,
+        ),
+        queryFn: () =>
+            apiServices.getPreSchoolSubjectsByClass(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+                classN as string,
+            ),
+        select: (data) => {
+            const gr = data?.data[0]?.attributes?.subjects
+            const uniqueSub = uniqueArray(gr, 'name') ?? []
+            console.log({ grdata: data, gr, tagValues, uniqueSub })
+            return uniqueSub
+        },
+    })
+
+    ////getPreschoolCompiledResults /////
+    const getPreschoolCompiledResults = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_PRE_SCHOOL_COMPLIED_RESULTS',
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues.session?.value,
+        ],
+        enabled: Boolean(
+            isPreSchool &&
+                tagValues.period?.value &&
+                tagValues.term?.value &&
+                tagValues.session?.value,
+        ),
+        queryFn: () =>
+            apiServices.getPreSchoolCompiledResults(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+            ),
+        select: (data) => {
+            const gcr = data?.data[0]?.attributes?.subjects
+            const uniqueSub = uniqueArray(gcr, 'name') ?? []
+            console.log({ grdata: data, gcr, tagValues, uniqueSub })
+            return uniqueSub
         },
     })
 
@@ -1067,8 +1096,16 @@ export const useCompute = (secondHalfType: string = 'start') => {
         getStudentByClassName.error,
         getSubjectByClass.error,
         getActivities.error,
-        // getResultType.error,
         getReports.error,
+        getSheetSettings.error,
+        getPreschoolSubjects.error,
+        getPreschoolCompiledResults.error,
+        getDynamicMidTermResult.error,
+        getDynamicFirstAssessResult.error,
+        getDynamicSecondAssessResult.error,
+        getDynamicThirdAssessResult.error,
+        getDynamicFourthAssessResult.error,
+        getDynamicEndTermResult.error,
     ])
 
     return {
@@ -1076,6 +1113,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
         getSheetSettings,
         getStudentByClassName,
         getSubjectByClass,
+        // preschool
+        getPreschoolSubjects,
+        getPreschoolCompiledResults,
         getDynamicMidTermResult,
         getDynamicFirstAssessResult,
         getDynamicSecondAssessResult,

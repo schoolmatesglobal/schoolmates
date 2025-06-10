@@ -36,7 +36,11 @@ const AllRoutes = (props: AllRoutesProps) => {
                         element={
                             <AuthorityGuard
                                 userAuthority={user.authority}
+                                userAuthority2={user.authority2}
+                                userAuthority3={user.authority3}
                                 authority={route.authority}
+                                authority2={route.authority2}
+                                authority3={route.authority3}
                             >
                                 <PageContainer {...props} {...route.meta}>
                                     <AppRoute

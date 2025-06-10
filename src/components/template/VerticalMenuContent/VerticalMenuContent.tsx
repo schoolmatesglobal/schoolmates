@@ -23,6 +23,8 @@ export interface VerticalMenuContentProps {
     direction?: Direction
     translationSetup?: boolean
     userAuthority: string[]
+    userAuthority2: string[]
+    userAuthority3: string[]
 }
 
 const { MenuGroup } = Menu
@@ -36,6 +38,8 @@ const VerticalMenuContent = (props: VerticalMenuContentProps) => {
         direction = themeConfig.direction,
         translationSetup,
         userAuthority,
+        userAuthority2,
+        userAuthority3,
     } = props
 
     const { t } = useTranslation(!translationSetup)
@@ -77,6 +81,8 @@ const VerticalMenuContent = (props: VerticalMenuContentProps) => {
                                 renderAsIcon={cascade <= 0}
                                 showIcon={cascade <= 0}
                                 userAuthority={userAuthority}
+                                userAuthority2={userAuthority2}
+                                userAuthority3={userAuthority3}
                                 showTitle={
                                     collapsed ? cascade >= 1 : cascade <= 1
                                 }
@@ -96,6 +102,8 @@ const VerticalMenuContent = (props: VerticalMenuContentProps) => {
                                 dotIndent={nextCascade >= 2}
                                 renderAsIcon={nextCascade <= 1}
                                 userAuthority={userAuthority}
+                                userAuthority2={userAuthority2}
+                                userAuthority3={userAuthority3}
                                 t={t as TraslationFn}
                                 onLinkClick={onMenuItemClick}
                             >
@@ -109,7 +117,14 @@ const VerticalMenuContent = (props: VerticalMenuContentProps) => {
                             </VerticalCollapsedMenuItem>
                         )}
                         {nav.type === NAV_ITEM_TYPE_TITLE && (
-                            <AuthorityCheck userAuthority={userAuthority} authority={nav.authority}>
+                            <AuthorityCheck
+                                userAuthority={userAuthority}
+                                userAuthority2={userAuthority2}
+                                userAuthority3={userAuthority3}
+                                authority={nav.authority}
+                                authority2={nav.authority2}
+                                authority3={nav.authority3}
+                            >
                                 <MenuGroup
                                     key={nav.key}
                                     label={t(nav.translateKey) || nav.title}

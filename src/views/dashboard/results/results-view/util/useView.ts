@@ -1284,13 +1284,18 @@ export const useView = (secondHalfType: string = 'start') => {
         getScoreSettings.error,
         getStudentByClassName.error,
         getSubjectByClass.error,
-        // getFirstAssessmentResult.error,
-        // getSecondAssessmentResult.error,
         getActivities.error,
         getCummulativeScores.error,
         getYearlyClassAverage.error,
         getScoreGrading.error,
-        // getResultType.error,
+        getGradePoint.error,
+        getSheetSettings.error,
+        getDynamicMidTermResult2.error,
+        getDynamicFirstAssessResult2.error,
+        getDynamicSecondAssessResult2.error,
+        getDynamicThirdAssessResult2.error,
+        getDynamicFourthAssessResult2.error,
+        getDynamicEndTermResult.error,
     ])
 
     // console.log({ user, isAdminPrincipal, classN, tagValues })

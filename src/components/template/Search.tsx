@@ -9,14 +9,18 @@ import {
     recommendedSearch3,
     recommendedSearch4,
     searchQueryPoolData,
+    searchQueryPoolData11,
     searchQueryPoolData2,
+    searchQueryPoolData22,
     searchQueryPoolData3,
+    searchQueryPoolData33,
     searchQueryPoolData4,
+    searchQueryPoolData44,
 } from '@/mock/data/commonData'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
 import withHeaderItem from '@/utils/hoc/withHeaderItem'
-import { checkIsPreschool } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import debounce from 'lodash/debounce'
 import { useEffect, useRef, useState } from 'react'
 import Highlighter from 'react-highlight-words'
@@ -46,7 +50,6 @@ const ListItem = (props: {
     keyWord: string
     onNavigate: () => void
 }) => {
-
     const { icon, label, url = '', keyWord, onNavigate } = props
 
     return (
@@ -85,6 +88,8 @@ const ListItem = (props: {
 
 const _Search = ({ className }: { className?: string }) => {
     const [searchDialogOpen, setSearchDialogOpen] = useState(false)
+
+    const { isPreSchool } = useDesignation()
 
     const user = useSessionUser((state) => state.user)
 
@@ -142,17 +147,23 @@ const _Search = ({ className }: { className?: string }) => {
 
         const sq = () => {
             if (userRole(user?.designation_id) === 'admin') {
-                return searchQueryPoolData
+                return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'account') {
-                return searchQueryPoolData4
+                return isPreSchool
+                    ? searchQueryPoolData44
+                    : searchQueryPoolData4
             } else if (userRole(user?.designation_id) === 'principal') {
-                return searchQueryPoolData
+                return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'teacher') {
-                return searchQueryPoolData2
+                return isPreSchool
+                    ? searchQueryPoolData22
+                    : searchQueryPoolData2
             } else if (userRole(user?.designation_id) === 'superadmin') {
-                return searchQueryPoolData
+                return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'student') {
-                return searchQueryPoolData3
+                return isPreSchool
+                    ? searchQueryPoolData33
+                    : searchQueryPoolData3
             } else {
                 searchQueryPoolData
             }

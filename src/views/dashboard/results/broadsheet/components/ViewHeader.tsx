@@ -89,7 +89,7 @@ const ViewHeader: React.FC = () => {
                             </p>
                             <Select
                                 isSearchable={false}
-                                placeholder="Select Session"
+                                placeholder="Select Class"
                                 options={classes}
                                 value={ptsValues.class}
                                 onChange={(value) =>

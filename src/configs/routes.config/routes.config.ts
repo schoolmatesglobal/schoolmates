@@ -2,6 +2,20 @@ import { lazy } from 'react'
 import authRoute from './authRoute'
 import othersRoute from './othersRoute'
 import type { Routes } from '@/@types/routes'
+import {
+    ACCOUNT,
+    ADMIN,
+    ELEMENTARY,
+    ENTERPRISEPLAN,
+    PREMIUMPLAN,
+    PRESCHOOL,
+    PRINCIPAL,
+    STANDARDPLAN,
+    STARTERPLAN,
+    STUDENT,
+    SUPERADMIN,
+    TEACHER,
+} from '@/constants/roles.constant'
 // import { RESULTS_PREFIX_PATH } from '@/constants/route.constant'
 
 export const publicRoutes: Routes = [...authRoute]
@@ -13,6 +27,8 @@ export const protectedRoutes: Routes = [
         path: '/home',
         component: lazy(() => import('@/views/dashboard/Home')),
         authority: [],
+        authority2: [],
+        authority3: [],
     },
     // Result Score Settings
     {
@@ -21,7 +37,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/scores'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Score Settings',
@@ -38,7 +56,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/grading'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Grading Settings',
@@ -57,7 +77,9 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grading/grading-edit'
                 ),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Edit Grading',
@@ -76,7 +98,9 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grading/grading-create'
                 ),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Create Grading',
@@ -93,7 +117,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-settings/sheet'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Sheet Settings',
@@ -114,7 +140,9 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grade-point'
                 ),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Grade Points',
@@ -133,7 +161,9 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grade-point/edit'
                 ),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Edit Grade Point',
@@ -152,7 +182,9 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/results-settings/grade-point/create'
                 ),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Create Grade Point',
@@ -171,7 +203,9 @@ export const protectedRoutes: Routes = [
             () =>
                 import('@/views/dashboard/results/results-settings/resumption'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Closing / Resumption Date',
@@ -190,7 +224,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/extra-curricular'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Extra Curricular',
@@ -210,7 +246,9 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/results/extra-curricular/extra-curricular-create'
                 ),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Create Extra Curricular',
@@ -224,7 +262,9 @@ export const protectedRoutes: Routes = [
         key: 'results.skills',
         path: `results/skills`,
         component: lazy(() => import('@/views/dashboard/results/skills')),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Skills',
@@ -241,7 +281,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/skills/skills-create'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Create Skill Type',
@@ -258,7 +300,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/skills/skills-edit'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Edit Skill Type',
@@ -273,7 +317,9 @@ export const protectedRoutes: Routes = [
         key: 'results.reports',
         path: `results/reports`,
         component: lazy(() => import('@/views/dashboard/results/reporting')),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Reports',
@@ -289,7 +335,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/reporting/reports-create'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Create Report Type',
@@ -306,7 +354,9 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/reporting/reports-edit'),
         ),
-        authority: ['admin', 'principal', 'superadmin'],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Edit Report Type',
@@ -323,19 +373,25 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/results/results-compute'),
         ),
-        authority: ['teacher'],
+        authority: [TEACHER],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
     {
         key: 'results.action.view',
         path: `results/action/view`,
         component: lazy(() => import('@/views/dashboard/results/results-view')),
-        authority: ['admin', 'teacher', 'student', 'principal', 'superadmin'],
+        authority: [ADMIN, TEACHER, PRINCIPAL, SUPERADMIN, STUDENT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
     {
         key: 'results.broadsheet',
         path: '/results/broadsheet',
         component: lazy(() => import('@/views/dashboard/results/broadsheet')),
-        authority: ['admin', 'teacher', 'principal', 'superadmin'],
+        authority: [ADMIN, TEACHER, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
     ...othersRoute,
 ]

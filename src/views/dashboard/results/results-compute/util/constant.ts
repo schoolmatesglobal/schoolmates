@@ -86,6 +86,14 @@ export const termOptions: OptionType[] = [
 export const sessionOptions: OptionType[] = [
     { value: '2023/2024', label: '2023/2024' },
     { value: '2024/2025', label: '2024/2025' },
+    { value: '2029/2030', label: '2029/2030' },
+]
+
+export const preSchoolComputeOptions: OptionType[] = [
+    { value: 'Needs Improvement', label: 'Needs Improvement' },
+    { value: 'Fair', label: 'Fair' },
+    { value: 'Good', label: 'Good' },
+    { value: 'Excellent', label: 'Excellent' },
 ]
 
 export const students: Student[] = [

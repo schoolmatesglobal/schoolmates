@@ -27,7 +27,7 @@ export const useReports = () => {
         ...queryOptions,
         queryKey: ['GET_RESULT_REPORTS'],
         queryFn: () => apiServices.getReports(),
-        enabled: !user?.is_preschool,
+        // enabled: !user?.is_preschool,
         select(data) {
             const gsk = data.data?.map((gs) => {
                 return {

@@ -15,6 +15,9 @@ type StackedSideNavSecondaryProps = {
     direction?: Direction
     translationSetup?: boolean
     userAuthority: string[]
+    userAuthority2: string[]
+    userAuthority3: string[]
+
 }
 
 const StackedSideNavSecondary = (props: StackedSideNavSecondaryProps) => {
@@ -27,6 +30,8 @@ const StackedSideNavSecondary = (props: StackedSideNavSecondaryProps) => {
         direction,
         translationSetup,
         userAuthority,
+        userAuthority2,
+        userAuthority3,
         ...rest
     } = props
 
@@ -56,6 +61,8 @@ const StackedSideNavSecondary = (props: StackedSideNavSecondaryProps) => {
                     navigationTree={menu}
                     translationSetup={translationSetup}
                     userAuthority={userAuthority}
+                    userAuthority2={userAuthority2}
+                    userAuthority3={userAuthority3}
                 />
             </ScrollBar>
         </div>

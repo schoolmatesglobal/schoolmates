@@ -13,6 +13,8 @@ interface DefaultItemProps extends CommonProps {
     indent?: boolean
     dotIndent?: boolean
     userAuthority: string[]
+    userAuthority2: string[]
+    userAuthority3: string[]
 }
 
 interface CollapsedItemProps extends DefaultItemProps {
@@ -34,10 +36,19 @@ const DefaultItem = ({
     dotIndent,
     children,
     userAuthority,
+    userAuthority2,
+    userAuthority3,
     t,
 }: DefaultItemProps) => {
     return (
-        <AuthorityCheck userAuthority={userAuthority} authority={nav.authority}>
+        <AuthorityCheck
+            userAuthority={userAuthority}
+            userAuthority2={userAuthority2}
+            userAuthority3={userAuthority3}
+            authority={nav.authority}
+            authority2={nav.authority2}
+            authority3={nav.authority3}
+        >
             <MenuCollapse
                 key={nav.key}
                 label={
@@ -64,10 +75,17 @@ const CollapsedItem = ({
     t,
     renderAsIcon,
     userAuthority,
+    userAuthority2,
+    userAuthority3,
     parentKeys,
 }: CollapsedItemProps) => {
     const menuItem = (
-        <MenuItem key={nav.key} isActive={parentKeys?.includes(nav.key)} eventKey={nav.key} className="mb-2">
+        <MenuItem
+            key={nav.key}
+            isActive={parentKeys?.includes(nav.key)}
+            eventKey={nav.key}
+            className="mb-2"
+        >
             <VerticalMenuIcon icon={nav.icon} />
         </MenuItem>
     )
@@ -77,7 +95,14 @@ const CollapsedItem = ({
     )
 
     return (
-        <AuthorityCheck userAuthority={userAuthority} authority={nav.authority}>
+        <AuthorityCheck
+            userAuthority={userAuthority}
+            userAuthority2={userAuthority2}
+            userAuthority3={userAuthority3}
+            authority={nav.authority}
+            authority2={nav.authority2}
+            authority3={nav.authority3}
+        >
             <Dropdown
                 trigger="hover"
                 renderTitle={renderAsIcon ? menuItem : dropdownItem}

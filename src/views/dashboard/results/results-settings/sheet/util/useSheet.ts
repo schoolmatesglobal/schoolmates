@@ -5,6 +5,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import { tagValuesAtom } from './store'
 import { settings, settingsEnd } from './constant'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 const useSheet = (secondHalfType: string = 'start') => {
     const apiServices = new APIServices()
@@ -55,13 +56,7 @@ const useSheet = (secondHalfType: string = 'start') => {
             const newData = allSettings.map((s) => {
                 return {
                     ...s,
-                    value: dt?.some(
-                        (dt) =>
-                            dt?.id ===
-                            s?.id,
-                    )
-                        ? '1'
-                        : '0',
+                    value: dt?.some((dt) => dt?.id === s?.id) ? '1' : '0',
                 }
             })
             console.log({ kData: data, dt, allSettings, newData })
@@ -73,6 +68,8 @@ const useSheet = (secondHalfType: string = 'start') => {
     const postSheetSettings = useMutation({
         mutationFn: apiServices.postSheetSettings,
     })
+
+    useAutoSignOutOn401([getSheetSettings.error, getSheetSections.error])
 
     return { getSheetSections, postSheetSettings, getSheetSettings, user }
 }

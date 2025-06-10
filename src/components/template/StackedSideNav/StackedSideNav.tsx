@@ -37,6 +37,8 @@ const StackedSideNav = ({
     const currentRouteKey = useRouteKeyStore((state) => state.currentRouteKey)
 
     const userAuthority = useSessionUser((state) => state.user.authority)
+    const userAuthority2 = useSessionUser((state) => state.user.authority2)
+    const userAuthority3 = useSessionUser((state) => state.user.authority3)
 
     const { larger } = useResponsive()
 
@@ -115,6 +117,8 @@ const StackedSideNav = ({
                                 direction={direction}
                                 translationSetup={translationSetup}
                                 userAuthority={userAuthority || []}
+                                userAuthority2={userAuthority2 || []}
+                                userAuthority3={userAuthority3 || []}
                                 onCollapse={handleCollpase}
                             />
                         )}

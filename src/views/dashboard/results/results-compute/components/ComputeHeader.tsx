@@ -46,7 +46,7 @@ const ComputeHeader: React.FC = () => {
                     ? scoreSettings?.segments[3]
                     : 40
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+    const classN = user?.class_assigned ? user?.class_assigned : user.present_class
 
     const selectOptions =
         scoreSettings?.segments?.length === 5
@@ -175,7 +175,7 @@ const ComputeHeader: React.FC = () => {
                         />
                     </div>
                     {ptsValues.period?.value === 'First Half' &&
-                        scoreSettings?.segments &&
+                        Array.isArray(scoreSettings?.segments) &&
                         scoreSettings?.segments?.length > 2 && (
                             <div>
                                 <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">

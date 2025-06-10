@@ -1,5 +1,6 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { useMutation, useQuery } from '@tanstack/react-query'
 
 export const useResumption = () => {
@@ -22,6 +23,8 @@ export const useResumption = () => {
     const postResumption = useMutation({
         mutationFn: apiServices.postResumptionDate,
     })
+
+    useAutoSignOutOn401([getResumption.error])
 
     return {
         postResumption,

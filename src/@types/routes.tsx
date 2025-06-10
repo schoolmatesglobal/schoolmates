@@ -21,6 +21,8 @@ export type Route = {
     path: string
     component: LazyExoticComponent<<T extends Meta>(props: T) => JSX.Element>
     authority: string[]
+    authority2: string[]
+    authority3: string[]
     meta?: Meta
 }
 

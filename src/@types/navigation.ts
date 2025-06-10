@@ -21,6 +21,8 @@ export interface NavigationTree {
     icon: string
     type: 'title' | 'collapse' | 'item'
     authority: string[]
+    authority2: string[]
+    authority3: string[]
     subMenu: NavigationTree[]
     description?: string
     meta?: {

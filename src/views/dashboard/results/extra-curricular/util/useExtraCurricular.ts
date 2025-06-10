@@ -14,12 +14,24 @@ export const useExtraCurricular = () => {
 
     const user = useSessionUser((state) => state.user)
 
+    const queryFn = user?.is_preschool
+        ? apiServices.getPreExtraCurricular()
+        : apiServices.getExtraCurricular()
+
+    const mutationAddFn = user?.is_preschool
+        ? apiServices.addPreExtraCurricular
+        : apiServices.addExtraCurricular
+
+    const mutationDeleteFn = user?.is_preschool
+        ? apiServices.deletePreExtraCurricular
+        : apiServices.deleteExtraCurricular
+
     /// getExtraCurricular
     const getExtraCurricular = useQuery({
         ...queryOptions,
         queryKey: ['GET_EXTRA_CURRICULAR'],
-        queryFn: () => apiServices.getExtraCurricular(),
-        enabled: !user?.is_preschool,
+        queryFn: () => queryFn,
+        // enabled: Boolean(!user?.is_preschool),
         select(data) {
             const gec = data.data?.map((gs) => {
                 return {
@@ -56,12 +68,12 @@ export const useExtraCurricular = () => {
 
     //// postExtraCurricular
     const postExtraCurricular = useMutation({
-        mutationFn: apiServices.addExtraCurricular,
+        mutationFn: mutationAddFn,
     })
 
     //// deleteExtraCurricular
     const deleteExtraCurricular = useMutation({
-        mutationFn: apiServices.deleteExtraCurricular,
+        mutationFn: mutationDeleteFn,
     })
 
     useAutoSignOutOn401([getExtraCurricular.error])

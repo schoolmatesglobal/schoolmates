@@ -51,6 +51,9 @@ const MobileNav = ({
     )
 
     const userAuthority = useSessionUser((state) => state.user.authority)
+    const userAuthority2 = useSessionUser((state) => state.user.authority2)
+    const userAuthority3 = useSessionUser((state) => state.user.authority3)
+
 
     const avatarProps = {
         ...{ src: user?.school?.schlogo },
@@ -122,6 +125,8 @@ const MobileNav = ({
                             navigationTree={navigationConfig}
                             routeKey={currentRouteKey}
                             userAuthority={userAuthority as string[]}
+                            userAuthority2={userAuthority2 as string[]}
+                            userAuthority3={userAuthority3 as string[]}
                             direction={direction}
                             translationSetup={translationSetup}
                             onMenuItemClick={handleDrawerClose}

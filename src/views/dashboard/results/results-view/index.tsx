@@ -95,7 +95,6 @@ const ResultView = () => {
                         </div>
                     </div>
                 )}
-            {/* {<Elementary />} */}
         </div>
     )
 }

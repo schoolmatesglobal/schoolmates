@@ -20,6 +20,8 @@ interface CollapsedItemProps extends CommonProps {
     ) => string
     renderAsIcon?: boolean
     userAuthority: string[]
+    userAuthority2: string[]
+    userAuthority3: string[]
     currentKey?: string
     parentKeys?: string[]
 }
@@ -34,6 +36,8 @@ interface DefaultItemProps {
     ) => string
     indent?: boolean
     userAuthority: string[]
+    userAuthority2: string[]
+    userAuthority3: string[]
     showIcon?: boolean
     showTitle?: boolean
 }
@@ -47,11 +51,20 @@ const CollapsedItem = ({
     renderAsIcon,
     onLinkClick,
     userAuthority,
+    userAuthority2,
+    userAuthority3,
     t,
-    currentKey
+    currentKey,
 }: CollapsedItemProps) => {
     return (
-        <AuthorityCheck userAuthority={userAuthority} authority={nav.authority}>
+        <AuthorityCheck
+            userAuthority={userAuthority}
+            userAuthority2={userAuthority2}
+            userAuthority3={userAuthority3}
+            authority={nav.authority}
+            authority2={nav.authority2}
+            authority3={nav.authority3}
+        >
             {renderAsIcon ? (
                 <Tooltip
                     title={t(nav.translateKey, nav.title)}
@@ -93,11 +106,20 @@ const DefaultItem = (props: DefaultItemProps) => {
         indent,
         showIcon = true,
         userAuthority,
+        userAuthority2,
+        userAuthority3,
         t,
     } = props
 
     return (
-        <AuthorityCheck userAuthority={userAuthority} authority={nav.authority}>
+        <AuthorityCheck
+            userAuthority={userAuthority}
+            userAuthority2={userAuthority2}
+            userAuthority3={userAuthority3}
+            authority={nav.authority}
+            authority2={nav.authority2}
+            authority3={nav.authority3}
+        >
             <MenuItem key={nav.key} eventKey={nav.key} dotIndent={indent}>
                 <Link
                     to={nav.path}
@@ -127,11 +149,13 @@ const VerticalSingleMenuItem = ({
     indent,
     renderAsIcon,
     userAuthority,
+    userAuthority2,
+    userAuthority3,
     showIcon,
     showTitle,
     t,
     currentKey,
-    parentKeys
+    parentKeys,
 }: Omit<VerticalMenuItemProps, 'title' | 'translateKey'>) => {
     return (
         <>
@@ -143,6 +167,8 @@ const VerticalSingleMenuItem = ({
                     direction={direction}
                     renderAsIcon={renderAsIcon}
                     userAuthority={userAuthority}
+                    userAuthority2={userAuthority2}
+                    userAuthority3={userAuthority3}
                     t={t}
                     onLinkClick={onLinkClick}
                 >
@@ -150,6 +176,8 @@ const VerticalSingleMenuItem = ({
                         nav={nav}
                         sideCollapsed={sideCollapsed}
                         userAuthority={userAuthority}
+                        userAuthority2={userAuthority2}
+                        userAuthority3={userAuthority3}
                         showIcon={showIcon}
                         showTitle={showTitle}
                         t={t}
@@ -161,6 +189,8 @@ const VerticalSingleMenuItem = ({
                     nav={nav}
                     sideCollapsed={sideCollapsed}
                     userAuthority={userAuthority}
+                    userAuthority2={userAuthority2}
+                    userAuthority3={userAuthority3}
                     showIcon={showIcon}
                     showTitle={showTitle}
                     indent={indent}

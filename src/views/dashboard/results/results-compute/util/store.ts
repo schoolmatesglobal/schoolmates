@@ -1,11 +1,11 @@
-import { atom } from 'jotai'
+import { ScoreSettings } from '@/@types/common'
 import {
     GetEndOfTermResultsD,
     GetMidTermResultD,
     GetResultTypeD,
-    GetScoreSettingsD,
-    GetStudentByClassD,
+    GetStudentByClassD
 } from '@/services/api-types'
+import { atom } from 'jotai'
 import {
     abacusOptionState,
     ComputedActivity,
@@ -13,9 +13,16 @@ import {
     MaxScoreType,
     OptionState,
 } from './constant'
-import { ScoreSettings } from '@/@types/common'
 
 // Atoms for Result Compute state
+
+export type PreschoolEvaluation = {
+    subject: string
+    topic: {
+        topic: string
+        score: string
+    }[]
+}
 
 export const selectedStudentAtom = atom<GetStudentByClassD | null>(null)
 export const ptsModalAtom = atom<boolean>(false)
@@ -88,6 +95,8 @@ export const resultStatusPreAtom = atom<string | undefined>('Not-computed')
 export const subjectsLoadingPreAtom = atom<boolean>(false)
 export const teacherCommentPreAtom = atom<string | undefined>('')
 export const computedSubjectsPreAtom = atom<ComputedSubject[] | undefined>([])
+export const evaluationReportAtom = atom<PreschoolEvaluation[]>([])
+export const cognitiveDevelopmentAtom = atom([])
 export const resultStatusCheckPreAtom = atom<boolean>(false)
 
 // Preschool Second Half ///////

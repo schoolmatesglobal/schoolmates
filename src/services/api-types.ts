@@ -702,3 +702,34 @@ export type GetResumptionDateAPR = {
   message: string;
   data: GetResumptionDateD;
 };
+
+//////PRESCHOOL SUBJECTS /////
+// Topic type
+export type GetPreSchoolSubjectsByClassTopic = {
+  name: string;
+};
+
+// Subject type
+export type GetPreSchoolSubjectsByClassSubject = {
+  id: string;
+  name: string;
+  category: string;
+  topic: GetPreSchoolSubjectsByClassTopic[];
+};
+
+// Data attributes type
+export type GetPreSchoolSubjectsByClassD = {
+  id: string;
+  attributes: {
+    class: string;
+    category: string;
+    subjects: GetPreSchoolSubjectsByClassSubject[];
+  };
+};
+
+// API response type
+export type GetPreSchoolSubjectsByClassAPR = {
+  status: boolean;
+  message: string;
+  data: GetPreSchoolSubjectsByClassD[];
+};

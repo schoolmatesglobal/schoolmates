@@ -3,6 +3,20 @@ import {
     NAV_ITEM_TYPE_ITEM,
     NAV_ITEM_TYPE_TITLE,
 } from '@/constants/navigation.constant'
+import {
+    ACCOUNT,
+    ADMIN,
+    ELEMENTARY,
+    ENTERPRISEPLAN,
+    PREMIUMPLAN,
+    PRESCHOOL,
+    PRINCIPAL,
+    STANDARDPLAN,
+    STARTERPLAN,
+    STUDENT,
+    SUPERADMIN,
+    TEACHER,
+} from '@/constants/roles.constant'
 
 import type { NavigationTree } from '@/@types/navigation'
 
@@ -16,6 +30,8 @@ const navigationConfig: NavigationTree[] = [
         icon: 'home',
         type: NAV_ITEM_TYPE_TITLE,
         authority: [],
+        authority2: [],
+        authority3: [],
         subMenu: [
             {
                 key: 'home',
@@ -25,6 +41,8 @@ const navigationConfig: NavigationTree[] = [
                 icon: 'home',
                 type: NAV_ITEM_TYPE_ITEM,
                 authority: [],
+                authority2: [],
+                authority3: [],
                 subMenu: [],
             },
         ],
@@ -37,7 +55,9 @@ const navigationConfig: NavigationTree[] = [
         translateKey: 'nav.results',
         icon: 'groupMenu',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: ['admin', 'teacher', 'student', 'principal', 'superadmin'],
+        authority: [ADMIN, STUDENT, PRINCIPAL, SUPERADMIN, TEACHER],
+        authority2: [PRESCHOOL, ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         subMenu: [
             // Result Settings
             {
@@ -47,7 +67,9 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.results.settings',
                 icon: 'resultSettings',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: ['admin', 'principal', 'superadmin'],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                 subMenu: [
                     // Score Settings
                     {
@@ -57,7 +79,9 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.results.settings.scores',
                         icon: 'resultCompute',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: ['admin', 'principal', 'superadmin'],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                     // Grading Settings
@@ -68,7 +92,9 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.results.settings.grading',
                         icon: 'resultCompute',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: ['admin', 'principal', 'superadmin'],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                     // Sheet Settings
@@ -79,7 +105,9 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.results.settings.sheet',
                         icon: 'resultCompute',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: ['admin', 'principal', 'superadmin'],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                     // Grade Point
@@ -90,7 +118,9 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.results.settings.grade-point',
                         icon: 'resultCompute',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: ['admin', 'principal', 'superadmin'],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                     // Resumption Dates
@@ -101,7 +131,9 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.results.settings.resumption',
                         icon: 'resultCompute',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: ['admin', 'principal', 'superadmin'],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                 ],
@@ -114,13 +146,9 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.results.result',
                 icon: 'resultCompute',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [
-                    'admin',
-                    'teacher',
-                    'student',
-                    'principal',
-                    'superadmin',
-                ],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER, STUDENT],
+                authority2: [PRESCHOOL, ELEMENTARY],
+                authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                 subMenu: [
                     {
                         key: 'results.action.compute',
@@ -129,7 +157,9 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.results.action.compute',
                         icon: 'resultCompute',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: ['teacher'],
+                        authority: [TEACHER],
+                        authority2: [PRESCHOOL, ELEMENTARY],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                     {
@@ -140,24 +170,16 @@ const navigationConfig: NavigationTree[] = [
                         icon: 'resultView',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [
-                            'admin',
-                            'teacher',
-                            'student',
-                            'principal',
-                            'superadmin',
+                            ADMIN,
+                            PRINCIPAL,
+                            SUPERADMIN,
+                            TEACHER,
+                            STUDENT,
                         ],
+                        authority2: [PRESCHOOL, ELEMENTARY],
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
-                    // {
-                    //     key: 'results.action.preview',
-                    //     path: `results/action/pre-view`,
-                    //     title: 'PreSchool View',
-                    //     translateKey: 'nav.resultsAction.preview',
-                    //     icon: 'resultView',
-                    //     type: NAV_ITEM_TYPE_ITEM,
-                    //     authority: ['admin', 'teacher', 'student'],
-                    //     subMenu: [],
-                    // },
                 ],
             },
             // Broad Sheet
@@ -168,7 +190,9 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.results.broadsheet',
                 icon: 'broadSheet',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: ['admin', 'teacher', 'principal', 'superadmin'],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
+                authority2: [ELEMENTARY],
+                authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                 subMenu: [],
             },
             // Extra Curricular
@@ -179,7 +203,9 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.results.extra-curricular',
                 icon: 'extraCurricular',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: ['admin', 'principal', 'superadmin'],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                 subMenu: [],
             },
             //    Reports
@@ -190,7 +216,9 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.results.reports',
                 icon: 'skills',
                 type: NAV_ITEM_TYPE_ITEM,
-                authority: ['admin', 'principal', 'superadmin'],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                 subMenu: [],
             },
         ],

@@ -119,6 +119,64 @@ export const searchQueryPoolData = [
         categoryTitle: 'Result Settings',
     },
     {
+        key: 'results.settings.resumption',
+        path: `results/settings/resumption`,
+        title: 'Resumption Dates',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.action.view',
+        path: `results/action/view`,
+        title: 'Result View',
+        icon: 'resultAction',
+        category: 'Results',
+        categoryTitle: 'Result View',
+    },
+    {
+        key: 'results.extra-curricular',
+        path: `results/extra-curricular`,
+        title: 'Extra Curricular',
+        icon: 'extraCurricular',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.reports',
+        path: `results/reports`,
+        title: 'Reports',
+        icon: 'skills',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.broadsheet',
+        path: `results/broadsheet`,
+        title: 'Broad Sheet',
+        icon: 'broadSheet',
+        category: 'Results',
+        categoryTitle: 'Broad Sheet',
+    },
+]
+export const searchQueryPoolData11 = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'results.settings.resumption',
+        path: `results/settings/resumption`,
+        title: 'Resumption Dates',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
         key: 'results.action.view',
         path: `results/action/view`,
         title: 'Result View',
@@ -169,17 +227,61 @@ export const searchQueryPoolData2 = [
         category: 'Results',
         categoryTitle: 'Result View',
     },
-    // {
-    //     key: 'results.broadsheet',
-    //     path: `${RESULTS_PREFIX_PATH}/broadsheet`,
-    //     title: 'Broad Sheet',
-    //     icon: 'broadSheet',
-    //     category: 'Results',
-    //     categoryTitle: 'broadSheet',
-    // },
+    {
+        key: 'results.broadsheet',
+        path: `results/broadsheet`,
+        title: 'Broad Sheet',
+        icon: 'broadSheet',
+        category: 'Results',
+        categoryTitle: 'Broad Sheet',
+    },
+]
+export const searchQueryPoolData22 = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'results.action.compute',
+        path: `results/action/compute`,
+        title: 'Result Compute',
+        icon: 'resultAction',
+        category: 'Results',
+        categoryTitle: 'Result Compute',
+    },
+    {
+        key: 'results.action.view',
+        path: `results/action/view`,
+        title: 'Result View',
+        icon: 'resultAction',
+        category: 'Results',
+        categoryTitle: 'Result View',
+    },
 ]
 // For Student
 export const searchQueryPoolData3 = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'results.action.view',
+        path: `results/action/view`,
+        title: 'Result View',
+        icon: 'resultAction',
+        category: 'Results',
+        categoryTitle: 'Result View',
+    },
+]
+export const searchQueryPoolData33 = [
     {
         key: 'home',
         path: '/home',
@@ -206,6 +308,120 @@ export const searchQueryPoolData4 = [
         icon: 'home',
         category: 'Home',
         categoryTitle: 'Home',
+    },
+    {
+        key: 'results.settings.scores',
+        path: `results/settings/scores`,
+        title: 'Result Score Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.settings.grading',
+        path: `results/settings/grading`,
+        title: 'Result Grading Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.settings.sheet',
+        path: `results/settings/sheet`,
+        title: 'Result Sheet Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.settings.grade-point',
+        path: `results/settings/grade-point`,
+        title: 'Result Grade Point Settings',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.settings.resumption',
+        path: `results/settings/resumption`,
+        title: 'Resumption Dates',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.action.view',
+        path: `results/action/view`,
+        title: 'Result View',
+        icon: 'resultAction',
+        category: 'Results',
+        categoryTitle: 'Result View',
+    },
+    {
+        key: 'results.extra-curricular',
+        path: `results/extra-curricular`,
+        title: 'Extra Curricular',
+        icon: 'extraCurricular',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.reports',
+        path: `results/reports`,
+        title: 'Reports',
+        icon: 'skills',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.broadsheet',
+        path: `results/broadsheet`,
+        title: 'Broad Sheet',
+        icon: 'broadSheet',
+        category: 'Results',
+        categoryTitle: 'Broad Sheet',
+    },
+]
+export const searchQueryPoolData44 = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'results.settings.resumption',
+        path: `results/settings/resumption`,
+        title: 'Resumption Dates',
+        icon: 'resultSettings',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.action.view',
+        path: `results/action/view`,
+        title: 'Result View',
+        icon: 'resultAction',
+        category: 'Results',
+        categoryTitle: 'Result View',
+    },
+    {
+        key: 'results.extra-curricular',
+        path: `results/extra-curricular`,
+        title: 'Extra Curricular',
+        icon: 'extraCurricular',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
+    },
+    {
+        key: 'results.reports',
+        path: `results/reports`,
+        title: 'Reports',
+        icon: 'skills',
+        category: 'Results',
+        categoryTitle: 'Result Settings',
     },
 ]
 
@@ -234,21 +450,6 @@ export const recommendedSearch: SearchResult[] = [
         ],
     },
 ]
-// export const recommendedSearchp: SearchResult[] = [
-//     {
-//         title: 'Recommended',
-//         data: [
-//             {
-//                 key: 'results.broadsheet',
-//                 path: `${RESULTS_PREFIX_PATH}/broadsheet`,
-//                 title: 'Broad Sheet',
-//                 icon: 'broadSheet',
-//                 category: 'Results',
-//                 categoryTitle: 'Broad Sheet',
-//             },
-//         ],
-//     },
-// ]
 
 export const recommendedSearch2: SearchResult[] = [
     {
@@ -309,22 +510,6 @@ export const recommendedSearch4: SearchResult[] = [
                 category: 'Home',
                 categoryTitle: 'Home',
             },
-          
         ],
     },
 ]
-// export const recommendedSearch3p: SearchResult[] = [
-//     {
-//         title: 'Recommended',
-//         data: [
-//             {
-//                 key: 'results.action.preview',
-//                 path: `${RESULTS_PREFIX_PATH}/action/pre-view`,
-//                 title: 'PreSchool Result View',
-//                 icon: 'resultAction',
-//                 category: 'Results',
-//                 categoryTitle: 'PreSchool Result View',
-//             },
-//         ],
-//     },
-// ]

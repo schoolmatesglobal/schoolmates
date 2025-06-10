@@ -34,8 +34,8 @@ const ResultCompute = () => {
         },
     } = useCompute()
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const scoreSet = scoreSettingsData as any
-
 
     // const allStudents2 =
     //     scoreSettings?.is_default === 1 ? mdR?.students : fdR?.students

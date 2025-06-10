@@ -17,7 +17,7 @@ import {
     ptsModalAtom,
     ptsValuesAtom,
     scoreSettingsAtom,
-    tagValuesAtom
+    tagValuesAtom,
 } from '../util/store'
 import { useView } from '../util/useView'
 // import { TagComp } from './TagComp'
@@ -48,7 +48,7 @@ const ViewHeader: React.FC = () => {
                   ? scoreSettings?.segments[2]
                   : tagValues?.assessment?.value === 'Fourth Assessment'
                     ? scoreSettings?.segments[3]
-                  : 40
+                    : 40
 
     const classN = user?.class_assigned ? user?.class_assigned : user.class
 
@@ -134,7 +134,7 @@ const ViewHeader: React.FC = () => {
                             </p>
                             <Select
                                 isSearchable={false}
-                                placeholder="Select Session"
+                                placeholder="Select Class"
                                 options={classes}
                                 value={ptsValues.class}
                                 onChange={(value) =>
@@ -164,7 +164,9 @@ const ViewHeader: React.FC = () => {
                         />
                     </div>
                     <div className="mb-[10px] ">
-                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">Term</p>
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
+                            Term
+                        </p>
                         <Select
                             isSearchable={false}
                             placeholder="Select Term"
@@ -179,7 +181,9 @@ const ViewHeader: React.FC = () => {
                         />
                     </div>
                     <div className="mb-[10px] ">
-                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">Period</p>
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
+                            Period
+                        </p>
                         <Select
                             isSearchable={false}
                             placeholder="Select Period"
