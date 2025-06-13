@@ -20,17 +20,23 @@ import {
     tagValuesAtom,
 } from '../util/store'
 import { useView } from '../util/useView'
+import { useDesignation } from '@/utils/useDesignation'
 // import { TagComp } from './TagComp'
 
 const ViewHeader: React.FC = () => {
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
+
+    const { user, isPreSchool } = useDesignation()
 
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const {
-        getClasses: { data: classes, isFetching: isFetchingClasses },
+        getClasses: { data: classes },
+        getPreschoolClasses: { data: preschoolClasses },
         isAdminPrincipal,
     } = useView()
+
+    const allClasses = isPreSchool ? preschoolClasses : classes
 
     const [ptsModal, setPtsModal] = useAtom(ptsModalAtom)
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
@@ -135,7 +141,7 @@ const ViewHeader: React.FC = () => {
                             <Select
                                 isSearchable={false}
                                 placeholder="Select Class"
-                                options={classes}
+                                options={allClasses}
                                 value={ptsValues.class}
                                 onChange={(value) =>
                                     setPtsValues({

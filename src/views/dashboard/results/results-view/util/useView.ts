@@ -152,14 +152,40 @@ export const useView = (secondHalfType: string = 'start') => {
         queryFn: () => apiServices.getAllClasses(),
         enabled: isAdminPrincipal,
         select: (data) => {
-            const gac = data?.data?.map((gc) => {
-                return {
-                    value: gc.attributes.class_name,
-                    label: gc.attributes.class_name,
-                }
-            })
+            const gac =
+                data?.data?.map((gc) => {
+                    return {
+                        value: gc.attributes.class_name,
+                        label: gc.attributes.class_name,
+                    }
+                }) ?? []
             // console.log({ gc: data, gac })
             return gac
+        },
+    })
+
+    ////get preschool classes //////
+    const getPreschoolClasses = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_PRE_SCHOOL_CLASSES'],
+        queryFn: () => apiServices.getPreSchools(),
+        enabled: Boolean(isPreSchool),
+        select: (data) => {
+            // const gac = data?.data?.map((gc) => {
+            //     return {
+            //         value: gc.attributes.class_name,
+            //         label: gc.attributes.class_name,
+            //     }
+            // })
+            const gpsc =
+                data?.data?.map((gc) => {
+                    return {
+                        value: gc.attributes.name,
+                        label: gc.attributes.name,
+                    }
+                }) ?? []
+            console.log({ gpsc: data })
+            return gpsc
         },
     })
 
@@ -1394,6 +1420,7 @@ export const useView = (secondHalfType: string = 'start') => {
         getPreschoolCompiledResults.error,
         getPreExtraCurricular.error,
         getPrincipalComments.error,
+        getPreschoolClasses.error,
     ])
 
     // console.log({ user, isAdminPrincipal, classN, tagValues })
@@ -1406,6 +1433,7 @@ export const useView = (secondHalfType: string = 'start') => {
         getSubjectByClass,
 
         // preschool//
+        getPreschoolClasses,
         getPreschoolSubjects,
         getPreschoolCompiledResults,
         getPreExtraCurricular,

@@ -798,3 +798,21 @@ export type GetPreSchoolCompiledResultsAPR = {
     message: string
     data: GetPreSchoolCompiledResultsD[]
 }
+
+
+// PreSchool Data Type
+export type GetPreSchoolsD = {
+  id: string;
+  attributes: {
+    sch_id: string;
+    campus: string;
+    name: string;
+  };
+};
+
+// API Response Type
+export type GetPreSchoolsAPR = {
+  status: string;
+  message: string;
+  data: GetPreSchoolsD[];
+};
