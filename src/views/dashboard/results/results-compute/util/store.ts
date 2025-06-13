@@ -1,9 +1,9 @@
-import { ScoreSettings } from '@/@types/common'
+import { PreschoolEvaluation, ScoreSettings } from '@/@types/common'
 import {
     GetEndOfTermResultsD,
     GetMidTermResultD,
     GetResultTypeD,
-    GetStudentByClassD
+    GetStudentByClassD,
 } from '@/services/api-types'
 import { atom } from 'jotai'
 import {
@@ -16,13 +16,13 @@ import {
 
 // Atoms for Result Compute state
 
-export type PreschoolEvaluation = {
-    subject: string
-    topic: {
-        topic: string
-        score: string
-    }[]
-}
+// export type PreschoolEvaluation = {
+//     subject: string
+//     topic: {
+//         topic: string
+//         score: string
+//     }[]
+// }
 
 export const selectedStudentAtom = atom<GetStudentByClassD | null>(null)
 export const ptsModalAtom = atom<boolean>(false)
@@ -94,22 +94,27 @@ export const additionalCredsAtom2 = atom<
 export const resultStatusPreAtom = atom<string | undefined>('Not-computed')
 export const subjectsLoadingPreAtom = atom<boolean>(false)
 export const teacherCommentPreAtom = atom<string | undefined>('')
+export const headOfNurseryCommentPreAtom = atom<string | undefined>('')
 export const computedSubjectsPreAtom = atom<ComputedSubject[] | undefined>([])
 export const evaluationReportAtom = atom<PreschoolEvaluation[]>([])
-export const cognitiveDevelopmentAtom = atom([])
+export const cognitiveDevelopmentAtom = atom<PreschoolEvaluation[]>([])
 export const resultStatusCheckPreAtom = atom<boolean>(false)
+export const extraActivitiesPreAtom = atom<ComputedActivity[] | undefined>([])
 
 // Preschool Second Half ///////
 export const resultStatusPreAtom2 = atom<string | undefined>('Not-computed')
 export const subjectsLoadingPreAtom2 = atom<boolean>(false)
 export const teacherCommentPreAtom2 = atom<string | undefined>('')
+export const headOfNurseryCommentPreAtom2 = atom<string | undefined>('')
 export const computedSubjectsPreAtom2 = atom<ComputedSubject[] | undefined>([])
+export const evaluationReportAtom2 = atom<PreschoolEvaluation[]>([])
+export const cognitiveDevelopmentAtom2 = atom<PreschoolEvaluation[]>([])
 export const resultStatusCheckPreAtom2 = atom<boolean>(false)
 export const schoolOpenedPreAtom = atom<string | undefined>('0')
 export const timesPresentPreAtom = atom<string | undefined>('0')
 export const timesAbsentPreAtom = atom<string | undefined>((get) => {
-    const timesPresent = get(timesPresentAtom)
-    const schoolOpened = get(schoolOpenedAtom)
+    const timesPresent = get(timesPresentPreAtom)
+    const schoolOpened = get(schoolOpenedPreAtom)
     return (Number(schoolOpened) - Number(timesPresent)).toString()
 })
 export const hosCommentPreAtom = atom<string | undefined>('')
@@ -120,7 +125,7 @@ export const abacusPreAtom = atom<abacusOptionState | undefined>({
     name: null,
 })
 export const activitiesPreAtom = atom<ComputedSubject[] | undefined>([])
-export const extraActivitiesPreAtom = atom<ComputedActivity[] | undefined>([])
+export const extraActivitiesPreAtom2 = atom<ComputedActivity[] | undefined>([])
 export const additionalCredsPreAtom = atom<
     Partial<GetMidTermResultD> | undefined
 >({})

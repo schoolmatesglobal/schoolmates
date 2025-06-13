@@ -1,15 +1,7 @@
-import { TagComp } from '@/components/my_components/TagComp'
-import { Skeleton, Switcher } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
-import { toastUtil } from '@/utils/toastUtil'
-import { useAtom, useAtomValue } from 'jotai'
-import { useCallback, useEffect } from 'react'
-import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { useCompute } from '../../../util/useCompute'
+import { useAtomValue } from 'jotai'
 import {
-    resultStatusAtom,
-    resultStatusCheckAtom,
-    selectedStudentAtom,
+    selectedStudentAtom
 } from '../../../util/store'
 
 interface FirstHalfHeaderProps {
@@ -20,60 +12,6 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     subjectsLoading,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
-    const resultStatus = useAtomValue(resultStatusAtom)
-    const [resultChecked, setResultChecked] = useAtom(resultStatusCheckAtom)
-
-    const { releaseResult, withholdResult, getDynamicMidTermResult } = useCompute()
-
-    const handleResultMutation = (
-        action: 'release' | 'withhold',
-        successMessage: string,
-        errorMessage: string,
-    ) => {
-        const mutation =
-            action === 'release' ? releaseResult.mutate : withholdResult.mutate
-        mutation(undefined, {
-            onSuccess: () => {
-                getDynamicMidTermResult.refetch()
-                setTimeout(() => {
-                    toastUtil(
-                        action === 'release'
-                            ? 'Result Released'
-                            : 'Result Withheld',
-                        successMessage,
-                        'success',
-                    )
-                }, 2000)
-            },
-            onError: () => {
-                setTimeout(() => {
-                    toastUtil('Result Not Released', errorMessage, 'danger')
-                }, 2000)
-            },
-        })
-    }
-
-    const handleSwitchChange = useCallback(
-        (checked: boolean) => {
-            setResultChecked(checked)
-            checked
-                ? handleResultMutation(
-                      'release',
-                      'First half result released successfully',
-                      'First half result release failed',
-                  )
-                : handleResultMutation(
-                      'withhold',
-                      'First half result withheld successfully',
-                      'First half result withholding failed',
-                  )
-        },
-        [setResultChecked],
-    )
-
-    // useEffect(() => {
-    //     setResultChecked(resultStatus === 'released')
-    // }, [resultStatus])
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -115,7 +53,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                         />
                     )} */}
                 </div>
-                {subjectsLoading ? (
+                {/* {subjectsLoading ? (
                     <Skeleton width={120} height={20} />
                 ) : (
                     <TagComp
@@ -134,7 +72,7 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                                   : 'Error'
                         }
                     />
-                )}
+                )} */}
             </div>
         </div>
     )

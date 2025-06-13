@@ -140,6 +140,25 @@ export type MergedEntry3 = {
     remark: string
 }
 
+export const preSubjectScores = [
+    {
+        id: '1',
+        name: 'Needs Improvement',
+    },
+    {
+        id: '2',
+        name: 'Fair',
+    },
+    {
+        id: '3',
+        name: 'Good',
+    },
+    {
+        id: '4',
+        name: 'Excellent',
+    },
+]
+
 export function ensureMultipleOfSix(arr?: ComputedActivity[]) {
     const extraItem = { name: 'extra', value: '0' }
 
@@ -1013,6 +1032,7 @@ export const termOptions: OptionType[] = [
 export const sessionOptions: OptionType[] = [
     { value: '2023/2024', label: '2023/2024' },
     { value: '2024/2025', label: '2024/2025' },
+    { value: '2029/2030', label: '2029/2030' },
 ]
 
 export type MaxScoreType = {

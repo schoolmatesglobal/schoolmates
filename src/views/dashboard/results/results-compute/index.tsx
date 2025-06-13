@@ -102,13 +102,12 @@ const ResultCompute = () => {
                     </div>
                 )}
 
-            {/* Elementary */}
-            {isPreSchool ? (
-                <>{tagValues?.period && <PreSchool />}</>
-            ) : (
-                <>{tagValues?.period && <Elementary />}</>
-            )}
-            {/* {<Preschool />} */}
+            {/* Elementary / Preschool*/}
+            {tagValues?.period &&
+                Array.isArray(students) &&
+                students.length > 0 && (
+                    <>{isPreSchool ? <PreSchool /> : <Elementary />}</>
+                )}
         </div>
     )
 }

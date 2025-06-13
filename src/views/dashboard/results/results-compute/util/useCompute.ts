@@ -19,6 +19,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
 
     const allSettings = secondHalfType === 'end' ? settingsEnd : settings
 
+    // const selectedStudent = useAtomValue(selectedStudentAtom)
+
     // let staleTm1 = 0
     // let staleTm2 = 30 * 60 * 1000
 
@@ -41,6 +43,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
 
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
+
+    const sId = isStudent ? user?.id : selectedStudent?.id
 
     const assessment =
         tagValues?.period?.value === 'Second Half'
@@ -189,9 +193,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 classN as string,
             ),
         select: (data) => {
-            const gr = data?.data[0]?.attributes?.subjects
-            const uniqueSub = uniqueArray(gr, 'name') ?? []
-            console.log({ grdata: data, gr, tagValues, uniqueSub })
+            const gps = data?.data[0]?.attributes?.subjects
+            const uniqueSub = uniqueArray(gps, 'name') ?? []
+            // console.log({ gpsData: data, gps, tagValues, uniqueSub })
             return uniqueSub
         },
     })
@@ -218,14 +222,45 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 tagValues.session?.value as string,
             ),
         select: (data) => {
-            const gcr = data?.data[0]?.attributes?.subjects
-            const uniqueSub = uniqueArray(gcr, 'name') ?? []
-            console.log({ grdata: data, gcr, tagValues, uniqueSub })
+            const gcr = data?.data
+
+            const selectedResult = gcr?.find(
+                (dt) => dt?.attributes?.student_id === String(sId),
+            )?.attributes
+            // const gcr = data?.data[0]?.attributes?.subjects
+            // const uniqueSub = uniqueArray(gcr, 'name') ?? []
+            console.log({ gcrdata: data, gcr, selectedResult, sId })
+            return selectedResult
+        },
+    })
+
+    ////getPreschool Activities ///////
+    const getPreExtraCurricular = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_PRE_SCHOOL_ACTIVITIES'],
+        enabled: Boolean(isPreSchool),
+        queryFn: () => apiServices.getPreExtraCurricular(),
+        select: (data) => {
+            const gr = data?.data
+            const uniqueSub = uniqueArray(gr, 'name') ?? []
+            // console.log({ eprdata: data, gr })
             return uniqueSub
         },
     })
 
-    const sId = isStudent ? user?.id : selectedStudent?.id
+    /////getPrincipalComment ////
+    const getPrincipalComments = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_PRINCIPAL_COMMENT'],
+        // enabled: Boolean(isPreSchool),
+        queryFn: () => apiServices.getPrincipalComments(),
+        select: (data) => {
+            const gpc = data?.data
+            // const uniqueSub = uniqueArray(gr, 'name') ?? []
+            // console.log({ gpcdata: data, gpc })
+            return gpc
+        },
+    })
 
     ////// getDynamicResult ////////
     const getDynamicMidTermResult = useQuery({
@@ -1027,6 +1062,26 @@ export const useCompute = (secondHalfType: string = 'start') => {
         },
     })
 
+    ///// getActivities
+    const getActivities = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACTIVITIES_COMPUTE'],
+        queryFn: () => apiServices.getActivities(),
+        enabled: tagValues.period?.value === 'Second Half',
+        select(data) {
+            const ga = data?.data?.map((dt, i) => {
+                return {
+                    ...dt,
+                    new_id: i + 1,
+                    value: '0',
+                }
+            })
+
+            // console.log({ adata: data, ga })
+            return ga
+        },
+    })
+
     /////addMidTermResult ////////////////////////////
     const addMidTermResult = useMutation({
         mutationFn: apiServices.addMidTermResult,
@@ -1069,24 +1124,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
             }),
     })
 
-    ///// getActivities
-    const getActivities = useQuery({
-        ...queryOptions,
-        queryKey: ['GET_ACTIVITIES_COMPUTE'],
-        queryFn: () => apiServices.getActivities(),
-        enabled: tagValues.period?.value === 'Second Half',
-        select(data) {
-            const ga = data?.data?.map((dt, i) => {
-                return {
-                    ...dt,
-                    new_id: i + 1,
-                    value: '0',
-                }
-            })
-
-            // console.log({ adata: data, ga })
-            return ga
-        },
+    ////Add preschool result ////
+    const addPreschoolResult = useMutation({
+        mutationFn: apiServices.postPreSchoolResult,
     })
 
     // console.log({ isStudent })
@@ -1106,6 +1146,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
         getDynamicThirdAssessResult.error,
         getDynamicFourthAssessResult.error,
         getDynamicEndTermResult.error,
+        getPreExtraCurricular.error,
+        getPrincipalComments.error,
     ])
 
     return {
@@ -1116,6 +1158,10 @@ export const useCompute = (secondHalfType: string = 'start') => {
         // preschool
         getPreschoolSubjects,
         getPreschoolCompiledResults,
+        getPreExtraCurricular,
+        addPreschoolResult,
+        //
+        getPrincipalComments,
         getDynamicMidTermResult,
         getDynamicFirstAssessResult,
         getDynamicSecondAssessResult,

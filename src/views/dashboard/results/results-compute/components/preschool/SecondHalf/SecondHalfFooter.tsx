@@ -1,203 +1,195 @@
-import { Button, Dialog } from '@/components/ui'
+import { ConfirmDialog } from '@/components/shared'
+import { Button } from '@/components/ui'
 import { useSessionUser } from '@/store/authStore'
 import { toastUtil } from '@/utils/toastUtil'
 import { useAtomValue } from 'jotai'
-import { useCallback, useMemo, useState } from 'react'
+import { useState } from 'react'
 import {
-    findEmptyActivities,
-    findEmptyScoreSubjects,
-} from '../../../util/constant'
-import { useCompute } from '../../../util/useCompute'
-import {
-    abacusAtom,
-    additionalCredsAtom2,
-    computedSubjectsAtom2,
-    extraActivitiesAtom,
-    hosCommentAtom,
-    schoolOpenedAtom,
+    cognitiveDevelopmentAtom2,
+    evaluationReportAtom2,
+    extraActivitiesPreAtom2,
+    headOfNurseryCommentPreAtom2,
+    PreschoolEvaluation,
+    schoolOpenedPreAtom,
     selectedStudentAtom,
     tagValuesAtom,
-    teacherCommentAtom2,
-    timesAbsentAtom,
-    timesPresentAtom,
+    teacherCommentPreAtom2,
+    timesAbsentPreAtom,
+    timesPresentPreAtom
 } from '../../../util/store'
-import { ConfirmDialog } from '@/components/shared'
+import { useCompute } from '../../../util/useCompute'
 
 const SecondHalfFooter = () => {
-    // const user = useSessionUser((state) => state.user)
+    const user = useSessionUser((state) => state.user)
     const [openModal, setOpenModal] = useState(false)
-    const teacherComment = useAtomValue(teacherCommentAtom2)
-    const hosComment = useAtomValue(hosCommentAtom)
-    const computedSubjects = useAtomValue(computedSubjectsAtom2)
-    const schoolOpened = useAtomValue(schoolOpenedAtom)
-    const timesPresent = useAtomValue(timesPresentAtom)
-    const timesAbsent = useAtomValue(timesAbsentAtom)
-    const abacus = useAtomValue(abacusAtom)
-    const extraActivities = useAtomValue(extraActivitiesAtom)
-    const selectedStudent = useAtomValue(selectedStudentAtom)
+    const teacherComment = useAtomValue(teacherCommentPreAtom2)
+    const headOfNurseryComment = useAtomValue(headOfNurseryCommentPreAtom2)
+    const evaluationReport = useAtomValue(evaluationReportAtom2)
+    const cognitiveDevelopment = useAtomValue(cognitiveDevelopmentAtom2)
+    const extraActivities = useAtomValue(extraActivitiesPreAtom2)
+    const schoolOpened = useAtomValue(schoolOpenedPreAtom)
+    const timesPresent = useAtomValue(timesPresentPreAtom)
+    const timesAbsent = useAtomValue(timesAbsentPreAtom)
     const tagValues = useAtomValue(tagValuesAtom)
-
-    const additionalCreds = useAtomValue(additionalCredsAtom2)
+    const selectedStudent = useAtomValue(selectedStudentAtom)
 
     const {
-        getEndOfTermResult: { refetch: refetchEndOfTermResult },
-        addEndOfTermResult: {
-            mutate: mutateEndOfTermResult,
-            isPending: isPendingEndOfTermResult,
-            // isSucc
+        getPreschoolSubjects: {
+            data: preSchoolSubjects,
+            // isFetching: isFetchingPreSchoolSubjects,
         },
-        user,
+        getPrincipalComments: {
+            data: principalComments,
+            // isFetching: isFetchingPrincipalComments,
+        },
+        getPreschoolCompiledResults,
+        addPreschoolResult: {
+            mutate: addPreschoolResult,
+            isPending: isPendingPreschoolResult,
+        },
     } = useCompute()
 
-    const emptyScoreSubjects = findEmptyScoreSubjects(computedSubjects)
+    const checkAllSelectsFilled = (
+        reportArray: PreschoolEvaluation[],
+        category: string,
+    ) => {
+        if (!reportArray?.length || !preSchoolSubjects?.length) {
+            return false
+        }
 
-    const emptyActivities = findEmptyActivities(extraActivities)
-
-    const newResults = useCallback(() => {
-        return computedSubjects?.map((x) => ({
-            subject: x.subject,
-            score: x.score,
-        }))
-    }, [computedSubjects])
-
-    const pupilReport = useMemo(() => {
-        return (
-            additionalCreds?.pupil_report?.map((ac) => {
-                return {
-                    ...ac,
-                    score: ac?.score?.value,
-                }
-            }) ?? []
+        const relevantSubjects = preSchoolSubjects.filter(
+            (subj) => subj.category === category,
         )
-    }, [additionalCreds?.pupil_report])
 
-    const psychomotorPerformance = useMemo(() => {
+        if (!relevantSubjects.length) {
+            return false
+        }
+
+        return relevantSubjects.every((subject) => {
+            const reportSubject = reportArray.find(
+                (item) => item.subject === subject.name,
+            )
+
+            if (!reportSubject) {
+                return false
+            }
+
+            const subjectTopics = subject.topic.map((t) => t.name)
+            const reportTopics = reportSubject.topic.map((t) => t.topic)
+
+            return (
+                subjectTopics.every((topic) => reportTopics.includes(topic)) &&
+                reportSubject.topic.every(
+                    (topic) => topic.score && topic.score !== '',
+                )
+            )
+        })
+    }
+
+    const checkExtraActivitiesHasChecked = () => {
         return (
-            additionalCreds?.psychomotor_performance?.map((ac) => {
-                return {
-                    ...ac,
-                    score: ac?.score?.value,
-                }
-            }) ?? []
+            extraActivities?.some((activity) => activity.value === '1') || false
         )
-    }, [additionalCreds?.psychomotor_performance])
+    }
 
     const handleComputeClick = () => {
-        if (
-            !additionalCreds?.school_opened ||
-            !additionalCreds?.times_present
-        ) {
+        if (!schoolOpened) {
             toastUtil(
-                'Fill Up Attendance',
-                `Please ensure all attendance field is filled`,
+                'Empty Attendance',
+                `Please fill in all fields`,
                 'warning',
             )
             return
         }
         if (
-            additionalCreds?.psychomotor_performance?.length === 0 ||
-            additionalCreds?.pupil_report?.length === 0 ||
-            pupilReport?.some((pr) => pr.score === undefined) ||
-            psychomotorPerformance?.some((pr) => pr.score === undefined)
+            evaluationReport?.length &&
+            !checkAllSelectsFilled(evaluationReport, 'Evaluation Report')
         ) {
             toastUtil(
-                'Psychomotor / Pupil Report',
-                `Please select all values for student's report`,
+                'Empty Evaluation Report',
+                `Please fill in all fields`,
                 'warning',
             )
             return
         }
-        if (!abacus?.name) {
+        if (
+            cognitiveDevelopment?.length &&
+            !checkAllSelectsFilled(
+                cognitiveDevelopment,
+                'Cognitive Development',
+            )
+        ) {
             toastUtil(
-                'No Abacus Value',
-                `Please select an Abacus score`,
+                'Empty Cognitive Development',
+                `Please fill in all fields`,
                 'warning',
             )
             return
         }
-        if (emptyActivities) {
+        if (!checkExtraActivitiesHasChecked()) {
             toastUtil(
-                'No Extra Curricular Activity',
-                `Please select atleast one activity`,
-                'warning',
-            )
-            return
-        }
-        if (emptyScoreSubjects) {
-            toastUtil(
-                'Empty Subject(s)',
-                `Please fill: ${emptyScoreSubjects}`,
+                'Empty Extra Curricular',
+                `Please check at least one field`,
                 'warning',
             )
             return
         }
         if (!teacherComment) {
             toastUtil(
-                `No Teacher's Comment`,
-                `Please add a teacher's comment.`,
+                "No Teacher's Comment",
+                "Please add a teacher's comment.",
                 'warning',
             )
             return
         }
-        if (!hosComment) {
+        if (!headOfNurseryComment) {
             toastUtil(
-                `No HOS's Comment`,
-                `Please add a HOS's comment.`,
+                "No HON's Comment",
+                "Please add a Head of Nursery's comment.",
                 'warning',
             )
             return
         }
-
         setOpenModal(true)
     }
 
     const handleDialogConfirm = () => {
-        mutateEndOfTermResult(
+        addPreschoolResult(
             {
-                student_id: selectedStudent?.id,
+                school_opened: schoolOpened,
+                times_present: timesPresent,
+                times_absent: timesAbsent,
+                evaluation_report: evaluationReport,
+                cognitive_development: cognitiveDevelopment,
+                student_id: String(selectedStudent?.id),
                 student_fullname: `${selectedStudent?.surname} ${selectedStudent?.firstname} ${selectedStudent?.middlename}`,
                 admission_number: selectedStudent?.admission_number,
                 class_name: selectedStudent?.present_class,
                 period: tagValues.period?.value,
                 term: tagValues.term?.value,
                 session: tagValues.session?.value,
-                school_opened: additionalCreds?.school_opened,
-                times_present: additionalCreds?.times_present,
-                times_absent: additionalCreds?.times_absent,
-                results: newResults(),
-                affective_disposition:
-                    additionalCreds?.affective_disposition ?? [],
-                psychomotor_skills: additionalCreds?.psychomotor_skills ?? [],
-                pupil_report: pupilReport,
-                psychomotor_performance: psychomotorPerformance,
-                // additionalCreds?.psychomotor_performance ?? [],
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
-                hos_comment: hosComment,
-                hos_id: user.id,
-                performance_remark: teacherComment,
-                abacus: {
-                    name: user?.campus?.includes('College')
-                        ? 'Good'
-                        : abacus?.name?.value,
-                },
+                hos_comment: headOfNurseryComment,
+                hos_id: principalComments[0]?.hos_id ?? '1',
                 extra_curricular_activities: extraActivities,
             },
             {
                 onSuccess: () => {
-                    refetchEndOfTermResult()
+                    // refetchDynamicMidTermResult()
+                    getPreschoolCompiledResults.refetch()
                     setOpenModal(false)
                     toastUtil(
-                        `Result Computed`,
-                        `Second Half Result computed successfully`,
+                        'Computed Result',
+                        `First Half Result computed successfully`,
                         'success',
                     )
                 },
-                onError: (err) => {
-                    console.log({ err })
+                onError: (error) => {
+                    console.error({ error })
                     toastUtil(
-                        `Result Not Computed`,
-                        `Second Half Result computation failed`,
+                        'Computed Result',
+                        `First Half Result computation failed`,
                         'danger',
                     )
                 },
@@ -205,7 +197,16 @@ const SecondHalfFooter = () => {
         )
     }
 
-    console.log({ additionalCreds, pupilReport, psychomotorPerformance })
+    // console.log({
+    //     checkAllSelectsFilled: checkAllSelectsFilled(
+    //         evaluationReport,
+    //         'Evaluation Report',
+    //     ),
+    //     checkAllSelectsFilled2: checkAllSelectsFilled(
+    //         cognitiveDevelopment,
+    //         'Cognitive Development',
+    //     ),
+    // })
 
     return (
         <div className="w-full flex justify-end">
@@ -223,7 +224,7 @@ const SecondHalfFooter = () => {
             >
                 <div className="flex flex-col items-center">
                     <h5 className="mb-4 w-full flex justify-center text-center text-[24px]">
-                        Compute Second Half Result
+                        Compute First Half Result
                     </h5>
 
                     <img
@@ -241,7 +242,7 @@ const SecondHalfFooter = () => {
                         </Button>
                         <Button
                             variant="solid"
-                            loading={isPendingEndOfTermResult}
+                            loading={isPendingMidtermResult}
                             onClick={handleDialogConfirm}
                         >
                             Yes, Compute
@@ -251,7 +252,7 @@ const SecondHalfFooter = () => {
             </Dialog> */}
             <ConfirmDialog
                 confirmButtonProps={{
-                    loading: isPendingEndOfTermResult,
+                    loading: isPendingPreschoolResult,
                 }}
                 type="info"
                 title="Compute Result"

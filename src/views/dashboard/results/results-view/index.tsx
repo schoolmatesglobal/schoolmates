@@ -8,6 +8,7 @@ import ViewHeader from './components/ViewHeader'
 import Elementary from './components/elementary'
 import { scoreSettingsAtom, tagValuesAtom } from './util/store'
 import { useView } from './util/useView'
+import PreSchool from './components/preschool'
 
 /** Example purpose only */
 const ResultView = () => {
@@ -20,7 +21,7 @@ const ResultView = () => {
     // const setResultType = useSetAtom(resultTypeAtom)
     const setScoreSettings = useSetAtom(scoreSettingsAtom)
 
-    const { isStudent } = useDesignation()
+    const { isStudent, isPreSchool } = useDesignation()
 
     const {
         getStudentByClassName: {
@@ -75,12 +76,13 @@ const ResultView = () => {
                 </Card>
             )}
 
-            {/* Elementary */}
-            {tagValues?.period &&
-                Array.isArray(students) &&
-                students.length > 0 && <Elementary />}
+            {/* Elementary / Preschool*/}
+            {tagValues?.period && (
+                <>{isPreSchool ? <PreSchool /> : <Elementary />}</>
+            )}
 
             {tagValues?.period &&
+                !isStudent &&
                 Array.isArray(students) &&
                 students.length === 0 && (
                     <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
@@ -95,6 +97,11 @@ const ResultView = () => {
                         </div>
                     </div>
                 )}
+
+            {/* Elementary */}
+            {/* {tagValues?.period &&
+                Array.isArray(students) &&
+                students.length > 0 && <Elementary />} */}
         </div>
     )
 }

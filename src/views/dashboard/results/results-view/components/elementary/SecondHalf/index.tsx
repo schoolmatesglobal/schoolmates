@@ -594,6 +594,7 @@ const SecondHalf = () => {
                                         user={user}
                                         selectedStudent={newSelectedStudent}
                                         placeholder={placeholder}
+                                        isLoading={subjectsLoading}
                                     />
                                     {/* Academic Session */}
                                     <>

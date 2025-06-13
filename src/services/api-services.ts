@@ -16,6 +16,7 @@ import {
     GetGradePointD,
     GetGradePointsAPR,
     GetMidTermResultAPR,
+    GetPreSchoolCompiledResultsAPR,
     GetPreSchoolSubjectsByClassAPR,
     GetReportsAPR,
     GetResultTypeAPR,
@@ -627,7 +628,7 @@ class APIServices extends Helpers {
         period: string,
         term: string,
         session: string,
-    ) {
+    ): Promise<GetPreSchoolCompiledResultsAPR> {
         const { data } = await axios.get(
             `${backendAPI}/computedresult/${period}/${term}/${session}`,
             {
@@ -818,6 +819,32 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    async getPrincipalComments() {
+        const { data } = await axios.get(`${backendAPI}/principalcomment`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async postPreSchoolResult(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/preschoolresult`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }

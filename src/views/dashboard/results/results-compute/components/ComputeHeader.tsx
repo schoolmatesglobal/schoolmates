@@ -55,11 +55,11 @@ const ComputeHeader: React.FC = () => {
               ? assessOptions2
               : assessOptions
 
-    console.log({
-        scoreType,
-        scoreSettings,
-        selectOptions,
-    })
+    // console.log({
+    //     scoreType,
+    //     scoreSettings,
+    //     selectOptions,
+    // })
 
     return (
         <div className="">

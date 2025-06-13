@@ -416,6 +416,8 @@ export type MaxScoreType = {
     has_two_assessment: number | undefined
 }
 
+
+
 export function findEmptyScoreSubjects(
     results: ComputedSubject[] | undefined,
 ): string | null {

@@ -1,18 +1,23 @@
-import { Card, Input, Select, Skeleton } from '@/components/ui'
+import { Card, Checkbox, Input, Select, Skeleton } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import { preSchoolComputeOptions } from '../../../util/constant'
 import {
     cognitiveDevelopmentAtom,
     evaluationReportAtom,
-    PreschoolEvaluation,
+    extraActivitiesPreAtom,
+    headOfNurseryCommentPreAtom,
+    // PreschoolEvaluation,
+    selectedStudentAtom,
     subjectsLoadingPreAtom,
     teacherCommentPreAtom,
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
 import FirstHalfFooter from './FirstHalfFooter'
 import FirstHalfHeader from './FirstHalfHeader'
-import { OptionType } from '@/@types/common'
+import { OptionType, PreschoolEvaluation } from '@/@types/common'
+import { useEffect } from 'react'
+import classNames from '@/utils/classNames'
 
 const FirstHalf = () => {
     // const scoreType = useAtomValue(scoreTypeAtom)
@@ -21,15 +26,18 @@ const FirstHalf = () => {
         subjectsLoadingPreAtom,
     )
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentPreAtom)
+    const [headOfNurseryComment, setHeadOfNurseryComment] = useAtom(
+        headOfNurseryCommentPreAtom,
+    )
     const [evaluationReport, setEvaluationReport] =
         useAtom(evaluationReportAtom)
     const [cognitiveDevelopment, setCognitiveDevelopment] = useAtom(
         cognitiveDevelopmentAtom,
     )
-    // const [computedSubjects, setComputedSubjects] = useAtom(
-    //     computedSubjectsPreAtom,
-    // )
-    // const selectedStudent = useAtomValue(selectedStudentAtom)
+    const [extraActivities, setExtraActivities] = useAtom(
+        extraActivitiesPreAtom,
+    )
+    const selectedStudent = useAtomValue(selectedStudentAtom)
 
     const getTopicValue = (
         evArray: PreschoolEvaluation[],
@@ -102,12 +110,34 @@ const FirstHalf = () => {
             data: preSchoolSubjects,
             isFetching: isFetchingPreSchoolSubjects,
         },
+        getPreExtraCurricular: {
+            data: preExtraCurricular,
+            isFetching: isFetchingPreExtraCurricular,
+        },
+        getPrincipalComments: {
+            data: principalComments,
+            isFetching: isFetchingPrincipalComments,
+        },
+        getPreschoolCompiledResults: {
+            data: compiledResults,
+            isFetching: isFetchingCompiledResults,
+        },
         releaseResult,
         withholdResult,
     } = useCompute()
 
+    const preSchoolCog = preSchoolSubjects?.filter(
+        ({ category }) => category === 'Cognitive Development',
+    )
+    const preSchoolEva = preSchoolSubjects?.filter(
+        ({ category }) => category === 'Evaluation Report',
+    )
+
     const allFetchings =
         isFetchingPreSchoolSubjects ||
+        isFetchingPreExtraCurricular ||
+        isFetchingPrincipalComments ||
+        isFetchingCompiledResults ||
         releaseResult.isPending ||
         withholdResult.isPending
 
@@ -164,6 +194,31 @@ const FirstHalf = () => {
     //     setResultStatus(midtermResults?.status)
     // }, [selectedStudent, midtermResults?.results2, allFetchings])
 
+    useEffect(() => {
+        if (compiledResults) {
+            setEvaluationReport(compiledResults?.evaluation_report || [])
+            setCognitiveDevelopment(
+                compiledResults?.cognitive_development || [],
+            )
+            setExtraActivities(
+                compiledResults?.extra_curricular_activities || [],
+            )
+            setTeacherComment(compiledResults?.teacher_comment)
+            setHeadOfNurseryComment(compiledResults?.hos_comment)
+        }
+    }, [compiledResults, selectedStudent])
+
+    useEffect(() => {
+        if (allFetchings) {
+            setSubjectsLoading(true)
+        } else {
+            setSubjectsLoading(true)
+            setTimeout(() => {
+                setSubjectsLoading(false)
+            }, 500)
+        }
+    }, [allFetchings])
+
     console.log({
         // midtermResults,
         // subjectsLoading,
@@ -171,7 +226,11 @@ const FirstHalf = () => {
         // allFetchings,
         preSchoolSubjects,
         evaluationReport,
-        cognitiveDevelopment
+        cognitiveDevelopment,
+        // subjectsLoading,
+        extraActivities,
+        principalComments,
+        compiledResults,
     })
 
     return (
@@ -189,21 +248,15 @@ const FirstHalf = () => {
                 {
                     <div className="w-full flex flex-col min-h-[50vh] md:min-h-[70vh]">
                         {/* Evaluation report */}
-                        <div className="mb-[10px]">
-                            <div className="mb-5 flex items-center space-x-[10px]">
-                                <h5 className="">Evaluation Report:</h5>
+                        <div className="mb-[0px]">
+                            <div className="mb-[10px] flex items-center">
+                                <h6 className="">Evaluation Report:</h6>
                             </div>
-                            <div className="pb-5 border-b grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
-                                {!subjectsLoading &&
-                                    Array.isArray(preSchoolSubjects) &&
-                                    preSchoolSubjects?.length > 0 &&
-                                    preSchoolSubjects
-                                        ?.filter(
-                                            ({ category }) =>
-                                                category ===
-                                                'Evaluation Report',
-                                        )
-                                        ?.map((sb, i) => {
+                            {!subjectsLoading &&
+                                Array.isArray(preSchoolEva) &&
+                                preSchoolEva?.length > 0 && (
+                                    <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                        {preSchoolEva?.map((sb, i) => {
                                             return (
                                                 <div
                                                     key={i}
@@ -260,8 +313,11 @@ const FirstHalf = () => {
                                                 </div>
                                             )
                                         })}
-                                {subjectsLoading &&
-                                    Array.from(new Array(8))?.map((_, i) => {
+                                    </div>
+                                )}
+                            {subjectsLoading && (
+                                <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    {Array.from(new Array(4))?.map((_, i) => {
                                         return (
                                             <div
                                                 key={i}
@@ -275,9 +331,11 @@ const FirstHalf = () => {
                                             </div>
                                         )
                                     })}
-                                {/* {!subjectsLoading &&
-                                    Boolean(preSchoolSubjects) === false &&
-                                    Array.from(new Array(8))?.map((_, i) => {
+                                </div>
+                            )}
+                            {!subjectsLoading && preSchoolEva?.length === 0 && (
+                                <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    {Array.from(new Array(2))?.map((_, i) => {
                                         return (
                                             <div
                                                 key={i}
@@ -290,25 +348,24 @@ const FirstHalf = () => {
                                                 />
                                             </div>
                                         )
-                                    })} */}
-                            </div>
+                                    })}
+                                </div>
+                            )}
                         </div>
                         {/* Cognitive Development */}
-                        <div className="">
-                            <div className="mb-5 flex items-center space-x-[10px]">
-                                <h5 className="">Cognitive Development:</h5>
+                        <div
+                            className={classNames(
+                                'pt-[15px] border-t mt-[20px]',
+                            )}
+                        >
+                            <div className="mb-[10px] flex items-center space-x-[10px]">
+                                <h6 className="">Cognitive Development:</h6>
                             </div>
-                            <div className="pb-5 border-b grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
-                                {!subjectsLoading &&
-                                    Array.isArray(preSchoolSubjects) &&
-                                    preSchoolSubjects?.length > 0 &&
-                                    preSchoolSubjects
-                                        ?.filter(
-                                            ({ category }) =>
-                                                category ===
-                                                'Cognitive Development',
-                                        )
-                                        ?.map((sb, i) => {
+                            {!subjectsLoading &&
+                                Array.isArray(preSchoolCog) &&
+                                preSchoolCog?.length > 0 && (
+                                    <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                        {preSchoolCog?.map((sb, i) => {
                                             return (
                                                 <div
                                                     key={i}
@@ -365,8 +422,11 @@ const FirstHalf = () => {
                                                 </div>
                                             )
                                         })}
-                                {subjectsLoading &&
-                                    Array.from(new Array(8))?.map((_, i) => {
+                                    </div>
+                                )}
+                            {subjectsLoading && (
+                                <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    {Array.from(new Array(4))?.map((_, i) => {
                                         return (
                                             <div
                                                 key={i}
@@ -380,9 +440,11 @@ const FirstHalf = () => {
                                             </div>
                                         )
                                     })}
-                                {/* {!subjectsLoading &&
-                                    Boolean(preSchoolSubjects) === false &&
-                                    Array.from(new Array(8))?.map((_, i) => {
+                                </div>
+                            )}
+                            {!subjectsLoading && preSchoolCog?.length === 0 && (
+                                <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    {Array.from(new Array(2))?.map((_, i) => {
                                         return (
                                             <div
                                                 key={i}
@@ -395,13 +457,109 @@ const FirstHalf = () => {
                                                 />
                                             </div>
                                         )
-                                    })} */}
+                                    })}
+                                </div>
+                            )}
+                        </div>
+                        {/* Extra curricular activities */}
+                        <div className="pt-[15px] border-t mt-[20px]">
+                            <div className="mb-[10px] flex items-center space-x-[10px]">
+                                <h6 className="">
+                                    Extra Curricular Activities:
+                                </h6>
+                            </div>
+                            <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                {!subjectsLoading &&
+                                    Array.isArray(preExtraCurricular) &&
+                                    preExtraCurricular?.length > 0 &&
+                                    preExtraCurricular?.map((ac) => {
+                                        return (
+                                            <div
+                                                key={ac.id}
+                                                className="border rounded-[10px] py-3 px-5 col-span-2"
+                                            >
+                                                <Checkbox
+                                                    checked={extraActivities?.some(
+                                                        (x) =>
+                                                            x.name ===
+                                                                ac.name &&
+                                                            x.value === '1',
+                                                    )}
+                                                    checkboxClass="text-blue-500"
+                                                    className="w-full"
+                                                    onChange={(value) => {
+                                                        setExtraActivities(
+                                                            () => {
+                                                                const updatedActivities =
+                                                                    (
+                                                                        extraActivities ||
+                                                                        []
+                                                                    ).filter(
+                                                                        (
+                                                                            activity,
+                                                                        ) =>
+                                                                            activity.name !==
+                                                                            ac.name,
+                                                                    )
+
+                                                                updatedActivities.push(
+                                                                    {
+                                                                        name: ac?.name,
+                                                                        value: value
+                                                                            ? '1'
+                                                                            : '0',
+                                                                    },
+                                                                )
+
+                                                                return updatedActivities
+                                                            },
+                                                        )
+                                                    }}
+                                                >
+                                                    {toSentenceCase(ac?.name)}
+                                                </Checkbox>
+                                            </div>
+                                        )
+                                    })}
+                                {subjectsLoading &&
+                                    Array.from(new Array(8))?.map((_, i) => {
+                                        return (
+                                            <div
+                                                key={i}
+                                                className="flex flex-col space-y-3 col-span-2"
+                                            >
+                                                {/* <Skeleton animation={true} /> */}
+                                                <Skeleton
+                                                    height={50}
+                                                    animation={true}
+                                                />
+                                            </div>
+                                        )
+                                    })}
+                                {!subjectsLoading &&
+                                    Boolean(preSchoolSubjects) === false &&
+                                    Array.from(new Array(8))?.map((_, i) => {
+                                        return (
+                                            <div
+                                                key={i}
+                                                className="flex flex-col col-span-2"
+                                            >
+                                                {/* <Skeleton animation={false} /> */}
+                                                <Skeleton
+                                                    height={50}
+                                                    animation={false}
+                                                />
+                                            </div>
+                                        )
+                                    })}
                             </div>
                         </div>
 
                         {/* teacher's comment */}
-                        <div className="pt-5">
-                            <h5 className="mb-3">{`Teacher's Comment`} </h5>
+                        <div className="pt-[15px] border-t mt-[25px]">
+                            <h6 className="mb-[10px]">
+                                {`Teacher's Comment`}{' '}
+                            </h6>
                             {!subjectsLoading && (
                                 <Input
                                     textArea
@@ -414,6 +572,31 @@ const FirstHalf = () => {
                                     }
                                     onChange={({ target: { value } }) => {
                                         setTeacherComment(value)
+                                    }}
+                                />
+                            )}
+                            {subjectsLoading && (
+                                <Skeleton height={80} animation={true} />
+                            )}
+                        </div>
+
+                        {/* Head of nursery's comment */}
+                        <div className="pt-[15px] border-t mt-[20px]">
+                            <h6 className="mb-[10px]">
+                                {`Head of Nursery's Comment`}{' '}
+                            </h6>
+                            {!subjectsLoading && (
+                                <Input
+                                    textArea
+                                    type="text"
+                                    placeholder="Enter comment"
+                                    className="w-full"
+                                    value={
+                                        // midtermResults?.teacher_comment
+                                        headOfNurseryComment
+                                    }
+                                    onChange={({ target: { value } }) => {
+                                        setHeadOfNurseryComment(value)
                                     }}
                                 />
                             )}

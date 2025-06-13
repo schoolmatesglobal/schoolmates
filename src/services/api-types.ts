@@ -685,51 +685,116 @@ export type GetDynamicResultAPR = {
     data: GetDynamicResultD
 }
 
-
 ///// RESUMPTION DATES //////
 // Data attributes type
 export type GetResumptionDateD = {
-  id: string;
-  attributes: {
-    session_ends: string;
-    session_resumes: string;
-  };
-};
+    id: string
+    attributes: {
+        session_ends: string
+        session_resumes: string
+    }
+}
 
 // API response type
 export type GetResumptionDateAPR = {
-  status: boolean;
-  message: string;
-  data: GetResumptionDateD;
-};
+    status: boolean
+    message: string
+    data: GetResumptionDateD
+}
 
 //////PRESCHOOL SUBJECTS /////
 // Topic type
 export type GetPreSchoolSubjectsByClassTopic = {
-  name: string;
-};
+    name: string
+}   
+
+
+
+
+/////// PRESCHOOL COMPILED RESULTS ///////
 
 // Subject type
 export type GetPreSchoolSubjectsByClassSubject = {
-  id: string;
-  name: string;
-  category: string;
-  topic: GetPreSchoolSubjectsByClassTopic[];
-};
+    id: string
+    name: string
+    category: string
+    topic: GetPreSchoolSubjectsByClassTopic[]
+}
 
 // Data attributes type
 export type GetPreSchoolSubjectsByClassD = {
-  id: string;
-  attributes: {
-    class: string;
-    category: string;
-    subjects: GetPreSchoolSubjectsByClassSubject[];
-  };
-};
+    id: string
+    attributes: {
+        class: string
+        category: string
+        subjects: GetPreSchoolSubjectsByClassSubject[]
+    }
+}
 
 // API response type
 export type GetPreSchoolSubjectsByClassAPR = {
-  status: boolean;
-  message: string;
-  data: GetPreSchoolSubjectsByClassD[];
-};
+    status: boolean
+    message: string
+    data: GetPreSchoolSubjectsByClassD[]
+}
+
+// Topic with score
+export type PreSchoolTopicScore = {
+    topic: string
+    score: string
+}
+
+// Evaluation and Cognitive subjects
+export type PreSchoolSubjectEvaluation = {
+    subject: string
+    topic: PreSchoolTopicScore[]
+}
+
+// Extra-curricular activity
+export type PreSchoolExtraCurricular = {
+    name: string
+    value: string
+}
+
+// Teacher info
+export type PreSchoolTeacher = {
+    name: string
+    signature: string
+}
+
+// Main data structure
+export type GetPreSchoolCompiledResultsD = {
+    id: string
+    attributes: {
+        student_id: string
+        student_fullname: string
+        student_image: string
+        admission_number: string
+        class_name: string
+        period: string
+        term: string
+        session: string
+        school_opened: string
+        times_present: string
+        times_absent: string
+        results: any // null in the sample; use appropriate type if structure is known
+        evaluation_report: PreSchoolSubjectEvaluation[]
+        cognitive_development: PreSchoolSubjectEvaluation[]
+        extra_curricular_activities: PreSchoolExtraCurricular[]
+        teacher_comment: string
+        teacher_id: string
+        teachers: PreSchoolTeacher[]
+        hos_comment: string
+        hos_id: string
+        hos_fullname: string
+        hos_signature: string | null
+        status: string
+    }
+}
+
+// API response type
+export type GetPreSchoolCompiledResultsAPR = {
+    status: boolean
+    message: string
+    data: GetPreSchoolCompiledResultsD[]
+}

@@ -14,7 +14,7 @@ import {
     resultStatusAtom2,
     selectedStudentAtom,
     subjectsLoadingAtom2,
-    teacherCommentAtom2
+    teacherCommentAtom2,
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
 import SecondHalfFooter from './SecondHalfFooter'
@@ -279,6 +279,13 @@ const SecondHalf = () => {
                                                         ...additionalCreds,
                                                         school_opened: value,
                                                     })
+                                                    if (Number(value) === 0) {
+                                                        setAdditionalCreds({
+                                                            ...additionalCreds,
+                                                            times_present: '0',
+                                                            times_absent: '0',
+                                                        })
+                                                    }
                                                 }}
                                             />
                                         </div>
@@ -307,7 +314,11 @@ const SecondHalf = () => {
                                                     if (
                                                         Number.isNaN(
                                                             Number(value),
-                                                        )
+                                                        ) ||
+                                                        Number(value) >
+                                                            Number(
+                                                                additionalCreds?.school_opened,
+                                                            )
                                                     )
                                                         return
                                                     setAdditionalCreds({

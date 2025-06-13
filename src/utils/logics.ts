@@ -16,6 +16,27 @@ export function toSentenceCase(str: string | undefined): string {
         .join(' ')
 }
 
+export function calculateAgeWithMonths(dateOfBirth: string): string {
+    const dob = new Date(dateOfBirth)
+    const currentDate = new Date()
+
+    if (isNaN(dob.getTime())) {
+        return 'Invalid date of birth'
+    }
+
+    let years = currentDate.getFullYear() - dob.getFullYear()
+    let months = currentDate.getMonth() - dob.getMonth()
+    const days = currentDate.getDate() - dob.getDate()
+
+    if (months < 0 || (months === 0 && days < 0)) {
+        years--
+        months += 12
+    }
+
+    const yearLabel = years === 1 ? 'year' : 'years'
+    return `${years} ${yearLabel} ${months} month(s)`
+}
+
 export const uniqueArray = <T>(
     array: T[],
     value: keyof T,

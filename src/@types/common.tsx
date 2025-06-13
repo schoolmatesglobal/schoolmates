@@ -35,3 +35,11 @@ export type ScoreSettings = {
     label: string
     segments: number[]
 }
+
+export type PreschoolEvaluation = {
+    subject: string
+    topic: {
+        topic: string
+        score: string
+    }[]
+}

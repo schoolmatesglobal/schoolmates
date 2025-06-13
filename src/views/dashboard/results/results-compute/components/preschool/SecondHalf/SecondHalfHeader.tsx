@@ -1,27 +1,17 @@
-import { TagComp } from '@/components/my_components/TagComp'
-import { Skeleton, Switcher } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
-import { toastUtil } from '@/utils/toastUtil'
-import { useAtom, useAtomValue } from 'jotai'
-import { useCallback, useEffect } from 'react'
-import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { useCompute } from '../../../util/useCompute'
+import { useAtomValue } from 'jotai'
 import {
-    resultStatusAtom2,
-    resultStatusCheckAtom2,
-    selectedStudentAtom,
+    selectedStudentAtom
 } from '../../../util/store'
 
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
 }
 
-const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
+const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     subjectsLoading,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
-    const resultStatus = useAtomValue(resultStatusAtom2)
-    
 
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
@@ -63,7 +53,7 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                         />
                     )} */}
                 </div>
-                {subjectsLoading ? (
+                {/* {subjectsLoading ? (
                     <Skeleton width={120} height={20} />
                 ) : (
                     <TagComp
@@ -82,10 +72,10 @@ const FirstHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                                   : 'Error'
                         }
                     />
-                )}
+                )} */}
             </div>
         </div>
     )
 }
 
-export default FirstHalfHeader
+export default SecondHalfHeader

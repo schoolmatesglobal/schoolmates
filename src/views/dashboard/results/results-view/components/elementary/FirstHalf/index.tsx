@@ -290,9 +290,11 @@ const FirstHalf = () => {
                                         user={user}
                                         selectedStudent={newSelectedStudent}
                                         placeholder={placeholder}
+                                        isLoading={subjectsLoading}
                                     />
                                     {/* Academic Session */}
                                     <>
+                                        {/* section heading */}
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading
                                                 text={`${tagValues?.session?.label} ACADEMIC SESSION`}

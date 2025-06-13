@@ -50,6 +50,8 @@ export const useView = (secondHalfType: string = 'start') => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)
 
+    const sId = isStudent ? user?.id : selectedStudent?.id
+
     const classN = isAdminPrincipal ? tagValues?.class?.value : mergedClass
 
     const assessment =
@@ -211,7 +213,99 @@ export const useView = (secondHalfType: string = 'start') => {
         },
     })
 
-    const sId = isStudent ? user?.id : selectedStudent?.id
+    ////////// getPreschoolSubjects ////////
+    const getPreschoolSubjects = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_PRE_SCHOOL_SUBJECTS_VIEW',
+            classN,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues.session?.value,
+        ],
+        enabled: Boolean(
+            classN &&
+                isPreSchool &&
+                tagValues.period?.value &&
+                tagValues.term?.value &&
+                tagValues.session?.value,
+        ),
+        queryFn: () =>
+            apiServices.getPreSchoolSubjectsByClass(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+                classN as string,
+            ),
+        select: (data) => {
+            const gps = data?.data[0]?.attributes?.subjects
+            const uniqueSub = uniqueArray(gps, 'name') ?? []
+            // console.log({ gpsData: data, gps, tagValues, uniqueSub })
+            return uniqueSub
+        },
+    })
+
+    ////getPreschoolCompiledResults /////
+    const getPreschoolCompiledResults = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_PRE_SCHOOL_COMPLIED_RESULTS_VIEW',
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues.session?.value,
+        ],
+        enabled: Boolean(
+            isPreSchool &&
+                tagValues.period?.value &&
+                tagValues.term?.value &&
+                tagValues.session?.value,
+        ),
+        queryFn: () =>
+            apiServices.getPreSchoolCompiledResults(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+            ),
+        select: (data) => {
+            const gcr = data?.data
+
+            const selectedResult = gcr?.find(
+                (dt) => dt?.attributes?.student_id === String(sId),
+            )?.attributes
+            // const gcr = data?.data[0]?.attributes?.subjects
+            // const uniqueSub = uniqueArray(gcr, 'name') ?? []
+            // console.log({ gcrdata: data, gcr, selectedResult, sId })
+            return selectedResult
+        },
+    })
+
+    ////getPreschool Activities ///////
+    const getPreExtraCurricular = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_PRE_SCHOOL_ACTIVITIES_VIEW'],
+        enabled: Boolean(isPreSchool),
+        queryFn: () => apiServices.getPreExtraCurricular(),
+        select: (data) => {
+            const gr = data?.data
+            const uniqueSub = uniqueArray(gr, 'name') ?? []
+            // console.log({ eprdata: data, gr })
+            return uniqueSub
+        },
+    })
+
+    /////getPrincipalComment ////
+    const getPrincipalComments = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_PRINCIPAL_COMMENT_VIEW'],
+        // enabled: Boolean(isPreSchool),
+        queryFn: () => apiServices.getPrincipalComments(),
+        select: (data) => {
+            const gpc = data?.data
+            // const uniqueSub = uniqueArray(gr, 'name') ?? []
+            // console.log({ gpcdata: data, gpc })
+            return gpc
+        },
+    })
 
     ////// getDynamicMidTermResult2 for 1st half ////////
     const getDynamicMidTermResult2 = useQuery({
@@ -1296,6 +1390,10 @@ export const useView = (secondHalfType: string = 'start') => {
         getDynamicThirdAssessResult2.error,
         getDynamicFourthAssessResult2.error,
         getDynamicEndTermResult.error,
+        getPreschoolSubjects.error,
+        getPreschoolCompiledResults.error,
+        getPreExtraCurricular.error,
+        getPrincipalComments.error,
     ])
 
     // console.log({ user, isAdminPrincipal, classN, tagValues })
@@ -1306,6 +1404,13 @@ export const useView = (secondHalfType: string = 'start') => {
         getScoreSettings,
         getStudentByClassName,
         getSubjectByClass,
+
+        // preschool//
+        getPreschoolSubjects,
+        getPreschoolCompiledResults,
+        getPreExtraCurricular,
+        getPrincipalComments,
+        //
         // getDynamicMidTermResult,
         getDynamicMidTermResult2,
 

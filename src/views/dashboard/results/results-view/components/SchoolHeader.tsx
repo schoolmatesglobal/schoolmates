@@ -9,12 +9,14 @@ const SchoolHeader = ({
     user,
     selectedStudent,
     placeholder,
+    isLoading
 }: {
     user: User
     selectedStudent: GetStudentByClassD | User | null
     placeholder: string
+    isLoading: boolean
 }) => {
-    const subjectsLoading = useAtomValue(subjectsLoadingAtom2)
+    // const subjectsLoading = useAtomValue(subjectsLoadingAtom2)
 
     // const { isStudent } = useDesignation()
 
@@ -64,7 +66,7 @@ const SchoolHeader = ({
                         className={classNames(
                             'size-[130px] absolute animate-spin rounded-full  border-t-[20px] border-blue-400 opacity-0',
                             {
-                                'opacity-1': subjectsLoading,
+                                'opacity-1': isLoading,
                             },
                         )}
                     ></div>
