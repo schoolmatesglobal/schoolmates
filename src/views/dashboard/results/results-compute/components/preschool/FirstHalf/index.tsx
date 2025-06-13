@@ -195,6 +195,14 @@ const FirstHalf = () => {
     // }, [selectedStudent, midtermResults?.results2, allFetchings])
 
     useEffect(() => {
+         if (allFetchings) {
+            setSubjectsLoading(true)
+        } else {
+            setSubjectsLoading(true)
+            setTimeout(() => {
+                setSubjectsLoading(false)
+            }, 500)
+        }
         if (compiledResults) {
             setEvaluationReport(compiledResults?.evaluation_report || [])
             setCognitiveDevelopment(
@@ -206,18 +214,11 @@ const FirstHalf = () => {
             setTeacherComment(compiledResults?.teacher_comment)
             setHeadOfNurseryComment(compiledResults?.hos_comment)
         }
-    }, [compiledResults, selectedStudent])
+    }, [compiledResults, selectedStudent, allFetchings])
 
-    useEffect(() => {
-        if (allFetchings) {
-            setSubjectsLoading(true)
-        } else {
-            setSubjectsLoading(true)
-            setTimeout(() => {
-                setSubjectsLoading(false)
-            }, 500)
-        }
-    }, [allFetchings])
+    // useEffect(() => {
+       
+    // }, [allFetchings])
 
     console.log({
         // midtermResults,

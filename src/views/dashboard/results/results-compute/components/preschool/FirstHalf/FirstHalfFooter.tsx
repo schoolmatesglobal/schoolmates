@@ -9,12 +9,14 @@ import {
     evaluationReportAtom,
     extraActivitiesPreAtom,
     headOfNurseryCommentPreAtom,
-    PreschoolEvaluation,
+    // PreschoolEvaluation,
     selectedStudentAtom,
     tagValuesAtom,
     teacherCommentPreAtom,
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
+import { PreschoolEvaluation } from '@/@types/common'
+import { useView } from '@/views/dashboard/results/results-view/util/useView'
 
 const FirstHalfFooter = () => {
     const user = useSessionUser((state) => state.user)
@@ -42,6 +44,10 @@ const FirstHalfFooter = () => {
             isPending: isPendingPreschoolResult,
         },
     } = useCompute()
+
+    const {
+        getPreschoolCompiledResults: { refetch: refetchCompiledResultsView },
+    } = useView()
 
     const checkAllSelectsFilled = (
         reportArray: PreschoolEvaluation[],
@@ -181,6 +187,7 @@ const FirstHalfFooter = () => {
                 onSuccess: () => {
                     // refetchDynamicMidTermResult()
                     getPreschoolCompiledResults.refetch()
+                    refetchCompiledResultsView()
                     setOpenModal(false)
                     toastUtil(
                         'Computed Result',

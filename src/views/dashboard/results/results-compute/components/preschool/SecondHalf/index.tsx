@@ -1,4 +1,4 @@
-import { OptionType } from '@/@types/common'
+import { OptionType, PreschoolEvaluation } from '@/@types/common'
 import { Card, Checkbox, Input, Select, Skeleton } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
@@ -10,7 +10,7 @@ import {
     evaluationReportAtom2,
     extraActivitiesPreAtom2,
     headOfNurseryCommentPreAtom2,
-    PreschoolEvaluation,
+    // PreschoolEvaluation,
     schoolOpenedPreAtom,
     selectedStudentAtom,
     subjectsLoadingPreAtom2,
@@ -152,6 +152,14 @@ const SecondHalf = () => {
         withholdResult.isPending
 
     useEffect(() => {
+        if (allFetchings) {
+            setSubjectsLoading(true)
+        } else {
+            setSubjectsLoading(true)
+            setTimeout(() => {
+                setSubjectsLoading(false)
+            }, 500)
+        }
         if (compiledResults) {
             setEvaluationReport(compiledResults?.evaluation_report || [])
             setCognitiveDevelopment(
@@ -165,18 +173,7 @@ const SecondHalf = () => {
             setSchoolOpened(compiledResults?.school_opened)
             setTimesPresent(compiledResults?.times_present)
         }
-    }, [compiledResults, selectedStudent])
-
-    useEffect(() => {
-        if (allFetchings) {
-            setSubjectsLoading(true)
-        } else {
-            setSubjectsLoading(true)
-            setTimeout(() => {
-                setSubjectsLoading(false)
-            }, 500)
-        }
-    }, [allFetchings, selectedStudent])
+    }, [compiledResults, selectedStudent, allFetchings])
 
     console.log({
         // midtermResults,

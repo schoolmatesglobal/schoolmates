@@ -9,15 +9,16 @@ import {
     evaluationReportAtom2,
     extraActivitiesPreAtom2,
     headOfNurseryCommentPreAtom2,
-    PreschoolEvaluation,
+    // PreschoolEvaluation,
     schoolOpenedPreAtom,
     selectedStudentAtom,
     tagValuesAtom,
     teacherCommentPreAtom2,
     timesAbsentPreAtom,
-    timesPresentPreAtom
+    timesPresentPreAtom,
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
+import { PreschoolEvaluation } from '@/@types/common'
 
 const SecondHalfFooter = () => {
     const user = useSessionUser((state) => state.user)

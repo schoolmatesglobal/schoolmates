@@ -181,7 +181,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
         enabled: Boolean(
             classN &&
                 isPreSchool &&
-                tagValues.period?.value &&
+                tagValues.period?.value && tagValues.period?.value === 'First Half' &&  
                 tagValues.term?.value &&
                 tagValues.session?.value,
         ),
@@ -208,29 +208,27 @@ export const useCompute = (secondHalfType: string = 'start') => {
             tagValues.period?.value,
             tagValues.term?.value,
             tagValues.session?.value,
+            sId,
         ],
         enabled: Boolean(
             isPreSchool &&
                 tagValues.period?.value &&
                 tagValues.term?.value &&
-                tagValues.session?.value,
+                tagValues.session?.value &&
+                sId,
         ),
         queryFn: () =>
-            apiServices.getPreSchoolCompiledResults(
+            apiServices.getPreSchoolResults(
+                sId as string,
                 tagValues.period?.value as string,
                 tagValues.term?.value as string,
                 tagValues.session?.value as string,
             ),
         select: (data) => {
-            const gcr = data?.data
+            const gcr = data?.data[0]?.attributes
 
-            const selectedResult = gcr?.find(
-                (dt) => dt?.attributes?.student_id === String(sId),
-            )?.attributes
-            // const gcr = data?.data[0]?.attributes?.subjects
-            // const uniqueSub = uniqueArray(gcr, 'name') ?? []
-            console.log({ gcrdata: data, gcr, selectedResult, sId })
-            return selectedResult
+            console.log({ gcrdata: data, gcr, sId })
+            return gcr
         },
     })
 

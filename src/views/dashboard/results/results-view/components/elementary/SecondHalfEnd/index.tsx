@@ -706,30 +706,51 @@ const SecondHalf = () => {
                                         <div className="w-full grid grid-cols-12">
                                             <Block
                                                 title="TOTAL SUBJECT"
-                                                value={subjectsLength}
+                                                value={
+                                                    endOfTermResults?.total_subjects
+                                                        ? endOfTermResults?.total_subjects
+                                                        : '---'
+                                                }
+                                                // value={subjectsLength}
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
                                             <Block
                                                 title="TOTAL MARKS OBTAINABLE"
-                                                value={100 * subjectsLength}
+                                                value={
+                                                    endOfTermResults?.total_subjects
+                                                        ? 100 *
+                                                          endOfTermResults?.total_subjects
+                                                        : '---'
+                                                }
+                                                // value={100 * subjectsLength}
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
                                             <Block
                                                 title="TOTAL MARKS OBTAINED"
-                                                value={totalMarks}
+                                                value={
+                                                    // endOfTermResults?.total_score
+                                                    endOfTermResults?.total_score
+                                                        ? endOfTermResults?.total_score
+                                                        : '---'
+                                                }
+                                                // value={totalMarks}
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
                                             <Block
                                                 title="STUDENT'S AVERAGE"
                                                 value={
-                                                    studentAvg
-                                                        ? studentAvg
+                                                    endOfTermResults?.student_average
+                                                        ? endOfTermResults?.student_average
                                                         : '---'
                                                 }
-                                                // value="65.13"
+                                                // value={
+                                                //     studentAvg
+                                                //         ? studentAvg
+                                                //         : '---'
+                                                // }
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
@@ -747,16 +768,19 @@ const SecondHalf = () => {
                                             <Block
                                                 title="GRADE"
                                                 value={
-                                                    studentAvg
+                                                    endOfTermResults?.student_average
                                                         ? getScoreRemark(
                                                               scoreGradingData,
-                                                              studentAvg,
+                                                              endOfTermResults?.student_average,
                                                           )?.grade
                                                         : '---'
                                                 }
                                                 // value={
-                                                //     endOfTermResults?.class_grade
-                                                //         ? endOfTermResults?.class_grade
+                                                //     studentAvg
+                                                //         ? getScoreRemark(
+                                                //               scoreGradingData,
+                                                //               studentAvg,
+                                                //           )?.grade
                                                 //         : '---'
                                                 // }
                                                 className="col-span-1"

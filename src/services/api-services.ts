@@ -19,6 +19,7 @@ import {
     GetPreSchoolCompiledResultsAPR,
     GetPreSchoolsAPR,
     GetPreSchoolSubjectsByClassAPR,
+    GetPresSchoolResultsAPR,
     GetReportsAPR,
     GetResultTypeAPR,
     GetResumptionDateAPR,
@@ -643,6 +644,26 @@ class APIServices extends Helpers {
     ): Promise<GetPreSchoolCompiledResultsAPR> {
         const { data } = await axios.get(
             `${backendAPI}/computedresult/${period}/${term}/${session}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    ///// GET PRESCHOOL RESULT //////
+    async getPreSchoolResults(
+        studentId: string,
+        period: string,
+        term: string,
+        session: string,
+    ): Promise<GetPresSchoolResultsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/preschoolresult/${studentId}/${period}/${term}/${session}`,
             {
                 headers: {
                     'Content-Type': 'application/json',
