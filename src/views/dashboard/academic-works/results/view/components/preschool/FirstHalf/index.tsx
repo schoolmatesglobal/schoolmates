@@ -1,0 +1,771 @@
+import { Card, Checkbox, Skeleton } from '@/components/ui'
+import classNames from '@/utils/classNames'
+import { calculateAgeWithMonths, toSentenceCase } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
+import { useAtom, useAtomValue } from 'jotai'
+import { useEffect, useMemo, useRef } from 'react'
+import { FaCheck } from 'react-icons/fa6'
+import { useReactToPrint } from 'react-to-print'
+import {
+    ComputedActivity,
+    ensureMultipleOfSix,
+    preSubjectScores,
+} from '../../../util/constant'
+import {
+    cognitiveDevelopmentAtom,
+    evaluationReportAtom,
+    selectedStudentAtom,
+    subjectsLoadingPreAtom,
+    tagValuesAtom
+} from '../../../util/store'
+import { useView } from '../../../util/useView'
+import Block from '../../ResultBlock'
+import Heading from '../../ResultHeading'
+import Title from '../../ResultTitle'
+import SchoolHeader from '../../SchoolHeader'
+import FirstHalfHeader from './FirstHalfHeader'
+
+const FirstHalf = () => {
+    const {
+        getStudentByClassName: {
+            data: students,
+            isFetching: isFetchingStudent,
+        },
+        getPreschoolCompiledResults: {
+            data: compiledResults,
+            isFetching: isFetchingCompiledResults,
+        },
+    } = useView()
+
+    const { isStudent, user } = useDesignation()
+
+    const contentRef = useRef<HTMLDivElement>(null)
+
+    const handlePrint = useReactToPrint({
+        contentRef,
+        documentTitle: `Schoolmates_result`,
+    })
+
+    const tagValues = useAtomValue(tagValuesAtom)
+    const [subjectsLoading, setSubjectsLoading] = useAtom(
+        subjectsLoadingPreAtom,
+    )
+    const [evaR, setEvaluationReport] = useAtom(evaluationReportAtom)
+    const [cogD, setCognitiveDevelopment] = useAtom(cognitiveDevelopmentAtom)
+
+    const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
+
+    // const preSubjectScores = [
+    //     {
+    //         id: '1',
+    //         name: 'Needs Improvement',
+    //     },
+    //     {
+    //         id: '2',
+    //         name: 'Fair',
+    //     },
+    //     {
+    //         id: '3',
+    //         name: 'Good',
+    //     },
+    //     {
+    //         id: '4',
+    //         name: 'Excellent',
+    //     },
+    // ]
+
+    function sortItemsByValueAndName(
+        items: ComputedActivity[],
+    ): ComputedActivity[] {
+        return [...items].sort((a, b) => {
+            // const a1 = a?.name as string
+            // const b1 = b?.name as string
+            if (b.value !== a.value) {
+                return (
+                    parseInt(b?.value as string) - parseInt(a?.value as string)
+                ) // Sort "1" before "0"
+            }
+            // return a1.localeCompare(b1) // Sort alphabetically
+        })
+    }
+
+    const newSelectedStudent = isStudent ? user : selectedStudent
+    const placeholder =
+        newSelectedStudent?.gender?.toLowerCase() === 'male'
+            ? '/img/avatars/placeholder.png'
+            : '/img/avatars/femalePlaceholder.png'
+
+    const newActivities = useMemo(() => {
+        return ensureMultipleOfSix(compiledResults?.extra_curricular_activities)
+    }, [compiledResults?.extra_curricular_activities])
+
+    const allFetching = isFetchingStudent || isFetchingCompiledResults
+
+    const notComputed = evaR?.length === 0 && cogD?.length === 0
+
+    // const evaR = []
+    // const evaR = compiledResults?.evaluation_report ?? []
+    // const cogD = compiledResults?.cognitive_development ?? []
+
+    useEffect(() => {
+        if (allFetching) {
+            setSubjectsLoading(true)
+        } else {
+            setSubjectsLoading(true)
+            setTimeout(() => {
+                setSubjectsLoading(false)
+            }, 500)
+        }
+        setCognitiveDevelopment(compiledResults?.cognitive_development ?? [])
+        setEvaluationReport(compiledResults?.evaluation_report ?? [])
+    }, [allFetching, compiledResults])
+
+    console.log({
+        compiledResults,
+        students,
+        tagValues,
+        selectedStudent,
+        newActivities,
+        user,
+    })
+
+    return (
+        <Card
+            header={{
+                content: (
+                    <FirstHalfHeader
+                        subjectsLoading={subjectsLoading}
+                        handlePrint={handlePrint}
+                    />
+                ),
+                bordered: false,
+            }}
+        >
+            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+                <div className="relative w-full">
+                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
+                        {isStudent && notComputed && !subjectsLoading ? (
+                            <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
+                                <div className="flex flex-col items-center space-y-3">
+                                    <img
+                                        src="/img/others/404.png"
+                                        className="h-[100px] md:h-[150px] w-fit object-contain"
+                                    />
+                                    <p className="text-[16px] md:text-[20px] font-bold">
+                                        Result is not released
+                                    </p>
+                                </div>
+                            </div>
+                        ) : (
+                            <div
+                                ref={contentRef}
+                                className="min-w-[1250px]  p-[10px] "
+                            >
+                                <div className="border border-black">
+                                    {/* School details */}
+                                    <SchoolHeader
+                                        user={user}
+                                        selectedStudent={newSelectedStudent}
+                                        placeholder={placeholder}
+                                        isLoading={subjectsLoading}
+                                    />
+                                    {/* Academic Session */}
+                                    <>
+                                        {/* section heading */}
+                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                            <Heading
+                                                text={`${tagValues?.session?.label} ACADEMIC SESSION`}
+                                            />
+                                        </div>
+                                        {/* Row 1 */}
+                                        <div className="w-full grid grid-cols-12">
+                                            <Block
+                                                title="STUDENT'S NAME"
+                                                value={`${newSelectedStudent?.surname}, ${newSelectedStudent?.firstname} ${newSelectedStudent?.middlename}`}
+                                                className="col-span-4"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="ADMISSION NUMBER"
+                                                value={
+                                                    newSelectedStudent?.admission_number
+                                                }
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="GENDER"
+                                                value={toSentenceCase(
+                                                    newSelectedStudent?.gender,
+                                                )}
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="AGE"
+                                                value={
+                                                    selectedStudent?.dob
+                                                        ? calculateAgeWithMonths(
+                                                              selectedStudent?.dob,
+                                                          )
+                                                        : '---'
+                                                }
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="NO. IN CLASS"
+                                                value={
+                                                    students?.length
+                                                        ? students?.length
+                                                        : '---'
+                                                }
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                        </div>
+                                        {/* Row 2 */}
+                                        <div className="w-full grid grid-cols-12">
+                                            <Block
+                                                title="CLASS"
+                                                value={
+                                                    compiledResults?.class_name
+                                                        ? compiledResults?.class_name
+                                                        : '---'
+                                                }
+                                                className="col-span-4"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="SCHOOL SECTION"
+                                                value={'Nursery'}
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+
+                                            <Block
+                                                title="SESSION"
+                                                value={
+                                                    tagValues?.session?.label
+                                                }
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="TERM"
+                                                value={
+                                                    tagValues?.term?.label?.split(
+                                                        ' ',
+                                                    )[0]
+                                                }
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                            <Block
+                                                title="HALF"
+                                                value={
+                                                    tagValues?.period?.value?.split(
+                                                        ' ',
+                                                    )[0]
+                                                }
+                                                className="col-span-2"
+                                                titleWrap={false}
+                                            />
+                                        </div>
+                                    </>
+                                    {/* Evaluation Report */}
+                                    {!subjectsLoading && evaR?.length > 0 && (
+                                        <>
+                                            {/* heading */}
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading
+                                                    text={`EVALUATION REPORT`}
+                                                />
+                                            </div>
+                                            {/* subjects header */}
+                                            {
+                                                <div className="w-full grid grid-cols-12 h-[50px]">
+                                                    {/* subjects */}
+                                                    <Title className="text-black py-[10px] bg-yellow-100/50 col-span-5">
+                                                        <p className="">
+                                                            SUBJECTS{' '}
+                                                        </p>
+                                                    </Title>
+                                                    <div className="col-span-7 grid grid-cols-4 ">
+                                                        {preSubjectScores?.map(
+                                                            (subject) => (
+                                                                <Title
+                                                                    key={
+                                                                        subject?.id
+                                                                    }
+                                                                    className="text-black py-[10px] bg-yellow-100/50 col-span-1"
+                                                                >
+                                                                    <p className="uppercase">
+                                                                        {
+                                                                            subject?.name
+                                                                        }
+                                                                    </p>
+                                                                </Title>
+                                                            ),
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            }
+                                            {/* subject values */}
+                                            {Array.isArray(evaR) &&
+                                                evaR?.length > 0 &&
+                                                evaR?.map((sub, i) => {
+                                                    return (
+                                                        <div
+                                                            key={i}
+                                                            className="w-full"
+                                                        >
+                                                            {sub?.topic?.map(
+                                                                (top, ind) => (
+                                                                    <div
+                                                                        key={
+                                                                            ind
+                                                                        }
+                                                                        className="w-full grid grid-cols-12 min-h-[50px]"
+                                                                    >
+                                                                        <Title className="text-black py-[10px] bg-lime-200/20 uppercase justify-start col-span-5">
+                                                                            <p className="line-clamp-2">
+                                                                                {
+                                                                                    top?.topic
+                                                                                }{' '}
+                                                                                -
+                                                                                (
+                                                                                {
+                                                                                    sub?.subject
+                                                                                }
+
+                                                                                )
+                                                                            </p>
+                                                                        </Title>
+                                                                        <div className="col-span-7 grid grid-cols-4">
+                                                                            {preSubjectScores?.map(
+                                                                                (
+                                                                                    subject,
+                                                                                ) => (
+                                                                                    <Title
+                                                                                        key={
+                                                                                            subject?.id
+                                                                                        }
+                                                                                        className="text-black py-[10px]  col-span-1"
+                                                                                    >
+                                                                                        {subject?.name?.toLowerCase() ===
+                                                                                            top?.score?.toLowerCase() && (
+                                                                                            <FaCheck className="text-[24px] text-green-700" />
+                                                                                        )}
+                                                                                    </Title>
+                                                                                ),
+                                                                            )}
+                                                                        </div>
+                                                                    </div>
+                                                                ),
+                                                            )}
+                                                        </div>
+                                                    )
+                                                })}
+                                        </>
+                                    )}
+                                    {subjectsLoading && (
+                                        <>
+                                            {/* heading */}
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading
+                                                    text={`EVALUATION REPORT`}
+                                                />
+                                            </div>
+                                            {/* subjects header */}
+                                            {
+                                                <div className="w-full grid grid-cols-12 h-[50px]">
+                                                    {/* subjects */}
+                                                    <Title className="text-black py-[10px] bg-yellow-100/50 col-span-5">
+                                                        <p className="">
+                                                            SUBJECTS{' '}
+                                                        </p>
+                                                    </Title>
+                                                    <div className="col-span-7 grid grid-cols-4 ">
+                                                        {preSubjectScores?.map(
+                                                            (subject) => (
+                                                                <Title
+                                                                    key={
+                                                                        subject?.id
+                                                                    }
+                                                                    className="text-black py-[10px] bg-yellow-100/50 col-span-1"
+                                                                >
+                                                                    <p className="uppercase">
+                                                                        {
+                                                                            subject?.name
+                                                                        }
+                                                                    </p>
+                                                                </Title>
+                                                            ),
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            }
+
+                                            {Array.from(new Array(3))?.map(
+                                                (_, i) => (
+                                                    <div
+                                                        key={i}
+                                                        className="w-full"
+                                                    >
+                                                        <div className="w-full grid grid-cols-12 min-h-[50px]">
+                                                            <Skeleton
+                                                                animation={
+                                                                    subjectsLoading
+                                                                }
+                                                                className="col-span-5 border border-black h-[50px] rounded-none"
+                                                            />
+                                                            <div className="col-span-7 grid grid-cols-4">
+                                                                {preSubjectScores?.map(
+                                                                    (
+                                                                        subject,
+                                                                    ) => (
+                                                                        <Skeleton
+                                                                            key={
+                                                                                subject?.id
+                                                                            }
+                                                                            animation={
+                                                                                subjectsLoading
+                                                                            }
+                                                                            className="col-span-1 border border-black h-[50px] rounded-none"
+                                                                        />
+                                                                    ),
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ),
+                                            )}
+                                        </>
+                                    )}
+                                    {/* Cognitive Development */}
+                                    {!subjectsLoading && cogD?.length > 0 && (
+                                        <>
+                                            {/* heading */}
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading
+                                                    text={`COGNITIVE DEVELOPMENT`}
+                                                />
+                                            </div>
+                                            {/* subjects header */}
+                                            {
+                                                <div className="w-full grid grid-cols-12 h-[50px]">
+                                                    {/* subjects */}
+                                                    <Title className="text-black py-[10px] bg-yellow-100/50 col-span-5">
+                                                        <p className="">
+                                                            SUBJECTS{' '}
+                                                        </p>
+                                                    </Title>
+                                                    <div className="col-span-7 grid grid-cols-4 ">
+                                                        {preSubjectScores?.map(
+                                                            (subject) => (
+                                                                <Title
+                                                                    key={
+                                                                        subject?.id
+                                                                    }
+                                                                    className="text-black py-[10px] bg-yellow-100/50 col-span-1"
+                                                                >
+                                                                    <p className="uppercase">
+                                                                        {
+                                                                            subject?.name
+                                                                        }
+                                                                    </p>
+                                                                </Title>
+                                                            ),
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            }
+                                            {/* subject values */}
+                                            {Array.isArray(cogD) &&
+                                                cogD?.length > 0 &&
+                                                cogD?.map((sub, i) => {
+                                                    return (
+                                                        <div
+                                                            key={i}
+                                                            className="w-full"
+                                                        >
+                                                            {sub?.topic?.map(
+                                                                (top, ind) => (
+                                                                    <div
+                                                                        key={
+                                                                            ind
+                                                                        }
+                                                                        className="w-full grid grid-cols-12 min-h-[50px]"
+                                                                    >
+                                                                        <Title className="text-black py-[10px] bg-lime-200/20 uppercase justify-start col-span-5">
+                                                                            <p className="line-clamp-2">
+                                                                                {
+                                                                                    top?.topic
+                                                                                }{' '}
+                                                                                -
+                                                                                (
+                                                                                {
+                                                                                    sub?.subject
+                                                                                }
+
+                                                                                )
+                                                                            </p>
+                                                                        </Title>
+                                                                        <div className="col-span-7 grid grid-cols-4">
+                                                                            {preSubjectScores?.map(
+                                                                                (
+                                                                                    subject,
+                                                                                ) => (
+                                                                                    <Title
+                                                                                        key={
+                                                                                            subject?.id
+                                                                                        }
+                                                                                        className="text-black py-[10px]  col-span-1"
+                                                                                    >
+                                                                                        {subject?.name?.toLowerCase() ===
+                                                                                            top?.score?.toLowerCase() && (
+                                                                                            <FaCheck className="text-[24px] text-green-700" />
+                                                                                        )}
+                                                                                    </Title>
+                                                                                ),
+                                                                            )}
+                                                                        </div>
+                                                                    </div>
+                                                                ),
+                                                            )}
+                                                        </div>
+                                                    )
+                                                })}
+                                        </>
+                                    )}
+                                    {subjectsLoading && (
+                                        <>
+                                            {/* heading */}
+                                            <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                <Heading
+                                                    text={`EVALUATION REPORT`}
+                                                />
+                                            </div>
+                                            {/* subjects header */}
+                                            {
+                                                <div className="w-full grid grid-cols-12 h-[50px]">
+                                                    {/* subjects */}
+                                                    <Title className="text-black py-[10px] bg-yellow-100/50 col-span-5">
+                                                        <p className="">
+                                                            SUBJECTS{' '}
+                                                        </p>
+                                                    </Title>
+                                                    <div className="col-span-7 grid grid-cols-4 ">
+                                                        {preSubjectScores?.map(
+                                                            (subject) => (
+                                                                <Title
+                                                                    key={
+                                                                        subject?.id
+                                                                    }
+                                                                    className="text-black py-[10px] bg-yellow-100/50 col-span-1"
+                                                                >
+                                                                    <p className="uppercase">
+                                                                        {
+                                                                            subject?.name
+                                                                        }
+                                                                    </p>
+                                                                </Title>
+                                                            ),
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            }
+
+                                            {Array.from(new Array(3))?.map(
+                                                (_, i) => (
+                                                    <div
+                                                        key={i}
+                                                        className="w-full"
+                                                    >
+                                                        <div className="w-full grid grid-cols-12 min-h-[50px]">
+                                                            <Skeleton
+                                                                animation={
+                                                                    subjectsLoading
+                                                                }
+                                                                className="col-span-5 border border-black h-[50px] rounded-none"
+                                                            />
+                                                            <div className="col-span-7 grid grid-cols-4">
+                                                                {preSubjectScores?.map(
+                                                                    (
+                                                                        subject,
+                                                                    ) => (
+                                                                        <Skeleton
+                                                                            key={
+                                                                                subject?.id
+                                                                            }
+                                                                            animation={
+                                                                                subjectsLoading
+                                                                            }
+                                                                            className="col-span-1 border border-black h-[50px] rounded-none"
+                                                                        />
+                                                                    ),
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ),
+                                            )}
+                                        </>
+                                    )}
+                                    {/* Extra curricular ACtivities */}
+                                    <>
+                                        {/* Heading */}
+                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                            <Heading text="EXTRA CURRICULAR ACTIVITIES" />
+                                        </div>
+                                        {/* Details */}
+                                        <div className="w-full grid grid-cols-12">
+                                            <div className="col-span-12 grid grid-cols-6">
+                                                {sortItemsByValueAndName(
+                                                    newActivities,
+                                                )?.map((at, i) => {
+                                                    return (
+                                                        <Title
+                                                            key={i}
+                                                            titleWrap={true}
+                                                            className="col-span-1 px-2 text-black uppercase"
+                                                        >
+                                                            <div className="flex flex-col items-center justify-center space-y-2 py-6">
+                                                                <p
+                                                                    className={classNames(
+                                                                        {
+                                                                            'text-white':
+                                                                                at.name?.toLowerCase() ===
+                                                                                'extra',
+                                                                        },
+                                                                    )}
+                                                                >
+                                                                    {at.name}
+                                                                </p>
+                                                                <Checkbox
+                                                                    readOnly={
+                                                                        true
+                                                                    }
+                                                                    checked={Boolean(
+                                                                        Number(
+                                                                            at.value,
+                                                                        ),
+                                                                    )}
+                                                                    checkboxClass="text-green-500"
+                                                                    className={classNames(
+                                                                        'cursor-default',
+                                                                        {
+                                                                            'opacity-0':
+                                                                                at.name?.toLowerCase() ===
+                                                                                'extra',
+                                                                        },
+                                                                    )}
+                                                                />
+                                                            </div>
+                                                        </Title>
+                                                    )
+                                                })}
+                                            </div>
+                                        </div>
+                                    </>
+                                    {/* Class Teacher Comment */}
+                                    <>
+                                        {/* Heading */}
+                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                            <Heading text="CLASS TEACHERS' GENERAL COMMENT" />
+                                        </div>
+                                        {/* Comment */}
+                                        <div className="w-full grid grid-cols-12">
+                                            <Title className="col-span-12 text-black w-full px-5">
+                                                <div className="pt-8 pb-3 w-full">
+                                                    <p className="flex text-[17px] mb-3 font-normal italic  w-full">
+                                                        {compiledResults?.teacher_comment
+                                                            ? compiledResults?.teacher_comment
+                                                            : 'No comment'}
+                                                    </p>
+                                                    <div className=" w-full flex justify-between">
+                                                        {compiledResults?.teachers?.map(
+                                                            (ts, i) => {
+                                                                return (
+                                                                    <div
+                                                                        key={i}
+                                                                        className="flex flex-col items-start"
+                                                                    >
+                                                                        {ts.signature ? (
+                                                                            <img
+                                                                                src={
+                                                                                    ts.signature
+                                                                                }
+                                                                                // src="/img/others/sig2.jpg"
+                                                                                alt=""
+                                                                                className="h-[70px] w-fit mix-blend-multiply "
+                                                                            />
+                                                                        ) : (
+                                                                            <div className="w-[100px] h-[70px]" />
+                                                                        )}
+                                                                        <p className="border-t-[2px] mt-[5px] border-black text-[17px]">
+                                                                            {
+                                                                                ts.name
+                                                                            }
+                                                                        </p>
+                                                                    </div>
+                                                                )
+                                                            },
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </Title>
+                                        </div>
+                                    </>
+                                    {/* HON Comment */}
+                                    <>
+                                        {/* Heading */}
+                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                            <Heading text="HEAD OF NURSERY'S COMMENT" />
+                                        </div>
+                                        {/* Comment */}
+                                        <div className="w-full grid grid-cols-12">
+                                            <Title className="col-span-12 text-black w-full px-5">
+                                                <div className="pt-8 pb-3 w-full">
+                                                    <p className="flex text-[17px] mb-3 font-normal italic  w-full">
+                                                        {compiledResults?.hos_comment
+                                                            ? compiledResults?.hos_comment
+                                                            : 'No comment'}
+                                                    </p>
+                                                    <div className=" w-full flex justify-between">
+                                                        <div className="flex flex-col items-start">
+                                                            {compiledResults?.hos_signature ? (
+                                                                <img
+                                                                    src={
+                                                                        compiledResults?.hos_signature
+                                                                    }
+                                                                    // src="/img/others/sig2.jpg"
+                                                                    alt=""
+                                                                    className="h-[70px] w-fit mix-blend-multiply "
+                                                                />
+                                                            ) : (
+                                                                <div className="w-[100px] h-[70px]" />
+                                                            )}
+                                                            <p className="border-t-[2px] mt-[5px] border-black text-[17px]">
+                                                                {
+                                                                    compiledResults?.hos_fullname
+                                                                }
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </Title>
+                                        </div>
+                                    </>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </Card>
+    )
+}
+
+export default FirstHalf

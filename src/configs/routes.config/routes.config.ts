@@ -30,12 +30,95 @@ export const protectedRoutes: Routes = [
         authority2: [],
         authority3: [],
     },
-    // Result Score Settings
+    // Campus
     {
-        key: 'results.settings.scores',
-        path: `results/settings/scores`,
+        key: 'school-setup.campus',
+        path: 'school/school-setup/campus',
         component: lazy(
-            () => import('@/views/dashboard/results/results-settings/scores'),
+            () => import('@/views/dashboard/school/school-setup/campus'),
+        ),
+        authority: [SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    },
+    // Department
+    {
+        key: 'school-setup.department',
+        path: 'school/school-setup/department',
+        component: lazy(
+            () => import('@/views/dashboard/school/school-setup/department'),
+        ),
+        authority: [SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    },
+    // Classes
+    {
+        key: 'school-setup.classes',
+        path: 'school/school-setup/classes',
+        component: lazy(
+            () => import('@/views/dashboard/school/school-setup/classes'),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    },
+    // Academic Dates
+    {
+        key: 'academic-setup.academic-dates',
+        path: `school/academic-setup/academic-dates`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/academic-dates'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Academic Dates',
+                description: 'Academic Dates Settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    // Subjects
+    {
+        key: 'academic-setup.subjects',
+        path: 'school/academic-setup/subjects',
+        component: lazy(
+            () => import('@/views/dashboard/school/academic-setup/subjects'),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    },
+    // Preschool Subjects
+    {
+        key: 'academic-setup.preschool-subjects',
+        path: 'school/academic-setup/preschool-subjects',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/preschool-subjects'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    },
+    // Score Settings
+    {
+        key: 'academic-setup.score-settings',
+        path: `school/academic-setup/score-settings`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/score-settings'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY],
@@ -49,12 +132,15 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
-    // Result Grading Settings
+    // Grading Settings
     {
-        key: 'results.settings.grading',
-        path: `results/settings/grading`,
+        key: 'academic-setup.grading-settings',
+        path: `school/academic-setup/grading-settings`,
         component: lazy(
-            () => import('@/views/dashboard/results/results-settings/grading'),
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/grading-settings'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY],
@@ -69,12 +155,12 @@ export const protectedRoutes: Routes = [
         },
     },
     {
-        key: 'results.settings.grading-edit',
-        path: `results/settings/grading/:id`,
+        key: 'academic-setup.grading-settings.grading-edit',
+        path: `school/academic-setup/grading-settings/:id`,
         component: lazy(
             () =>
                 import(
-                    '@/views/dashboard/results/results-settings/grading/grading-edit'
+                    '@/views/dashboard/school/academic-setup/grading-settings/grading-edit'
                 ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
@@ -90,12 +176,12 @@ export const protectedRoutes: Routes = [
         },
     },
     {
-        key: 'results.settings.grading-create',
-        path: `results/settings/grading-create`,
+        key: 'academic-setup.grading-settings.grading-create',
+        path: `school/academic-setup/grading-settings/grading-create`,
         component: lazy(
             () =>
                 import(
-                    '@/views/dashboard/results/results-settings/grading/grading-create'
+                    '@/views/dashboard/school/academic-setup/grading-settings/grading-create'
                 ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
@@ -112,10 +198,13 @@ export const protectedRoutes: Routes = [
     },
     // Result Sheet Settings
     {
-        key: 'results.settings.sheet',
-        path: `results/settings/sheet`,
+        key: 'academic-setup.sheet-settings',
+        path: `school/academic-setup/sheet-settings`,
         component: lazy(
-            () => import('@/views/dashboard/results/results-settings/sheet'),
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/sheet-settings'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY],
@@ -132,13 +221,10 @@ export const protectedRoutes: Routes = [
 
     // Result Grade Point
     {
-        key: 'results.settings.grade-point',
-        path: `results/settings/grade-point`,
+        key: 'academic-setup.grade-point',
+        path: `school/academic-setup/grade-point`,
         component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/results/results-settings/grade-point'
-                ),
+            () => import('@/views/dashboard/school/academic-setup/grade-point'),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY],
@@ -153,12 +239,12 @@ export const protectedRoutes: Routes = [
         },
     },
     {
-        key: 'results.settings.grade-point-edit',
-        path: `results/settings/grade-point/:id`,
+        key: 'academic-setup.grade-point.grade-point-edit',
+        path: `school/academic-setup/grade-point/:id`,
         component: lazy(
             () =>
                 import(
-                    '@/views/dashboard/results/results-settings/grade-point/edit'
+                    '@/views/dashboard/school/academic-setup/grade-point/edit'
                 ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
@@ -174,12 +260,12 @@ export const protectedRoutes: Routes = [
         },
     },
     {
-        key: 'results.settings.grade-point-create',
-        path: `results/settings/grade-point-create`,
+        key: 'academic-setup.grade-point.grade-point-create',
+        path: `school/academic-setup/grade-point/grade-point-create`,
         component: lazy(
             () =>
                 import(
-                    '@/views/dashboard/results/results-settings/grade-point/create'
+                    '@/views/dashboard/school/academic-setup/grade-point/create'
                 ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
@@ -195,34 +281,15 @@ export const protectedRoutes: Routes = [
         },
     },
 
-    // Resumption
+    // Extra curricular
     {
-        key: 'results.settings.resumption',
-        path: `results/settings/resumption`,
+        key: 'academic-setup.extra-curricular',
+        path: `school/academic-setup/extra-curricular`,
         component: lazy(
             () =>
-                import('@/views/dashboard/results/results-settings/resumption'),
-        ),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-        authority2: [ELEMENTARY, PRESCHOOL],
-        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
-        meta: {
-            header: {
-                title: 'Closing / Resumption Date',
-                description: 'Closing / Resumption Date Settings',
-                contained: true,
-            },
-            footer: true,
-        },
-    },
-
-    // Extra curricular
-
-    {
-        key: 'results.extra-curricular',
-        path: `results/extra-curricular`,
-        component: lazy(
-            () => import('@/views/dashboard/results/extra-curricular'),
+                import(
+                    '@/views/dashboard/school/academic-setup/extra-curricular'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -238,12 +305,12 @@ export const protectedRoutes: Routes = [
     },
 
     {
-        key: 'results.extra-curricular-create',
-        path: `results/extra-curricular-create`,
+        key: 'academic-setup.extra-curricular.extra-curricular-create',
+        path: `school/academic-setup/extra-curricular/extra-curricular-create`,
         component: lazy(
             () =>
                 import(
-                    '@/views/dashboard/results/extra-curricular/extra-curricular-create'
+                    '@/views/dashboard/school/academic-setup/extra-curricular/extra-curricular-create'
                 ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
@@ -258,65 +325,68 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
-    {
-        key: 'results.skills',
-        path: `results/skills`,
-        component: lazy(() => import('@/views/dashboard/results/skills')),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-        authority2: [ELEMENTARY, PRESCHOOL],
-        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
-        meta: {
-            header: {
-                title: 'Skills',
-                description: 'Create skills details',
-                contained: true,
-            },
-            footer: true,
-        },
-    },
+    // {
+    //     key: 'results.skills',
+    //     path: `results/skills`,
+    //     component: lazy(() => import('@/views/dashboard/results/skills')),
+    //     authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+    //     authority2: [ELEMENTARY, PRESCHOOL],
+    //     authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    //     meta: {
+    //         header: {
+    //             title: 'Skills',
+    //             description: 'Create skills details',
+    //             contained: true,
+    //         },
+    //         footer: true,
+    //     },
+    // },
 
+    // {
+    //     key: 'results.skills-create',
+    //     path: `results/skills-create`,
+    //     component: lazy(
+    //         () => import('@/views/dashboard/results/skills/skills-create'),
+    //     ),
+    //     authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+    //     authority2: [ELEMENTARY, PRESCHOOL],
+    //     authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    //     meta: {
+    //         header: {
+    //             title: 'Create Skill Type',
+    //             description: 'Create Skill Type',
+    //             contained: true,
+    //         },
+    //         footer: false,
+    //     },
+    // },
+
+    // {
+    //     key: 'results.skills-edit',
+    //     path: `results/skills/:id`,
+    //     component: lazy(
+    //         () => import('@/views/dashboard/results/skills/skills-edit'),
+    //     ),
+    //     authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+    //     authority2: [ELEMENTARY, PRESCHOOL],
+    //     authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    //     meta: {
+    //         header: {
+    //             title: 'Edit Skill Type',
+    //             description: 'Edit Skill Type',
+    //             contained: true,
+    //         },
+    //         footer: false,
+    //     },
+    // },
+
+    // Reports
     {
-        key: 'results.skills-create',
-        path: `results/skills-create`,
+        key: 'academic-setup.reports',
+        path: `school/academic-setup/reports`,
         component: lazy(
-            () => import('@/views/dashboard/results/skills/skills-create'),
+            () => import('@/views/dashboard/school/academic-setup/reports'),
         ),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-        authority2: [ELEMENTARY, PRESCHOOL],
-        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
-        meta: {
-            header: {
-                title: 'Create Skill Type',
-                description: 'Create Skill Type',
-                contained: true,
-            },
-            footer: false,
-        },
-    },
-
-    {
-        key: 'results.skills-edit',
-        path: `results/skills/:id`,
-        component: lazy(
-            () => import('@/views/dashboard/results/skills/skills-edit'),
-        ),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-        authority2: [ELEMENTARY, PRESCHOOL],
-        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
-        meta: {
-            header: {
-                title: 'Edit Skill Type',
-                description: 'Edit Skill Type',
-                contained: true,
-            },
-            footer: false,
-        },
-    },
-
-    {
-        key: 'results.reports',
-        path: `results/reports`,
-        component: lazy(() => import('@/views/dashboard/results/reporting')),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
@@ -330,10 +400,13 @@ export const protectedRoutes: Routes = [
         },
     },
     {
-        key: 'results.reports-create',
-        path: `results/reports-create`,
+        key: 'academic-setup.reports.reports-create',
+        path: `school/academic-setup/reports/reports-create`,
         component: lazy(
-            () => import('@/views/dashboard/results/reporting/reports-create'),
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/reports/reports-create'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -349,10 +422,13 @@ export const protectedRoutes: Routes = [
     },
 
     {
-        key: 'results.reports-edit',
-        path: `results/reports/:id`,
+        key: 'academic-setup.reports.reports-edit',
+        path: `school/academic-setup/reports/:id`,
         component: lazy(
-            () => import('@/views/dashboard/results/reporting/reports-edit'),
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/reports/reports-edit'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -367,28 +443,35 @@ export const protectedRoutes: Routes = [
         },
     },
 
+    // Compute
     {
-        key: 'results.action.compute',
-        path: `results/action/compute`,
+        key: 'results.compute',
+        path: `academic-works/results/compute`,
         component: lazy(
-            () => import('@/views/dashboard/results/results-compute'),
+            () => import('@/views/dashboard/academic-works/results/compute'),
         ),
         authority: [TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
+    // View
     {
-        key: 'results.action.view',
-        path: `results/action/view`,
-        component: lazy(() => import('@/views/dashboard/results/results-view')),
+        key: 'results.view',
+        path: `academic-works/results/view`,
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/results/view'),
+        ),
         authority: [ADMIN, TEACHER, PRINCIPAL, SUPERADMIN, STUDENT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
+    // Broadsheet
     {
         key: 'results.broadsheet',
-        path: '/results/broadsheet',
-        component: lazy(() => import('@/views/dashboard/results/broadsheet')),
+        path: 'academic-works/results/broadsheet',
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/results/broadsheet'),
+        ),
         authority: [ADMIN, TEACHER, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],

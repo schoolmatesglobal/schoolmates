@@ -12,6 +12,9 @@ import {
     PiNoteDuotone,
     PiPersonSimpleBikeDuotone,
     PiBrainDuotone,
+    PiGraduationCapDuotone,
+    PiChalkboardDuotone,
+    PiClipboardTextDuotone 
 } from 'react-icons/pi'
 import type { JSX } from 'react'
 
@@ -31,6 +34,9 @@ const navigationIcon: NavigationIcons = {
     groupCollapseMenu: <PiBookBookmarkDuotone />,
     groupMenu: <PiBagSimpleDuotone />,
     skills: <PiBrainDuotone />,
+    schoolSetup: <PiGraduationCapDuotone />,
+    academicSetup: <PiChalkboardDuotone />,
+    reports: <PiClipboardTextDuotone />,
 }
 
 export default navigationIcon

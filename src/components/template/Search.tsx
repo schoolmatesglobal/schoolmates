@@ -13,9 +13,8 @@ import {
     searchQueryPoolData2,
     searchQueryPoolData22,
     searchQueryPoolData3,
-    searchQueryPoolData33,
     searchQueryPoolData4,
-    searchQueryPoolData44,
+    searchQueryPoolData5,
 } from '@/mock/data/commonData'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
@@ -149,21 +148,17 @@ const _Search = ({ className }: { className?: string }) => {
             if (userRole(user?.designation_id) === 'admin') {
                 return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
             } else if (userRole(user?.designation_id) === 'account') {
-                return isPreSchool
-                    ? searchQueryPoolData44
-                    : searchQueryPoolData4
+                return isPreSchool ? searchQueryPoolData4 : searchQueryPoolData4
             } else if (userRole(user?.designation_id) === 'principal') {
-                return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
+                return isPreSchool ? searchQueryPoolData4 : searchQueryPoolData4
             } else if (userRole(user?.designation_id) === 'teacher') {
                 return isPreSchool
                     ? searchQueryPoolData22
                     : searchQueryPoolData2
             } else if (userRole(user?.designation_id) === 'superadmin') {
-                return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
+                return searchQueryPoolData5
             } else if (userRole(user?.designation_id) === 'student') {
-                return isPreSchool
-                    ? searchQueryPoolData33
-                    : searchQueryPoolData3
+                return isPreSchool ? searchQueryPoolData3 : searchQueryPoolData3
             } else {
                 searchQueryPoolData
             }
