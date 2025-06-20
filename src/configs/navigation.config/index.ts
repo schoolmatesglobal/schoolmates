@@ -84,7 +84,7 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.school-setup.campus',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority: [SUPERADMIN],
                         authority2: [ELEMENTARY],
                         authority3: [
                             ENTERPRISEPLAN,
@@ -102,7 +102,7 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.school-setup.department',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority: [SUPERADMIN],
                         authority2: [ELEMENTARY],
                         authority3: [
                             ENTERPRISEPLAN,
