@@ -435,14 +435,14 @@ function DataTable<T>(props: DataTableProps<T>) {
             </div>
             {/* pagination */}
             {hasPagination && (
-                <div className="flex items-center justify-between mt-4">
+                <div className="flex flex-col space-y-[15px] md:space-y-0 md:flex-row md:items-center md:justify-between mt-[20px]">
                     <Pagination
                         pageSize={pageSize}
                         currentPage={pageIndex}
                         total={total}
                         onChange={handlePaginationChange}
                     />
-                    <div style={{ minWidth: 130 }}>
+                    <div style={{ width: 130 }}>
                         <Select
                             instanceId={instanceId}
                             size="sm"

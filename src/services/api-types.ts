@@ -706,10 +706,7 @@ export type GetResumptionDateAPR = {
 // Topic type
 export type GetPreSchoolSubjectsByClassTopic = {
     name: string
-}   
-
-
-
+}
 
 /////// PRESCHOOL COMPILED RESULTS ///////
 
@@ -799,76 +796,89 @@ export type GetPreSchoolCompiledResultsAPR = {
     data: GetPreSchoolCompiledResultsD[]
 }
 
-
 // PreSchool Data Type
 export type GetPreSchoolsD = {
-  id: string;
-  attributes: {
-    sch_id: string;
-    campus: string;
-    name: string;
-  };
-};
+    id: string
+    attributes: {
+        sch_id: string
+        campus: string
+        name: string
+    }
+}
 
 // API Response Type
 export type GetPreSchoolsAPR = {
-  status: string;
-  message: string;
-  data: GetPreSchoolsD[];
-};
-
+    status: string
+    message: string
+    data: GetPreSchoolsD[]
+}
 
 // Detailed data type
 export type GetPresSchoolResultsD = {
-  id: string;
-  attributes: {
-    student_id: string;
-    student_fullname: string;
-    student_image: string;
-    admission_number: string;
-    class_name: string;
-    period: string;
-    term: string;
-    session: string;
-    school_opened: string;
-    times_present: string;
-    times_absent: string;
-    results: any; // Can be updated if the structure of "results" is known
-    evaluation_report: {
-      subject: string;
-      topic: {
-        topic: string;
-        score: string;
-      }[];
-    }[];
-    cognitive_development: {
-      subject: string;
-      topic: {
-        topic: string;
-        score: string;
-      }[];
-    }[];
-    extra_curricular_activities: {
-      name: string;
-      value: string;
-    }[];
-    teacher_comment: string;
-    teacher_id: string;
-    teachers: {
-      name: string;
-      signature: string;
-    }[];
-    hos_comment: string;
-    hos_id: string;
-    hos_fullname: string;
-    hos_signature: string | null;
-    status: string;
-  };
-};
+    id: string
+    attributes: {
+        student_id: string
+        student_fullname: string
+        student_image: string
+        admission_number: string
+        class_name: string
+        period: string
+        term: string
+        session: string
+        school_opened: string
+        times_present: string
+        times_absent: string
+        results: any // Can be updated if the structure of "results" is known
+        evaluation_report: {
+            subject: string
+            topic: {
+                topic: string
+                score: string
+            }[]
+        }[]
+        cognitive_development: {
+            subject: string
+            topic: {
+                topic: string
+                score: string
+            }[]
+        }[]
+        extra_curricular_activities: {
+            name: string
+            value: string
+        }[]
+        teacher_comment: string
+        teacher_id: string
+        teachers: {
+            name: string
+            signature: string
+        }[]
+        hos_comment: string
+        hos_id: string
+        hos_fullname: string
+        hos_signature: string | null
+        status: string
+    }
+}
 
 // API response type
 export type GetPresSchoolResultsAPR = {
-  status: boolean;
-  message: string;
-  data: GetPresSchoolResultsD[];
-};
+    status: boolean
+    message: string
+    data: GetPresSchoolResultsD[]
+}
+
+// Subject type for getAllSubjects
+export type GetSubjectD = {
+    id: string
+    attributes: {
+        class_name: string
+        subject: string
+    }
+}
+
+export type GetAllSubjectsAPR = {
+    status: string
+    message: string
+    data: GetSubjectD[]
+}

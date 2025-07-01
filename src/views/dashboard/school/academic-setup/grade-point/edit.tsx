@@ -190,6 +190,7 @@ const GradingEditPage = () => {
                         <Button
                             variant="solid"
                             type="submit"
+                            className="w-fit md:min-w-[200px]"
                             loading={updateGradingPending}
                         >
                             Create

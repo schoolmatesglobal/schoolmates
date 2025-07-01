@@ -76,7 +76,7 @@ const navigationConfig: NavigationTree[] = [
                     STARTERPLAN,
                 ],
                 subMenu: [
-                    // Campus
+                   
                     {
                         key: 'school-setup.campus',
                         path: `school/school-setup/campus`,

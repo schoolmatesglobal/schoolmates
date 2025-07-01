@@ -3,7 +3,6 @@ import authRoute from './authRoute'
 import othersRoute from './othersRoute'
 import type { Routes } from '@/@types/routes'
 import {
-    ACCOUNT,
     ADMIN,
     ELEMENTARY,
     ENTERPRISEPLAN,
@@ -95,6 +94,56 @@ export const protectedRoutes: Routes = [
         authority: [SUPERADMIN, ADMIN, PRINCIPAL],
         authority2: [ELEMENTARY],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Subjects',
+                description: 'Subjects settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'academic-setup.subjects.subject-create',
+        path: 'school/academic-setup/subjects/subject-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/subjects/subject-create'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Subject',
+                description: 'Create subject details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'academic-setup.subjects.subject-edit',
+        path: 'school/academic-setup/subjects/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/subjects/subject-edit'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Subject',
+                description: 'Update subject details',
+                contained: true,
+            },
+            footer: false,
+        },
     },
     // Preschool Subjects
     {

@@ -182,6 +182,7 @@ const GradingEditPage = () => {
                             <Button
                                 variant="solid"
                                 type="submit"
+                                className="w-fit md:min-w-[200px]"
                                 // className="md:min-w-[180px]"
                                 loading={updateGradingPending}
                                 // onClick={handleUpdate}
