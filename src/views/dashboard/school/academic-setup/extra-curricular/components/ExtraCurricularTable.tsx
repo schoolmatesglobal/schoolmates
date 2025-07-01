@@ -126,6 +126,7 @@ const ExtraCurricularTable = () => {
                 ),
                 accessorKey: 'name',
                 enableSorting: false,
+                minSize: 300,
                 cell: (props) => {
                     const row = props.row.original
                     return <p className="text-center">{row.name}</p>

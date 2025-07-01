@@ -10,14 +10,14 @@ export const useSubjects = () => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useSubjectStore((state) => state)
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
 
     // getAllSubjects
     const getSubjects = useQuery({
         ...queryOptions,
         queryKey: ['GET_SUBJECTS'],
         queryFn: () => apiServices.getAllSubjects(),
-        enabled: !user?.is_preschool,
+        // enabled: !user?.is_preschool,
         select(data) {
             const sData = data.data?.map((s) => ({
                 id: s.id,
@@ -33,7 +33,7 @@ export const useSubjects = () => {
             const filteredSubject = (id?: string) =>
                 sData?.find((s) => s.id === id)
 
-            console.log({ sorted, sData, data })
+            // console.log({ sorted, sData, data })
             return {
                 filteredSubject,
                 subjectList: sorted,

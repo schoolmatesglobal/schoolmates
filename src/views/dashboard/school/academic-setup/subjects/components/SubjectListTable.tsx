@@ -176,7 +176,7 @@ const SubjectListTable = () => {
             <DataTable
                 withBorders
                 hasPagination={true}
-                pageSizes={[ 10, 20, 50]}
+                pageSizes={[10, 20, 50]}
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={subjectData}
@@ -190,7 +190,6 @@ const SubjectListTable = () => {
                 onPaginationChange={handlePaginationChange}
                 onSelectChange={handleSelectChange}
                 onSort={handleSort}
-                
             />
             <ConfirmDialog
                 confirmButtonProps={{ loading: deleteSubject.isPending }}

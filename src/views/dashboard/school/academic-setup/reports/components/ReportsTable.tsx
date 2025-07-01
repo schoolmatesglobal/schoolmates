@@ -134,6 +134,7 @@ const ReportsTable = () => {
                 ),
                 accessorKey: 'report_type',
                 enableSorting: false,
+                minSize: 300,
                 cell: (props) => {
                     const row = props.row.original
                     return (

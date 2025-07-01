@@ -61,6 +61,56 @@ export const protectedRoutes: Routes = [
         authority: [SUPERADMIN, ADMIN, PRINCIPAL],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Classes',
+                description: 'Class settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'school-setup.classes.class-create',
+        path: 'school/school-setup/classes/class-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/classes/class-create'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Class',
+                description: 'Create class details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'school-setup.classes.class-edit',
+        path: 'school/school-setup/classes/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/classes/class-edit'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Class',
+                description: 'Update class details',
+                contained: true,
+            },
+            footer: false,
+        },
     },
     // Academic Dates
     {
