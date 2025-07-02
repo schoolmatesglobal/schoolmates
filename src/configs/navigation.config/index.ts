@@ -4,7 +4,6 @@ import {
     NAV_ITEM_TYPE_TITLE,
 } from '@/constants/navigation.constant'
 import {
-    ACCOUNT,
     ADMIN,
     ELEMENTARY,
     ENTERPRISEPLAN,
@@ -76,7 +75,6 @@ const navigationConfig: NavigationTree[] = [
                     STARTERPLAN,
                 ],
                 subMenu: [
-                   
                     {
                         key: 'school-setup.campus',
                         path: `school/school-setup/campus`,
@@ -85,7 +83,7 @@ const navigationConfig: NavigationTree[] = [
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [SUPERADMIN],
-                        authority2: [ELEMENTARY],
+                        authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,
                             PREMIUMPLAN,
@@ -103,7 +101,7 @@ const navigationConfig: NavigationTree[] = [
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [SUPERADMIN],
-                        authority2: [ELEMENTARY],
+                        authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,
                             PREMIUMPLAN,
@@ -121,7 +119,7 @@ const navigationConfig: NavigationTree[] = [
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-                        authority2: [ELEMENTARY],
+                        authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,
                             PREMIUMPLAN,
@@ -173,6 +171,24 @@ const navigationConfig: NavigationTree[] = [
                         path: `school/academic-setup/subjects`,
                         title: 'Subjects',
                         translateKey: 'nav.academic-setup.subjects',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                    // Assign Subjects
+                    {
+                        key: 'academic-setup.assign-subjects',
+                        path: `school/academic-setup/assign-subjects`,
+                        title: 'Assign Subjects',
+                        translateKey: 'nav.academic-setup.assign-subjects',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [ADMIN, PRINCIPAL, SUPERADMIN],

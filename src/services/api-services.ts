@@ -14,7 +14,7 @@ import {
     GetDynamicResultAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
-    GetGradePointD,
+    GetGradePointsD,
     GetGradePointsAPR,
     GetMidTermResultAPR,
     GetPreSchoolCompiledResultsAPR,
@@ -34,6 +34,7 @@ import {
     GetSkillsAPR,
     GetStudentByClassAPR,
     GetSubjectByClassAPR,
+    GetSubjectByClass2APR,
     GetYearlyClassAverageAPR,
     ReleaseResultD,
 } from './api-types'
@@ -622,6 +623,32 @@ class APIServices extends Helpers {
 
     async deleteClass(id: string) {
         const { data } = await axios.delete(`${backendAPI}/class/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async assignSubjectsToClass(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/subjects-to-class`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getSubjectByClass2(id: string): Promise<GetSubjectByClass2APR> {
+        const { data } = await axios.get(`${backendAPI}/subjectby/${id}`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,

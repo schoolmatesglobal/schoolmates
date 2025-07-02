@@ -153,6 +153,28 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
+    // Assign Subjects
+    {
+        key: 'academic-setup.assign-subjects',
+        path: 'school/academic-setup/assign-subjects',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/assign-subjects'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Assign Subjects',
+                description: 'Assign subjects to classes',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
     {
         key: 'academic-setup.subjects.subject-create',
         path: 'school/academic-setup/subjects/subject-create',

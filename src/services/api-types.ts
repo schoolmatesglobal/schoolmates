@@ -1,4 +1,4 @@
-import { ComputedActivity } from '@/views/dashboard/results/results-view/util/constant'
+// import { ComputedActivity } from '@/views/dashboard/results/results-view/util/constant'
 // import { ComputedActivity } from '@/views/dashboard/results/results-compute/util/store'
 
 /////// getSchool
@@ -148,7 +148,7 @@ export type ComputeEndOfTermResultD = {
     hos_comment: string | undefined
     hos_id: string | undefined | number
     performance_remark: string | undefined
-    extra_curricular_activities: ComputedActivity[] | undefined
+    // extra_curricular_activities: ComputedActivity[] | undefined
     abacus: {
         name: string | null | undefined
     }
@@ -881,4 +881,22 @@ export type GetAllSubjectsAPR = {
     status: string
     message: string
     data: GetSubjectD[]
+}
+
+// getSubjectByClass2
+export type GetSubjectByClass2Subject = {
+    id: number
+    name: string
+}
+export type GetSubjectByClass2D = {
+    campus: string
+    class: string
+    subject: GetSubjectByClass2Subject[]
+}
+export type GetSubjectByClass2APR = {
+    status: boolean
+    message: string
+    data: {
+        attributes: GetSubjectByClass2D
+    }[]
 }
