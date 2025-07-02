@@ -1,10 +1,9 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { useSessionUser } from '@/store/authStore'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { sortArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useSubjectStore } from './subjectStore'
-import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 export const useSubjects = () => {
     const apiServices = new APIServices()

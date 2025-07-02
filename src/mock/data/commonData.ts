@@ -111,6 +111,14 @@ export const searchQueryPoolData = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'academic-setup.assign-subjects',
+        path: `school/academic-setup/assign-subjects`,
+        title: 'Assign Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
         key: 'academic-setup.score-settings',
         path: `school/academic-setup/score-settings`,
         title: 'Score Settings',
@@ -197,6 +205,14 @@ export const searchQueryPoolData11 = [
         key: 'academic-setup.preschool-subjects',
         path: `school/academic-setup/preschool-subjects`,
         title: 'Preschool Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.assign-subjects',
+        path: `school/academic-setup/assign-subjects`,
+        title: 'Assign Subjects',
         icon: 'academicSetup',
         category: 'Academic Setup',
         categoryTitle: 'Academic Setup',
@@ -400,6 +416,14 @@ export const searchQueryPoolData4 = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'academic-setup.assign-subjects',
+        path: `school/academic-setup/assign-subjects`,
+        title: 'Assign Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
         key: 'academic-setup.score-settings',
         path: `school/academic-setup/score-settings`,
         title: 'Score Settings',
@@ -517,6 +541,14 @@ export const searchQueryPoolData5 = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'academic-setup.assign-subjects',
+        path: `school/academic-setup/assign-subjects`,
+        title: 'Assign Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
         key: 'academic-setup.score-settings',
         path: `school/academic-setup/score-settings`,
         title: 'Score Settings',
@@ -585,6 +617,7 @@ export const searchQueryPoolData5 = [
 
 ////////////////////////////////////
 
+// For Admin
 export const recommendedSearch: SearchResult[] = [
     {
         title: 'Recommended',
@@ -598,9 +631,33 @@ export const recommendedSearch: SearchResult[] = [
                 categoryTitle: 'Home Page',
             },
             {
+                key: 'school-setup.classes',
+                path: 'school/school-setup/classes',
+                title: 'Classes',
+                icon: 'schoolSetup',
+                category: 'School Setup',
+                categoryTitle: 'School Setup',
+            },
+            {
+                key: 'academic-setup.subjects',
+                path: 'school/academic-setup/subjects',
+                title: 'Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'academic-setup.assign-subjects',
+                path: 'school/academic-setup/assign-subjects',
+                title: 'Assign Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
                 key: 'results.view',
-                path: `academic-works/results/view`,
-                title: 'View',
+                path: 'academic-works/results/view',
+                title: 'View Results',
                 icon: 'reports',
                 category: 'Results',
                 categoryTitle: 'Results',
@@ -609,6 +666,7 @@ export const recommendedSearch: SearchResult[] = [
     },
 ]
 
+// For Teacher
 export const recommendedSearch2: SearchResult[] = [
     {
         title: 'Recommended',
@@ -623,8 +681,24 @@ export const recommendedSearch2: SearchResult[] = [
             },
             {
                 key: 'results.compute',
-                path: `academic-works/results/compute`,
-                title: 'Compute',
+                path: 'academic-works/results/compute',
+                title: 'Compute Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.broadsheet',
+                path: 'academic-works/results/broadsheet',
+                title: 'Broad Sheet',
                 icon: 'reports',
                 category: 'Results',
                 categoryTitle: 'Results',
@@ -633,6 +707,7 @@ export const recommendedSearch2: SearchResult[] = [
     },
 ]
 
+// For Student
 export const recommendedSearch3: SearchResult[] = [
     {
         title: 'Recommended',
@@ -647,8 +722,8 @@ export const recommendedSearch3: SearchResult[] = [
             },
             {
                 key: 'results.view',
-                path: `academic-works/results/view`,
-                title: 'View',
+                path: 'academic-works/results/view',
+                title: 'View My Results',
                 icon: 'reports',
                 category: 'Results',
                 categoryTitle: 'Results',
@@ -656,6 +731,7 @@ export const recommendedSearch3: SearchResult[] = [
         ],
     },
 ]
+
 export const recommendedSearch4: SearchResult[] = [
     {
         title: 'Recommended',
@@ -667,6 +743,46 @@ export const recommendedSearch4: SearchResult[] = [
                 icon: 'home',
                 category: 'Home',
                 categoryTitle: 'Home',
+            },
+            {
+                key: 'school-setup.classes',
+                path: 'school/school-setup/classes',
+                title: 'Classes',
+                icon: 'schoolSetup',
+                category: 'School Setup',
+                categoryTitle: 'School Setup',
+            },
+            {
+                key: 'academic-setup.subjects',
+                path: 'school/academic-setup/subjects',
+                title: 'Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'academic-setup.assign-subjects',
+                path: 'school/academic-setup/assign-subjects',
+                title: 'Assign Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.broadsheet',
+                path: 'academic-works/results/broadsheet',
+                title: 'Broad Sheet',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
             },
         ],
     },
