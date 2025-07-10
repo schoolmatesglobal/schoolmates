@@ -3,20 +3,22 @@ import { Button, Skeleton } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtomValue } from 'jotai'
 import React from 'react'
-import { IoPrintOutline } from 'react-icons/io5'
+import { HiDownload } from 'react-icons/hi'
 import {
     cognitiveDevelopmentAtom2,
-    evaluationReportAtom2
+    evaluationReportAtom2,
 } from '../../../util/store'
 
 interface Props {
     subjectsLoading: boolean
     handlePrint: () => void
+    loading?: boolean
 }
 
 const SecondHalfHeader: React.FC<Props> = ({
     subjectsLoading,
     handlePrint,
+    loading = false,
 }) => {
     // const selectedStudent = useAtomValue(selectedStudentAtom)
     const { isStudent } = useDesignation()
@@ -41,10 +43,11 @@ const SecondHalfHeader: React.FC<Props> = ({
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<IoPrintOutline />}
+                        icon={<HiDownload />} // Use download icon
                         onClick={() => handlePrint()}
+                        loading={loading}
                     >
-                        Print
+                        Save Result
                     </Button>
                 </div>
                 {!isStudent && (

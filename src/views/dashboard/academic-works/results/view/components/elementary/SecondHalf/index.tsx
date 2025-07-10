@@ -7,7 +7,7 @@ import type { ApexOptions } from 'apexcharts'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
-import { useReactToPrint } from 'react-to-print'
+import html2canvas from 'html2canvas-pro'
 import {
     ComputedActivity,
     ensureEvenGrade,
@@ -65,6 +65,7 @@ const SecondHalf = () => {
     const [assess4Status, setAssess4Status] = useAtom(assess4StatusAtom)
 
     const [fakeLoading, setFakeLoading] = useState(false)
+    const [loading, setLoading] = useState(false)
 
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom2)
@@ -324,10 +325,62 @@ const SecondHalf = () => {
 
     const contentRef = useRef<HTMLDivElement>(null) // Reference for the content to print
 
-    const handlePrint = useReactToPrint({
-        contentRef,
-        documentTitle: `Schoolmates_result`,
-    })
+    const handlePrint = async () => {
+        if (contentRef.current) {
+            setLoading(true)
+            const images = contentRef.current.querySelectorAll('img')
+            await Promise.all(
+                Array.from(images).map((img) => {
+                    if (img.complete) return Promise.resolve()
+                    return new Promise((resolve) => {
+                        img.onload = img.onerror = resolve
+                    })
+                }),
+            )
+            // Compose filename (customize as needed)
+            const student = newSelectedStudent
+            const surname = (student?.surname || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            const firstname = (student?.firstname || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            const middlename = (student?.middlename || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            let namePart =
+                surname && firstname
+                    ? `${surname}-${firstname}`
+                    : surname || firstname
+            if (middlename) namePart += `_${middlename}`
+            const half = (tagValues?.period?.label || 'Half').replace(
+                /\s+/g,
+                '-',
+            )
+            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+            let session = (tagValues?.session?.label || 'Session').replace(
+                /\s*[/_\s]+\s*/g,
+                '-',
+            )
+            namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
+            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+            session = session.replace(/[^0-9-]/g, '')
+            let filename = `${namePart}_${halfSan}_${termSan}_${session}`
+            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+            if (!filename) filename = 'Result'
+            const canvas = await html2canvas(contentRef.current, {
+                useCORS: true,
+            })
+            const image = canvas.toDataURL('image/png')
+            const link = document.createElement('a')
+            link.href = image
+            link.download = `${filename}.png`
+            link.click()
+            setLoading(false)
+        }
+    }
 
     const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =
@@ -374,14 +427,15 @@ const SecondHalf = () => {
         items: ComputedActivity[],
     ): ComputedActivity[] {
         return [...items].sort((a, b) => {
-            // const a1 = a?.name as string
-            // const b1 = b?.name as string
             if (b.value !== a.value) {
                 return (
                     parseInt(b?.value as string) - parseInt(a?.value as string)
-                ) // Sort "1" before "0"
+                )
             }
-            // return a1.localeCompare(b1) // Sort alphabetically
+            // If values are equal, sort alphabetically by name
+            const a1 = a?.name || ''
+            const b1 = b?.name || ''
+            return a1.localeCompare(b1)
         })
     }
 
@@ -564,15 +618,73 @@ const SecondHalf = () => {
                     <SecondHalfHeader
                         subjectsLoading={subjectsLoading}
                         handlePrint={handlePrint}
+                        loading={loading}
                     />
                 ),
                 bordered: false,
             }}
         >
-            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px] pt-[20px]">
                 <div className="relative w-full ">
-                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar -">
-                        {isStudent && hideResult2 ? (
+                    {/* Scroll buttons */}
+                    <div className="flex gap-2 absolute right-2 top-[-36px] z-10">
+                        <div
+                            className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                            title="Scroll left"
+                            onClick={() => {
+                                const resultDiv =
+                                    document.getElementById('result-div')
+                                if (resultDiv) resultDiv.scrollLeft = 0
+                            }}
+                        >
+                            {/* Left chevron icon */}
+                            <svg
+                                width="20"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M15 19l-7-7 7-7"
+                                />
+                            </svg>
+                        </div>
+                        <div
+                            className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                            title="Scroll right"
+                            onClick={() => {
+                                const resultDiv =
+                                    document.getElementById('result-div')
+                                if (resultDiv)
+                                    resultDiv.scrollLeft = resultDiv.scrollWidth
+                            }}
+                        >
+                            {/* Right chevron icon */}
+                            <svg
+                                width="20"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M9 5l7 7-7 7"
+                                />
+                            </svg>
+                        </div>
+                    </div>
+                    <div
+                        id="result-div"
+                        className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar -"
+                    >
+                        {isStudent && hideResult2 && !allFetchings ? (
                             <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                                 <div className="flex flex-col items-center space-y-3">
                                     <img
@@ -681,7 +793,9 @@ const SecondHalf = () => {
                                             <Block
                                                 title="TOTAL SUBJECT"
                                                 value={
-                                                    endOfTermResults?.total_subjects ? endOfTermResults?.total_subjects : '---'
+                                                    endOfTermResults?.total_subjects
+                                                        ? endOfTermResults?.total_subjects
+                                                        : '---'
                                                 }
                                                 // value={subjectsLength}
                                                 className="col-span-2"

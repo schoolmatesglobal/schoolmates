@@ -3,9 +3,9 @@ import classNames from '@/utils/classNames'
 import { calculateAgeWithMonths, toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { FaCheck } from 'react-icons/fa6'
-import { useReactToPrint } from 'react-to-print'
+import html2canvas from 'html2canvas-pro'
 import {
     ComputedActivity,
     ensureMultipleOfSix,
@@ -16,7 +16,7 @@ import {
     evaluationReportAtom,
     selectedStudentAtom,
     subjectsLoadingPreAtom,
-    tagValuesAtom
+    tagValuesAtom,
 } from '../../../util/store'
 import { useView } from '../../../util/useView'
 import Block from '../../ResultBlock'
@@ -41,10 +41,64 @@ const FirstHalf = () => {
 
     const contentRef = useRef<HTMLDivElement>(null)
 
-    const handlePrint = useReactToPrint({
-        contentRef,
-        documentTitle: `Schoolmates_result`,
-    })
+    const [loading, setLoading] = useState(false)
+
+    const handlePrint = async () => {
+        if (contentRef.current) {
+            setLoading(true)
+            const images = contentRef.current.querySelectorAll('img')
+            await Promise.all(
+                Array.from(images).map((img) => {
+                    if (img.complete) return Promise.resolve()
+                    return new Promise((resolve) => {
+                        img.onload = img.onerror = resolve
+                    })
+                }),
+            )
+            // Compose filename (customize as needed)
+            const student = newSelectedStudent
+            const surname = (student?.surname || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            const firstname = (student?.firstname || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            const middlename = (student?.middlename || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            let namePart =
+                surname && firstname
+                    ? `${surname}-${firstname}`
+                    : surname || firstname
+            if (middlename) namePart += `_${middlename}`
+            const half = (tagValues?.period?.label || 'Half').replace(
+                /\s+/g,
+                '-',
+            )
+            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+            let session = (tagValues?.session?.label || 'Session').replace(
+                /\s*[/_\s]+\s*/g,
+                '-',
+            )
+            namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
+            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+            session = session.replace(/[^0-9-]/g, '')
+            let filename = `${namePart}_${halfSan}_${termSan}_${session}`
+            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+            if (!filename) filename = 'Result'
+            const canvas = await html2canvas(contentRef.current, {
+                useCORS: true,
+            })
+            const image = canvas.toDataURL('image/png')
+            const link = document.createElement('a')
+            link.href = image
+            link.download = `${filename}.png`
+            link.click()
+            setLoading(false)
+        }
+    }
 
     const tagValues = useAtomValue(tagValuesAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(
@@ -136,6 +190,7 @@ const FirstHalf = () => {
                     <FirstHalfHeader
                         subjectsLoading={subjectsLoading}
                         handlePrint={handlePrint}
+                        loading={loading}
                     />
                 ),
                 bordered: false,

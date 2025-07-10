@@ -1,4 +1,5 @@
 import { User } from '@/@types/auth'
+import { useState, useEffect } from 'react'
 // import { subjectsLoadingAtom2 } from '../util/store'
 
 const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
@@ -7,11 +8,46 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
 
     // const { isStudent } = useDesignation()
 
+    const [logoSrc, setLogoSrc] = useState(
+        user?.school?.schlogo || '/img/logo/logo-dark-full.png',
+    )
+
+    useEffect(() => {
+        function getCORSLogoUrl(url: string) {
+            if (!url) return '/img/logo/logo-dark-full.png'
+            if (url.includes('admin.sapsms.com')) {
+                // Use a CORS proxy for this domain
+                return `https://corsproxy.io/?${url}`
+            }
+            return url
+        }
+        async function fetchLogo() {
+            if (!user?.school?.schlogo) {
+                setLogoSrc('/img/logo/logo-dark-full.png')
+                return
+            }
+            try {
+                const logoUrl = getCORSLogoUrl(user.school.schlogo)
+                // Try to fetch as blob and convert to data URL for CORS safety
+                const response = await fetch(logoUrl, {
+                    mode: 'cors',
+                })
+                const blob = await response.blob()
+                const reader = new window.FileReader()
+                reader.onloadend = () => setLogoSrc(reader.result as string)
+                reader.readAsDataURL(blob)
+            } catch {
+                setLogoSrc('/img/logo/logo-dark-full.png')
+            }
+        }
+        fetchLogo()
+    }, [user?.school?.schlogo])
+
     return (
         <div className="w-full border border-black flex flex-col items-center py-5 px-5 bg-lime-200/20">
             <div className="flex items-center">
                 <img
-                    src={user?.school?.schlogo}
+                    src={logoSrc}
                     alt="school_logo"
                     className="h-[70px] w-fit object-contain mix-blend-multiply"
                 />

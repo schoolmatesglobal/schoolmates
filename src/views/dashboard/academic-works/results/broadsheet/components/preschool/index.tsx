@@ -2,8 +2,8 @@ import { Card, Spinner } from '@/components/ui'
 // import { fillMissingSubjects } from '@/utils/logics'
 import { StudentD, toSentenceCase, trimText } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
-import { useRef } from 'react'
-import { useReactToPrint } from 'react-to-print'
+import { useRef, useState } from 'react'
+import html2canvas from 'html2canvas-pro'
 // import Heading from '../../../results-view/components/ResultHeading'
 // import Title from '../../../results-view/components/ResultTitle'
 import { useBroadSheet } from '../../util/useBroadSheet'
@@ -15,12 +15,53 @@ import { getScoreRemark } from '../../../view/util/constant'
 // import { getScoreRemark } from '../../../results-view/util/constant'
 
 const PreSchool = () => {
-    
     const contentRef = useRef<HTMLDivElement>(null)
-    const handlePrint = useReactToPrint({
-        contentRef,
-        documentTitle: `Broadsheet`,
-    })
+    const [loading, setLoading] = useState(false)
+    const handlePrint = async () => {
+        if (contentRef.current) {
+            setLoading(true)
+            const images = contentRef.current.querySelectorAll('img')
+            await Promise.all(
+                Array.from(images).map((img) => {
+                    if (img.complete) return Promise.resolve()
+                    return new Promise((resolve) => {
+                        img.onload = img.onerror = resolve
+                    })
+                }),
+            )
+            // Compose filename (customize as needed)
+            const { user, tagValues } = useDesignation()
+            const classN = (user?.class_assigned || user?.class || 'CLASS')
+                .replace(/\s+/g, '-')
+                .toUpperCase()
+            const half = (tagValues?.period?.label || 'Half').replace(
+                /\s+/g,
+                '-',
+            )
+            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+            let session = (tagValues?.session?.label || 'Session').replace(
+                /\s*[/_\s]+\s*/g,
+                '-',
+            )
+            const classSan = classN.replace(/[^A-Z0-9-]/gi, '')
+            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+            session = session.replace(/[^0-9-]/g, '')
+            let filename = `${classSan}_${halfSan}_${termSan}_${session}`
+            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+            if (!filename) filename = 'Broadsheet'
+            const canvas = await html2canvas(contentRef.current, {
+                useCORS: true,
+            })
+            const image = canvas.toDataURL('image/png')
+            const link = document.createElement('a')
+            link.href = image
+            link.download = `${filename}.png`
+            link.click()
+            setLoading(false)
+        }
+    }
 
     const { user, mergedClass } = useDesignation()
 
@@ -116,6 +157,7 @@ const PreSchool = () => {
                     <Header
                         subjectsLoading={allFetching}
                         handlePrint={handlePrint}
+                        loading={loading}
                     />
                 ),
                 bordered: false,
@@ -127,8 +169,63 @@ const PreSchool = () => {
                 </div>
             )}
             {!allFetching && (
-                <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+                <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px] pt-[20px]">
                     <div className="relative w-full">
+                        {/* Scroll buttons */}
+                        <div className="flex gap-2 absolute right-2 top-[-36px] z-10">
+                            <div
+                                className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                                title="Scroll left"
+                                onClick={() => {
+                                    const resultDiv =
+                                        document.getElementById('result-div')
+                                    if (resultDiv) resultDiv.scrollLeft = 0
+                                }}
+                            >
+                                {/* Left chevron icon */}
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M15 19l-7-7 7-7"
+                                    />
+                                </svg>
+                            </div>
+                            <div
+                                className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                                title="Scroll right"
+                                onClick={() => {
+                                    const resultDiv =
+                                        document.getElementById('result-div')
+                                    if (resultDiv)
+                                        resultDiv.scrollLeft =
+                                            resultDiv.scrollWidth
+                                }}
+                            >
+                                {/* Right chevron icon */}
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M9 5l7 7-7 7"
+                                    />
+                                </svg>
+                            </div>
+                        </div>
                         <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
                             {data?.results?.length === 0 ? (
                                 <div className="w-full flex min-h-[50vh] md:min-h-[60vh] my-auto justify-center items-center">

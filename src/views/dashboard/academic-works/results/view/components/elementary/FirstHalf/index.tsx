@@ -3,7 +3,8 @@ import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useReactToPrint } from 'react-to-print'
+import html2canvas from 'html2canvas-pro'
+// import html2canvas from 'html2canvas'
 import { mergedArrays } from '../../../util/constant'
 import {
     assessmentAtom,
@@ -33,6 +34,7 @@ const FirstHalf = () => {
     const resultChecked = useAtomValue(resultStatusCheckAtom)
 
     const [fakeLoading, setFakeLoading] = useState(false)
+    const [loading, setLoading] = useState(false)
 
     // const resultStatus = useAtomValue(resultStatusAtom)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
@@ -142,10 +144,72 @@ const FirstHalf = () => {
                     ? 'FOURTH ASSESSMENT REPORT'
                     : 'ASSESSMENT REPORT'
 
-    const handlePrint = useReactToPrint({
-        contentRef,
-        documentTitle: `Schoolmates_result`,
-    })
+    const handlePrint = async () => {
+        if (contentRef.current) {
+            setLoading(true)
+            // Wait for all images in the content to load
+            const images = contentRef.current.querySelectorAll('img')
+            await Promise.all(
+                Array.from(images).map((img) => {
+                    if (img.complete) return Promise.resolve()
+                    return new Promise((resolve) => {
+                        img.onload = img.onerror = resolve
+                    })
+                }),
+            )
+
+            // Gather info for filename in the requested format
+            const student = newSelectedStudent
+            const surname = (student?.surname || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            const firstname = (student?.firstname || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            const middlename = (student?.middlename || '')
+                .replace(/\s+/g, '')
+                .toUpperCase()
+            let namePart =
+                surname && firstname
+                    ? `${surname}-${firstname}`
+                    : surname || firstname
+            if (middlename) namePart += `_${middlename}`
+
+            // Half, Term, Session
+            const half = (tagValues?.period?.label || 'Half').replace(
+                /\s+/g,
+                '-',
+            )
+            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+            let session = (tagValues?.session?.label || 'Session').replace(
+                /\s*[/_\s]+\s*/g,
+                '-',
+            )
+            // Remove any non-alphanumeric, hyphen, or underscore
+            namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
+            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+            session = session.replace(/[^0-9-]/g, '')
+
+            // Join all parts
+            let filename = `${namePart}_${halfSan}_${termSan}_${session}`
+            // Remove double underscores or hyphens
+            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+            // Remove leading/trailing underscores or hyphens
+            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+            if (!filename) filename = 'Result'
+
+            const canvas = await html2canvas(contentRef.current, {
+                useCORS: true,
+            })
+            const image = canvas.toDataURL('image/png')
+            const link = document.createElement('a')
+            link.href = image
+            link.download = `${filename}.png`
+            link.click()
+            setLoading(false)
+        }
+    }
 
     const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =
@@ -252,6 +316,17 @@ const FirstHalf = () => {
         // maxScore,
     })
 
+    // Scroll handlers for left/right buttons
+    const scrollResultDiv = (direction: 'left' | 'right') => {
+        const resultDiv = document.getElementById('result-div')
+        if (!resultDiv) return
+        if (direction === 'left') {
+            resultDiv.scrollLeft = 0
+        } else {
+            resultDiv.scrollLeft = resultDiv.scrollWidth
+        }
+    }
+
     return (
         <Card
             header={{
@@ -259,15 +334,66 @@ const FirstHalf = () => {
                     <FirstHalfHeader
                         subjectsLoading={subjectsLoading}
                         handlePrint={handlePrint}
+                        loading={loading}
                     />
                 ),
                 bordered: false,
             }}
         >
-            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px] pt-[20px]">
                 <div className="relative w-full">
-                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
-                        {isStudent && assessment?.length === 0 ? (
+                    {/* Scroll buttons */}
+                    <div className="flex gap-2 absolute right-2 top-[-36px] z-10">
+                        <div
+                            className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                            title="Scroll left"
+                            onClick={() => scrollResultDiv('left')}
+                        >
+                            {/* Left chevron icon */}
+                            <svg
+                                width="20"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M15 19l-7-7 7-7"
+                                />
+                            </svg>
+                        </div>
+                        <div
+                            className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                            title="Scroll right"
+                            onClick={() => scrollResultDiv('right')}
+                        >
+                            {/* Right chevron icon */}
+                            <svg
+                                width="20"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M9 5l7 7-7 7"
+                                />
+                            </svg>
+                        </div>
+                    </div>
+                    <div
+                        id="result-div"
+                        className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar"
+                    >
+                        {isStudent &&
+                        assessment?.length === 0 &&
+                        !allFetchings ? (
                             <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                                 <div className="flex flex-col items-center space-y-3">
                                     <img

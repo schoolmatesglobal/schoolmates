@@ -1,14 +1,13 @@
 import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Dialog, Select } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { useAtom } from 'jotai'
 import React from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import { sessionOptions, termOptions } from '../util/constant'
 import { ptsModalAtom, ptsValuesAtom, tagValuesAtom } from '../util/store'
 import { useBroadSheet } from '../util/useBroadSheet'
-import { useDesignation } from '@/utils/useDesignation'
 
 const ViewHeader: React.FC = () => {
     // const user = useSessionUser((state) => state.user)

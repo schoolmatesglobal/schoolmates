@@ -43,6 +43,7 @@
     "framer-motion": "11.15.0",
     "gantt-task-react": "^0.3.9",
     "html-react-parser": "^5.2.1",
+    "html2canvas": "^1.4.1",
     "html2canvas-pro": "^1.5.8",
     "i18next": "^24.2.1",
     "i18next-browser-languagedetector": "^8.0.2",

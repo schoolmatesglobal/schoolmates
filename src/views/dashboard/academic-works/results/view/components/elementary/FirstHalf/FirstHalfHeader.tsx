@@ -2,7 +2,7 @@ import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Skeleton, Switcher } from '@/components/ui'
 import { useAtom, useAtomValue } from 'jotai'
 import React, { useCallback, useEffect } from 'react'
-import { IoPrintOutline } from 'react-icons/io5'
+import { HiDownload } from 'react-icons/hi'
 import { useView } from '../../../util/useView'
 import {
     resultStatusAtom,
@@ -18,11 +18,13 @@ import { BiLock, BiLockOpen } from 'react-icons/bi'
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
     handlePrint: () => void
+    loading?: boolean
 }
 
 const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     subjectsLoading,
     handlePrint,
+    loading = false,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
     const [resultStatus, setResultStatus] = useAtom(resultStatusAtom)
@@ -74,7 +76,6 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                 : tagValues?.assessment?.value === 'Fourth Assessment'
                   ? ftdR?.results
                   : mdR?.results
-   
 
     const handleResultMutation = (
         action: 'release' | 'withhold',
@@ -157,10 +158,11 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<IoPrintOutline />}
+                        icon={<HiDownload />} // Use download icon
                         onClick={() => handlePrint()}
+                        loading={loading}
                     >
-                        Print
+                        Save Result
                     </Button>
                     {!isStudent && (
                         <>

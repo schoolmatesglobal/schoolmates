@@ -2,8 +2,8 @@ import { Card, Spinner } from '@/components/ui'
 // import { fillMissingSubjects } from '@/utils/logics'
 import { StudentD, toSentenceCase, trimText } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
-import { useRef } from 'react'
-import { useReactToPrint } from 'react-to-print'
+import { useRef, useState } from 'react'
+import html2canvas from 'html2canvas-pro'
 // import Heading from '../../../results-view/components/ResultHeading'
 // import Title from '../../../results-view/components/ResultTitle'
 import { useBroadSheet } from '../../util/useBroadSheet'
@@ -12,18 +12,76 @@ import Header from './Header'
 import Heading from '../../../view/components/ResultHeading'
 import Title from '../../../view/components/ResultTitle'
 import { getScoreRemark } from '../../../view/util/constant'
+import { useAtom } from 'jotai'
+import { tagValuesAtom } from '../../util/store'
 // import { getScoreRemark } from '../../../results-view/util/constant'
 
 const Elementary = () => {
     const contentRef = useRef<HTMLDivElement>(null)
-    const handlePrint = useReactToPrint({
-        contentRef,
-        documentTitle: `Broadsheet`,
-    })
 
-    const { user, mergedClass } = useDesignation()
+    const { user, mergedClass, isAdminPrincipal } = useDesignation()
+
+    const [tagValues] = useAtom(tagValuesAtom)
+
+    const classNs = mergedClass
+
+    const finalClass = isAdminPrincipal
+        ? tagValues.class?.label
+        : toSentenceCase(classNs)
 
     const classN = mergedClass
+
+    const [loading, setLoading] = useState(false)
+
+    const handlePrint = async () => {
+        if (contentRef.current) {
+            setLoading(true)
+            const images = contentRef.current.querySelectorAll('img')
+            await Promise.all(
+                Array.from(images).map((img) => {
+                    if (img.complete) return Promise.resolve()
+                    return new Promise((resolve) => {
+                        img.onload = img.onerror = resolve
+                    })
+                }),
+            )
+            // Compose filename using tagValues and requested order: class name, half, term, session
+            const classN = (finalClass || 'CLASS')
+                .replace(/\s+/g, '-')
+                .toUpperCase()
+            const half = (tagValues?.period?.label || 'Half').replace(
+                /\s+/g,
+                '-',
+            )
+            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+            let session = (tagValues?.session?.label || 'Session').replace(
+                /\s*[/_\s]+\s*/g,
+                '-',
+            )
+            // Sanitize
+            const classSan = classN.replace(/[^A-Z0-9-]/gi, '')
+            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+            session = session.replace(/[^0-9-]/g, '')
+            // Join in order: class, half, term, session
+            let filename = `${classSan}_${halfSan}_${termSan}_${session}`
+            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+            if (!filename) filename = 'Broadsheet'
+            const canvas = await html2canvas(contentRef.current, {
+                useCORS: true,
+            })
+            const image = canvas.toDataURL('image/png')
+            const link = document.createElement('a')
+            link.href = image
+            link.download = `${filename}.png`
+            link.click()
+            setLoading(false)
+        }
+    }
+
+    // const { user, mergedClass } = useDesignation()
+
     // const classN = user?.class_assigned ? user?.class_assigned : user.class
 
     // const dataResults =
@@ -96,8 +154,6 @@ const Elementary = () => {
         return student
     }
 
- 
-
     const updatedStudentsData = results?.map((rs) => {
         return calculateTotalAndAverage(rs)
     })
@@ -114,6 +170,7 @@ const Elementary = () => {
         scoreGradingData,
         studentData,
         results,
+        finalClass,
         // st: subs?.length !== 0 && subs[4]?.subject?.split(' ')?.length,
     })
 
@@ -124,6 +181,7 @@ const Elementary = () => {
                     <Header
                         subjectsLoading={allFetching}
                         handlePrint={handlePrint}
+                        loading={loading}
                     />
                 ),
                 bordered: false,
@@ -135,9 +193,67 @@ const Elementary = () => {
                 </div>
             )}
             {!allFetching && (
-                <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+                <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px] pt-[20px]">
                     <div className="relative w-full">
-                        <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
+                        {/* Scroll buttons */}
+                        <div className="flex gap-2 absolute right-2 top-[-36px] z-10">
+                            <div
+                                className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                                title="Scroll left"
+                                onClick={() => {
+                                    const resultDiv =
+                                        document.getElementById('result-div')
+                                    if (resultDiv) resultDiv.scrollLeft = 0
+                                }}
+                            >
+                                {/* Left chevron icon */}
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M15 19l-7-7 7-7"
+                                    />
+                                </svg>
+                            </div>
+                            <div
+                                className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                                title="Scroll right"
+                                onClick={() => {
+                                    const resultDiv =
+                                        document.getElementById('result-div')
+                                    if (resultDiv)
+                                        resultDiv.scrollLeft =
+                                            resultDiv.scrollWidth
+                                }}
+                            >
+                                {/* Right chevron icon */}
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth="2"
+                                        d="M9 5l7 7-7 7"
+                                    />
+                                </svg>
+                            </div>
+                        </div>
+                        <div
+                            id="result-div"
+                            className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar"
+                        >
                             {data?.results?.length === 0 ? (
                                 <div className="w-full flex min-h-[50vh] md:min-h-[60vh] my-auto justify-center items-center">
                                     <div className="flex flex-col items-center space-y-3">
@@ -165,7 +281,7 @@ const Elementary = () => {
                                         {/* Broad sheet Title */}
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading
-                                                text={`${classN ? classN?.toUpperCase() : `XXX-XXX`} - BROADSHEET`}
+                                                text={`${finalClass ? finalClass : `XXX-XXX`} - BROADSHEET`}
                                             />
                                         </div>
 

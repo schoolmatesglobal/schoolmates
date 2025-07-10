@@ -6,6 +6,7 @@ import { useAtom, useAtomValue } from 'jotai'
 import React, { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
 import { IoPrintOutline } from 'react-icons/io5'
+import { HiDownload } from 'react-icons/hi'
 import {
     assess1StatusAtom,
     assess2StatusAtom,
@@ -21,11 +22,13 @@ import { useView } from '../../../util/useView'
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
     handlePrint: () => void
+    loading?: boolean
 }
 
 const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     subjectsLoading,
     handlePrint,
+    loading = false,
 }) => {
     const midtermStatus = useAtomValue(midtermStatusAtom)
     const examStatus = useAtomValue(examStatusAtom)
@@ -131,10 +134,11 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<IoPrintOutline />}
+                        icon={<HiDownload />} // Use download icon
                         onClick={() => handlePrint()}
+                        loading={loading}
                     >
-                        Print
+                        Save Result
                     </Button>
                     {!isStudent && (
                         <>
