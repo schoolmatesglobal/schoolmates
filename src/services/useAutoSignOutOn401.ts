@@ -16,6 +16,7 @@ export function useAutoSignOutOn401(errors: Array<unknown>) {
 
         if (has401) {
             signOut2()
+            toastUtil('Server Maintenance', 'Please log back in', 'danger')
         } else if (has429) {
             signOut2()
             toastUtil(
