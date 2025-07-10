@@ -281,7 +281,7 @@ const Elementary = () => {
                                         {/* Broad sheet Title */}
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading
-                                                text={`${finalClass ? finalClass : `XXX-XXX`} - BROADSHEET`}
+                                                text={`${finalClass ? finalClass : `XXX-XXX`} - (${tagValues?.term?.label ? tagValues?.term?.label : `XXX-XXX`} - ${tagValues?.session?.label ? tagValues?.session?.label : `XXX-XXX`}) - BROADSHEET`}
                                             />
                                         </div>
 
