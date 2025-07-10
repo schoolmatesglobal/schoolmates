@@ -230,9 +230,9 @@ const AssignSubjectListTable = ({
         <>
             <DataTable
                 key={selectedClass}
-                withBorders
                 selectable
-                hasPagination={false}
+                withBorders
+                hasPagination={true}
                 pageSizes={[10, 20, 50]}
                 headerClassName="bg-black/10 "
                 columns={columns}
