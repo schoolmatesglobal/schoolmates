@@ -34,7 +34,7 @@ const CollapsibleSide = ({ children }: CommonProps) => {
                         headerEnd={
                             <>
                                 {/* <LanguageSelector /> */}
-                                <Notification />
+                                {/* <Notification /> */}
                                 <UserProfileDropdown hoverable={false} />
                             </>
                         }

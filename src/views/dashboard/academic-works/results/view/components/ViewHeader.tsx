@@ -26,7 +26,7 @@ import { useDesignation } from '@/utils/useDesignation'
 const ViewHeader: React.FC = () => {
     // const user = useSessionUser((state) => state.user)
 
-    const { user, isPreSchool } = useDesignation()
+    const { user, isPreSchool, mergedClass } = useDesignation()
 
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
@@ -56,7 +56,8 @@ const ViewHeader: React.FC = () => {
                     ? scoreSettings?.segments[3]
                     : 40
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+    const classN = mergedClass
+    // const classN = user?.class_assigned ? user?.class_assigned : user.class
 
     const selectOptions =
         scoreSettings?.segments?.length === 5

@@ -20,10 +20,13 @@ import {
     tagValuesAtom,
 } from '../util/store'
 import { TagComp } from '@/components/my_components/TagComp'
+import { useDesignation } from '@/utils/useDesignation'
 // import { TagComp } from './TagComp'
 
 const ComputeHeader: React.FC = () => {
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
+
+    const { user, mergedClass } = useDesignation()
 
     // const scoreType = useAtomValue(scoreTypeAtom)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
@@ -46,7 +49,7 @@ const ComputeHeader: React.FC = () => {
                     ? scoreSettings?.segments[3]
                     : 40
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.present_class
+    const classN = mergedClass
 
     const selectOptions =
         scoreSettings?.segments?.length === 5

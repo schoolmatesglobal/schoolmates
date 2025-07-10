@@ -22,9 +22,10 @@ const PreSchool = () => {
         documentTitle: `Broadsheet`,
     })
 
-    const { user } = useDesignation()
+    const { user, mergedClass } = useDesignation()
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+    const classN = mergedClass
+    // const classN = user?.class_assigned ? user?.class_assigned : user.class
 
     const {
         getBroadSheet: { data, isFetching },

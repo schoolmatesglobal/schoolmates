@@ -9,9 +9,9 @@ import { useSessionUser } from '@/store/authStore'
 export const useDesignation = () => {
     const user = useSessionUser((state) => state.user)
 
-    const mergedClass = user?.class_assigned
-        ? user?.class_assigned
-        : user?.present_class
+    // const mergedClass = user?.class_assigned
+    //     ? user?.class_assigned
+    //     : user?.present_class
 
     const isAdminPrincipal =
         user?.authority?.some(
@@ -22,7 +22,13 @@ export const useDesignation = () => {
 
     const isPreSchool = user?.is_preschool
 
-    // console.log({ user })
+    const classN = user?.class_assigned
+        ? user?.class_assigned
+        : user?.present_class
+
+    const mergedClass = isStudent ? user?.present_class : classN
+
+    console.log({ user })
 
     return {
         mergedClass,

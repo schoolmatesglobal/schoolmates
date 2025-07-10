@@ -8,20 +8,24 @@ import { IoMdAdd } from 'react-icons/io'
 import { sessionOptions, termOptions } from '../util/constant'
 import { ptsModalAtom, ptsValuesAtom, tagValuesAtom } from '../util/store'
 import { useBroadSheet } from '../util/useBroadSheet'
+import { useDesignation } from '@/utils/useDesignation'
 
 const ViewHeader: React.FC = () => {
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
 
     const {
         getClasses: { data: classes, isFetching: isFetchingClasses },
         isAdminPrincipal,
     } = useBroadSheet()
 
+    const { user, mergedClass } = useDesignation()
+
     const [ptsModal, setPtsModal] = useAtom(ptsModalAtom)
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
     const [tagValues, setTagValues] = useAtom(tagValuesAtom)
 
-    const classN = user?.class_assigned ? user?.class_assigned : user.class
+
+    const classN = mergedClass
 
     console.log({ classN, isAdminPrincipal })
 
