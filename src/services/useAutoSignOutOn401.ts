@@ -16,14 +16,18 @@ export function useAutoSignOutOn401(errors: Array<unknown>) {
 
         if (has401) {
             signOut2()
-            toastUtil('Server Maintenance', 'Please log back in', 'danger')
+            setTimeout(() => {
+                toastUtil('Server Maintenance', 'Please log back in', 'danger')
+            }, 2000)
         } else if (has429) {
             signOut2()
-            toastUtil(
-                'Server Maintenance',
-                'Please log back in 5 minutes',
-                'danger',
-            )
+            setTimeout(() => {
+                toastUtil(
+                    'Server Maintenance',
+                    'Please log back in 5 minutes',
+                    'danger',
+                )
+            }, 2000)
         }
     }, [signOut2, ...errors])
 }

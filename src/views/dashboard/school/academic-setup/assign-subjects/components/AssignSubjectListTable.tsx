@@ -219,12 +219,12 @@ const AssignSubjectListTable = ({
         selectedClass,
     ])
 
-    console.log({
-        selectedClass,
-        assignedSubjectsData,
-        selectedSubjects,
-        ss: selectedSubjects.map((name) => ({ name })),
-    })
+    // console.log({
+    //     selectedClass,
+    //     assignedSubjectsData,
+    //     selectedSubjects,
+    //     ss: selectedSubjects.map((name) => ({ name })),
+    // })
 
     return (
         <>

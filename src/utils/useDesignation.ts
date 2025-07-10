@@ -28,7 +28,7 @@ export const useDesignation = () => {
 
     const mergedClass = isStudent ? user?.present_class : classN
 
-    console.log({ user })
+    // console.log({ user })
 
     return {
         mergedClass,

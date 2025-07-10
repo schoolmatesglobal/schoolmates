@@ -21,14 +21,22 @@ export const useAssignSubjects = () => {
                 subject: s.attributes.subject,
                 class_name: s.attributes.class_name,
             }))
-            const sorted = sortArray(sData, 'id', 'desc', 'number')?.map(
+            // Remove duplicates by subject (case-insensitive), keeping first occurrence
+            const seenSubjects = new Set<string>()
+            const uniqueSData = sData?.filter((st) => {
+                const subj = st.subject?.toLowerCase() || ''
+                if (seenSubjects.has(subj)) return false
+                seenSubjects.add(subj)
+                return true
+            })
+            const sorted = sortArray(uniqueSData, 'id', 'desc', 'number')?.map(
                 (st, i) => ({
                     ...st,
                     new_id: i + 1,
                 }),
             )
             const filteredSubject = (id?: string) =>
-                sData?.find((s) => s.id === id)
+                uniqueSData?.find((s) => s.id === id)
 
             return {
                 filteredSubject,
