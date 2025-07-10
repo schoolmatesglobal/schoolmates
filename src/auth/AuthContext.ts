@@ -42,6 +42,7 @@ const AuthContext = createContext<Auth>({
     signIn: async () => defaultFunctionPlaceHolder(),
     signUp: async () => defaultFunctionPlaceHolder(),
     signOut: () => {},
+    signOut2: () => {},
     oAuthSignIn: defaultOAuthSignInPlaceHolder,
 })
 

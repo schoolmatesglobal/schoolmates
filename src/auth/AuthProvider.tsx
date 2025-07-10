@@ -173,6 +173,9 @@ function AuthProvider({ children }: AuthProviderProps) {
             `${appConfig.unAuthenticatedEntryPath}?redirectUrl=${encodeURIComponent(path)}`,
         )
         // window.location.reload()
+        setTimeout(() => {
+            window.location.href = window.location.pathname // Refreshes without full reload UX
+        }, 0)
     }
     const oAuthSignIn = (
         callback: (payload: OauthSignInCallbackPayload) => void,
