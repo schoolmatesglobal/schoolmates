@@ -54,6 +54,11 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
             </div>
             <div className="flex flex-col  items-center justify-center">
                 <div className="flex text-[13px] flex-col items-center gap-y-[0px] mt-[0px]">
+                    {user?.school?.schname && (
+                        <p className=" text-[18px] text-green-700 font-bold text-center max-w-[500px]">
+                            {user?.school?.schname}
+                        </p>
+                    )}
                     {user?.school?.schaddr && (
                         <p className="text-black text-center max-w-[500px]">
                             <span className="font-bold">Address: </span>{' '}
