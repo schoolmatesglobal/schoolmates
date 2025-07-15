@@ -13,7 +13,10 @@ import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 // } from '../../results-settings/sheet/util/constant'
 import { ScoreSettings } from '@/@types/common'
 import _ from 'lodash'
-import { settings, settingsEnd } from '@/views/dashboard/school/academic-setup/sheet-settings/util/constant'
+import {
+    settings,
+    settingsEnd,
+} from '@/views/dashboard/school/academic-setup/sheet-settings/util/constant'
 
 export const useCompute = (secondHalfType: string = 'start') => {
     const apiServices = new APIServices()
@@ -182,7 +185,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
         enabled: Boolean(
             classN &&
                 isPreSchool &&
-                tagValues.period?.value && tagValues.period?.value === 'First Half' &&  
+                tagValues.period?.value &&
+                tagValues.period?.value === 'First Half' &&
                 tagValues.term?.value &&
                 tagValues.session?.value,
         ),
@@ -194,12 +198,18 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 classN as string,
             ),
         select: (data) => {
-            const gps = data?.data[0]?.attributes?.subjects
+            const dt = data?.data[0]?.attributes
+            const gps =
+                Array.isArray(dt?.subjects) && dt?.subjects?.length > 0
+                    ? dt?.subjects
+                    : []
             const uniqueSub = uniqueArray(gps, 'name') ?? []
-            // console.log({ gpsData: data, gps, tagValues, uniqueSub })
+            console.log({dt, classN, gpsData: data, gps, tagValues, uniqueSub })
             return uniqueSub
         },
     })
+
+    // console.log({ classN, isPreSchool, tagValues })
 
     ////getPreschoolCompiledResults /////
     const getPreschoolCompiledResults = useQuery({
@@ -228,7 +238,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
         select: (data) => {
             const gcr = data?.data[0]?.attributes
 
-            console.log({ gcrdata: data, gcr, sId })
+            // console.log({ gcrdata: data, gcr, sId })
             return gcr
         },
     })

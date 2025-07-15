@@ -745,6 +745,49 @@ class APIServices extends Helpers {
         return data
     }
 
+    async postPreSchoolSubject(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/preschoolsubject`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async editPreSchoolSubject({ id, ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/preschoolsubject/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async deletePreSchoolSubjects(id) {
+        const { data } = await axios.delete(
+            `${backendAPI}/preschoolsubject/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
     ///// GET PRE SCHOOL COMPILED RESULTS ///
     async getPreSchoolCompiledResults(
         period: string,
@@ -976,20 +1019,20 @@ class APIServices extends Helpers {
         return data
     }
 
-    async postPreSchoolResult(body: any) {
-        const { data } = await axios.post(
-            `${backendAPI}/preschoolresult`,
-            body,
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${super.getToken()}`,
-                },
-            },
-        )
+    // async postPreSchoolResult(body: any) {
+    //     const { data } = await axios.post(
+    //         `${backendAPI}/preschoolresult`,
+    //         body,
+    //         {
+    //             headers: {
+    //                 'Content-Type': 'application/json',
+    //                 Authorization: `Bearer ${super.getToken()}`,
+    //             },
+    //         },
+    //     )
 
-        return data
-    }
+    //     return data
+    // }
 
     async getAllSubjects(): Promise<GetAllSubjectsAPR> {
         const { data } = await axios.get(`${backendAPI}/subjects`, {

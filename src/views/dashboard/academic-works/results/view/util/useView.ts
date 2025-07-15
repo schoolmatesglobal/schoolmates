@@ -185,7 +185,7 @@ export const useView = (secondHalfType: string = 'start') => {
                         label: gc.attributes.name,
                     }
                 }) ?? []
-            console.log({ gpsc: data })
+            // console.log({ gpsc: data })
             return gpsc
         },
     })
