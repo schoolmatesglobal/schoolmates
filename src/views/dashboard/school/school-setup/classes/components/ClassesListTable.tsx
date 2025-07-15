@@ -77,7 +77,7 @@ const ClassesListTable = () => {
             {
                 header: () => (
                     <p className="text-black font-bold text-center">
-                        CLASS NAME
+                        NAME
                     </p>
                 ),
                 accessorKey: 'class_name',
@@ -87,6 +87,19 @@ const ClassesListTable = () => {
                     <p className="text-center">
                         {props.row.original.class_name}
                     </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        CAMPUS
+                    </p>
+                ),
+                accessorKey: 'campus',
+                enableSorting: false,
+                minSize: 300,
+                cell: (props) => (
+                    <p className="text-center">{props.row.original.campus}</p>
                 ),
             },
             {

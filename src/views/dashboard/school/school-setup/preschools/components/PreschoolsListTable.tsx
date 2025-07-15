@@ -72,7 +72,7 @@ const PreschoolsListTable = () => {
             {
                 header: () => (
                     <p className="text-black font-bold text-center">
-                        PRESCHOOL NAME
+                        NAME
                     </p>
                 ),
                 accessorKey: 'name',
@@ -82,6 +82,19 @@ const PreschoolsListTable = () => {
                     <p className="text-center">
                         {props.row.original.name }
                     </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        CAMPUS
+                    </p>
+                ),
+                accessorKey: 'campus',
+                enableSorting: false,
+                minSize: 300,
+                cell: (props) => (
+                    <p className="text-center">{props.row.original.campus}</p>
                 ),
             },
             {
