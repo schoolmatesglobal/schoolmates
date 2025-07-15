@@ -414,6 +414,54 @@ class APIServices extends Helpers {
         return data
     }
 
+    async postPreSchool(body) {
+        const { data } = await axios.post(`${backendAPI}/preschool`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getPreSchool(id: string) {
+        const { data } = await axios.get(`${backendAPI}/preschool/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async editPreSchool({ id, ...body }: { id: string; body: any }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/preschool/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async deletePreSchool(id: string) {
+        const { data } = await axios.delete(`${backendAPI}/preschool/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
     async deleteExtraCurricular(id: string) {
         const { data } = await axios.delete(
             `${backendAPI}/delete-extra-curricular/${id}`,

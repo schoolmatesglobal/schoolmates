@@ -51,7 +51,7 @@ export const protectedRoutes: Routes = [
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
-    // Classes
+    // Classes (Elementary only)
     {
         key: 'school-setup.classes',
         path: 'school/school-setup/classes',
@@ -59,7 +59,7 @@ export const protectedRoutes: Routes = [
             () => import('@/views/dashboard/school/school-setup/classes'),
         ),
         authority: [SUPERADMIN, ADMIN, PRINCIPAL],
-        authority2: [ELEMENTARY, PRESCHOOL],
+        authority2: [ELEMENTARY], // Removed PRESCHOOL
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
@@ -80,7 +80,7 @@ export const protectedRoutes: Routes = [
                 ),
         ),
         authority: [SUPERADMIN, ADMIN, PRINCIPAL],
-        authority2: [ELEMENTARY, PRESCHOOL],
+        authority2: [ELEMENTARY], // Removed PRESCHOOL
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
@@ -101,12 +101,73 @@ export const protectedRoutes: Routes = [
                 ),
         ),
         authority: [SUPERADMIN, ADMIN, PRINCIPAL],
-        authority2: [ELEMENTARY, PRESCHOOL],
+        authority2: [ELEMENTARY], // Removed PRESCHOOL
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Edit Class',
                 description: 'Update class details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // Preschools (Preschool only)
+    {
+        key: 'school-setup.preschools',
+        path: 'school/school-setup/preschools',
+        component: lazy(
+            () => import('@/views/dashboard/school/school-setup/preschools'),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Preschools',
+                description: 'Preschool settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'school-setup.preschools.preschool-create',
+        path: 'school/school-setup/preschools/class-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/preschools/class-create'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Preschool',
+                description: 'Create preschool details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'school-setup.preschools.preschool-edit',
+        path: 'school/school-setup/preschools/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/preschools/class-edit'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Preschool',
+                description: 'Update preschool details',
                 contained: true,
             },
             footer: false,

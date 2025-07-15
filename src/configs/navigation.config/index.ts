@@ -110,7 +110,7 @@ const navigationConfig: NavigationTree[] = [
                         ],
                         subMenu: [],
                     },
-                    // Classes
+                    // Classes (Elementary only)
                     {
                         key: 'school-setup.classes',
                         path: `school/school-setup/classes`,
@@ -119,13 +119,21 @@ const navigationConfig: NavigationTree[] = [
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-                        authority2: [ELEMENTARY, PRESCHOOL],
-                        authority3: [
-                            ENTERPRISEPLAN,
-                            PREMIUMPLAN,
-                            STANDARDPLAN,
-                            STARTERPLAN,
-                        ],
+                        authority2: [ELEMENTARY], // Only elementary
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+                        subMenu: [],
+                    },
+                    // Preschools (Preschool only)
+                    {
+                        key: 'school-setup.preschools',
+                        path: `school/school-setup/preschools`,
+                        title: 'Preschools',
+                        translateKey: 'nav.school-setup.preschools',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [PRESCHOOL], // Only preschool
+                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
                         subMenu: [],
                     },
                 ],
