@@ -1,7 +1,9 @@
 import { ToastProps } from './components/ui'
 
-const url1 = 'https://staging.sapsms.com/api'
-const url2 = 'https://dashboard.sapsms.com/api'
+const url1 = 'https://be-staging.schoolmateglobal.com/api'
+const url2 = 'https://backend.schoolmateglobal.com/api'
+// const url1 = 'https://staging.sapsms.com/api'
+// const url2 = 'https://dashboard.sapsms.com/api'
 // const url2 = 'https://staging.sapsms.com/api'
 // const url2 = "https://goshenpillarsportal.schoolmateglobal.com/esc/api";
 
