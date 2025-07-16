@@ -725,7 +725,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    //// GET PRESCHOOL SUBJECTS///
+    //// GET PRESCHOOL SUBJECTS BY CLASS///
     async getPreSchoolSubjectsByClass(
         period: string,
         term: string,
@@ -744,6 +744,21 @@ class APIServices extends Helpers {
 
         return data
     }
+
+    // GET ALL PRESCHOOL SUBJECTS
+    async getPreSchoolSubjects(period: string, term: string, session: string) {
+        const { data } = await axios.get(
+          `${backendAPI}/preschoolsubject/${period}/${term}/${session}`,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${super.getToken()}`,
+            },
+          }
+        );
+    
+        return data;
+      }
 
     async postPreSchoolSubject(body: any) {
         const { data } = await axios.post(
@@ -1019,20 +1034,20 @@ class APIServices extends Helpers {
         return data
     }
 
-    // async postPreSchoolResult(body: any) {
-    //     const { data } = await axios.post(
-    //         `${backendAPI}/preschoolresult`,
-    //         body,
-    //         {
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //                 Authorization: `Bearer ${super.getToken()}`,
-    //             },
-    //         },
-    //     )
+    async postPreSchoolResult(body: any) {
+        const { data } = await axios.post(
+            `${backendAPI}/preschoolresult`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
-    //     return data
-    // }
+        return data
+    }
 
     async getAllSubjects(): Promise<GetAllSubjectsAPR> {
         const { data } = await axios.get(`${backendAPI}/subjects`, {

@@ -61,7 +61,12 @@ export const useSubjects = () => {
         mutationFn: apiServices.deleteSubject,
     })
 
-    useAutoSignOutOn401([getSubjects.error])
+    useAutoSignOutOn401([
+        getSubjects.error,
+        deleteSubject.error,
+        postSubject.error,
+        updateSubject.error,
+    ])
 
     return {
         updateSubject,

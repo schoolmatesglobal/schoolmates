@@ -54,7 +54,12 @@ export const usePreschools = () => {
         mutationFn: apiServices.deletePreSchool,
     })
 
-    useAutoSignOutOn401([getPreschools.error])
+    useAutoSignOutOn401([
+        getPreschools.error,
+        deletePreschool.error,
+        postPreschool.error,
+        updatePreschool.error,
+    ])
 
     return {
         user,

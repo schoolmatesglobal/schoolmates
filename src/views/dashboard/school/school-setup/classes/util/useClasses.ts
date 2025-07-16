@@ -56,7 +56,12 @@ export const useClasses = () => {
         mutationFn: apiServices.deleteClass,
     })
 
-    useAutoSignOutOn401([getClasses.error])
+    useAutoSignOutOn401([
+        getClasses.error,
+        deleteClass.error,
+        postClass.error,
+        updateClass.error,
+    ])
 
     return {
         user,

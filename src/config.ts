@@ -61,4 +61,5 @@ export const userRole = (id: string | undefined, sentenceCase?: boolean) => {
 export const notificationOptions: ToastProps = {
     placement: 'top-center',
     transitionType: 'fade',
+    
 }

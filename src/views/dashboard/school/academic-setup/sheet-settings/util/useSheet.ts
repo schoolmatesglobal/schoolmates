@@ -69,7 +69,11 @@ const useSheet = (secondHalfType: string = 'start') => {
         mutationFn: apiServices.postSheetSettings,
     })
 
-    useAutoSignOutOn401([getSheetSettings.error, getSheetSections.error])
+    useAutoSignOutOn401([
+        getSheetSettings.error,
+        getSheetSections.error,
+        postSheetSettings.error,
+    ])
 
     return { getSheetSections, postSheetSettings, getSheetSettings, user }
 }

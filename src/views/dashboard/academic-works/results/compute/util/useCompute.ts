@@ -204,7 +204,14 @@ export const useCompute = (secondHalfType: string = 'start') => {
                     ? dt?.subjects
                     : []
             const uniqueSub = uniqueArray(gps, 'name') ?? []
-            console.log({dt, classN, gpsData: data, gps, tagValues, uniqueSub })
+            console.log({
+                dt,
+                classN,
+                gpsData: data,
+                gps,
+                tagValues,
+                uniqueSub,
+            })
             return uniqueSub
         },
     })
@@ -1141,6 +1148,11 @@ export const useCompute = (secondHalfType: string = 'start') => {
     // console.log({ isStudent })
 
     useAutoSignOutOn401([
+        addMidTermResult.error,
+        addEndOfTermResult.error,
+        releaseResult.error,
+        addPreschoolResult.error,
+        withholdResult.error,
         getScoreSettings.error,
         getStudentByClassName.error,
         getSubjectByClass.error,

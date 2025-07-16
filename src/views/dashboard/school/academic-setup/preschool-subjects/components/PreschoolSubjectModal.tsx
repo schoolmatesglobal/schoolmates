@@ -83,11 +83,11 @@ const PreschoolSubjectModal: React.FC<PreschoolSubjectModalProps> = ({
         }
     }
 
-    console.log({
-        name,
-category,
-topics,
-    })
+//     console.log({
+//         name,
+// category,
+// topics,
+//     })
 
     return (
         <Dialog

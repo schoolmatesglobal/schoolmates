@@ -1,9 +1,8 @@
 import { AdaptiveCard, Container } from '@/components/shared'
-import PreschoolSubjectsHeader from './components/PreschoolSubjectsHeader'
-import PreschoolSubjectListActions from './components/PreschoolSubjectListActions'
-import PreschoolSubjectListTable from './components/PreschoolSubjectListTable'
 import { Card } from '@/components/ui'
 import { useAtomValue } from 'jotai'
+import PreschoolSubjectListTable from './components/PreschoolSubjectListTable'
+import PreschoolSubjectsHeader from './components/PreschoolSubjectsHeader'
 import { preschoolSubjectsTagValuesAtom } from './util/subjectStore'
 
 const PreschoolSubjectsPage = () => {

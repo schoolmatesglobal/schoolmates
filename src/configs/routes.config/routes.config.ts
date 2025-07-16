@@ -236,6 +236,28 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
+    // Assign Preschool Subjects
+    {
+        key: 'academic-setup.assign-preschool-subjects',
+        path: 'school/academic-setup/assign-preschool-subjects',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/assign-preschool-subjects'
+                ),
+        ),
+        authority: [SUPERADMIN, ADMIN, PRINCIPAL],
+        authority2: [PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                // title: 'Assign Preschool Subjects',
+                description: 'Assign subjects to preschool classes',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
     {
         key: 'academic-setup.subjects.subject-create',
         path: 'school/academic-setup/subjects/subject-create',
@@ -660,3 +682,4 @@ export const protectedRoutes: Routes = [
     },
     ...othersRoute,
 ]
+

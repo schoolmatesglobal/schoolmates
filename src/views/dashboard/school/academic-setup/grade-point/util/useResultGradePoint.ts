@@ -71,6 +71,9 @@ export const useResultGradePoint = () => {
 
     useAutoSignOutOn401([
         getGradePoint.error,
+        deleteGradePoint.error,
+        postGradePoint.error,
+        updateGradePoint.error,
     ])
 
     return {

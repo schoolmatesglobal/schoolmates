@@ -97,8 +97,9 @@ const ExtraCurricularCreate = () => {
                                     onChange={(e) => {
                                         const value =
                                             e.target.value.toUpperCase() // Convert input to uppercase
-                                        // Allow only letters (A-Z, a-z) and symbols (+, -)
-                                        if (!/^[A-Za-z+-]*$/.test(value)) return
+                                        // Allow only letters (A-Z, a-z), spaces, and symbols (+, -)
+                                        if (!/^[A-Za-z+\-\s]*$/.test(value))
+                                            return
                                         setGradeValues({
                                             ...gradeValues,
                                             name: value,

@@ -9,7 +9,6 @@ import { ConfirmDialog } from '@/components/shared'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import cloneDeep from 'lodash/cloneDeep'
 import paginate from '@/utils/paginate'
-import sortBy from '@/utils/sortBy'
 import wildCardSearch from '@/utils/wildCardSearch'
 import { useAtomValue } from 'jotai'
 import { preschoolSubjectsTagValuesAtom } from '../util/subjectStore'
@@ -17,12 +16,14 @@ import PreschoolSubjectModal from './PreschoolSubjectModal'
 import { toastUtil } from '@/utils/toastUtil'
 
 export type PreschoolSubjectRow = {
-    new_id: number
-    id: string
-    id2: number
-    name: string
     category: string
-    [key: string]: string | number
+    id: string
+    new_id: number
+    // id2: number
+    subject: string
+    topic: {
+        name: string
+    }[]
 }
 
 const PreschoolSubjectListTable = () => {
@@ -55,7 +56,7 @@ const PreschoolSubjectListTable = () => {
     const [toDeleteId, setToDeleteId] = useState('')
     const [editModalOpen, setEditModalOpen] = useState(false)
     const [editInitialValues, setEditInitialValues] = useState<{
-        id2: number
+        id: string
         name: string
         category: string
         topics: string[]
@@ -69,8 +70,8 @@ const PreschoolSubjectListTable = () => {
     }
     const handleEdit = (row: PreschoolSubjectRow) => {
         setEditInitialValues({
-            id2: row.id2 as number,
-            name: row.name,
+            id: row.id,
+            name: row.subject,
             category: row.category,
             topics: Array.isArray(row.topic)
                 ? (row.topic as (string | { name: string })[]).map((t) =>
@@ -88,7 +89,7 @@ const PreschoolSubjectListTable = () => {
         if (!editInitialValues) return
         updateSubject(
             {
-                id: editInitialValues.id2,
+                id: editInitialValues.id,
                 name: data.name,
                 category: data.category,
                 topics: data.topics,
@@ -198,7 +199,7 @@ const PreschoolSubjectListTable = () => {
                 enableSorting: false,
                 minSize: 300,
                 cell: (props) => (
-                    <p className="text-center">{props.row.original.name}</p>
+                    <p className="text-center">{props.row.original.subject}</p>
                 ),
             },
             {
@@ -274,7 +275,6 @@ const PreschoolSubjectListTable = () => {
         if (isMounted.current) {
             let data: PreschoolSubjectRow[] = []
             if (
-                tagValues?.class &&
                 tagValues?.period &&
                 tagValues?.term &&
                 tagValues?.session &&
@@ -289,18 +289,17 @@ const PreschoolSubjectListTable = () => {
                     typeof row === 'object' &&
                     typeof row.new_id === 'number' &&
                     typeof row.id === 'string' &&
-                    typeof row.name === 'string' &&
+                    typeof row.subject === 'string' &&
                     typeof row.category === 'string',
             )
             if (sort?.key && sort?.order) {
                 const key = sort?.key
                 const order = sort?.order
                 if (key === 'new_id') {
-                    ;(data as PreschoolSubjectRow[]).sort(
-                        sortBy(key, order === 'desc') as (
-                            a: PreschoolSubjectRow,
-                            b: PreschoolSubjectRow,
-                        ) => number,
+                    data.sort((a, b) =>
+                        order === 'desc'
+                            ? b.new_id - a.new_id
+                            : a.new_id - b.new_id,
                     )
                     setSubjectData(data)
                 } else {
@@ -309,16 +308,16 @@ const PreschoolSubjectListTable = () => {
             } else if (query) {
                 const filteredData = (
                     wildCardSearch(
-                        data ?? [],
+                        data as unknown as Record<string, string | number>[],
                         query,
                         filterValue?.value as string | undefined,
-                    ) as PreschoolSubjectRow[]
+                    ) as unknown as PreschoolSubjectRow[]
                 ).filter(
                     (row): row is PreschoolSubjectRow =>
                         typeof row === 'object' &&
                         typeof row.new_id === 'number' &&
                         typeof row.id === 'string' &&
-                        typeof row.name === 'string' &&
+                        typeof row.subject === 'string' &&
                         typeof row.category === 'string',
                 )
                 setSubjectData(filteredData)
@@ -334,7 +333,7 @@ const PreschoolSubjectListTable = () => {
                         typeof row === 'object' &&
                         typeof row.new_id === 'number' &&
                         typeof row.id === 'string' &&
-                        typeof row.name === 'string' &&
+                        typeof row.subject === 'string' &&
                         typeof row.category === 'string',
                 )
                 setSubjectData(paged)
@@ -347,8 +346,6 @@ const PreschoolSubjectListTable = () => {
         pageIndex,
         pageSize,
         filterValue?.value as string | undefined,
-        tagValues?.class,
-        tagValues?.period,
         tagValues?.term,
         tagValues?.session,
     ])
@@ -364,6 +361,7 @@ const PreschoolSubjectListTable = () => {
         isLoading,
         preschoolSubjects,
         tagValues,
+        subjectData
     })
 
     return (
@@ -386,7 +384,7 @@ const PreschoolSubjectListTable = () => {
                     Create
                 </Button>
             </div>
-            {tagValues?.class &&
+            {
             tagValues?.period &&
             tagValues?.term &&
             tagValues?.session &&

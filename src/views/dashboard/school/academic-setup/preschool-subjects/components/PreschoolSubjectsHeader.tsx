@@ -1,18 +1,18 @@
-import React from 'react'
-import { Button, Dialog, Select } from '@/components/ui'
-import { useAtom, useAtomValue } from 'jotai'
-import {
-    preschoolSubjectsTagValuesAtom,
-    OptionState,
-} from '../util/subjectStore'
 import { TagComp } from '@/components/my_components/TagComp'
+import { Button, Dialog, Select } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
-import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
 import {
+    periodOptions,
     sessionOptions,
     termOptions,
-    periodOptions,
 } from '@/views/dashboard/academic-works/results/compute/util/constant'
+import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
+import { useAtom } from 'jotai'
+import React from 'react'
+import {
+    OptionState,
+    preschoolSubjectsTagValuesAtom,
+} from '../util/subjectStore'
 
 const defaultDialogState: OptionState = {
     session: null,
@@ -42,7 +42,7 @@ const PreschoolSubjectsHeader: React.FC = () => {
                 <div className="flex flex-col">
                     <h3 className="mb-[5px]">Preschool Subjects</h3>
                     <div className="flex items-center gap-[10px] flex-wrap">
-                        {isAdminPrincipal && (
+                        {/* {isAdminPrincipal && (
                             <TagComp
                                 value={
                                     dialogValues.class?.label ||
@@ -51,7 +51,7 @@ const PreschoolSubjectsHeader: React.FC = () => {
                                 defaultValue="Class"
                                 state="Default"
                             />
-                        )}
+                        )} */}
                         <TagComp
                             value={tagValues.session?.label}
                             defaultValue="Session"
@@ -87,7 +87,7 @@ const PreschoolSubjectsHeader: React.FC = () => {
             >
                 <h5 className="mb-[10px] md:mb-[15px]">Select Parameters</h5>
                 <div className="py-[10px] md:py-[20px] border-t">
-                    {isAdminPrincipal && (
+                    {/* {isAdminPrincipal && (
                         <div className="mb-[10px] md:mb-[20px]">
                             <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                                 Class
@@ -105,7 +105,7 @@ const PreschoolSubjectsHeader: React.FC = () => {
                                 }
                             />
                         </div>
-                    )}
+                    )} */}
                     <div className="mb-[10px] md:mb-[20px]">
                         <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
                             Session
@@ -169,7 +169,7 @@ const PreschoolSubjectsHeader: React.FC = () => {
                     <Button
                         variant="solid"
                         disabled={
-                            (isAdminPrincipal && !dialogValues.class) ||
+                            // (isAdminPrincipal && !dialogValues.class) ||
                             !dialogValues.session ||
                             !dialogValues.term ||
                             !dialogValues.period

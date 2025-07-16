@@ -1398,6 +1398,8 @@ export const useView = (secondHalfType: string = 'start') => {
     })
 
     useAutoSignOutOn401([
+        releaseResult.error,
+        withholdResult.error,
         getClasses.error,
         getScoreSettings.error,
         getStudentByClassName.error,

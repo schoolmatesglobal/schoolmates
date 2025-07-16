@@ -169,10 +169,11 @@ function AuthProvider({ children }: AuthProviderProps) {
         setToken('')
         setUser({})
         setSessionSignedIn(false)
+        // Persist redirectUrl in localStorage for post-reload retrieval
+        localStorage.setItem(REDIRECT_URL_KEY, path)
         navigatorRef.current?.navigate(
             `${appConfig.unAuthenticatedEntryPath}?redirectUrl=${encodeURIComponent(path)}`,
         )
-        // window.location.reload()
         setTimeout(() => {
             window.location.href = window.location.pathname // Refreshes without full reload UX
         }, 0)
@@ -186,13 +187,19 @@ function AuthProvider({ children }: AuthProviderProps) {
         })
     }
 
+    // Patch redirect to use persisted redirectUrl if present
     const redirect = () => {
         const search = window.location.search
         const params = new URLSearchParams(search)
-        const redirectUrl = params.get(REDIRECT_URL_KEY)
-
-        // refetchSchoolQuery()
-
+        let redirectUrl: string | null = params.get(REDIRECT_URL_KEY)
+        // If not in query, check localStorage (for 401/429 signOut2)
+        if (!redirectUrl) {
+            redirectUrl = localStorage.getItem(REDIRECT_URL_KEY)
+        }
+        // Clear after use
+        if (redirectUrl) {
+            localStorage.removeItem(REDIRECT_URL_KEY)
+        }
         navigatorRef.current?.navigate(
             redirectUrl ? redirectUrl : appConfig.authenticatedEntryPath,
         )

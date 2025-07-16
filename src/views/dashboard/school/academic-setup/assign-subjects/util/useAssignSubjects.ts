@@ -107,6 +107,7 @@ export const useAssignSubjects = () => {
     useAutoSignOutOn401([
         getSubjects.error,
         getAssignClasses.error,
+        assignSubjectsToClass.error,
         // getAssignedSubjects.error,
     ])
 

@@ -1,10 +1,10 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { sortArray, uniqueArray } from '@/utils/logics'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useSubjectStore, preschoolSubjectsTagValuesAtom } from './subjectStore'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { uniqueArray } from '@/utils/logics'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
+import { preschoolSubjectsTagValuesAtom, useSubjectStore } from './subjectStore'
 
 export const useSubjects = () => {
     const apiServices = new APIServices()
@@ -18,39 +18,56 @@ export const useSubjects = () => {
         ...queryOptions,
         queryKey: [
             'GET_PRE_SCHOOL_SUBJECTS',
-            tagValues.class?.value,
             tagValues.period?.value,
             tagValues.term?.value,
             tagValues.session?.value,
         ],
         enabled: Boolean(
-            tagValues.class?.value &&
-                tagValues.period?.value &&
+            tagValues.period?.value &&
                 tagValues.term?.value &&
                 tagValues.session?.value,
         ),
         queryFn: () =>
-            apiServices.getPreSchoolSubjectsByClass(
+            apiServices.getPreSchoolSubjects(
                 tagValues.period?.value as string,
                 tagValues.term?.value as string,
                 tagValues.session?.value as string,
-                tagValues.class?.value as string,
             ),
+        // apiServices.getPreSchoolSubjectsByClass(
+        //     tagValues.period?.value as string,
+        //     tagValues.term?.value as string,
+        //     tagValues.session?.value as string,
+        //     tagValues.class?.value as string,
+        // ),
         select: (data) => {
-            const dt = data?.data[0]?.attributes ?? []
-            const gps =
-                Array.isArray(dt?.subjects) && dt?.subjects?.length > 0
-                    ? dt?.subjects
-                    : []
-            const uniqueSub = uniqueArray(gps, 'name')
+            const dt = data?.data?.map((dd) => {
+                return {
+                    ...dd?.attributes,
+                    id: dd?.id,
+                }
+            })
+            const gps = Array.isArray(dt) && dt?.length > 0 ? dt : []
 
-            const sorted = sortArray(uniqueSub, 'name', 'asc', 'string')?.map(
-                (st, i) => ({
-                    ...st,
-                    new_id: i + 1,
-                    id2: Number(data?.data[0]?.id),
-                }),
-            )
+            const uniqueSub = uniqueArray(gps, 'subject').sort((a, b) => {
+                const catA = (a.category || '').toUpperCase()
+                const catB = (b.category || '').toUpperCase()
+                if (catA < catB) return -1
+                if (catA > catB) return 1
+                // If categories are equal, sort by name
+                const nameA = (a.subject || '').toUpperCase()
+                const nameB = (b.subject || '').toUpperCase()
+                if (nameA < nameB) return -1
+                if (nameA > nameB) return 1
+                return 0
+            })
+
+            const sorted = uniqueSub?.map((st, i) => ({
+                ...st,
+                new_id: i + 1,
+            }))
+
+            // const sorted = sortArray(uniqueSub, 'name', 'asc', 'string')?.map(
+
             console.log({
                 sorted,
                 uniqueSub,
@@ -110,11 +127,16 @@ export const useSubjects = () => {
     // delete preschool subject
     const deleteSubject = useMutation({
         mutationFn: async (id: string) => {
-            return apiServices.deletePreSchoolSubjects({ id })
+            return apiServices.deletePreSchoolSubjects(id)
         },
     })
 
-    useAutoSignOutOn401([getPreschoolSubjects.error])
+    useAutoSignOutOn401([
+        getPreschoolSubjects.error,
+        deleteSubject.error,
+        postSubject.error,
+        updateSubject.error,
+    ])
 
     return {
         updateSubject,

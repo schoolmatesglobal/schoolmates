@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button'
 import { Form, FormItem } from '@/components/ui/Form'
 import Input from '@/components/ui/Input'
 import classNames from '@/utils/classNames'
+import { useEffect } from 'react'
 import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { ReactNode } from 'react'
@@ -24,16 +25,12 @@ interface SignInFormProps extends CommonProps {
 // }
 
 const validationSchema = z.object({
-    // const validationSchema: any = z.object({
     username: z
         .string({ required_error: 'Username is required' })
         .min(1, { message: 'Username is required' }),
-    // email: z
-    //     .string({ required_error: 'Please enter your email' })
-    //     .min(1, { message: 'Please enter your email' }),
     password: z
         .string({ required_error: 'Password is required' })
-        .min(4, { message: 'Password should be atleast 4 characters' }),
+        .min(1, { message: 'Password is required' }),
 })
 
 export type SignInFormSchema = z.infer<typeof validationSchema>
@@ -60,6 +57,21 @@ const SignInForm = (props: SignInFormProps) => {
     // const { key } = useApiAuth()
 
     const { signIn } = useAuth()
+
+    useEffect(() => {
+        const toastData = localStorage.getItem('AUTO_SIGNOUT_TOAST')
+        if (toastData) {
+            try {
+                const { type, title, message } = JSON.parse(toastData)
+                setTimeout(() => {
+                    toastUtil(title, message, type)
+                    localStorage.removeItem('AUTO_SIGNOUT_TOAST')
+                }, 2000)
+            } catch (error) {
+                console.log(error)
+            }
+        }
+    }, [])
 
     const onSignIn = async (values: SignInFormSchema) => {
         const { username, password } = values

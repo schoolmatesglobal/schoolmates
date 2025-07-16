@@ -58,7 +58,11 @@ const useScores = () => {
         mutationFn: apiServices.postScoreSettings,
     })
 
-    useAutoSignOutOn401([getScores.error, getScoreSettings.error])
+    useAutoSignOutOn401([
+        getScores.error,
+        getScoreSettings.error,
+        postScoreSettings.error,
+    ])
 
     return {
         getScores,

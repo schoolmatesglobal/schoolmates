@@ -533,7 +533,7 @@ const Elementary = () => {
                                                                                     ts.signature
                                                                                 }
                                                                                 alt=""
-                                                                                className="h-[70px] w-fit mix-blend-multiply "
+                                                                                className="h-[70px] w-[100px] object-fit mix-blend-multiply "
                                                                             />
                                                                         ) : (
                                                                             <div className="w-[100px] h-[70px]" />

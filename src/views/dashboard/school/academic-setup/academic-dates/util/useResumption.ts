@@ -24,7 +24,7 @@ export const useResumption = () => {
         mutationFn: apiServices.postResumptionDate,
     })
 
-    useAutoSignOutOn401([getResumption.error])
+    useAutoSignOutOn401([getResumption.error, postResumption.error])
 
     return {
         postResumption,

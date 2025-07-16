@@ -120,7 +120,12 @@ const navigationConfig: NavigationTree[] = [
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
                         authority2: [ELEMENTARY], // Only elementary
-                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
                         subMenu: [],
                     },
                     // Preschools (Preschool only)
@@ -133,7 +138,12 @@ const navigationConfig: NavigationTree[] = [
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
                         authority2: [PRESCHOOL], // Only preschool
-                        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
                         subMenu: [],
                     },
                 ],
@@ -227,6 +237,26 @@ const navigationConfig: NavigationTree[] = [
                         ],
                         subMenu: [],
                     },
+                    // Assign Preschool Subjects
+                    // {
+                    //     key: 'academic-setup.assign-preschool-subjects',
+                    //     path: `school/academic-setup/assign-preschool-subjects`,
+                    //     title: 'Assign Pre Subjects',
+                    //     translateKey:
+                    //         'nav.academic-setup.assign-preschool-subjects',
+                    //     icon: '',
+                    //     type: NAV_ITEM_TYPE_ITEM,
+                    //     authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                    //     authority2: [PRESCHOOL],
+                    //     authority3: [
+                    //         ENTERPRISEPLAN,
+                    //         PREMIUMPLAN,
+                    //         STANDARDPLAN,
+                    //         STARTERPLAN,
+                    //     ],
+                    //     subMenu: [],
+                    // },
+
                     // Score Settings
                     {
                         key: 'academic-setup.score-settings',

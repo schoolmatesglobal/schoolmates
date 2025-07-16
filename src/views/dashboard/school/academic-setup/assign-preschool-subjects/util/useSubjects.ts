@@ -1,0 +1,241 @@
+import { queryOptions } from '@/config'
+import APIServices from '@/services/api-services'
+import { uniqueArray } from '@/utils/logics'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import {
+    useAssignPreschoolSubjectStore,
+    assignPreschoolSubjectsTagValuesAtom,
+} from './subjectStore'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { useAtomValue } from 'jotai'
+
+export const useSubjects = () => {
+    const apiServices = new APIServices()
+    const { tableData, setTableData, filterValue, setFilterValue } =
+        useAssignPreschoolSubjectStore((state) => state)
+
+    const tagValues = useAtomValue(assignPreschoolSubjectsTagValuesAtom)
+
+    // getPreschoolSubjects
+    const getPreschoolSubjects = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_PRE_SCHOOL_SUBJECTS_ASSIGN',
+            // tagValues.class?.value,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues.session?.value,
+        ],
+        enabled: Boolean(
+            tagValues.period?.value &&
+                tagValues.term?.value &&
+                tagValues.session?.value,
+        ),
+        queryFn: () =>
+            apiServices.getPreSchoolSubjects(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+            ),
+        select: (data) => {
+            const dt = data?.data?.map((dd) => {
+                return {
+                    ...dd?.attributes,
+                    id: dd?.id,
+                }
+            })
+            const gps = Array.isArray(dt) && dt?.length > 0 ? dt : []
+
+            const uniqueSub = uniqueArray(gps, 'subject')
+
+            // Flatten topics
+            const flattened = uniqueSub.flatMap((subject) => {
+                if (Array.isArray(subject.topic) && subject.topic.length > 0) {
+                    return subject.topic.map((t) => ({
+                        ...subject,
+                        topic:
+                            typeof t === 'object' && t !== null
+                                ? t.name
+                                : String(t),
+                    }))
+                } else {
+                    return [
+                        {
+                            ...subject,
+                            topic: '',
+                        },
+                    ]
+                }
+            })
+
+            // Sort by category (asc), then name (asc)
+            const sorted = [...flattened]
+                .sort((a, b) => {
+                    const catA = (a.category || '').toUpperCase()
+                    const catB = (b.category || '').toUpperCase()
+                    if (catA < catB) return -1
+                    if (catA > catB) return 1
+                    // If categories are equal, sort by name
+                    const nameA = (a.subject || '').toUpperCase()
+                    const nameB = (b.subject || '').toUpperCase()
+                    if (nameA < nameB) return -1
+                    if (nameA > nameB) return 1
+                    return 0
+                })
+                .map((st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                    class: tagValues?.class?.label,
+                }))
+
+            console.log({
+                sorted,
+                dt,
+                cpcData: data,
+                gps,
+                uniqueSub,
+            })
+            return sorted
+        },
+    })
+
+    // getPreschoolSubjects
+    const getPreschoolSubjectsByClass = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_PRE_SCHOOL_SUBJECTS',
+            tagValues.class?.value,
+            tagValues.period?.value,
+            tagValues.term?.value,
+            tagValues.session?.value,
+        ],
+        enabled: Boolean(
+            tagValues.class?.value &&
+                tagValues.period?.value &&
+                tagValues.term?.value &&
+                tagValues.session?.value,
+        ),
+        queryFn: () =>
+            apiServices.getPreSchoolSubjectsByClass(
+                tagValues.period?.value as string,
+                tagValues.term?.value as string,
+                tagValues.session?.value as string,
+                tagValues.class?.value as string,
+            ),
+        select: (data) => {
+            const dt = data?.data[0]?.attributes ?? []
+            const gps =
+                Array.isArray(dt?.subjects) && dt?.subjects?.length > 0
+                    ? dt?.subjects
+                    : []
+            const uniqueSub = uniqueArray(gps, 'name')
+
+            // Flatten topics
+            const flattened = uniqueSub.flatMap((subject) => {
+                if (Array.isArray(subject.topic) && subject.topic.length > 0) {
+                    return subject.topic.map((t) => ({
+                        ...subject,
+                        topic:
+                            typeof t === 'object' && t !== null
+                                ? t.name
+                                : String(t),
+                    }))
+                } else {
+                    return [
+                        {
+                            ...subject,
+                            topic: '',
+                        },
+                    ]
+                }
+            })
+
+            // Sort by category (asc), then name (asc)
+            const sorted = [...flattened]
+                .sort((a, b) => {
+                    const catA = (a.category || '').toUpperCase()
+                    const catB = (b.category || '').toUpperCase()
+                    if (catA < catB) return -1
+                    if (catA > catB) return 1
+                    // If categories are equal, sort by name
+                    const nameA = (a.name || '').toUpperCase()
+                    const nameB = (b.name || '').toUpperCase()
+                    if (nameA < nameB) return -1
+                    if (nameA > nameB) return 1
+                    return 0
+                })
+                .map((st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                    id2: Number(data?.data[0]?.id),
+                }))
+            return sorted
+        },
+    })
+
+    // update preschool subject
+    const updateSubject = useMutation({
+        mutationFn: async (data: {
+            id: string | number
+            name: string
+            category: string
+            topics: string[]
+        }) => {
+            const topicArr = Array.isArray(data.topics)
+                ? data.topics.map((t) => ({ name: t }))
+                : []
+            return apiServices.editPreSchoolSubject({
+                id: data.id,
+                subject: data.name,
+                category: data.category,
+                topic: topicArr,
+            })
+        },
+    })
+    // add preschool subject
+    const postSubject = useMutation({
+        mutationFn: async (data: {
+            name: string
+            category: string
+            topics: string[]
+        }) => {
+            const topicArr = Array.isArray(data.topics)
+                ? data.topics.map((t) => ({ name: t }))
+                : []
+            return apiServices.postPreSchoolSubject({
+                subject: data.name,
+                category: data.category,
+                topic: topicArr,
+                period: tagValues.period?.value,
+                term: tagValues.term?.value,
+                session: tagValues.session?.value,
+            })
+        },
+    })
+    // delete preschool subject
+    const deleteSubject = useMutation({
+        mutationFn: async (id: string) => {
+            return apiServices.deletePreSchoolSubjects({ id })
+        },
+    })
+
+    useAutoSignOutOn401([
+        getPreschoolSubjects.error,
+        getPreschoolSubjectsByClass.error,
+        deleteSubject.error,
+        postSubject.error,
+        updateSubject.error,
+    ])
+
+    return {
+        updateSubject,
+        postSubject,
+        deleteSubject,
+        tableData,
+        setTableData,
+        filterValue,
+        setFilterValue,
+        getPreschoolSubjects,
+        getPreschoolSubjectsByClass,
+    }
+}

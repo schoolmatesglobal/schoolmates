@@ -76,7 +76,11 @@ export const useExtraCurricular = () => {
         mutationFn: mutationDeleteFn,
     })
 
-    useAutoSignOutOn401([getExtraCurricular.error])
+    useAutoSignOutOn401([
+        getExtraCurricular.error,
+        postExtraCurricular.error,
+        deleteExtraCurricular.error,
+    ])
 
     return {
         getExtraCurricular,

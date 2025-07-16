@@ -73,6 +73,9 @@ export const useResultGrading = () => {
 
     useAutoSignOutOn401([
         getScoreGrading.error,
+        deleteGrading.error,
+        postGrading.error,
+        updateGrading.error
     ])
 
     return {

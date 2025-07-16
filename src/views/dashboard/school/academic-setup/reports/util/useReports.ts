@@ -36,7 +36,7 @@ export const useReports = () => {
                     id: String(gs.id),
                 }
             })
-            
+
             const sorted = sortArray(gsk, 'id', 'asc', 'number')?.map(
                 (st, i) => {
                     return {
@@ -79,7 +79,12 @@ export const useReports = () => {
         mutationFn: apiServices.editReport,
     })
 
-    useAutoSignOutOn401([getSkills.error])
+    useAutoSignOutOn401([
+        getSkills.error,
+        editSkill.error,
+        deleteSkills.error,
+        postSkills.error,
+    ])
 
     return {
         getSkills,
