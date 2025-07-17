@@ -27,6 +27,16 @@ const AssignPreschoolSubjectListTable = ({
             data: preschoolSubjects,
             isFetching: getPreschoolSubjectsPending,
         },
+        getPreschoolSubjectsByClass: {
+            data: preschoolSubjectsByClass,
+            isFetching: getPreschoolSubjectsByClass,
+            
+        },
+        // postPreschoolSubjectByClass: {
+        //    mutate:  postPreschoolSubjectByClass,
+        //    isPending: postPreschoolSubjectByClassPending
+        // },
+        getPreschools: { isFetching: preschoolsFetching },
         tableData,
         setTableData,
         filterValue,
@@ -77,7 +87,7 @@ const AssignPreschoolSubjectListTable = ({
             {
                 header: () => (
                     <p className="text-black font-bold text-center">
-                        SUBJECT NAME
+                        SUBJECT
                     </p>
                 ),
                 accessorKey: 'subject',
@@ -137,7 +147,7 @@ const AssignPreschoolSubjectListTable = ({
         newTableData.sort = sort
         setTableData(newTableData)
     }
-    const allFetching = getPreschoolSubjectsPending
+    const allFetching = getPreschoolSubjectsPending || getPreschoolSubjectsByClass || preschoolsFetching
     useEffect(() => {
         if (!isMounted.current) {
             isMounted.current = true
@@ -243,7 +253,7 @@ const AssignPreschoolSubjectListTable = ({
     // --- Selection logic fix ---
     // Track all visible row subjects for select all
     const visibleRowSubjects = tableDataSafe.map(
-        (row) => row['subject'] as string,
+        (row) => row['topic'] as string,
     )
     // Select all: if all visible rows are selected, header checkbox is checked
     const allSelected =
@@ -261,7 +271,7 @@ const AssignPreschoolSubjectListTable = ({
         checked: boolean,
         row: Record<string, string | number>,
     ) => {
-        const subjectName = row['subject'] as string
+        const subjectName = row['topic'] as string
         if (checked) {
             if (!(selectedSubjects ?? []).includes(subjectName)) {
                 setSelectedSubjects([...(selectedSubjects ?? []), subjectName])
@@ -284,10 +294,17 @@ const AssignPreschoolSubjectListTable = ({
         }
     }
 
-    console.log({
-        subjectData,
-        preschoolSubjects,
-    })
+    useEffect(() => {
+        if (
+            Array.isArray(preschoolSubjectsByClass) &&
+            preschoolSubjectsByClass.length > 0
+        ) {
+            // Remap to extract the subject identifier (e.g., topic)
+            const preselected = preschoolSubjectsByClass.map((ps) => ps.topic)
+            setSelectedSubjects(preselected)
+        }
+        // Only run when preschoolSubjectsByClass changes
+    }, [preschoolSubjectsByClass, ])
 
     return (
         <>
@@ -329,7 +346,7 @@ const AssignPreschoolSubjectListTable = ({
                     onCheckBoxChange={handleRowSelectFixed}
                     checkboxChecked={(row: Record<string, string | number>) =>
                         (selectedSubjects ?? []).includes(
-                            row['subject'] as string,
+                            row['topic'] as string,
                         )
                     }
                 />

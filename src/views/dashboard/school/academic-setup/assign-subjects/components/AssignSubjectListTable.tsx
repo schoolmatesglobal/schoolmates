@@ -79,9 +79,9 @@ const AssignSubjectListTable = ({
                         'Subjects assigned successfully',
                         'success',
                     )
-                    setAssignDialogOpen(false)
-                    setAssignLoading(false)
                     refetchAssignedSubjects()
+                    setAssignLoading(false)
+                    setAssignDialogOpen(false)
                 },
                 onError: () => {
                     toastUtil('Error', 'Failed to assign subjects', 'danger')

@@ -238,24 +238,24 @@ const navigationConfig: NavigationTree[] = [
                         subMenu: [],
                     },
                     // Assign Preschool Subjects
-                    // {
-                    //     key: 'academic-setup.assign-preschool-subjects',
-                    //     path: `school/academic-setup/assign-preschool-subjects`,
-                    //     title: 'Assign Pre Subjects',
-                    //     translateKey:
-                    //         'nav.academic-setup.assign-preschool-subjects',
-                    //     icon: '',
-                    //     type: NAV_ITEM_TYPE_ITEM,
-                    //     authority: [ADMIN, PRINCIPAL, SUPERADMIN],
-                    //     authority2: [PRESCHOOL],
-                    //     authority3: [
-                    //         ENTERPRISEPLAN,
-                    //         PREMIUMPLAN,
-                    //         STANDARDPLAN,
-                    //         STARTERPLAN,
-                    //     ],
-                    //     subMenu: [],
-                    // },
+                    {
+                        key: 'academic-setup.assign-preschool-subjects',
+                        path: `school/academic-setup/assign-preschool-subjects`,
+                        title: 'Assign Pre Subjects',
+                        translateKey:
+                            'nav.academic-setup.assign-preschool-subjects',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
 
                     // Score Settings
                     {

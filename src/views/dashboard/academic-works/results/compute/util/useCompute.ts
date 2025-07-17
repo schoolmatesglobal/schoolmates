@@ -204,14 +204,14 @@ export const useCompute = (secondHalfType: string = 'start') => {
                     ? dt?.subjects
                     : []
             const uniqueSub = uniqueArray(gps, 'name') ?? []
-            console.log({
-                dt,
-                classN,
-                gpsData: data,
-                gps,
-                tagValues,
-                uniqueSub,
-            })
+            // console.log({
+            //     dt,
+            //     classN,
+            //     gpsData: data,
+            //     gps,
+            //     tagValues,
+            //     uniqueSub,
+            // })
             return uniqueSub
         },
     })

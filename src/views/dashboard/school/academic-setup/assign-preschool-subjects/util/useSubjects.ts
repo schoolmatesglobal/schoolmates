@@ -1,6 +1,6 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { uniqueArray } from '@/utils/logics'
+import { sortArray, uniqueArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import {
     useAssignPreschoolSubjectStore,
@@ -16,6 +16,34 @@ export const useSubjects = () => {
 
     const tagValues = useAtomValue(assignPreschoolSubjectsTagValuesAtom)
 
+    // getAllPreschools
+    const getPreschools = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_PRESCHOOLS_ASSIGN'],
+        queryFn: () => apiServices.getPreSchools(),
+        select(data) {
+            // console.log({
+            //     dataP: data,
+            // })
+            const pData = data.data?.map((p) => ({
+                id: p.id,
+                name: p.attributes.name,
+                campus: p.attributes.campus,
+            }))
+            const sorted = sortArray(pData, 'id', 'desc', 'number')?.map(
+                (st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                }),
+            )
+            const filteredPreschool = (id) => pData?.find((p) => p.id === id)
+
+            return {
+                filteredPreschool,
+                preschoolList: sorted,
+            }
+        },
+    })
     // getPreschoolSubjects
     const getPreschoolSubjects = useQuery({
         ...queryOptions,
@@ -99,7 +127,7 @@ export const useSubjects = () => {
         },
     })
 
-    // getPreschoolSubjects
+    // getPreschoolSubjects by class
     const getPreschoolSubjectsByClass = useQuery({
         ...queryOptions,
         queryKey: [
@@ -128,10 +156,10 @@ export const useSubjects = () => {
                 Array.isArray(dt?.subjects) && dt?.subjects?.length > 0
                     ? dt?.subjects
                     : []
-            const uniqueSub = uniqueArray(gps, 'name')
+            // const uniqueSub = uniqueArray(gps, 'name')
 
             // Flatten topics
-            const flattened = uniqueSub.flatMap((subject) => {
+            const flattened = gps.flatMap((subject) => {
                 if (Array.isArray(subject.topic) && subject.topic.length > 0) {
                     return subject.topic.map((t) => ({
                         ...subject,
@@ -169,6 +197,14 @@ export const useSubjects = () => {
                     new_id: i + 1,
                     id2: Number(data?.data[0]?.id),
                 }))
+
+            console.log({
+                sorted,
+                dt,
+                pssData: data,
+                flattened,
+                gps,
+            })
             return sorted
         },
     })
@@ -212,6 +248,12 @@ export const useSubjects = () => {
             })
         },
     })
+
+    // add preschool subject by class
+    const postPreschoolSubjectByClass = useMutation({
+        mutationFn: apiServices.postSubjectsByPreSchool,
+    })
+
     // delete preschool subject
     const deleteSubject = useMutation({
         mutationFn: async (id: string) => {
@@ -225,6 +267,8 @@ export const useSubjects = () => {
         deleteSubject.error,
         postSubject.error,
         updateSubject.error,
+        postPreschoolSubjectByClass.error,
+        getPreschools.error,
     ])
 
     return {
@@ -237,5 +281,7 @@ export const useSubjects = () => {
         setFilterValue,
         getPreschoolSubjects,
         getPreschoolSubjectsByClass,
+        postPreschoolSubjectByClass,
+        getPreschools,
     }
 }

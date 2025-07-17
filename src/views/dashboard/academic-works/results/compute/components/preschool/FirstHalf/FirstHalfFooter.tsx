@@ -50,8 +50,16 @@ const FirstHalfFooter = () => {
         getPreschoolCompiledResults: { refetch: refetchCompiledResultsView },
     } = useView()
 
+    const preSchoolCog = preSchoolSubjects?.filter(
+        ({ category }) => category === 'Cognitive Development',
+    )
+    const preSchoolEva = preSchoolSubjects?.filter(
+        ({ category }) => category === 'Evaluation Report',
+    )
+
     const checkAllSelectsFilled = (
         reportArray: PreschoolEvaluation[],
+        // reportArray: PreschoolEvaluation[],
         category: string,
     ) => {
         if (!reportArray?.length || !preSchoolSubjects?.length) {
@@ -112,7 +120,9 @@ const FirstHalfFooter = () => {
 
     const handleComputeClick = () => {
         if (
-            evaluationReport?.length &&
+            Array.isArray(preSchoolEva) &&
+            preSchoolEva?.length > 0 &&
+            // evaluationReport?.length &&
             !checkAllSelectsFilled(evaluationReport, 'Evaluation Report')
         ) {
             toastUtil(
@@ -123,7 +133,8 @@ const FirstHalfFooter = () => {
             return
         }
         if (
-            cognitiveDevelopment?.length &&
+            Array.isArray(preSchoolCog) &&
+            preSchoolCog?.length > 0 &&
             !checkAllSelectsFilled(
                 cognitiveDevelopment,
                 'Cognitive Development',
@@ -218,6 +229,12 @@ const FirstHalfFooter = () => {
     //         'Cognitive Development',
     //     ),
     // })
+    console.log({
+        cognitiveDevelopment,
+        preSchoolSubjects,
+        preSchoolEva,
+        preSchoolCog,
+    })
 
     return (
         <div className="w-full flex justify-end">

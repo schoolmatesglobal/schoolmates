@@ -803,6 +803,20 @@ class APIServices extends Helpers {
         return data
     }
 
+    async postSubjectsByPreSchool(body) {
+        const { data } = await axios.post(
+          `${backendAPI}/preschoolsubjectclass`,
+          body,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${super.getToken()}`,
+            },
+          }
+        );
+        return data;
+      }
+
     ///// GET PRE SCHOOL COMPILED RESULTS ///
     async getPreSchoolCompiledResults(
         period: string,
