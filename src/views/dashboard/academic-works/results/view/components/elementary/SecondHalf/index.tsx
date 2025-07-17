@@ -176,7 +176,8 @@ const SecondHalf = () => {
     const is10101010 =
         scoreSettings?.is_default === 0 && scoreSettings?.segments?.length === 5
 
-    const allSubjects = _.sortBy(dynamicEndTermResults?.subjects, 'subject')
+    const allSubjects = dynamicEndTermResults?.subjects
+    // const allSubjects = _.sortBy(dynamicEndTermResults?.subjects, 'subject')
     const merged2 = useMemo(() => {
         return (
             mergedArrays2(

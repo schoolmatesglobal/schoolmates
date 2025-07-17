@@ -195,7 +195,7 @@ const FirstHalf = () => {
     // }, [selectedStudent, midtermResults?.results2, allFetchings])
 
     useEffect(() => {
-         if (allFetchings) {
+        if (allFetchings) {
             setSubjectsLoading(true)
         } else {
             setSubjectsLoading(true)
@@ -217,7 +217,7 @@ const FirstHalf = () => {
     }, [compiledResults, selectedStudent, allFetchings])
 
     // useEffect(() => {
-       
+
     // }, [allFetchings])
 
     console.log({
@@ -251,7 +251,14 @@ const FirstHalf = () => {
                         {/* Evaluation report */}
                         <div className="mb-[0px]">
                             <div className="mb-[10px] flex items-center">
-                                <h6 className="">Evaluation Report:</h6>
+                                <h6 className="">
+                                    Evaluation Report:{' '}
+                                    <span className="italic text-gray-500">
+                                        {!subjectsLoading &&
+                                            preSchoolEva?.length === 0 &&
+                                            '(No Subject Assigned)'}
+                                    </span>
+                                </h6>
                             </div>
                             {!subjectsLoading &&
                                 Array.isArray(preSchoolEva) &&
@@ -334,7 +341,7 @@ const FirstHalf = () => {
                                     })}
                                 </div>
                             )}
-                            {!subjectsLoading && preSchoolEva?.length === 0 && (
+                            {/* {!subjectsLoading && preSchoolEva?.length === 0 && (
                                 <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                     {Array.from(new Array(2))?.map((_, i) => {
                                         return (
@@ -351,7 +358,7 @@ const FirstHalf = () => {
                                         )
                                     })}
                                 </div>
-                            )}
+                            )} */}
                         </div>
                         {/* Cognitive Development */}
                         <div
@@ -360,7 +367,14 @@ const FirstHalf = () => {
                             )}
                         >
                             <div className="mb-[10px] flex items-center space-x-[10px]">
-                                <h6 className="">Cognitive Development:</h6>
+                                <h6 className="">
+                                    Cognitive Development:{' '}
+                                    <span className="italic text-gray-500">
+                                        {!subjectsLoading &&
+                                            preSchoolCog?.length === 0 &&
+                                            '(No Subject Assigned)'}
+                                    </span>
+                                </h6>
                             </div>
                             {!subjectsLoading &&
                                 Array.isArray(preSchoolCog) &&
@@ -443,7 +457,7 @@ const FirstHalf = () => {
                                     })}
                                 </div>
                             )}
-                            {!subjectsLoading && preSchoolCog?.length === 0 && (
+                            {/* {!subjectsLoading && preSchoolCog?.length === 0 && (
                                 <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                     {Array.from(new Array(2))?.map((_, i) => {
                                         return (
@@ -460,7 +474,7 @@ const FirstHalf = () => {
                                         )
                                     })}
                                 </div>
-                            )}
+                            )} */}
                         </div>
                         {/* Extra curricular activities */}
                         <div className="pt-[15px] border-t mt-[20px]">

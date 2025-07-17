@@ -13,6 +13,10 @@ const AssignSubjectsPage = () => {
     const assignTriggerRef = useRef(null)
     const assignDisabled = !selectedClass || !selectedSubjects.length
 
+    console.log({
+        selectedSubjects,
+    })
+
     return (
         <div>
             <Container>

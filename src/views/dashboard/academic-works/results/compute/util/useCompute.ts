@@ -203,15 +203,15 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 Array.isArray(dt?.subjects) && dt?.subjects?.length > 0
                     ? dt?.subjects
                     : []
-            const uniqueSub = uniqueArray(gps, 'name') ?? []
-            // console.log({
-            //     dt,
-            //     classN,
-            //     gpsData: data,
-            //     gps,
-            //     tagValues,
-            //     uniqueSub,
-            // })
+            const uniqueSub = uniqueArray(gps, 'id') ?? []
+            console.log({
+                dt,
+                classN,
+                gpsData: data,
+                gps,
+                tagValues,
+                uniqueSub,
+            })
             return uniqueSub
         },
     })
@@ -351,7 +351,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                           })
                         : []
 
-                const sortedSubjects = _?.sortBy(subjects, 'subject')
+                const sortedSubjects = subjects
+                // const sortedSubjects = _?.sortBy(subjects, 'subject')
 
                 const results =
                     Array.isArray(data?.data?.results) &&
@@ -369,7 +370,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                           })
                         : []
 
-                const sortedResults = _?.sortBy(results, 'subject')
+                const sortedResults = results
+                // const sortedResults = _?.sortBy(results, 'subject')
 
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
@@ -490,7 +492,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                           })
                         : []
 
-                const sortedSubjects = _?.sortBy(subjects, 'subject')
+                const sortedSubjects = subjects
+                // const sortedSubjects = _?.sortBy(subjects, 'subject')
 
                 const results =
                     Array.isArray(data?.data?.results) &&
@@ -507,7 +510,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedResults = _?.sortBy(results, 'subject')
+                const sortedResults = results
+                // const sortedResults = _?.sortBy(results, 'subject')
 
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
@@ -609,7 +613,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedSubjects = _?.sortBy(subjects, 'subject')
+
+                const sortedSubjects = subjects
+                // const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -625,7 +631,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedResults = _?.sortBy(results, 'subject')
+                const sortedResults = results
+                // const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
                     results2: sortedResults,
@@ -734,7 +741,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedSubjects = _?.sortBy(subjects, 'subject')
+
+                const sortedSubjects = subjects
+                // const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -750,7 +759,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedResults = _?.sortBy(results, 'subject')
+                const sortedResults = results
+                // const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
                     results2: sortedResults,
@@ -859,7 +869,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedSubjects = _?.sortBy(subjects, 'subject')
+
+                const sortedSubjects = subjects
+                // const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -875,7 +887,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedResults = _?.sortBy(results, 'subject')
+                const sortedResults = results
+                // const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
                     results2: sortedResults,
@@ -983,7 +996,9 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedSubjects = _?.sortBy(subjects, 'subject')
+
+                const sortedSubjects = subjects
+                // const sortedSubjects = _?.sortBy(subjects, 'subject')
                 const results =
                     Array.isArray(data?.data?.results) &&
                     data?.data?.results?.length > 0
@@ -999,7 +1014,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                const sortedResults = _?.sortBy(results, 'subject')
+                const sortedResults = results
+                // const sortedResults = _?.sortBy(results, 'subject')
                 const finalResult = {
                     ...data?.data?.results[0]?.attributes,
                     results2: sortedResults,

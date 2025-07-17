@@ -95,7 +95,8 @@ const FirstHalf = () => {
                   ? ftdR?.subjects
                   : mdR?.subjects
     //eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const allSubjects = _?.sortBy(allSub, 'subject') as any[]
+    const allSubjects = allSub
+    // const allSubjects = _?.sortBy(allSub, 'subject') as any[]
     const rs =
         tagValues?.assessment?.value === 'First Assessment'
             ? fdR?.results

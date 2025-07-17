@@ -264,8 +264,8 @@ const AssignSubjectListTable = ({
                 onConfirm={handleConfirmAssign}
             >
                 <p>
-                    Are you sure you want to assign the selected subjects to
-                    {selectedClass?.toLowerCase()}?
+                    Are you sure you want to assign the selected subjects
+                    {/* {selectedClass?.toLowerCase()}? */}
                 </p>
             </ConfirmDialog>
         </>
