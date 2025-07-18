@@ -83,11 +83,11 @@ const PreschoolSubjectModal: React.FC<PreschoolSubjectModalProps> = ({
         }
     }
 
-//     console.log({
-//         name,
-// category,
-// topics,
-//     })
+    //     console.log({
+    //         name,
+    // category,
+    // topics,
+    //     })
 
     return (
         <Dialog
@@ -176,6 +176,9 @@ const PreschoolSubjectModal: React.FC<PreschoolSubjectModalProps> = ({
                 <Button
                     variant="solid"
                     loading={loading}
+                    disabled={
+                        loading || !name || !category || topics.length === 0
+                    }
                     onClick={handleSubmit}
                 >
                     {mode === 'edit' ? 'Update' : 'Create'}

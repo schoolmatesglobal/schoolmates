@@ -84,9 +84,10 @@ export const termOptions: OptionType[] = [
     { value: 'Third Term', label: 'Third Term' },
 ]
 export const sessionOptions: OptionType[] = [
+    { value: '2022/2023', label: '2022/2023' },
     { value: '2023/2024', label: '2023/2024' },
     { value: '2024/2025', label: '2024/2025' },
-    { value: '2029/2030', label: '2029/2030' },
+    // { value: '2029/2030', label: '2029/2030' },
 ]
 
 export const preSchoolComputeOptions: OptionType[] = [
@@ -415,8 +416,6 @@ export type MaxScoreType = {
     exam: string | undefined
     has_two_assessment: number | undefined
 }
-
-
 
 export function findEmptyScoreSubjects(
     results: ComputedSubject[] | undefined,

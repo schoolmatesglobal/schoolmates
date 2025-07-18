@@ -172,6 +172,9 @@ const AssignPreschoolSubjectModal: React.FC<
                 <Button
                     variant="solid"
                     loading={loading}
+                    disabled={
+                        loading || !name || !category || topics.length === 0
+                    }
                     onClick={handleSubmit}
                 >
                     {mode === 'edit' ? 'Update' : 'Create'}
