@@ -16,13 +16,16 @@ const SchoolHeader = ({
     isLoading: boolean
 }) => {
     const [logoSrc, setLogoSrc] = useState(
-        user?.school?.schlogo || '/img/logo/logo-dark-full.png',
+        user?.school?.schlogo || '/img/avatars/schoolPlaceholder.png',
     )
 
     useEffect(() => {
         function getCORSLogoUrl(url: string) {
-            if (!url) return '/img/logo/logo-dark-full.png'
-            if (url.includes('admin.sapsms.com')) {
+            if (!url) return '/img/avatars/schoolPlaceholder.png'
+            if (
+                url.includes('admin.sapsms.com') ||
+                url.includes('goshenpillarsportal.schoolmateglobal.com')
+            ) {
                 // Use a CORS proxy for this domain
                 return `https://corsproxy.io/?${url}`
             }
@@ -30,7 +33,7 @@ const SchoolHeader = ({
         }
         async function fetchLogo() {
             if (!user?.school?.schlogo) {
-                setLogoSrc('/img/logo/logo-dark-full.png')
+                setLogoSrc('/img/avatars/schoolPlaceholder.png')
                 return
             }
             try {
@@ -44,7 +47,7 @@ const SchoolHeader = ({
                 reader.onloadend = () => setLogoSrc(reader.result as string)
                 reader.readAsDataURL(blob)
             } catch {
-                setLogoSrc('/img/logo/logo-dark-full.png')
+                setLogoSrc('/img/avatars/schoolPlaceholder.png')
             }
         }
         fetchLogo()
@@ -55,6 +58,7 @@ const SchoolHeader = ({
 
     console.log({
         logoSrc,
+        user,
     })
 
     return (
@@ -66,7 +70,9 @@ const SchoolHeader = ({
                     className="h-[100px] w-fit object-contain mix-blend-multiply"
                     style={{ background: '#fff' }}
                     crossOrigin="anonymous"
-                    onError={() => setLogoSrc('/img/logo/logo-dark-full.png')}
+                    onError={() =>
+                        setLogoSrc('/img/avatars/schoolPlaceholder.png')
+                    }
                 />
             </div>
             <div className="flex flex-col col-span-5 items-center justify-center">

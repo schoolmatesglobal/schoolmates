@@ -9,12 +9,12 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
     // const { isStudent } = useDesignation()
 
     const [logoSrc, setLogoSrc] = useState(
-        user?.school?.schlogo || '/img/logo/logo-dark-full.png',
+        user?.school?.schlogo || '/img/avatars/schoolPlaceholder.png',
     )
 
     useEffect(() => {
         function getCORSLogoUrl(url: string) {
-            if (!url) return '/img/logo/logo-dark-full.png'
+            if (!url) return '/img/avatars/schoolPlaceholder.png'
             if (url.includes('admin.sapsms.com')) {
                 // Use a CORS proxy for this domain
                 return `https://corsproxy.io/?${url}`
@@ -23,7 +23,7 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
         }
         async function fetchLogo() {
             if (!user?.school?.schlogo) {
-                setLogoSrc('/img/logo/logo-dark-full.png')
+                setLogoSrc('/img/avatars/schoolPlaceholder.png')
                 return
             }
             try {
@@ -37,7 +37,7 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
                 reader.onloadend = () => setLogoSrc(reader.result as string)
                 reader.readAsDataURL(blob)
             } catch {
-                setLogoSrc('/img/logo/logo-dark-full.png')
+                setLogoSrc('/img/avatars/schoolPlaceholder.png')
             }
         }
         fetchLogo()
