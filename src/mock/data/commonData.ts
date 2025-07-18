@@ -76,7 +76,7 @@ export const notificationListData = [
     },
 ]
 
-// For Admin
+// For Admin (Elementary)
 export const searchQueryPoolData = [
     {
         key: 'home',
@@ -174,7 +174,6 @@ export const searchQueryPoolData = [
         category: 'Results',
         categoryTitle: 'Results',
     },
-
     {
         key: 'results.broadsheet',
         path: `academic-works/results/broadsheet`,
@@ -184,6 +183,8 @@ export const searchQueryPoolData = [
         categoryTitle: 'Results',
     },
 ]
+
+// For Admin (Preschool)
 export const searchQueryPoolData11 = [
     {
         key: 'home',
@@ -273,7 +274,6 @@ export const searchQueryPoolData11 = [
         category: 'Results',
         categoryTitle: 'Results',
     },
-
     {
         key: 'results.broadsheet',
         path: `academic-works/results/broadsheet`,
@@ -283,7 +283,8 @@ export const searchQueryPoolData11 = [
         categoryTitle: 'Results',
     },
 ]
-// For Teacher
+
+// For Teacher (Elementary) - No changes needed
 export const searchQueryPoolData2 = [
     {
         key: 'home',
@@ -318,6 +319,8 @@ export const searchQueryPoolData2 = [
         categoryTitle: 'Results',
     },
 ]
+
+// For Teacher (Preschool) - No changes needed
 export const searchQueryPoolData22 = [
     {
         key: 'home',
@@ -352,7 +355,8 @@ export const searchQueryPoolData22 = [
         categoryTitle: 'Results',
     },
 ]
-// For Student
+
+// For Student (Elementary) - No changes needed
 export const searchQueryPoolData3 = [
     {
         key: 'home',
@@ -371,6 +375,8 @@ export const searchQueryPoolData3 = [
         categoryTitle: 'Results',
     },
 ]
+
+// For Student (Preschool) - No changes needed
 export const searchQueryPoolData33 = [
     {
         key: 'home',
@@ -389,7 +395,8 @@ export const searchQueryPoolData33 = [
         categoryTitle: 'Results',
     },
 ]
-// For Principal
+
+// For Principal (Elementary)
 export const searchQueryPoolData4 = [
     {
         key: 'home',
@@ -398,123 +405,6 @@ export const searchQueryPoolData4 = [
         icon: 'home',
         category: 'Home',
         categoryTitle: 'Home',
-    },
-    {
-        key: 'academic-setup.academic-dates',
-        path: `school/academic-setup/academic-dates`,
-        title: 'Academic Dates',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.subjects',
-        path: `school/academic-setup/subjects`,
-        title: 'Subjects',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.assign-subjects',
-        path: `school/academic-setup/assign-subjects`,
-        title: 'Assign Subjects',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.score-settings',
-        path: `school/academic-setup/score-settings`,
-        title: 'Score Settings',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.grading-settings',
-        path: 'school/academic-setup/grading-settings',
-        title: 'Grading Settings',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.sheet-settings',
-        path: `school/academic-setup/sheet-settings`,
-        title: 'Sheet Settings',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.grade-point',
-        path: `school/academic-setup/grade-point`,
-        title: 'Grade Point',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.extra-curricular',
-        path: `school/academic-setup/extra-curricular`,
-        title: 'Extra Curricular Settings',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'academic-setup.reports',
-        path: `school/academic-setup/reports`,
-        title: 'Reports',
-        icon: 'academicSetup',
-        category: 'Academic Setup',
-        categoryTitle: 'Academic Setup',
-    },
-    {
-        key: 'results.view',
-        path: `academic-works/results/view`,
-        title: 'View',
-        icon: 'reports',
-        category: 'Results',
-        categoryTitle: 'Results',
-    },
-
-    {
-        key: 'results.broadsheet',
-        path: `academic-works/results/broadsheet`,
-        title: 'Broad Sheet',
-        icon: 'reports',
-        category: 'Results',
-        categoryTitle: 'Results',
-    },
-]
-
-// For Super Admin
-export const searchQueryPoolData5 = [
-    {
-        key: 'home',
-        path: '/home',
-        title: 'Home',
-        icon: 'home',
-        category: 'Home',
-        categoryTitle: 'Home',
-    },
-    {
-        key: 'school-setup.campus',
-        path: `school/school-setup/campus`,
-        title: 'Campus',
-        icon: 'schoolSetup',
-        category: 'School Setup',
-        categoryTitle: 'School Setup',
-    },
-    {
-        key: 'school-setup.department',
-        path: `school/school-setup/department`,
-        title: 'Department',
-        icon: 'schoolSetup',
-        category: 'School Setup',
-        categoryTitle: 'School Setup',
     },
     {
         key: 'school-setup.classes',
@@ -604,7 +494,6 @@ export const searchQueryPoolData5 = [
         category: 'Results',
         categoryTitle: 'Results',
     },
-
     {
         key: 'results.broadsheet',
         path: `academic-works/results/broadsheet`,
@@ -614,6 +503,231 @@ export const searchQueryPoolData5 = [
         categoryTitle: 'Results',
     },
 ]
+
+// For Principal (Preschool)
+export const searchQueryPoolData44 = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'school-setup.preschools',
+        path: `school/school-setup/preschools`,
+        title: 'Preschools',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'academic-setup.academic-dates',
+        path: `school/academic-setup/academic-dates`,
+        title: 'Academic Dates',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.preschool-subjects',
+        path: `school/academic-setup/preschool-subjects`,
+        title: 'Preschool Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.assign-preschool-subjects',
+        path: `school/academic-setup/assign-preschool-subjects`,
+        title: 'Assign Preschool Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.extra-curricular',
+        path: `school/academic-setup/extra-curricular`,
+        title: 'Extra Curricular Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.reports',
+        path: `school/academic-setup/reports`,
+        title: 'Reports',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'results.view',
+        path: `academic-works/results/view`,
+        title: 'View',
+        icon: 'reports',
+        category: 'Results',
+        categoryTitle: 'Results',
+    },
+    {
+        key: 'results.broadsheet',
+        path: `academic-works/results/broadsheet`,
+        title: 'Broad Sheet',
+        icon: 'reports',
+        category: 'Results',
+        categoryTitle: 'Results',
+    },
+]
+
+// For Super Admin (PRESCHOOL + ELEMENTARY)
+export const searchQueryPoolData5 = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'school-setup.campus',
+        path: `school/school-setup/campus`,
+        title: 'Campus',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'school-setup.department',
+        path: `school/school-setup/department`,
+        title: 'Department',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'school-setup.classes',
+        path: `school/school-setup/classes`,
+        title: 'Classes',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'school-setup.preschools',
+        path: `school/school-setup/preschools`,
+        title: 'Preschools',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'academic-setup.academic-dates',
+        path: `school/academic-setup/academic-dates`,
+        title: 'Academic Dates',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.subjects',
+        path: `school/academic-setup/subjects`,
+        title: 'Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.preschool-subjects',
+        path: `school/academic-setup/preschool-subjects`,
+        title: 'Preschool Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.assign-subjects',
+        path: `school/academic-setup/assign-subjects`,
+        title: 'Assign Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.assign-preschool-subjects',
+        path: `school/academic-setup/assign-preschool-subjects`,
+        title: 'Assign Preschool Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.score-settings',
+        path: `school/academic-setup/score-settings`,
+        title: 'Score Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.grading-settings',
+        path: 'school/academic-setup/grading-settings',
+        title: 'Grading Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.sheet-settings',
+        path: `school/academic-setup/sheet-settings`,
+        title: 'Sheet Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.grade-point',
+        path: `school/academic-setup/grade-point`,
+        title: 'Grade Point',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.extra-curricular',
+        path: `school/academic-setup/extra-curricular`,
+        title: 'Extra Curricular Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.reports',
+        path: `school/academic-setup/reports`,
+        title: 'Reports',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'results.view',
+        path: `academic-works/results/view`,
+        title: 'View',
+        icon: 'reports',
+        category: 'Results',
+        categoryTitle: 'Results',
+    },
+    {
+        key: 'results.broadsheet',
+        path: `academic-works/results/broadsheet`,
+        title: 'Broad Sheet',
+        icon: 'reports',
+        category: 'Results',
+        categoryTitle: 'Results',
+    },
+]
+
 
 ////////////////////////////////////
 
@@ -665,9 +779,97 @@ export const recommendedSearch: SearchResult[] = [
         ],
     },
 ]
+// For Admin (preschool)
+export const recommendedSearch11: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home Page',
+            },
+            {
+                key: 'school-setup.preschools',
+                path: 'school/school-setup/preschools',
+                title: 'Preschools',
+                icon: 'schoolSetup',
+                category: 'School Setup',
+                categoryTitle: 'School Setup',
+            },
+            {
+                key: 'academic-setup.preschool-subjects',
+                path: 'school/academic-setup/preschool-subjects',
+                title: 'Preschool Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'academic-setup.assign-preschool-subjects',
+                path: 'school/academic-setup/assign-preschool-subjects',
+                title: 'Assign Preschool Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+        ],
+    },
+]
 
 // For Teacher
 export const recommendedSearch2: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
+                key: 'results.compute',
+                path: 'academic-works/results/compute',
+                title: 'Compute Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.broadsheet',
+                path: 'academic-works/results/broadsheet',
+                title: 'Broad Sheet',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+        ],
+    },
+]
+// For Teacher (preschool)
+export const recommendedSearch22: SearchResult[] = [
     {
         title: 'Recommended',
         data: [
@@ -731,7 +933,32 @@ export const recommendedSearch3: SearchResult[] = [
         ],
     },
 ]
+// For Student (preschool)
+export const recommendedSearch33: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View My Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+        ],
+    },
+]
 
+// For Principal
 export const recommendedSearch4: SearchResult[] = [
     {
         title: 'Recommended',
@@ -748,6 +975,126 @@ export const recommendedSearch4: SearchResult[] = [
                 key: 'school-setup.classes',
                 path: 'school/school-setup/classes',
                 title: 'Classes',
+                icon: 'schoolSetup',
+                category: 'School Setup',
+                categoryTitle: 'School Setup',
+            },
+            {
+                key: 'academic-setup.subjects',
+                path: 'school/academic-setup/subjects',
+                title: 'Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'academic-setup.assign-subjects',
+                path: 'school/academic-setup/assign-subjects',
+                title: 'Assign Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.broadsheet',
+                path: 'academic-works/results/broadsheet',
+                title: 'Broad Sheet',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+        ],
+    },
+]
+// For Principal (preschool)
+export const recommendedSearch44: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
+                key: 'school-setup.classes',
+                path: 'school/school-setup/classes',
+                title: 'Classes',
+                icon: 'schoolSetup',
+                category: 'School Setup',
+                categoryTitle: 'School Setup',
+            },
+            {
+                key: 'academic-setup.subjects',
+                path: 'school/academic-setup/subjects',
+                title: 'Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'academic-setup.assign-subjects',
+                path: 'school/academic-setup/assign-subjects',
+                title: 'Assign Subjects',
+                icon: 'academicSetup',
+                category: 'Academic Setup',
+                categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'results.view',
+                path: 'academic-works/results/view',
+                title: 'View Results',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+            {
+                key: 'results.broadsheet',
+                path: 'academic-works/results/broadsheet',
+                title: 'Broad Sheet',
+                icon: 'reports',
+                category: 'Results',
+                categoryTitle: 'Results',
+            },
+        ],
+    },
+]
+// For Super admin
+export const recommendedSearch5: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
+                key: 'school-setup.classes',
+                path: 'school/school-setup/classes',
+                title: 'Classes',
+                icon: 'schoolSetup',
+                category: 'School Setup',
+                categoryTitle: 'School Setup',
+            },
+            {
+                key: 'school-setup.preschools',
+                path: 'school/school-setup/preschools',
+                title: 'Preschools',
                 icon: 'schoolSetup',
                 category: 'School Setup',
                 categoryTitle: 'School Setup',

@@ -5,15 +5,22 @@ import { userRole } from '@/config'
 import navigationIcon from '@/configs/navigation-icon.config'
 import {
     recommendedSearch,
+    recommendedSearch11,
     recommendedSearch2,
+    recommendedSearch22,
     recommendedSearch3,
+    recommendedSearch33,
     recommendedSearch4,
+    recommendedSearch44,
+    recommendedSearch5,
     searchQueryPoolData,
     searchQueryPoolData11,
     searchQueryPoolData2,
     searchQueryPoolData22,
     searchQueryPoolData3,
+    searchQueryPoolData33,
     searchQueryPoolData4,
+    searchQueryPoolData44,
     searchQueryPoolData5,
 } from '@/mock/data/commonData'
 import { useSessionUser } from '@/store/authStore'
@@ -93,20 +100,20 @@ const _Search = ({ className }: { className?: string }) => {
     const user = useSessionUser((state) => state.user)
 
     const rs = () => {
-        if (userRole(user?.designation_id) === 'admin') {
-            return recommendedSearch
-        } else if (userRole(user?.designation_id) === 'account') {
-            return recommendedSearch4
-        } else if (userRole(user?.designation_id) === 'principal') {
-            return recommendedSearch
-        } else if (userRole(user?.designation_id) === 'teacher') {
-            return recommendedSearch2
-        } else if (userRole(user?.designation_id) === 'superadmin') {
-            return recommendedSearch
-        } else if (userRole(user?.designation_id) === 'student') {
-            return recommendedSearch3
+        const role = userRole(user?.designation_id)
+        
+        if (role === 'admin') {
+            return isPreSchool ? recommendedSearch11 : recommendedSearch
+        } else if (role === 'principal') {
+            return isPreSchool ? recommendedSearch44 : recommendedSearch4
+        } else if (role === 'teacher') {
+            return isPreSchool ? recommendedSearch22 : recommendedSearch2
+        } else if (role === 'superadmin') {
+            return recommendedSearch5
+        } else if (role === 'student') {
+            return isPreSchool ? recommendedSearch33 : recommendedSearch3
         } else {
-            return recommendedSearch
+            return isPreSchool ? recommendedSearch11 : recommendedSearch
         }
     }
     const [searchResult, setSearchResult] = useState<SearchResult[]>(
@@ -145,22 +152,20 @@ const _Search = ({ className }: { className?: string }) => {
         const lowerCaseQuery = query.toLowerCase()
 
         const sq = () => {
-            if (userRole(user?.designation_id) === 'admin') {
+            const role = userRole(user?.designation_id)
+            
+            if (role === 'admin') {
                 return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
-            } else if (userRole(user?.designation_id) === 'account') {
-                return isPreSchool ? searchQueryPoolData4 : searchQueryPoolData4
-            } else if (userRole(user?.designation_id) === 'principal') {
-                return isPreSchool ? searchQueryPoolData4 : searchQueryPoolData4
-            } else if (userRole(user?.designation_id) === 'teacher') {
-                return isPreSchool
-                    ? searchQueryPoolData22
-                    : searchQueryPoolData2
-            } else if (userRole(user?.designation_id) === 'superadmin') {
+            } else if (role === 'principal') {
+                return isPreSchool ? searchQueryPoolData44 : searchQueryPoolData4
+            } else if (role === 'teacher') {
+                return isPreSchool ? searchQueryPoolData22 : searchQueryPoolData2
+            } else if (role === 'superadmin') {
                 return searchQueryPoolData5
-            } else if (userRole(user?.designation_id) === 'student') {
-                return isPreSchool ? searchQueryPoolData3 : searchQueryPoolData3
+            } else if (role === 'student') {
+                return isPreSchool ? searchQueryPoolData33 : searchQueryPoolData3
             } else {
-                searchQueryPoolData
+                return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
             }
         }
 
