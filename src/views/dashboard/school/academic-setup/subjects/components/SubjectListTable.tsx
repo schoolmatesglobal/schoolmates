@@ -125,7 +125,7 @@ const SubjectListTable = () => {
             isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 10,
+                pageSize: 20,
                 query: '',
                 sort: { order: '', key: '' },
             })
@@ -176,7 +176,7 @@ const SubjectListTable = () => {
             <DataTable
                 withBorders
                 hasPagination={true}
-                pageSizes={[10, 20, 50]}
+                pageSizes={[20, 50]}
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={subjectData}

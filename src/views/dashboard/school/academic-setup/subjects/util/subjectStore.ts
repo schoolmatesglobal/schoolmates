@@ -14,7 +14,7 @@ export type SubjectState = {
 
 export const initialTableData: TableQueries = {
     pageIndex: 1,
-    pageSize: 10,
+    pageSize: 20,
     query: '',
     sort: {
         order: '',

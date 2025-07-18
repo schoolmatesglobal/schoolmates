@@ -135,7 +135,7 @@ function DataTable<T>(props: DataTableProps<T>) {
         pagingData = {
             total: 0,
             pageIndex: 1,
-            pageSize: 10,
+            pageSize: 20,
         },
         checkboxChecked,
         indeterminateCheckboxChecked,

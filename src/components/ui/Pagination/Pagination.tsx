@@ -24,7 +24,7 @@ const Pagination = (props: PaginationProps) => {
         displayTotal = false,
         onChange,
         pageSize = 1,
-        total = 5,
+        total = 20,
     } = props
 
     const [paginationTotal] = useControllableState({

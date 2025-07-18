@@ -140,6 +140,7 @@ const _Search = ({ className }: { className?: string }) => {
     const debounceFn = debounce(handleDebounceFn, 200)
 
     async function handleDebounceFn(query: string) {
+        
         if (!query) {
             setSearchResult(rs() as SearchResult[])
             return

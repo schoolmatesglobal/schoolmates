@@ -265,7 +265,7 @@ const GradeListTable = () => {
                 key={refreshKey}
                 withBorders
                 // withOuterBorder
-                pageSizes={[5, 10, 20, 50]}
+                pageSizes={[20, 50]}
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={gradeData}

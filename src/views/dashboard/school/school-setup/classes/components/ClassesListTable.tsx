@@ -76,9 +76,7 @@ const ClassesListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">
-                        NAME
-                    </p>
+                    <p className="text-black font-bold text-center">NAME</p>
                 ),
                 accessorKey: 'class_name',
                 enableSorting: false,
@@ -91,9 +89,7 @@ const ClassesListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">
-                        CAMPUS
-                    </p>
+                    <p className="text-black font-bold text-center">CAMPUS</p>
                 ),
                 accessorKey: 'campus',
                 enableSorting: false,
@@ -118,7 +114,7 @@ const ClassesListTable = () => {
         [],
     )
     const handleSetTableData = (data) => setTableData(data)
-    
+
     const handlePaginationChange = (page) => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = page
@@ -176,7 +172,7 @@ const ClassesListTable = () => {
             isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 10,
+                pageSize: 20,
                 query: '',
                 sort: { order: '', key: '' },
             })
@@ -215,7 +211,7 @@ const ClassesListTable = () => {
                 withBorders
                 // selectable
                 hasPagination={true}
-                pageSizes={[10, 20, 50]}
+                pageSizes={[20, 50]}
                 headerClassName="bg-black/10"
                 columns={columns}
                 data={classData}

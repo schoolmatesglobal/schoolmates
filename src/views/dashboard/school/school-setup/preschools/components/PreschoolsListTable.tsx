@@ -71,24 +71,18 @@ const PreschoolsListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">
-                        NAME
-                    </p>
+                    <p className="text-black font-bold text-center">NAME</p>
                 ),
                 accessorKey: 'name',
                 enableSorting: false,
                 minSize: 300,
                 cell: (props) => (
-                    <p className="text-center">
-                        {props.row.original.name }
-                    </p>
+                    <p className="text-center">{props.row.original.name}</p>
                 ),
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">
-                        CAMPUS
-                    </p>
+                    <p className="text-black font-bold text-center">CAMPUS</p>
                 ),
                 accessorKey: 'campus',
                 enableSorting: false,
@@ -174,7 +168,7 @@ const PreschoolsListTable = () => {
             isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 10,
+                pageSize: 20,
                 query: '',
                 sort: { order: '', key: '' },
             })
@@ -222,7 +216,7 @@ const PreschoolsListTable = () => {
             <DataTable<PreschoolList>
                 withBorders
                 hasPagination={true}
-                pageSizes={[10, 20, 50]}
+                pageSizes={[20, 50]}
                 headerClassName="bg-black/10"
                 columns={columns}
                 data={preschoolData}

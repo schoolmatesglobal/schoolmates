@@ -265,7 +265,7 @@ const PreschoolSubjectListTable = () => {
             isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 10,
+                pageSize: 20,
                 query: '',
                 sort: { order: '', key: '' },
             })
@@ -361,7 +361,7 @@ const PreschoolSubjectListTable = () => {
         isLoading,
         preschoolSubjects,
         tagValues,
-        subjectData
+        subjectData,
     })
 
     return (
@@ -384,8 +384,7 @@ const PreschoolSubjectListTable = () => {
                     Create
                 </Button>
             </div>
-            {
-            tagValues?.period &&
+            {tagValues?.period &&
             tagValues?.term &&
             tagValues?.session &&
             !getPreschoolSubjectsPending &&
@@ -399,7 +398,7 @@ const PreschoolSubjectListTable = () => {
                 <DataTable<PreschoolSubjectRow>
                     withBorders
                     hasPagination={true}
-                    pageSizes={[10, 20, 50]}
+                    pageSizes={[20, 50]}
                     headerClassName="bg-black/10"
                     columns={columns}
                     data={subjectData}
