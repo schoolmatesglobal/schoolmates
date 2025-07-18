@@ -148,7 +148,7 @@ const PreschoolSubjectModal: React.FC<PreschoolSubjectModalProps> = ({
                             onClick={handleAddTopic}
                         />
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-2 h-[200px] overflow-y-auto">
+                    <div className="mt-2 flex flex-wrap gap-2 max-h-[200px] overflow-y-auto">
                         {topics.map((topic) => (
                             <span
                                 key={topic}

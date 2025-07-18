@@ -320,7 +320,6 @@ const SecondHalf = () => {
                                         </div>
                                     </>
                                     {/* Attendance Record */}
-
                                     <>
                                         <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
                                             <Heading text="ATTENDANCE RECORD" />
@@ -457,7 +456,7 @@ const SecondHalf = () => {
                                                                         className="w-full grid grid-cols-12 min-h-[50px]"
                                                                     >
                                                                         <Title className="text-black py-[10px] bg-lime-200/20 uppercase justify-start col-span-5">
-                                                                            <p className="line-clamp-2">
+                                                                            <p className="line-clamp-3 text-start">
                                                                                 {
                                                                                     top?.topic
                                                                                 }{' '}

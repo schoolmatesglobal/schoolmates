@@ -327,7 +327,7 @@ const SecondHalf = () => {
                             {!subjectsLoading &&
                                 Array.isArray(preSchoolEva) &&
                                 preSchoolEva?.length > 0 && (
-                                    <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-4  lg:grid-cols-4 lg:gap-5 items-start">
                                         {preSchoolEva?.map((sb, i) => {
                                             return (
                                                 <div
@@ -341,7 +341,7 @@ const SecondHalf = () => {
                                                                     key={index}
                                                                     className="flex flex-col space-y-3 w-full"
                                                                 >
-                                                                    <p className="whitespace-nowrap">
+                                                                    <p className="whitespace-nowrap line-clamp-1">
                                                                         {i + 1}.{' '}
                                                                         {toSentenceCase(
                                                                             topic?.name,
@@ -443,7 +443,7 @@ const SecondHalf = () => {
                             {!subjectsLoading &&
                                 Array.isArray(preSchoolCog) &&
                                 preSchoolCog?.length > 0 && (
-                                    <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                    <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-4  lg:grid-cols-4 lg:gap-5 items-start">
                                         {preSchoolCog?.map((sb, i) => {
                                             return (
                                                 <div
@@ -457,7 +457,7 @@ const SecondHalf = () => {
                                                                     key={index}
                                                                     className="flex flex-col space-y-3 w-full"
                                                                 >
-                                                                    <p className="whitespace-nowrap">
+                                                                    <p className="whitespace-nowrap line-clamp-1">
                                                                         {i + 1}.{' '}
                                                                         {toSentenceCase(
                                                                             topic?.name,

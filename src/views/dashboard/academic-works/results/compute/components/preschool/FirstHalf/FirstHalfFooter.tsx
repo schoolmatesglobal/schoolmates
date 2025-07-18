@@ -150,7 +150,7 @@ const FirstHalfFooter = () => {
         if (!checkExtraActivitiesHasChecked()) {
             toastUtil(
                 'Empty Extra Activities',
-                `Please check all fields`,
+                `Please check at least one field`,
                 'warning',
             )
             return
