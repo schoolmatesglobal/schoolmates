@@ -15,7 +15,10 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
     useEffect(() => {
         function getCORSLogoUrl(url: string) {
             if (!url) return '/img/avatars/schoolPlaceholder.png'
-            if (url.includes('admin.sapsms.com')) {
+            if (
+                url.includes('admin.sapsms.com') ||
+                url.includes('goshenpillarsportal.schoolmateglobal.com')
+            ) {
                 // Use a CORS proxy for this domain
                 return `https://corsproxy.io/?${url}`
             }
