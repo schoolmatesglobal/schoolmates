@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import classNames from 'classnames'
 import { motion, AnimatePresence } from 'framer-motion'
 import Arrow from './Arrow'
@@ -39,6 +39,19 @@ const Tooltip = (props: TooltipProps) => {
     } = props
 
     const [tooltipOpen, setTooltipOpen] = useState<boolean>(isOpen)
+    const [isLargeScreen, setIsLargeScreen] = useState<boolean>(false)
+
+    // Check if screen size is lg or larger
+    useEffect(() => {
+        const checkScreenSize = () => {
+            setIsLargeScreen(window.innerWidth >= 1024) // lg breakpoint is 1024px
+        }
+
+        checkScreenSize()
+        window.addEventListener('resize', checkScreenSize)
+
+        return () => window.removeEventListener('resize', checkScreenSize)
+    }, [])
 
     const tooltipColor = {
         background: 'bg-gray-800 dark:bg-black',
@@ -50,7 +63,7 @@ const Tooltip = (props: TooltipProps) => {
     const { refs, floatingStyles, context } = useFloating({
         open: isOpen,
         onOpenChange: (open) => {
-            if (!disabled) {
+            if (!disabled && isLargeScreen) {
                 setTooltipOpen(open)
             }
         },
@@ -65,7 +78,11 @@ const Tooltip = (props: TooltipProps) => {
         ],
     })
 
-    const hover = useHover(context, { move: false })
+    // Only enable hover on large screens
+    const hover = useHover(context, { 
+        move: false,
+        enabled: isLargeScreen
+    })
     const focus = useFocus(context)
     const dismiss = useDismiss(context)
     const role = useRole(context, { role: 'tooltip' })
@@ -87,7 +104,7 @@ const Tooltip = (props: TooltipProps) => {
                 {children}
             </span>
             <FloatingPortal>
-                {tooltipOpen && (
+                {tooltipOpen && isLargeScreen && (
                     <AnimatePresence>
                         <motion.div
                             ref={refs.setFloating}
