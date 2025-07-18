@@ -186,7 +186,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
             classN &&
                 isPreSchool &&
                 tagValues.period?.value &&
-                tagValues.period?.value === 'First Half' &&
+                // tagValues.period?.value === 'First Half' &&
                 tagValues.term?.value &&
                 tagValues.session?.value,
         ),

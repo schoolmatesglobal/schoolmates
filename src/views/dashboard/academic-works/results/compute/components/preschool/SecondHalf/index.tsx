@@ -187,6 +187,8 @@ const SecondHalf = () => {
         extraActivities,
         principalComments,
         compiledResults,
+        preSchoolEva,
+        preSchoolCog,
     })
 
     return (
@@ -313,7 +315,14 @@ const SecondHalf = () => {
                         {/* Evaluation report */}
                         <div className="mt-[20px]">
                             <div className="mb-[10px] flex items-center">
-                                <h6 className="">Evaluation Report:</h6>
+                                <h6 className="">
+                                    Evaluation Report:{' '}
+                                    <span className="italic text-gray-500">
+                                        {!subjectsLoading &&
+                                            preSchoolEva?.length === 0 &&
+                                            '(No Subject Assigned)'}
+                                    </span>
+                                </h6>
                             </div>
                             {!subjectsLoading &&
                                 Array.isArray(preSchoolEva) &&
@@ -396,7 +405,7 @@ const SecondHalf = () => {
                                     })}
                                 </div>
                             )}
-                            {!subjectsLoading && preSchoolEva?.length === 0 && (
+                            {/* {!subjectsLoading && preSchoolEva?.length === 0 && (
                                 <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                     {Array.from(new Array(2))?.map((_, i) => {
                                         return (
@@ -413,7 +422,7 @@ const SecondHalf = () => {
                                         )
                                     })}
                                 </div>
-                            )}
+                            )} */}
                         </div>
                         {/* Cognitive Development */}
                         <div
@@ -422,7 +431,14 @@ const SecondHalf = () => {
                             )}
                         >
                             <div className="mb-[10px] flex items-center space-x-[10px]">
-                                <h6 className="">Cognitive Development:</h6>
+                                <h6 className="">
+                                    Cognitive Development:{' '}
+                                    <span className="italic text-gray-500">
+                                        {!subjectsLoading &&
+                                            preSchoolCog?.length === 0 &&
+                                            '(No Subject Assigned)'}
+                                    </span>
+                                </h6>
                             </div>
                             {!subjectsLoading &&
                                 Array.isArray(preSchoolCog) &&
@@ -505,7 +521,7 @@ const SecondHalf = () => {
                                     })}
                                 </div>
                             )}
-                            {!subjectsLoading && preSchoolCog?.length === 0 && (
+                            {/* {!subjectsLoading && preSchoolCog?.length === 0 && (
                                 <div className=" grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
                                     {Array.from(new Array(2))?.map((_, i) => {
                                         return (
@@ -522,7 +538,7 @@ const SecondHalf = () => {
                                         )
                                     })}
                                 </div>
-                            )}
+                            )} */}
                         </div>
                         {/* Extra curricular activities */}
                         <div className="pt-[15px] border-t mt-[20px]">
