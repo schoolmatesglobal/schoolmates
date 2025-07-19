@@ -105,7 +105,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                 tagValues?.period?.value as string,
             ),
         enabled: Boolean(
-            !isPreSchool &&
+            // !isPreSchool &&
                 user?.sch_id &&
                 user?.campus &&
                 tagValues?.period?.value === 'Second Half',
