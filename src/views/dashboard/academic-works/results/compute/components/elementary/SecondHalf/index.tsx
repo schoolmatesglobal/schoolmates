@@ -279,13 +279,13 @@ const SecondHalf = () => {
                                                         ...additionalCreds,
                                                         school_opened: value,
                                                     })
-                                                    if (Number(value) === 0) {
-                                                        setAdditionalCreds({
-                                                            ...additionalCreds,
-                                                            times_present: '0',
-                                                            times_absent: '0',
-                                                        })
-                                                    }
+                                                    // if (!value) {
+                                                    //     setAdditionalCreds({
+                                                    //         ...additionalCreds,
+                                                    //         times_present: '0',
+                                                    //         times_absent: '0',
+                                                    //     })
+                                                    // }
                                                 }}
                                             />
                                         </div>

@@ -242,9 +242,9 @@ const SecondHalf = () => {
                                                     //     school_opened: value,
                                                     // })
                                                     setSchoolOpened(value)
-                                                    if (Number(value) === 0) {
-                                                        setTimesPresent('0')
-                                                    }
+                                                    // if (Number(value) === 0) {
+                                                    //     setTimesPresent('0')
+                                                    // }
                                                 }}
                                             />
                                         </div>
