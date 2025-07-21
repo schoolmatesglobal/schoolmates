@@ -394,7 +394,7 @@ const SecondHalf = () => {
                                                 key={sb.id}
                                                 className="flex flex-col space-y-3 col-span-2"
                                             >
-                                                <p className="whitespace-nowrap">
+                                                <p className="whitespace-nowrap line-clamp-1">
                                                     {i + 1}. {sb.subject}
                                                 </p>
                                                 <Input
