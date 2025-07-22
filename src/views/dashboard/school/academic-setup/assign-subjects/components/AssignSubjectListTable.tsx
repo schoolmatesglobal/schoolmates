@@ -66,29 +66,43 @@ const AssignSubjectListTable = ({
 
     // Assign handler
     const handleConfirmAssign = async () => {
-        setAssignLoading(true)
-        assignSubjectsToClass.mutate(
-            {
-                class_id: selectedClass,
-                subjects: selectedSubjects.map((name) => ({ name })),
-            },
-            {
-                onSuccess: () => {
-                    toastUtil(
-                        'Success',
-                        'Subjects assigned successfully',
-                        'success',
-                    )
-                    refetchAssignedSubjects()
-                    setAssignLoading(false)
-                    setAssignDialogOpen(false)
+        try {
+            setAssignLoading(true)
+            assignSubjectsToClass.mutate(
+                {
+                    class_id: selectedClass,
+                    
+                    subjects: selectedSubjects.map((name) => ({ name })),
                 },
-                onError: () => {
-                    toastUtil('Error', 'Failed to assign subjects', 'danger')
-                    setAssignLoading(false)
+                {
+                    onSuccess: () => {
+                        toastUtil(
+                            'Success',
+                            'Subjects assigned successfully',
+                            'success',
+                        )
+                        refetchAssignedSubjects()
+                        setAssignLoading(false)
+                        setAssignDialogOpen(false)
+                    },
+                    onError: () => {
+                        toastUtil(
+                            'Error',
+                            'Failed to assign subjects',
+                            'danger',
+                        )
+                        setAssignLoading(false)
+                    },
                 },
-            },
-        )
+            )
+
+            // console.log({
+            //     class_id: selectedClass,
+            //     subjects: selectedSubjects.map((name) => ({ name })),
+            // })
+        } catch (error) {
+            console.log(error)
+        }
     }
 
     // DataTable selection handlers
