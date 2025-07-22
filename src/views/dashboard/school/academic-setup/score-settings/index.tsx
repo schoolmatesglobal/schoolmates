@@ -55,6 +55,12 @@ const ResultSettings = () => {
     const { getScoreSettings: gss3 } = useCompute()
 
     const allLoading = postScoreSettingsPending || isFetchingScoreSettings
+    const params = new URLSearchParams(window.location.search)
+    const unlock = params.get('unlock')
+
+    const isSet =
+        Array.isArray(scoreSettings?.segments) &&
+        scoreSettings?.segments.length > 0
 
     const handleSaveSettings = () => {
         const settingsMap: Record<
@@ -163,6 +169,11 @@ const ResultSettings = () => {
             },
         )
     }
+    const disableButton = () => {
+        if (unlock === 'true') {
+            return false
+        } else return isSet
+    }
 
     const cardFooter = (
         <div className="flex justify-end">
@@ -170,6 +181,7 @@ const ResultSettings = () => {
                 size="md"
                 variant="solid"
                 loading={postScoreSettingsPending}
+                disabled={disableButton() || allLoading}
                 onClick={handleSaveSettings}
             >
                 Save Settings
@@ -209,6 +221,12 @@ const ResultSettings = () => {
     //     assessment32,
     // })
 
+    console.log({
+        scoreSettings,
+        unlock,
+        params: params.toString(),
+    })
+
     return (
         <div className="">
             {/* <h3 className="mb-5">Score Settings</h3> */}
@@ -244,6 +262,16 @@ const ResultSettings = () => {
                     {/* {settings === '5' && <CustomSettings4 />} */}
                     {/* {settings === '6' && <CustomSettings5 />}  */}
                 </div>
+                {isSet ? (
+                    <p className="w-full text-[13px] md:text-[14px] text-center flex justify-center italic text-red-500">
+                        NB: Pls contact SchoolMates Admin to update score
+                        settings.
+                    </p>
+                ) : (
+                    <p className="w-full text-[13px] md:text-[14px] text-center flex justify-center italic text-red-500">
+                        NB: Score settings can only be updated once.
+                    </p>
+                )}
             </Card>
         </div>
     )
