@@ -50,7 +50,7 @@ export const PeriodRadio = ({
             ) : (
                 <p
                     className={classNames(
-                        'group-hover:text-primary transition select-none',
+                        'group-hover:text-primary transition select-none font-bold',
                         {
                             'text-primary ':  settings === id,
                         },

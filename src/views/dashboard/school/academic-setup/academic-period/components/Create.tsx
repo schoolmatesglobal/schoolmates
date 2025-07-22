@@ -9,12 +9,8 @@ import { useAcademicPeriod } from '../util/useAcademicPeriod'
 
 const Create = () => {
     const {
-        getCurrentAcademicPeriod: {
-            isFetching: isFetchingAcademicPeriod,
-        },
-        getAcademicPeriod: {
-            refetch: refetchAcademicPeriods,
-        },
+        getCurrentAcademicPeriod: { isFetching: isFetchingAcademicPeriod },
+        getAcademicPeriod: { refetch: refetchAcademicPeriods },
         addAcademicPeriod: {
             mutate: mutateAddAcademicPeriod,
             isPending: isPendingAddAcademicPeriod,
@@ -180,6 +176,7 @@ const Create = () => {
                         !ptsValues?.period?.value ||
                         !ptsValues?.term?.value ||
                         !ptsValues?.session?.value ||
+                        ptsValues?.session?.value?.length < 9 ||
                         allLoading
                     }
                     className="w-full md:w-auto min-w-[200px]"
