@@ -197,17 +197,17 @@ const ResultSettings = () => {
         }
     }, [scoreSettings?.assessment_type])
 
-    console.log({
-        settings,
-        // scores,
-        user,
-        scoreSettings,
-        assessment1,
-        assessment2,
-        assessment12,
-        assessment22,
-        assessment32,
-    })
+    // console.log({
+    //     settings,
+    //     // scores,
+    //     user,
+    //     scoreSettings,
+    //     assessment1,
+    //     assessment2,
+    //     assessment12,
+    //     assessment22,
+    //     assessment32,
+    // })
 
     return (
         <div className="">

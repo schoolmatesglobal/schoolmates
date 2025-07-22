@@ -165,6 +165,24 @@ const navigationConfig: NavigationTree[] = [
                     STARTERPLAN,
                 ],
                 subMenu: [
+                    // Academic Periods
+                    {
+                        key: 'academic-setup.academic-period',
+                        path: `school/academic-setup/academic-period`,
+                        title: 'Academic Period',
+                        translateKey: 'nav.academic-setup.academic-period',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
                     // Academic Dates
                     {
                         key: 'academic-setup.academic-dates',

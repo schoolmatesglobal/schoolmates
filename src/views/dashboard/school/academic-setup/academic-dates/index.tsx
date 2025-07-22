@@ -47,7 +47,7 @@ const ResumptionPage = () => {
                 // navigate('/results/settings/grade-point')
             },
             onError: (err) => {
-                console.error(err)
+                console.log(err)
                 toastUtil('Error', 'Academic dates update failed', 'danger')
             },
         })

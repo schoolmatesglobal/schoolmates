@@ -173,6 +173,28 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Academic Period
+    {
+        key: 'academic-setup.academic-period',
+        path: `school/academic-setup/academic-period`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/academic-period'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Academic Period',
+                description: 'Academic Period Settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
     // Academic Dates
     {
         key: 'academic-setup.academic-dates',

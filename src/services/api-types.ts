@@ -900,3 +900,18 @@ export type GetSubjectByClass2APR = {
         attributes: GetSubjectByClass2D
     }[]
 }
+
+/////getCurrentAcademicPeriod //////
+export type GetCurrentAcademicPeriodD = {
+    id: number
+    period: string
+    term: string
+    session: string
+    is_current_period: boolean
+}
+
+export type GetCurrentAcademicPeriodAPR = {
+    status: boolean
+    message: string
+    data: GetCurrentAcademicPeriodD
+}
