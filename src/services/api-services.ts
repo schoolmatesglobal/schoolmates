@@ -6,6 +6,7 @@ import axios from 'axios'
 import {
     ComputeEndOfTermResultD,
     ComputeMidTermResultD,
+    GetAcademicPeriodAPR,
     GetActivitiesAPR,
     GetAllClassesAPR,
     GetAllSubjectsAPR,
@@ -15,7 +16,6 @@ import {
     GetDynamicResultAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
-    GetGradePointsD,
     GetGradePointsAPR,
     GetMidTermResultAPR,
     GetPreSchoolCompiledResultsAPR,
@@ -77,6 +77,32 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    async getAcademicPeriod(): Promise<GetAcademicPeriodAPR> {
+        const { data } = await axios.get(`${backendAPI}/getacademicperiod`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async postAcademicPeriod(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/academicperiod`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }

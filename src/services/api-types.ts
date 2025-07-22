@@ -915,3 +915,18 @@ export type GetCurrentAcademicPeriodAPR = {
     message: string
     data: GetCurrentAcademicPeriodD
 }
+
+/////getAcademicPeriod //////
+export type GetAcademicPeriodD = {
+    id: number
+    period: string
+    term: string
+    session: string
+    is_current_period: boolean
+}
+
+export type GetAcademicPeriodAPR = {
+    status: boolean
+    message: string
+    data: GetAcademicPeriodD[]
+}

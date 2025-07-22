@@ -9,3 +9,9 @@ export const ptsValuesAtom = atom<OptionState>({
     period: null,
     assessment: null,
 })
+export const ptsValuesAtom2 = atom<OptionState>({
+    session: null,
+    term: null,
+    period: null,
+    assessment: null,
+})

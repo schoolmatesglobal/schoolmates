@@ -2,9 +2,8 @@ import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import {
     GetCummulativeScoreD,
-    GetEndOfTermResultsD,
     GetMidTermResultD,
-    GetYearlyClassAverageAPR,
+    GetYearlyClassAverageAPR
 } from '@/services/api-types'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { sortArray, toSentenceCase, uniqueArray } from '@/utils/logics'
@@ -78,7 +77,7 @@ export const useView = (secondHalfType: string = 'start') => {
                 user?.sch_id as string,
                 user?.campus as string,
             ),
-        enabled: Boolean(!isPreSchool),
+        enabled: Boolean(!isPreSchool && user?.sch_id),
         select: (data) => {
             const ktd = data?.data
 
