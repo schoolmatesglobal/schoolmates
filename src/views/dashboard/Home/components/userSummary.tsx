@@ -5,17 +5,31 @@ import useResponsive from '@/utils/hooks/useResponsive'
 import { useDesignation } from '@/utils/useDesignation'
 import { PiUserDuotone } from 'react-icons/pi'
 import SummaryRow from './SummaryRow'
+import { useAcademicPeriod } from '../../school/academic-setup/academic-period/util/useAcademicPeriod'
 
 const UserSummary = () => {
-
     // const user = useSessionUser((state) => state.user)
-    const { isStudent, user, mergedClass, currentAcademicPeriod } = useDesignation()
+    const { isStudent, user, mergedClass } = useDesignation()
+
+    const {
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+    } = useAcademicPeriod()
 
     const avatarProps = {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
     }
 
     const { smaller } = useResponsive()
+
+    const period = currentAcademicPeriod?.period
+        ? currentAcademicPeriod?.period
+        : '***'
+    const term = currentAcademicPeriod?.term
+        ? currentAcademicPeriod?.term
+        : '***'
+    const session = currentAcademicPeriod?.session
+        ? currentAcademicPeriod?.session
+        : '***'
 
     console.log({ user, mergedClass, currentAcademicPeriod })
 
@@ -97,7 +111,7 @@ const UserSummary = () => {
                             />
                             <SummaryRow
                                 title="Academic period"
-                                value={`${currentAcademicPeriod?.period} - ${currentAcademicPeriod?.term} - ${currentAcademicPeriod?.session}`}
+                                value={`${period} - ${term} - ${session}`}
                             />
                         </div>
                     </div>

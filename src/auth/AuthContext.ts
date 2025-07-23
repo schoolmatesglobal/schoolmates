@@ -1,12 +1,11 @@
-import { createContext } from 'react'
 import type {
+    AuthResult,
+    OauthSignInCallbackPayload,
     SignInCredential,
     SignUpCredential,
-    AuthResult,
     User,
-    OauthSignInCallbackPayload,
 } from '@/@types/auth'
-import { GetCurrentAcademicPeriodD } from '@/services/api-types'
+import { createContext } from 'react'
 
 type Auth = {
     authenticated: boolean
@@ -18,7 +17,7 @@ type Auth = {
     oAuthSignIn: (
         callback: (payload: OauthSignInCallbackPayload) => void,
     ) => void
-    currentAcademicPeriod?: GetCurrentAcademicPeriodD
+    // currentAcademicPeriod?: GetCurrentAcademicPeriodD
 }
 
 const defaultFunctionPlaceHolder = async (): AuthResult => {
@@ -46,7 +45,7 @@ const AuthContext = createContext<Auth>({
     signOut: () => {},
     signOut2: () => {},
     oAuthSignIn: defaultOAuthSignInPlaceHolder,
-    currentAcademicPeriod: {} as GetCurrentAcademicPeriodD,
+    // currentAcademicPeriod: {} as GetCurrentAcademicPeriodD,
 })
 
 export default AuthContext

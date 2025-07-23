@@ -10,7 +10,7 @@ import { useSessionUser } from '@/store/authStore'
 export const useDesignation = () => {
     const user = useSessionUser((state) => state.user)
 
-    const { currentAcademicPeriod } = useAuth()
+    // const { currentAcademicPeriod } = useAuth()
 
 
     // const {
@@ -44,6 +44,6 @@ export const useDesignation = () => {
         isStudent,
         user,
         isPreSchool,
-        currentAcademicPeriod
+        // currentAcademicPeriod
     }
 }
