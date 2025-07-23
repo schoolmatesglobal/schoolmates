@@ -3,9 +3,9 @@ import { Button, Dialog, Select } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom } from 'jotai'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { IoMdAdd } from 'react-icons/io'
-import { sessionOptions, termOptions } from '../util/constant'
+import { termOptions } from '../util/constant'
 import { ptsModalAtom, ptsValuesAtom, tagValuesAtom } from '../util/store'
 import { useBroadSheet } from '../util/useBroadSheet'
 
@@ -13,7 +13,9 @@ const ViewHeader: React.FC = () => {
     // const user = useSessionUser((state) => state.user)
 
     const {
-        getClasses: { data: classes, isFetching: isFetchingClasses },
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+        getAcademicPeriod: { data: academicPeriods },
+        getClasses: { data: classes,  },
         isAdminPrincipal,
     } = useBroadSheet()
 
@@ -23,10 +25,32 @@ const ViewHeader: React.FC = () => {
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
     const [tagValues, setTagValues] = useAtom(tagValuesAtom)
 
-
     const classN = mergedClass
 
-    console.log({ classN, isAdminPrincipal })
+    useEffect(() => {
+        setPtsValues({
+            ...ptsValues,
+            period: {
+                value: currentAcademicPeriod?.period,
+                label: currentAcademicPeriod?.period,
+            },
+            term: {
+                value: currentAcademicPeriod?.term,
+                label: currentAcademicPeriod?.term,
+            },
+            session: {
+                value: currentAcademicPeriod?.session,
+                label: currentAcademicPeriod?.session,
+            },
+        })
+    }, [currentAcademicPeriod])
+
+    console.log({
+        academicPeriods,
+        currentAcademicPeriod,
+    })
+
+    // console.log({ classN, isAdminPrincipal })
 
     return (
         <div>
@@ -111,7 +135,8 @@ const ViewHeader: React.FC = () => {
                         <Select
                             isSearchable={false}
                             placeholder="Select Session"
-                            options={sessionOptions}
+                            options={academicPeriods ?? []}
+                            // options={sessionOptions}
                             value={ptsValues.session}
                             onChange={(value) =>
                                 setPtsValues({

@@ -1,32 +1,35 @@
+import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Dialog, Select } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import {
     assessOptions,
     assessOptions2,
     assessOptions3,
     periodOptions,
-    sessionOptions,
-    termOptions,
+    termOptions
 } from '../util/constant'
 import {
     ptsModalAtom,
     ptsValuesAtom,
     scoreSettingsAtom,
-    scoreTypeAtom,
     tagValuesAtom,
 } from '../util/store'
-import { TagComp } from '@/components/my_components/TagComp'
-import { useDesignation } from '@/utils/useDesignation'
+import { useCompute } from '../util/useCompute'
 // import { TagComp } from './TagComp'
 
 const ComputeHeader: React.FC = () => {
     // const user = useSessionUser((state) => state.user)
 
     const { user, mergedClass } = useDesignation()
+
+    const {
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+        getAcademicPeriod: { data: academicPeriods },
+    } = useCompute()
 
     // const scoreType = useAtomValue(scoreTypeAtom)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
@@ -58,11 +61,28 @@ const ComputeHeader: React.FC = () => {
               ? assessOptions2
               : assessOptions
 
-    // console.log({
-    //     scoreType,
-    //     scoreSettings,
-    //     selectOptions,
-    // })
+    useEffect(() => {
+        setPtsValues({
+            ...ptsValues,
+            period: {
+                value: currentAcademicPeriod?.period,
+                label: currentAcademicPeriod?.period,
+            },
+            term: {
+                value: currentAcademicPeriod?.term,
+                label: currentAcademicPeriod?.term,
+            },
+            session: {
+                value: currentAcademicPeriod?.session,
+                label: currentAcademicPeriod?.session,
+            },
+        })
+    }, [currentAcademicPeriod])
+
+    console.log({
+        currentAcademicPeriod,
+        academicPeriods,
+    })
 
     return (
         <div className="">
@@ -133,7 +153,8 @@ const ComputeHeader: React.FC = () => {
                         <Select
                             isSearchable={false}
                             placeholder="Select Session"
-                            options={sessionOptions}
+                            options={academicPeriods ?? []}
+                            // options={sessionOptions}
                             value={ptsValues.session}
                             onChange={(value) =>
                                 setPtsValues({

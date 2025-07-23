@@ -13,7 +13,7 @@ const AcademicPeriodPage = () => {
     const [settings, setSettings] = useAtom(settingsAtom)
 
     const {
-        getCurrentAcademicPeriod: { data: academicPeriod },
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
     } = useAcademicPeriod()
 
     const [ptsValues, setPtsValues] = useAtom(ptsValuesAtom)
@@ -24,22 +24,22 @@ const AcademicPeriodPage = () => {
         setPtsValues({
             ...ptsValues,
             period: {
-                value: academicPeriod?.period,
-                label: academicPeriod?.period,
+                value: currentAcademicPeriod?.period,
+                label: currentAcademicPeriod?.period,
             },
             term: {
-                value: academicPeriod?.term,
-                label: academicPeriod?.term,
+                value: currentAcademicPeriod?.term,
+                label: currentAcademicPeriod?.term,
             },
             session: {
-                value: academicPeriod?.session,
-                label: academicPeriod?.session,
+                value: currentAcademicPeriod?.session,
+                label: currentAcademicPeriod?.session,
             },
         })
-    }, [academicPeriod])
+    }, [currentAcademicPeriod])
 
     console.log({
-        academicPeriod,
+        currentAcademicPeriod,
         ptsValues,
     })
 

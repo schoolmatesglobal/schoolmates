@@ -4,8 +4,8 @@ import { userRole } from '@/config'
 import useResponsive from '@/utils/hooks/useResponsive'
 import { useDesignation } from '@/utils/useDesignation'
 import { PiUserDuotone } from 'react-icons/pi'
+import { useHome } from '../util/useHome'
 import SummaryRow from './SummaryRow'
-import { useAcademicPeriod } from '../../school/academic-setup/academic-period/util/useAcademicPeriod'
 
 const UserSummary = () => {
     // const user = useSessionUser((state) => state.user)
@@ -13,7 +13,8 @@ const UserSummary = () => {
 
     const {
         getCurrentAcademicPeriod: { data: currentAcademicPeriod },
-    } = useAcademicPeriod()
+    } = useHome()
+
 
     const avatarProps = {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),

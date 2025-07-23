@@ -17,6 +17,7 @@ const Assign = () => {
         addCurrentAcademicPeriod: {
             mutate: mutateAddCurrentAcademicPeriod,
             isPending: isPendingAddCurrentAcademicPeriod,
+            // error: errorAddCurrentAcademicPeriod,
         },
         getAcademicPeriod: { data: academicPeriods },
     } = useAcademicPeriod()
@@ -41,12 +42,26 @@ const Assign = () => {
                         'success',
                     )
                 },
-                onError: (error) => {
-                    console.log(error)
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                onError: (error: any) => {
+                    console.log({
+                        error:
+                            error?.response?.data?.message ||
+                            error?.message ||
+                            'Unknown error occurred',
+                    })
+
+                    const errorRsp =
+                        error?.response?.data?.message ||
+                        error?.message ||
+                        'Unknown error occurred'
+
                     toastUtil(
-                        'Error',
-                        'Academic period update failed',
-                        'danger',
+                        `${errorRsp === "Academic period doesn't exist!" ? 'Warning' : 'Error'}`,
+                        `${errorRsp === "Academic period doesn't exist!" ? errorRsp : 'Academic period update failed'}`,
+                        // 'Academic period update failed',
+                        `${errorRsp === "Academic period doesn't exist!" ? 'warning' : 'danger'}`,
+                        // 'danger',
                     )
                 },
             },

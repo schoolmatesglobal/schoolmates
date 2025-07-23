@@ -1,17 +1,16 @@
 import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Dialog, Select } from '@/components/ui'
-import { useSessionUser } from '@/store/authStore'
 import { toSentenceCase } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { IoMdAdd } from 'react-icons/io'
 import {
     assessOptions,
     assessOptions2,
     assessOptions3,
     periodOptions,
-    sessionOptions,
-    termOptions,
+    termOptions
 } from '../util/constant'
 import {
     ptsModalAtom,
@@ -20,7 +19,6 @@ import {
     tagValuesAtom,
 } from '../util/store'
 import { useView } from '../util/useView'
-import { useDesignation } from '@/utils/useDesignation'
 // import { TagComp } from './TagComp'
 
 const ViewHeader: React.FC = () => {
@@ -33,6 +31,8 @@ const ViewHeader: React.FC = () => {
     const {
         getClasses: { data: classes },
         getPreschoolClasses: { data: preschoolClasses },
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+        getAcademicPeriod: { data: academicPeriods },
         isAdminPrincipal,
     } = useView()
 
@@ -66,6 +66,23 @@ const ViewHeader: React.FC = () => {
               ? assessOptions2
               : assessOptions
 
+    useEffect(() => {
+        setPtsValues({
+            ...ptsValues,
+            period: {
+                value: currentAcademicPeriod?.period,
+                label: currentAcademicPeriod?.period,
+            },
+            term: {
+                value: currentAcademicPeriod?.term,
+                label: currentAcademicPeriod?.term,
+            },
+            session: {
+                value: currentAcademicPeriod?.session,
+                label: currentAcademicPeriod?.session,
+            },
+        })
+    }, [currentAcademicPeriod])
     // console.log({ classes, scoreSettings, selectOptions, ptsValues })
 
     return (
@@ -160,7 +177,8 @@ const ViewHeader: React.FC = () => {
                         <Select
                             isSearchable={false}
                             placeholder="Select Session"
-                            options={sessionOptions}
+                            options={academicPeriods ?? []}
+                            // options={sessionOptions}
                             value={ptsValues.session}
                             onChange={(value) =>
                                 setPtsValues({

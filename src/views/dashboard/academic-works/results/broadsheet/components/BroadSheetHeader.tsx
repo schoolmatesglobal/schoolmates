@@ -3,8 +3,7 @@ import { Button, Dialog, Select, Tag } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import React, { useState } from 'react'
 import { IoMdAdd } from 'react-icons/io'
-
-
+import { sessionOptions } from '../util/constant'
 
 interface ComputeHeaderProps {
     ptsModal: boolean
@@ -24,10 +23,10 @@ const BroadSheetHeader: React.FC<ComputeHeaderProps> = ({
         { value: 'Second Term', label: 'Second Term' },
         { value: 'Third Term', label: 'Third Term' },
     ]
-    const sessionOptions: OptionType[] = [
-        { value: '2023/2024', label: '2023/2024' },
-        { value: '2024/2025', label: '2024/2025' },
-    ]
+    // const sessionOptions: OptionType[] = [
+    //     { value: '2023/2024', label: '2023/2024' },
+    //     { value: '2024/2025', label: '2024/2025' },
+    // ]
 
     const [ptsValues, setPtsValues] = useState({
         period: null as OptionType | null,

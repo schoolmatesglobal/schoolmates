@@ -2,9 +2,11 @@ import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import {
     GetCummulativeScoreD,
+    GetCurrentAcademicPeriodD,
     GetMidTermResultD,
-    GetYearlyClassAverageAPR
+    GetYearlyClassAverageAPR,
 } from '@/services/api-types'
+import _ from 'lodash'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { sortArray, toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
@@ -15,8 +17,11 @@ import { scoreSettingsAtom, selectedStudentAtom, tagValuesAtom } from './store'
 //     settings,
 //     settingsEnd,
 // } from '../../results-settings/sheet/util/constant'
-import { ScoreSettings } from '@/@types/common'
-import { settings, settingsEnd } from '@/views/dashboard/school/academic-setup/sheet-settings/util/constant'
+import { OptionType, ScoreSettings } from '@/@types/common'
+import {
+    settings,
+    settingsEnd,
+} from '@/views/dashboard/school/academic-setup/sheet-settings/util/constant'
 
 export const useView = (secondHalfType: string = 'start') => {
     const apiServices = new APIServices()
@@ -66,6 +71,38 @@ export const useView = (secondHalfType: string = 'start') => {
                   : tagValues?.assessment?.value === 'Fourth Assessment'
                     ? 'fourth_assesment'
                     : 'midterm'
+
+    // get current academic period ////
+    const getCurrentAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getCurrentAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            // console.log({ capData: data })
+            const res = data?.data
+            return res ?? ({} as GetCurrentAcademicPeriodD)
+        },
+    })
+
+    // get academic period ////
+    const getAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            const res = data?.data
+            const sessionOpts = res?.map((item) => ({
+                value: item.session,
+                label: item.session,
+            }))
+
+            const sorted = _?.sortBy(sessionOpts, 'value')
+            console.log({ capData: data, res, sessionOpts, sorted })
+            return sorted ?? ([] as OptionType[])
+        },
+    })
 
     // console.log({ assessment })
     ////// get score settings ////
@@ -1397,6 +1434,8 @@ export const useView = (secondHalfType: string = 'start') => {
     })
 
     useAutoSignOutOn401([
+        getCurrentAcademicPeriod.error,
+        getAcademicPeriod.error,
         releaseResult.error,
         withholdResult.error,
         getClasses.error,
@@ -1426,6 +1465,9 @@ export const useView = (secondHalfType: string = 'start') => {
 
     return {
         getClasses,
+
+        getCurrentAcademicPeriod,
+        getAcademicPeriod,
         getSheetSettings,
         getScoreSettings,
         getStudentByClassName,

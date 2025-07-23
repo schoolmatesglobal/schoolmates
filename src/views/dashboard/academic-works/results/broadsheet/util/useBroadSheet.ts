@@ -3,9 +3,12 @@ import { useDesignation } from '@/utils/useDesignation'
 import { tagValuesAtom } from './store'
 import { useAtomValue } from 'jotai'
 import { queryOptions } from '@/config'
+import _ from 'lodash'
 import { useQuery } from '@tanstack/react-query'
 import { toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { GetCurrentAcademicPeriodD } from '@/services/api-types'
+import { OptionType } from '@/@types/common'
 // import useQuery from '@/utils/hooks/useQuery'
 
 export const useBroadSheet = () => {
@@ -17,6 +20,37 @@ export const useBroadSheet = () => {
     const tagValues = useAtomValue(tagValuesAtom)
 
     const classN = isAdminPrincipal ? tagValues?.class?.value : mergedClass
+
+    // get current academic period ////
+    const getCurrentAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getCurrentAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            const res = data?.data
+            console.log({ capData: data, res })
+            return res ?? ({} as GetCurrentAcademicPeriodD)
+        },
+    })
+
+    // get academic period ////
+    const getAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            const res = data?.data
+            const sessionOpts = res?.map((item) => ({
+                value: item.session,
+                label: item.session,
+            }))
+            const sorted = _?.sortBy(sessionOpts, 'value')
+            console.log({ capData2: data, res, sessionOpts, sorted })
+            return sorted ?? ([] as OptionType[])
+        },
+    })
 
     ////getClasses
     const getClasses = useQuery({
@@ -172,6 +206,8 @@ export const useBroadSheet = () => {
 
     // console.log({ isPreSchool })
     useAutoSignOutOn401([
+        getCurrentAcademicPeriod.error,
+        getAcademicPeriod.error,
         getBroadSheet.error,
         getScoreGrading.error,
         getStudentByClassName.error,
@@ -179,6 +215,8 @@ export const useBroadSheet = () => {
     ])
 
     return {
+        getCurrentAcademicPeriod,
+        getAcademicPeriod,
         isAdminPrincipal,
         isStudent,
         classN,

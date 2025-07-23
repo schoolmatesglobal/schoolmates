@@ -1,6 +1,9 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { GetMidTermResultD } from '@/services/api-types'
+import {
+    GetCurrentAcademicPeriodD,
+    GetMidTermResultD,
+} from '@/services/api-types'
 import { sortArray, toSentenceCase, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -11,7 +14,7 @@ import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 //     settings,
 //     settingsEnd,
 // } from '../../results-settings/sheet/util/constant'
-import { ScoreSettings } from '@/@types/common'
+import { OptionType, ScoreSettings } from '@/@types/common'
 import _ from 'lodash'
 import {
     settings,
@@ -61,6 +64,37 @@ export const useCompute = (secondHalfType: string = 'start') => {
                   ? 'third_assesment'
                   : 'midterm'
 
+    // get current academic period ////
+    const getCurrentAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getCurrentAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            // console.log({ capData: data })
+            const res = data?.data
+            return res ?? ({} as GetCurrentAcademicPeriodD)
+        },
+    })
+
+    // get academic period ////
+    const getAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            const res = data?.data
+            const sessionOpts = res?.map((item) => ({
+                value: item.session,
+                label: item.session,
+            }))
+            const sorted = _?.sortBy(sessionOpts, 'value')
+            console.log({ capData: data, res, sessionOpts, sorted })
+            return sorted ?? ([] as OptionType[])
+        },
+    })
+
     ////// get score settings ////
     const getScoreSettings = useQuery({
         ...queryOptions,
@@ -106,7 +140,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
             ),
         enabled: Boolean(
             // !isPreSchool &&
-                user?.sch_id &&
+            user?.sch_id &&
                 user?.campus &&
                 tagValues?.period?.value === 'Second Half',
         ),
@@ -1164,6 +1198,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
     // console.log({ isStudent })
 
     useAutoSignOutOn401([
+        getCurrentAcademicPeriod.error,
+        getAcademicPeriod.error,
         addMidTermResult.error,
         addEndOfTermResult.error,
         releaseResult.error,
@@ -1189,6 +1225,8 @@ export const useCompute = (secondHalfType: string = 'start') => {
 
     return {
         getScoreSettings,
+        getCurrentAcademicPeriod,
+        getAcademicPeriod,
         getSheetSettings,
         getStudentByClassName,
         getSubjectByClass,
