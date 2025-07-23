@@ -405,15 +405,15 @@ const SecondHalf = () => {
         withholdResult.isPending ||
         fakeLoading
 
-    const totalMarks = useMemo(() => {
-        return (
-            newMerged?.reduce((acc, item) => acc + Number(item.total), 0) ?? 0
-        )
-    }, [newMerged])
+    // const totalMarks = useMemo(() => {
+    //     return (
+    //         newMerged?.reduce((acc, item) => acc + Number(item.total), 0) ?? 0
+    //     )
+    // }, [newMerged])
 
-    const subjectsLength = exam?.length ?? 0
+    // const subjectsLength = exam?.length ?? 0
 
-    const studentAvg = (totalMarks / subjectsLength)?.toFixed(2)
+    // const studentAvg = (totalMarks / subjectsLength)?.toFixed(2)
 
     // const sorted = data.sort((a, b) => {
     //     // Sort by value descending (1 before 0)
@@ -517,11 +517,11 @@ const SecondHalf = () => {
     const hideActivities = useMemo(() => {
         return newActivities?.every((na) => na.value === '0')
     }, [newActivities])
-    const hideResult =
-        isStudent &&
-        (exam?.length === 0 ||
-            resultStatus !== 'released' ||
-            resultStatus2 !== 'released')
+    // const hideResult =
+    //     isStudent &&
+    //     (exam?.length === 0 ||
+    //         resultStatus !== 'released' ||
+    //         resultStatus2 !== 'released')
 
     const hideResult2 =
         scoreSettings?.is_default === 1
@@ -870,10 +870,11 @@ const SecondHalf = () => {
                                                 //           )?.grade
                                                 //         : '---'
                                                 // }
-                                                className="col-span-1"
+                                                className="col-span-2"
+                                                // className="col-span-1"
                                                 titleWrap={false}
                                             />
-                                            <Block
+                                            {/* <Block
                                                 title="POSITION"
                                                 value={
                                                     endOfTermResults?.position
@@ -883,7 +884,7 @@ const SecondHalf = () => {
                                                 // value="13th"
                                                 className="col-span-1"
                                                 titleWrap={false}
-                                            />
+                                            /> */}
                                         </div>
                                     </>
                                     {/* Attendance Record */}
@@ -1058,19 +1059,19 @@ const SecondHalf = () => {
                                                 </p>
                                             </Title>
                                             {/* Subject position */}
-                                            <Title className="text-black  col-span-1 px-0 py-0">
+                                            {/* <Title className="text-black  col-span-1 px-0 py-0">
                                                 <div className="flex flex-col w-full ">
                                                     <p className="bg-yellow-100/50">
                                                         SUBJECT
                                                     </p>
-                                                    {/* <hr className="text-black bg-black h-[2px]" /> */}
                                                     <p className="bg-yellow-100/50 border-t-[2px] border-black">
                                                         POSITION
                                                     </p>
                                                 </div>
-                                            </Title>
+                                            </Title> */}
                                             {/* Remark */}
-                                            <Title className="text-black  col-span-1 px-0 py-0">
+                                            <Title className="text-black  col-span-2 px-0 py-0">
+                                            {/* <Title className="text-black  col-span-1 px-0 py-0"> */}
                                                 <p className="bg-yellow-100/50 text-[14px]/[15px] flex items-center w-full h-full justify-center">
                                                     REMARK
                                                 </p>
@@ -1141,14 +1142,14 @@ const SecondHalf = () => {
                                                             className="col-span-1 text-black "
                                                         />
                                                         {/* subject position value */}
-                                                        <Title
+                                                        {/* <Title
                                                             text={
                                                                 rs.subject_position
                                                             }
                                                             // text={rs.subjectPosition}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
-                                                        />
+                                                        /> */}
                                                         {/* remark value */}
                                                         <Title
                                                             text={
@@ -1163,7 +1164,8 @@ const SecondHalf = () => {
                                                             }
                                                             // text={rs.Remark}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black "
+                                                            className="col-span-2 text-black "
+                                                            // className="col-span-1 text-black "
                                                         />
                                                     </div>
                                                 )
@@ -1522,9 +1524,9 @@ const SecondHalf = () => {
                                                             {/* grade value */}
                                                             <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
                                                             {/* subject position value */}
-                                                            <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                            {/* <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" /> */}
                                                             {/* remark value */}
-                                                            <Skeleton className="col-span-1 border border-black h-[30px] rounded-none" />
+                                                            <Skeleton className="col-span-2 border border-black h-[30px] rounded-none" />
                                                         </div>
                                                     )
                                                 },
@@ -1602,15 +1604,15 @@ const SecondHalf = () => {
                                                                 }
                                                             />
                                                             {/* subject position value */}
-                                                            <Skeleton
+                                                            {/* <Skeleton
                                                                 className="col-span-1 border border-black h-[30px] rounded-none"
                                                                 animation={
                                                                     false
                                                                 }
-                                                            />
+                                                            /> */}
                                                             {/* remark value */}
                                                             <Skeleton
-                                                                className="col-span-1 border border-black h-[30px] rounded-none"
+                                                                className="col-span-2 border border-black h-[30px] rounded-none"
                                                                 animation={
                                                                     false
                                                                 }

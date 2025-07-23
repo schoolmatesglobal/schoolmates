@@ -1,51 +1,15 @@
 import { Card } from '@/components/ui'
 import Avatar from '@/components/ui/Avatar'
 import { userRole } from '@/config'
-import { useSessionUser } from '@/store/authStore'
-import classNames from '@/utils/classNames'
 import useResponsive from '@/utils/hooks/useResponsive'
-import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { PiUserDuotone } from 'react-icons/pi'
-
-const SummaryRow = ({
-    title,
-    value,
-    className,
-}: {
-    title?: string
-    value?: string
-    className?: string
-}) => {
-    return (
-        <div className={classNames('mb-[10px] border-b', className)}>
-            <p
-                className={classNames('mb-[0px] text-[14px]', {
-                    'text-white': !title,
-                })}
-            >
-                {title ? title : 'title'}
-            </p>
-            <p
-                className={classNames(
-                    'mb-[0px] text-[15px] text-black font-semibold line-clamp-1',
-                    {
-                        'text-white': !value,
-                    },
-                )}
-            >
-                {value ? toSentenceCase(value) : 'value'}
-            </p>
-            {/* <p className="mb-[0px] text-[18px] text-black font-semibold">
-                {value}
-            </p> */}
-        </div>
-    )
-}
+import SummaryRow from './SummaryRow'
 
 const UserSummary = () => {
+
     // const user = useSessionUser((state) => state.user)
-    const { isStudent, user, mergedClass } = useDesignation()
+    const { isStudent, user, mergedClass, currentAcademicPeriod } = useDesignation()
 
     const avatarProps = {
         ...(user?.image ? { src: user?.image } : { icon: <PiUserDuotone /> }),
@@ -53,7 +17,7 @@ const UserSummary = () => {
 
     const { smaller } = useResponsive()
 
-    console.log({ user, mergedClass })
+    console.log({ user, mergedClass, currentAcademicPeriod })
 
     return (
         <Card>
@@ -131,7 +95,10 @@ const UserSummary = () => {
                                         : '*** *** *** ***'
                                 }
                             />
-                            <SummaryRow title="" value="" />
+                            <SummaryRow
+                                title="Academic period"
+                                value={`${currentAcademicPeriod?.period} - ${currentAcademicPeriod?.term} - ${currentAcademicPeriod?.session}`}
+                            />
                         </div>
                     </div>
                 </div>

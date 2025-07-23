@@ -1,3 +1,4 @@
+import { useAuth } from '@/auth'
 import {
     ADMIN,
     PRINCIPAL,
@@ -8,6 +9,13 @@ import { useSessionUser } from '@/store/authStore'
 
 export const useDesignation = () => {
     const user = useSessionUser((state) => state.user)
+
+    const { currentAcademicPeriod } = useAuth()
+
+
+    // const {
+    //     getCurrentAcademicPeriod: { data: academicPeriod },
+    // } = useAcademicPeriod()
 
     // const mergedClass = user?.class_assigned
     //     ? user?.class_assigned
@@ -36,5 +44,6 @@ export const useDesignation = () => {
         isStudent,
         user,
         isPreSchool,
+        currentAcademicPeriod
     }
 }

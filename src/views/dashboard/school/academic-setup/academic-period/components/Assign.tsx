@@ -10,6 +10,7 @@ import { useAcademicPeriod } from '../util/useAcademicPeriod'
 const Assign = () => {
     const {
         getCurrentAcademicPeriod: {
+            data: currentAcademicPeriod,
             isFetching: isFetchingAcademicPeriod,
             refetch: refetchCurrentAcademicPeriod,
         },
@@ -54,6 +55,7 @@ const Assign = () => {
 
     console.log({
         academicPeriods,
+        currentAcademicPeriod,
     })
 
     return (

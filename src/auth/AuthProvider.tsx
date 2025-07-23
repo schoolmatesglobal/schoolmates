@@ -5,7 +5,7 @@ import type {
     Token,
     User,
 } from '@/@types/auth'
-import { userRole } from '@/config'
+import { queryOptions, userRole } from '@/config'
 import appConfig from '@/configs/app.config'
 import { REDIRECT_URL_KEY } from '@/constants/app.constant'
 import APIServices from '@/services/api-services'
@@ -17,6 +17,9 @@ import { useImperativeHandle, useRef } from 'react'
 import type { NavigateFunction } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import AuthContext from './AuthContext'
+import { useQuery } from '@tanstack/react-query'
+import { GetCurrentAcademicPeriodD } from '@/services/api-types'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 // import { useHome } from '@/views/dashboard/Home/util/hook'
 
 type AuthProviderProps = { children: ReactNode }
@@ -51,6 +54,22 @@ function AuthProvider({ children }: AuthProviderProps) {
     const authenticated = Boolean(token && signedIn)
 
     const navigatorRef = useRef<IsolatedNavigatorRef>(null)
+
+    // get current academic period ////
+    // const getCurrentAcademicPeriod = useQuery({
+    const { data: currentAcademicPeriod, error } = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getCurrentAcademicPeriod,
+        enabled: authenticated,
+        select: (data) => {
+            // console.log({ capData: data })
+            const res = data?.data
+            return res ?? ({} as GetCurrentAcademicPeriodD)
+        },
+    })
+
+    useAutoSignOutOn401([error])
 
     const handleSignIn = (tokens: Token, userInput?: User) => {
         setToken(tokens.accessToken)
@@ -215,6 +234,7 @@ function AuthProvider({ children }: AuthProviderProps) {
                 signOut,
                 signOut2,
                 oAuthSignIn,
+                currentAcademicPeriod,
             }}
         >
             {children}
