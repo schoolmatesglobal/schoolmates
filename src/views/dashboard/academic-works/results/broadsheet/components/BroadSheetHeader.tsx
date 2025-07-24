@@ -6,7 +6,9 @@ import { IoMdAdd } from 'react-icons/io'
 import { sessionOptions } from '../util/constant'
 
 interface ComputeHeaderProps {
+
     ptsModal: boolean
+    
     setPtsModal: (value: boolean) => void
 }
 

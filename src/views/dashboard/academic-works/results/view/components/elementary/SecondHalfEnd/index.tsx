@@ -1798,7 +1798,7 @@ const SecondHalf = () => {
                                                 />
                                                 {/* total */}
                                                 <Title
-                                                    text={100}
+                                                    text={300}
                                                     titleWrap={false}
                                                     className="col-span-1 text-black bg-yellow-100/50"
                                                 />
