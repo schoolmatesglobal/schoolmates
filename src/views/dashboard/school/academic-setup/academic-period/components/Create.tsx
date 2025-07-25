@@ -45,13 +45,35 @@ const Create = () => {
                         },
                     })
                 },
-                onError: (error) => {
-                    console.log(error)
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                onError: (error: any) => {
+                    // console.log({
+                    //     error:
+                    //         error?.response?.data?.message ||
+                    //         error?.message ||
+                    //         'Unknown error occurred',
+                    // })
+
+                    const errorRsp =
+                        error?.response?.data?.message ||
+                        error?.message ||
+                        'Unknown error occurred'
+
+                    console.log({
+                        errorRsp,
+                    })
                     toastUtil(
-                        'Error',
-                        'Academic period creation failed',
-                        'danger',
+                        `${errorRsp === 'Academic period already exists' ? 'Warning' : 'Error'}`,
+                        `${errorRsp === 'Academic period already exists' ? errorRsp : 'Academic period creation failed'}`,
+                        // 'Academic period update failed',
+                        `${errorRsp === 'Academic period already exists' ? 'warning' : 'danger'}`,
+                        // 'danger',
                     )
+                    // toastUtil(
+                    //     'Error',
+                    //     'Academic period creation failed',
+                    //     'danger',
+                    // )
                 },
             },
         )
