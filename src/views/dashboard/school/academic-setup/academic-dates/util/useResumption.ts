@@ -14,7 +14,7 @@ export const useResumption = () => {
         enabled: true,
         select(data) {
             const newD = data.data.attributes
-            console.log({ RData: data, newD })
+            // console.log({ RData: data, newD })
             return newD
         },
     })

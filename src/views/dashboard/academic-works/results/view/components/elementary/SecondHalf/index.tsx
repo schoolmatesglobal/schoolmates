@@ -3,11 +3,12 @@ import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 // import { useResumption } from '@/views/dashboard/results/results-settings/resumption/util/useResumption'
+import { useResumption } from '@/views/dashboard/school/academic-setup/academic-dates/util/useResumption'
 import type { ApexOptions } from 'apexcharts'
+import html2canvas from 'html2canvas-pro'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
-import html2canvas from 'html2canvas-pro'
 import {
     ComputedActivity,
     ensureEvenGrade,
@@ -51,8 +52,6 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import SecondHalfHeader from './SecondHalfHeader'
-import _ from 'lodash'
-import { useResumption } from '@/views/dashboard/school/academic-setup/academic-dates/util/useResumption'
 
 const SecondHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -69,8 +68,8 @@ const SecondHalf = () => {
 
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom2)
-    const resultStatus = useAtomValue(resultStatusAtom)
-    const resultStatus2 = useAtomValue(resultStatusAtom2)
+    // const resultStatus = useAtomValue(resultStatusAtom)
+    // const resultStatus2 = useAtomValue(resultStatusAtom2)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const [schoolOpened, setSchoolOpened] = useAtom(schoolOpenedAtom)
@@ -185,7 +184,7 @@ const SecondHalf = () => {
                 allSubjects,
                 exam,
                 midterm,
-            ) ?? []
+            )?.filter((ma) => ma.total !== 0) ?? []
         )
     }, [allSubjects, assessment1, exam, scoreSettings?.segments])
     const merged3 = useMemo(() => {
@@ -197,7 +196,7 @@ const SecondHalf = () => {
                 undefined,
                 assessment1,
                 assessment2,
-            ) ?? []
+            )?.filter((ma) => ma.total !== 0) ?? []
         )
     }, [allSubjects, assessment2, assessment3, exam, scoreSettings?.segments])
 
@@ -210,7 +209,7 @@ const SecondHalf = () => {
             assessment1,
             assessment2,
             assessment3,
-        )
+        )?.filter((ma) => ma.total !== 0) ?? []
     }, [
         allSubjects,
         assessment2,
@@ -230,7 +229,7 @@ const SecondHalf = () => {
             assessment2,
             assessment3,
             assessment4,
-        )
+        )?.filter((ma) => ma.total !== 0) ?? []
     }, [
         allSubjects,
         assessment2,
@@ -559,57 +558,64 @@ const SecondHalf = () => {
         }, 1000)
     }, [])
 
+    // console.log({
+    //     // scoreType,
+    //     // sheetSettingsData,
+    //     exam,
+    //     dynamicEndTermResults,
+    //     // endOfTermResults2,
+    //     endOfTermResults,
+    //     // subjects,
+    //     // allSubjects,
+    //     // endOfTermResults,
+    //     // assessment1,
+    //     // midtermResults,
+    //     // is40,
+    //     // redirectUrl,
+    //     // search,
+    //     // params,
+    //     // allStudents,
+    //     // extraActivities,
+    //     // merged,
+    //     merged2,
+    //     // merged3,
+    //     // newMerged,
+    //     // scoreSettings,
+    //     // assessmentArray,
+    //     // bm: Boolean(merged),
+    //     // extraActivities,
+    //     // newActivities,
+    //     // hideActivities,
+    //     // scoreGradingData,
+    //     newScoreGrades,
+    //     // newPsychDev,
+    //     // newPsychSkill,
+    //     // newPupilReport,
+    //     // resultStatus2,
+    //     // hideResult,
+    //     // firstAssessmentResults,
+    //     // secondAssessmentResults,
+    //     mdR,
+    //     fdR,
+    //     // fdR2,
+    //     sdR,
+    //     tdR,
+    //     ftdR,
+    //     // is20,
+    //     // is40,
+    //     // is2020,
+    //     // is201010,
+    //     // merged4,
+    //     // merged3,
+    //     // merged2,
+    //     // newGradePoint,
+    // })
+
     console.log({
-        // scoreType,
-        // sheetSettingsData,
-        exam,
-        dynamicEndTermResults,
-        // endOfTermResults2,
-        endOfTermResults,
-        // subjects,
-        // allSubjects,
-        // endOfTermResults,
-        // assessment1,
-        // midtermResults,
-        // is40,
-        // redirectUrl,
-        // search,
-        // params,
-        // allStudents,
-        // extraActivities,
-        // merged,
+        newScoreGrades,
         merged2,
-        // merged3,
-        // newMerged,
-        // scoreSettings,
-        // assessmentArray,
-        // bm: Boolean(merged),
-        // extraActivities,
-        // newActivities,
-        // hideActivities,
-        // scoreGradingData,
-        // newScoreGrades,
-        // newPsychDev,
-        // newPsychSkill,
-        // newPupilReport,
-        // resultStatus2,
-        // hideResult,
-        // firstAssessmentResults,
-        // secondAssessmentResults,
-        mdR,
-        fdR,
-        // fdR2,
-        sdR,
-        tdR,
-        ftdR,
-        // is20,
-        // is40,
-        // is2020,
-        // is201010,
-        // merged4,
-        // merged3,
-        // merged2,
-        // newGradePoint,
+        merged3,
+        newMerged,
     })
 
     return (
@@ -1071,7 +1077,7 @@ const SecondHalf = () => {
                                             </Title> */}
                                             {/* Remark */}
                                             <Title className="text-black  col-span-2 px-0 py-0">
-                                            {/* <Title className="text-black  col-span-1 px-0 py-0"> */}
+                                                {/* <Title className="text-black  col-span-1 px-0 py-0"> */}
                                                 <p className="bg-yellow-100/50 text-[14px]/[15px] flex items-center w-full h-full justify-center">
                                                     REMARK
                                                 </p>
@@ -1116,11 +1122,11 @@ const SecondHalf = () => {
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
                                                         />
-                                                        {/* class average value */}
+                                                        {/* subject average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average
-                                                            }
+                                                            text={rs.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1219,9 +1225,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average
-                                                            }
+                                                            text={rs.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1328,9 +1334,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average
-                                                            }
+                                                            text={rs.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "

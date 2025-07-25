@@ -188,12 +188,12 @@ export function ensureEvenGrade(arr?: GetScoreGradingD[]) {
     }
 
     if (!arr || arr.length === 0) {
-        return Array.from({ length: 8 }, () => ({ ...extraItem }))
+        return Array.from({ length: 4 }, () => ({ ...extraItem }))
     }
 
-    const remainder = arr.length % 8
+    const remainder = arr.length % 4
     if (remainder !== 0) {
-        const itemsToAdd = 8 - remainder
+        const itemsToAdd = 4 - remainder
         for (let i = 0; i < itemsToAdd; i++) {
             arr.push({ ...extraItem })
         }
@@ -215,12 +215,12 @@ export function ensureEvenGrade2(arr?: any[]) {
     }
 
     if (!arr || arr.length === 0) {
-        return Array.from({ length: 8 }, () => ({ ...extraItem }))
+        return Array.from({ length: 4 }, () => ({ ...extraItem }))
     }
 
-    const remainder = arr.length % 8
+    const remainder = arr.length % 4
     if (remainder !== 0) {
-        const itemsToAdd = 8 - remainder
+        const itemsToAdd = 4 - remainder
         for (let i = 0; i < itemsToAdd; i++) {
             arr.push({ ...extraItem })
         }

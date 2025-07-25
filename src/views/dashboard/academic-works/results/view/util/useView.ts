@@ -99,7 +99,7 @@ export const useView = (secondHalfType: string = 'start') => {
             }))
 
             const sorted = _?.sortBy(sessionOpts, 'value')
-            console.log({ capData: data, res, sessionOpts, sorted })
+            // console.log({ capData: data, res, sessionOpts, sorted })
             return sorted ?? ([] as OptionType[])
         },
     })
@@ -334,7 +334,7 @@ export const useView = (secondHalfType: string = 'start') => {
             ),
         select: (data) => {
             const gcr = data?.data[0]?.attributes
-            console.log({ gcrdata: data, gcr, sId })
+            // console.log({ gcrdata: data, gcr, sId })
             return gcr
         },
     })
@@ -473,16 +473,16 @@ export const useView = (secondHalfType: string = 'start') => {
                               }
                           })
                         : []
-                console.log({
-                    dMData: data,
-                    students,
-                    subjects,
-                    results: finalResult,
-                    sId,
-                    user,
-                    selectedStudent,
-                    grading,
-                })
+                // console.log({
+                //     dMData: data,
+                //     students,
+                //     subjects,
+                //     results: finalResult,
+                //     sId,
+                //     user,
+                //     selectedStudent,
+                //     grading,
+                // })
                 return { students, subjects, results: finalResult, grading }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -594,15 +594,15 @@ export const useView = (secondHalfType: string = 'start') => {
                     results2: results,
                 }
 
-                console.log({
-                    dFData: data,
-                    students,
-                    subjects,
-                    results: finalResult,
-                    sId,
-                    user,
-                    selectedStudent,
-                })
+                // console.log({
+                //     dFData: data,
+                //     students,
+                //     subjects,
+                //     results: finalResult,
+                //     sId,
+                //     user,
+                //     selectedStudent,
+                // })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -715,15 +715,15 @@ export const useView = (secondHalfType: string = 'start') => {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
                 }
-                console.log({
-                    dSData: data,
-                    students,
-                    subjects,
-                    results: finalResult,
-                    sId,
-                    user,
-                    selectedStudent,
-                })
+                // console.log({
+                //     dSData: data,
+                //     students,
+                //     subjects,
+                //     results: finalResult,
+                //     sId,
+                //     user,
+                //     selectedStudent,
+                // })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -836,15 +836,15 @@ export const useView = (secondHalfType: string = 'start') => {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
                 }
-                console.log({
-                    dTData: data,
-                    students,
-                    subjects,
-                    results: finalResult,
-                    sId,
-                    user,
-                    selectedStudent,
-                })
+                // console.log({
+                //     dTData: data,
+                //     students,
+                //     subjects,
+                //     results: finalResult,
+                //     sId,
+                //     user,
+                //     selectedStudent,
+                // })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -957,15 +957,15 @@ export const useView = (secondHalfType: string = 'start') => {
                     ...data?.data?.results[0]?.attributes,
                     results2: results,
                 }
-                console.log({
-                    dFTData: data,
-                    students,
-                    subjects,
-                    results: finalResult,
-                    sId,
-                    user,
-                    selectedStudent,
-                })
+                // console.log({
+                //     dFTData: data,
+                //     students,
+                //     subjects,
+                //     results: finalResult,
+                //     sId,
+                //     user,
+                //     selectedStudent,
+                // })
                 return { students, subjects, results: finalResult }
             } else {
                 const newR: Partial<GetMidTermResultD> & {
@@ -1191,15 +1191,15 @@ export const useView = (secondHalfType: string = 'start') => {
                           }
                         : {},
                 }
-                console.log({
-                    dETData: data,
-                    students,
-                    subjects,
-                    results: finalResult,
-                    sId,
-                    user,
-                    selectedStudent,
-                })
+                // console.log({
+                //     dETData: data,
+                //     students,
+                //     subjects,
+                //     results: finalResult,
+                //     sId,
+                //     user,
+                //     selectedStudent,
+                // })
                 return { students, subjects, results: finalResult }
             } else {
                 type ResultEntry = {

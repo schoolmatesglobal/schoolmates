@@ -198,7 +198,7 @@ const SecondHalf = () => {
                 allSubjects,
                 exam,
                 midterm,
-            ) ?? []
+            )?.filter((ma) => ma.total !== 0) ?? []
         )
     }, [allSubjects, assessment1, exam, scoreSettings?.segments])
     const merged3 = useMemo(() => {
@@ -210,7 +210,7 @@ const SecondHalf = () => {
                 undefined,
                 assessment1,
                 assessment2,
-            ) ?? []
+            )?.filter((ma) => ma.total !== 0) ?? []
         )
     }, [allSubjects, assessment2, assessment3, exam, scoreSettings?.segments])
 
@@ -223,7 +223,7 @@ const SecondHalf = () => {
             assessment1,
             assessment2,
             assessment3,
-        )
+        )?.filter((ma) => ma.total !== 0) ?? []
     }, [
         allSubjects,
         assessment2,
@@ -243,7 +243,7 @@ const SecondHalf = () => {
             assessment2,
             assessment3,
             assessment4,
-        )
+        )?.filter((ma) => ma.total !== 0) ?? []
     }, [
         allSubjects,
         assessment2,
@@ -612,8 +612,8 @@ const SecondHalf = () => {
         // extraActivities,
         // newActivities,
         // hideActivities,
-        // scoreGradingData,
-        // newScoreGrades,
+        scoreGradingData,
+        newScoreGrades,
         // newPsychDev,
         // newPsychSkill,
         // newPupilReport,
@@ -1146,7 +1146,7 @@ const SecondHalf = () => {
                                                         {/* class average value */}
                                                         <Title
                                                             text={
-                                                                rs.subject_average
+                                                                rs.subject_average?.toFixed(1)
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
@@ -1246,7 +1246,7 @@ const SecondHalf = () => {
                                                         {/* class average value */}
                                                         <Title
                                                             text={
-                                                                rs.subject_average
+                                                                rs?.subject_average?.toFixed(1)
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
@@ -1355,7 +1355,7 @@ const SecondHalf = () => {
                                                         {/* class average value */}
                                                         <Title
                                                             text={
-                                                                rs.subject_average
+                                                                rs.subject_average?.toFixed(1)
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
@@ -1473,7 +1473,7 @@ const SecondHalf = () => {
                                                         {/* class average value */}
                                                         <Title
                                                             text={
-                                                                rs.subject_average
+                                                                rs.subject_average?.toFixed(1)
                                                             }
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
@@ -1908,7 +1908,9 @@ const SecondHalf = () => {
                                                                           scoreGradingData,
                                                                           cm[
                                                                               'Average Score'
-                                                                          ],
+                                                                          ]?.toFixed(
+                                                                              0,
+                                                                          ),
                                                                       )?.remark
                                                                     : '---'
                                                             }
