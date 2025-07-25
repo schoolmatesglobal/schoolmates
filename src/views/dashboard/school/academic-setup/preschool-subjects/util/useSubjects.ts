@@ -4,7 +4,10 @@ import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { uniqueArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
+import _ from 'lodash'
 import { preschoolSubjectsTagValuesAtom, useSubjectStore } from './subjectStore'
+import { GetCurrentAcademicPeriodD } from '@/services/api-types'
+import { OptionType } from '@/@types/common'
 
 export const useSubjects = () => {
     const apiServices = new APIServices()
@@ -12,6 +15,37 @@ export const useSubjects = () => {
         useSubjectStore((state) => state)
 
     const tagValues = useAtomValue(preschoolSubjectsTagValuesAtom)
+
+    // get current academic period ////
+    const getCurrentAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getCurrentAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            // console.log({ capData: data })
+            const res = data?.data
+            return res ?? ({} as GetCurrentAcademicPeriodD)
+        },
+    })
+
+    // get academic period ////
+    const getAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            const res = data?.data
+            const sessionOpts = res?.map((item) => ({
+                value: item.session,
+                label: item.session,
+            }))
+            const sorted = _?.sortBy(sessionOpts, 'value')
+            console.log({ capData: data, res, sessionOpts, sorted })
+            return sorted ?? ([] as OptionType[])
+        },
+    })
 
     // getPreschoolSubjects
     const getPreschoolSubjects = useQuery({
@@ -132,6 +166,8 @@ export const useSubjects = () => {
     })
 
     useAutoSignOutOn401([
+        getCurrentAcademicPeriod.error,
+        getAcademicPeriod.error,
         getPreschoolSubjects.error,
         deleteSubject.error,
         postSubject.error,
@@ -147,5 +183,7 @@ export const useSubjects = () => {
         filterValue,
         setFilterValue,
         getPreschoolSubjects,
+        getCurrentAcademicPeriod,
+        getAcademicPeriod,
     }
 }

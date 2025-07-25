@@ -1,40 +1,70 @@
 import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Dialog, Select } from '@/components/ui'
-import { useDesignation } from '@/utils/useDesignation'
 import {
     periodOptions,
-    sessionOptions,
-    termOptions,
+    termOptions
 } from '@/views/dashboard/academic-works/results/compute/util/constant'
-import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
 import { useAtom } from 'jotai'
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
     OptionState,
     preschoolSubjectsTagValuesAtom,
 } from '../util/subjectStore'
+import { useSubjects } from '../util/useSubjects'
 
-const defaultDialogState: OptionState = {
-    session: null,
-    term: null,
-    period: null,
-    class: null,
-}
+// const defaultDialogState: OptionState = {
+//     session: null,
+//     term: null,
+//     period: null,
+//     class: null,
+// }
 
 const PreschoolSubjectsHeader: React.FC = () => {
-    const { isAdminPrincipal, isPreSchool } = useDesignation()
-    const { getPreschoolClasses } = useView()
-    const classOptions = getPreschoolClasses?.data || []
+    // const { isAdminPrincipal, isPreSchool } = useDesignation()
+    // const { getPreschoolClasses } = useView()
+    const {
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+        getAcademicPeriod: { data: academicPeriods },
+    } = useSubjects()
+    // const classOptions = getPreschoolClasses?.data || []
 
     const [dialogOpen, setDialogOpen] = React.useState(false)
-    const [dialogValues, setDialogValues] =
-        React.useState<OptionState>(defaultDialogState)
+    const [dialogValues, setDialogValues] = React.useState<OptionState>({
+        session: null,
+        term: null,
+        period: null,
+        class: null,
+    })
     const [tagValues, setTagValues] = useAtom(preschoolSubjectsTagValuesAtom)
 
     // Sync dialog values with atom when opening
-    React.useEffect(() => {
-        if (dialogOpen) setDialogValues(tagValues)
-    }, [dialogOpen])
+    // React.useEffect(() => {
+    //     if (dialogOpen) setDialogValues(tagValues)
+    // }, [dialogOpen])
+
+    useEffect(() => {
+        setDialogValues({
+            ...dialogValues,
+            period: {
+                value: currentAcademicPeriod?.period,
+                label: currentAcademicPeriod?.period,
+            },
+            term: {
+                value: currentAcademicPeriod?.term,
+                label: currentAcademicPeriod?.term,
+            },
+            session: {
+                value: currentAcademicPeriod?.session,
+                label: currentAcademicPeriod?.session,
+            },
+        })
+    }, [currentAcademicPeriod])
+
+    console.log({
+        currentAcademicPeriod,
+        academicPeriods,
+        dialogValues,
+    })
 
     return (
         <div className="mb-0">
@@ -113,7 +143,8 @@ const PreschoolSubjectsHeader: React.FC = () => {
                         <Select
                             isSearchable={false}
                             placeholder="Select Session"
-                            options={sessionOptions}
+                            options={academicPeriods ?? []}
+                            // options={sessionOptions}
                             value={dialogValues.session}
                             onChange={(value) =>
                                 setDialogValues((prev) => ({

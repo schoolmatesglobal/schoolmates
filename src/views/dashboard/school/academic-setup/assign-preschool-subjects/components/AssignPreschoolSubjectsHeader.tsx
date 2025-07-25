@@ -1,41 +1,67 @@
-import React from 'react'
+import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Dialog, Select } from '@/components/ui'
-import { useAtom, useAtomValue } from 'jotai'
+import { useDesignation } from '@/utils/useDesignation'
+import {
+    periodOptions,
+    termOptions
+} from '@/views/dashboard/academic-works/results/compute/util/constant'
+import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
+import { useAtom } from 'jotai'
+import React, { useEffect } from 'react'
 import {
     assignPreschoolSubjectsTagValuesAtom,
     OptionState,
 } from '../util/subjectStore'
-import { TagComp } from '@/components/my_components/TagComp'
-import { useDesignation } from '@/utils/useDesignation'
-import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
-import {
-    sessionOptions,
-    termOptions,
-    periodOptions,
-} from '@/views/dashboard/academic-works/results/compute/util/constant'
+import { useSubjects } from '../util/useSubjects'
 
-const defaultDialogState: OptionState = {
-    session: null,
-    term: null,
-    period: null,
-    class: null,
-}
+// const defaultDialogState: OptionState = {
+//     session: null,
+//     term: null,
+//     period: null,
+//     class: null,
+// }
 
 const AssignPreschoolSubjectsHeader: React.FC = () => {
-    const { isAdminPrincipal, isPreSchool } = useDesignation()
+    const { isAdminPrincipal,  } = useDesignation()
     const { getPreschoolClasses } = useView()
+    const {
+        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+        getAcademicPeriod: { data: academicPeriods },
+    } = useSubjects()
     const classOptions = getPreschoolClasses?.data || []
 
     const [dialogOpen, setDialogOpen] = React.useState(false)
-    const [dialogValues, setDialogValues] =
-        React.useState<OptionState>(defaultDialogState)
+    const [dialogValues, setDialogValues] = React.useState<OptionState>({
+        session: null,
+        term: null,
+        period: null,
+        class: null,
+    })
     const [tagValues, setTagValues] = useAtom(
         assignPreschoolSubjectsTagValuesAtom,
     )
 
-    React.useEffect(() => {
-        if (dialogOpen) setDialogValues(tagValues)
-    }, [dialogOpen])
+    // React.useEffect(() => {
+    //     if (dialogOpen) setDialogValues(tagValues)
+    // }, [dialogOpen])
+
+    useEffect(() => {
+        setDialogValues({
+            ...dialogValues,
+            period: {
+                value: currentAcademicPeriod?.period,
+                label: currentAcademicPeriod?.period,
+            },
+            term: {
+                value: currentAcademicPeriod?.term,
+                label: currentAcademicPeriod?.term,
+            },
+            session: {
+                value: currentAcademicPeriod?.session,
+                label: currentAcademicPeriod?.session,
+            },
+        })
+    }, [currentAcademicPeriod])
 
     return (
         <div className="mb-0">
@@ -114,7 +140,8 @@ const AssignPreschoolSubjectsHeader: React.FC = () => {
                         <Select
                             isSearchable={false}
                             placeholder="Select Session"
-                            options={sessionOptions}
+                            options={academicPeriods ?? []}
+                            // options={sessionOptions}
                             value={dialogValues.session}
                             onChange={(value) =>
                                 setDialogValues((prev) => ({

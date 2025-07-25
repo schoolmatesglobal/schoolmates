@@ -30,7 +30,6 @@ const AssignPreschoolSubjectListTable = ({
         getPreschoolSubjectsByClass: {
             data: preschoolSubjectsByClass,
             isFetching: getPreschoolSubjectsByClass,
-            
         },
         // postPreschoolSubjectByClass: {
         //    mutate:  postPreschoolSubjectByClass,
@@ -86,9 +85,7 @@ const AssignPreschoolSubjectListTable = ({
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">
-                        SUBJECT
-                    </p>
+                    <p className="text-black font-bold text-center">SUBJECT</p>
                 ),
                 accessorKey: 'subject',
                 enableSorting: false,
@@ -147,13 +144,16 @@ const AssignPreschoolSubjectListTable = ({
         newTableData.sort = sort
         setTableData(newTableData)
     }
-    const allFetching = getPreschoolSubjectsPending || getPreschoolSubjectsByClass || preschoolsFetching
+    const allFetching =
+        getPreschoolSubjectsPending ||
+        getPreschoolSubjectsByClass ||
+        preschoolsFetching
     useEffect(() => {
         if (!isMounted.current) {
             isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 20,
+                pageSize: 500,
                 query: '',
                 sort: { order: '', key: '' },
             })
@@ -304,7 +304,14 @@ const AssignPreschoolSubjectListTable = ({
             setSelectedSubjects(preselected)
         }
         // Only run when preschoolSubjectsByClass changes
-    }, [preschoolSubjectsByClass, ])
+    }, [preschoolSubjectsByClass])
+
+    console.log({
+        tableDataSafe,
+        subjectData,
+        preschoolSubjects,
+        tableData,
+    })
 
     return (
         <>
@@ -324,8 +331,8 @@ const AssignPreschoolSubjectListTable = ({
                     key={tagValues?.class?.value || 'assign-pre-table'}
                     selectable
                     withBorders
-                    hasPagination={true}
-                    pageSizes={[20, 50]}
+                    hasPagination={false}
+                    pageSizes={[20, 50, 100, 200]}
                     headerClassName="bg-black/10"
                     columns={columns}
                     data={tableDataSafe}

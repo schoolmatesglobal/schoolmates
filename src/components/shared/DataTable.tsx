@@ -49,6 +49,7 @@ type DataTableProps<T> = {
     onSelectChange?: (num: number) => void
     onSort?: (sort: OnSortParam) => void
     pageSizes?: number[]
+    // defaultPageSize?: number
     selectable?: boolean
     skeletonAvatarColumns?: number[]
     skeletonAvatarProps?: SkeletonProps
@@ -130,6 +131,7 @@ function DataTable<T>(props: DataTableProps<T>) {
         onSelectChange,
         onSort,
         pageSizes,
+        // defaultPageSize = 20,
         selectable = false,
         skeletonAvatarProps,
         pagingData = {
