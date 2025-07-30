@@ -215,15 +215,17 @@ const SecondHalf = () => {
     }, [allSubjects, assessment2, assessment3, exam, scoreSettings?.segments])
 
     const merged4 = useMemo(() => {
-        return mergedArrays2(
-            scoreSettings?.segments,
-            allSubjects,
-            exam,
-            undefined,
-            assessment1,
-            assessment2,
-            assessment3,
-        )?.filter((ma) => ma.total !== 0) ?? []
+        return (
+            mergedArrays2(
+                scoreSettings?.segments,
+                allSubjects,
+                exam,
+                undefined,
+                assessment1,
+                assessment2,
+                assessment3,
+            )?.filter((ma) => ma.total !== 0) ?? []
+        )
     }, [
         allSubjects,
         assessment2,
@@ -234,16 +236,18 @@ const SecondHalf = () => {
     ])
 
     const merged5 = useMemo(() => {
-        return mergedArrays2(
-            scoreSettings?.segments,
-            allSubjects,
-            exam,
-            undefined,
-            assessment1,
-            assessment2,
-            assessment3,
-            assessment4,
-        )?.filter((ma) => ma.total !== 0) ?? []
+        return (
+            mergedArrays2(
+                scoreSettings?.segments,
+                allSubjects,
+                exam,
+                undefined,
+                assessment1,
+                assessment2,
+                assessment3,
+                assessment4,
+            )?.filter((ma) => ma.total !== 0) ?? []
+        )
     }, [
         allSubjects,
         assessment2,
@@ -880,28 +884,33 @@ const SecondHalf = () => {
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
-                                            <Block
-                                                title="GRADE"
-                                                value={
-                                                    endOfTermResults?.student_average
-                                                        ? getScoreRemark(
-                                                              scoreGradingData,
-                                                              endOfTermResults?.student_average,
-                                                          )?.grade
+                                            {hasGradePoint ? (
+                                                <Block
+                                                    title="GRADE POINT"
+                                                    value={
+                                                         endOfTermResults?.gpa
+                                                        ? endOfTermResults?.gpa
                                                         : '---'
-                                                }
-                                                // value={
-                                                //     studentAvg
-                                                //         ? getScoreRemark(
-                                                //               scoreGradingData,
-                                                //               studentAvg,
-                                                //           )?.grade
-                                                //         : '---'
-                                                // }
-                                                className="col-span-2"
-                                                // className="col-span-1"
-                                                titleWrap={false}
-                                            />
+                                                    }
+                                                    className="col-span-2"
+                                                    titleWrap={false}
+                                                />
+                                            ) : (
+                                                <Block
+                                                    title="GRADE"
+                                                    value={
+                                                        endOfTermResults?.student_average
+                                                            ? getScoreRemark(
+                                                                  scoreGradingData,
+                                                                  endOfTermResults?.student_average,
+                                                              )?.grade
+                                                            : '---'
+                                                    }
+                                                    className="col-span-2"
+                                                    titleWrap={false}
+                                                />
+                                            )}
+
                                             {/* <Block
                                                 title="POSITION"
                                                 value={
@@ -1145,9 +1154,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average?.toFixed(1)
-                                                            }
+                                                            text={rs.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1245,9 +1254,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs?.subject_average?.toFixed(1)
-                                                            }
+                                                            text={rs?.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1323,7 +1332,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    rs.assessment2
+                                                                    rs?.assessment2
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1332,7 +1341,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    rs.assessment3
+                                                                    rs?.assessment3
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1354,9 +1363,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average?.toFixed(1)
-                                                            }
+                                                            text={rs.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1472,9 +1481,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average?.toFixed(1)
-                                                            }
+                                                            text={rs.subject_average?.toFixed(
+                                                                1,
+                                                            )}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "

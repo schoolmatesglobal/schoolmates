@@ -201,15 +201,17 @@ const SecondHalf = () => {
     }, [allSubjects, assessment2, assessment3, exam, scoreSettings?.segments])
 
     const merged4 = useMemo(() => {
-        return mergedArrays2(
-            scoreSettings?.segments,
-            allSubjects,
-            exam,
-            undefined,
-            assessment1,
-            assessment2,
-            assessment3,
-        )?.filter((ma) => ma.total !== 0) ?? []
+        return (
+            mergedArrays2(
+                scoreSettings?.segments,
+                allSubjects,
+                exam,
+                undefined,
+                assessment1,
+                assessment2,
+                assessment3,
+            )?.filter((ma) => ma.total !== 0) ?? []
+        )
     }, [
         allSubjects,
         assessment2,
@@ -220,16 +222,18 @@ const SecondHalf = () => {
     ])
 
     const merged5 = useMemo(() => {
-        return mergedArrays2(
-            scoreSettings?.segments,
-            allSubjects,
-            exam,
-            undefined,
-            assessment1,
-            assessment2,
-            assessment3,
-            assessment4,
-        )?.filter((ma) => ma.total !== 0) ?? []
+        return (
+            mergedArrays2(
+                scoreSettings?.segments,
+                allSubjects,
+                exam,
+                undefined,
+                assessment1,
+                assessment2,
+                assessment3,
+                assessment4,
+            )?.filter((ma) => ma.total !== 0) ?? []
+        )
     }, [
         allSubjects,
         assessment2,
@@ -858,28 +862,32 @@ const SecondHalf = () => {
                                                 className="col-span-2"
                                                 titleWrap={false}
                                             />
-                                            <Block
-                                                title="GRADE"
-                                                value={
-                                                    endOfTermResults?.student_average
-                                                        ? getScoreRemark(
-                                                              scoreGradingData,
-                                                              endOfTermResults?.student_average,
-                                                          )?.grade
-                                                        : '---'
-                                                }
-                                                // value={
-                                                //     studentAvg
-                                                //         ? getScoreRemark(
-                                                //               scoreGradingData,
-                                                //               studentAvg,
-                                                //           )?.grade
-                                                //         : '---'
-                                                // }
-                                                className="col-span-2"
-                                                // className="col-span-1"
-                                                titleWrap={false}
-                                            />
+                                            {hasGradePoint ? (
+                                                <Block
+                                                    title="GRADE POINT"
+                                                    value={
+                                                        endOfTermResults?.gpa
+                                                            ? endOfTermResults?.gpa
+                                                            : '---'
+                                                    }
+                                                    className="col-span-2"
+                                                    titleWrap={false}
+                                                />
+                                            ) : (
+                                                <Block
+                                                    title="GRADE"
+                                                    value={
+                                                        endOfTermResults?.student_average
+                                                            ? getScoreRemark(
+                                                                  scoreGradingData,
+                                                                  endOfTermResults?.student_average,
+                                                              )?.grade
+                                                            : '---'
+                                                    }
+                                                    className="col-span-2"
+                                                    titleWrap={false}
+                                                />
+                                            )}
                                             {/* <Block
                                                 title="POSITION"
                                                 value={
