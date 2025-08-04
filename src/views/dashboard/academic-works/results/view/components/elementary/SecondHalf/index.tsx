@@ -6,10 +6,10 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useResumption } from '@/views/dashboard/school/academic-setup/academic-dates/util/useResumption'
 import type { ApexOptions } from 'apexcharts'
 import html2canvas from 'html2canvas-pro'
-import jsPDF from 'jspdf'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
+import { useReactToPrint } from 'react-to-print'
 import {
     ComputedActivity,
     ensureEvenGrade,
@@ -330,6 +330,8 @@ const SecondHalf = () => {
 
     const contentRef = useRef<HTMLDivElement>(null) // Reference for the content to print
 
+    const newSelectedStudent = isStudent ? user : selectedStudent
+
     const generateFilename = () => {
         const student = newSelectedStudent
         const surname = (student?.surname || '')
@@ -346,10 +348,7 @@ const SecondHalf = () => {
                 ? `${surname}-${firstname}`
                 : surname || firstname
         if (middlename) namePart += `_${middlename}`
-        const half = (tagValues?.period?.label || 'Half').replace(
-            /\s+/g,
-            '-',
-        )
+        const half = (tagValues?.period?.label || 'Half').replace(/\s+/g, '-')
         const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
         let session = (tagValues?.session?.label || 'Session').replace(
             /\s*[/_\s]+\s*/g,
@@ -391,51 +390,22 @@ const SecondHalf = () => {
         }
     }
 
-    const handlePrintPDF = async () => {
-        if (contentRef.current) {
+    const handlePrintPDF = useReactToPrint({
+        contentRef,
+        documentTitle: generateFilename(),
+        onBeforePrint: () => {
             setLoading(true)
-            const images = contentRef.current.querySelectorAll('img')
-            await Promise.all(
-                Array.from(images).map((img) => {
-                    if (img.complete) return Promise.resolve()
-                    return new Promise((resolve) => {
-                        img.onload = img.onerror = resolve
-                    })
-                }),
-            )
-            const filename = generateFilename()
-            const canvas = await html2canvas(contentRef.current, {
-                useCORS: true,
-                scale: 2, // Higher quality for PDF
-            })
-            const imgData = canvas.toDataURL('image/png')
-            const pdf = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4',
-            })
-            const imgWidth = 210 // A4 width in mm
-            const pageHeight = 295 // A4 height in mm
-            const imgHeight = (canvas.height * imgWidth) / canvas.width
-            let heightLeft = imgHeight
-            let position = 0
-
-            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
-            heightLeft -= pageHeight
-
-            while (heightLeft >= 0) {
-                position = heightLeft - imgHeight
-                pdf.addPage()
-                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
-                heightLeft -= pageHeight
-            }
-
-            pdf.save(`${filename}.pdf`)
+            return Promise.resolve()
+        },
+        onAfterPrint: () => {
             setLoading(false)
-        }
-    }
+        },
+        onPrintError: () => {
+            setLoading(false)
+        },
+    })
 
-    const newSelectedStudent = isStudent ? user : selectedStudent
+    // const handlePrintPDF = handlePrint
     const placeholder =
         newSelectedStudent?.gender?.toLowerCase() === 'male'
             ? '/img/avatars/placeholder.png'
@@ -1182,9 +1152,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* subject average value */}
                                                         <Title
-                                                            text={Number(rs.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1236,7 +1206,8 @@ const SecondHalf = () => {
                                             })}
                                         {!subjectsLoading &&
                                             is2020 &&
-                                            merged3?.map((rs) => {
+                                            //eslint-disable-next-line
+                                            merged3?.map((rs: any) => {
                                                 return (
                                                     <div
                                                         key={rs.id}
@@ -1283,9 +1254,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={Number(rs.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1336,7 +1307,8 @@ const SecondHalf = () => {
                                             })}
                                         {!subjectsLoading &&
                                             is201010 &&
-                                            merged4?.map((rs) => {
+                                            //eslint-disable-next-line
+                                            merged4?.map((rs: any) => {
                                                 return (
                                                     <div
                                                         key={rs.id}
@@ -1392,9 +1364,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={Number(rs.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1445,7 +1417,8 @@ const SecondHalf = () => {
                                             })}
                                         {!subjectsLoading &&
                                             is10101010 &&
-                                            merged5?.map((rs) => {
+                                            //eslint-disable-next-line
+                                            merged5?.map((rs: any) => {
                                                 return (
                                                     <div
                                                         key={rs.id}

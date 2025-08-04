@@ -2,7 +2,7 @@ import { TagComp } from '@/components/my_components/TagComp'
 import { Button, Skeleton, Switcher } from '@/components/ui'
 import { useAtom, useAtomValue } from 'jotai'
 import React, { useCallback, useEffect } from 'react'
-import { HiDownload } from 'react-icons/hi'
+import { HiDownload, HiPrinter } from 'react-icons/hi'
 import { useView } from '../../../util/useView'
 import {
     resultStatusAtom,
@@ -14,7 +14,6 @@ import {
 import { useDesignation } from '@/utils/useDesignation'
 import { toastUtil } from '@/utils/toastUtil'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { VscFilePdf } from 'react-icons/vsc'
 
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
@@ -162,19 +161,19 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
                         size="md"
                         variant="solid"
                         icon={<HiDownload />}
-                        onClick={() => handlePrint()}
                         loading={loading}
+                        onClick={() => handlePrint()}
                     >
-                        Image
+                        Save
                     </Button>
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<VscFilePdf />}
-                        onClick={() => handlePrintPDF()}
+                        icon={<HiPrinter />}
                         loading={loading}
+                        onClick={() => handlePrintPDF()}
                     >
-                        PDF
+                        Print
                     </Button>
                     {!isStudent && (
                         <>

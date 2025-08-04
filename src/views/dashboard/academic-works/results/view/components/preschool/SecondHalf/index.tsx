@@ -6,8 +6,7 @@ import classNames from 'classnames'
 import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FaCheck } from 'react-icons/fa6'
-import html2canvas from 'html2canvas-pro'
-import jsPDF from 'jspdf'
+import { useReactToPrint } from 'react-to-print'
 import {
     ComputedActivity,
     ensureMultipleOfSix,
@@ -89,74 +88,89 @@ const SecondHalf = () => {
         return filename
     }
 
-    const handlePrint = async () => {
-        if (contentRef.current) {
+    const handlePrint = useReactToPrint({
+        contentRef,
+        documentTitle: generateFilename(),
+        onBeforePrint: () => {
             setLoading(true)
-            const images = contentRef.current.querySelectorAll('img')
-            await Promise.all(
-                Array.from(images).map((img) => {
-                    if (img.complete) return Promise.resolve()
-                    return new Promise((resolve) => {
-                        img.onload = img.onerror = resolve
-                    })
-                }),
-            )
-            const filename = generateFilename()
-            const canvas = await html2canvas(contentRef.current, {
-                useCORS: true,
-            })
-            const image = canvas.toDataURL('image/png')
-            const link = document.createElement('a')
-            link.href = image
-            link.download = `${filename}.png`
-            link.click()
+            return Promise.resolve()
+        },
+        onAfterPrint: () => {
             setLoading(false)
-        }
-    }
-
-    const handlePrintPDF = async () => {
-        if (contentRef.current) {
-            setLoading(true)
-            const images = contentRef.current.querySelectorAll('img')
-            await Promise.all(
-                Array.from(images).map((img) => {
-                    if (img.complete) return Promise.resolve()
-                    return new Promise((resolve) => {
-                        img.onload = img.onerror = resolve
-                    })
-                }),
-            )
-            const filename = generateFilename()
-            const canvas = await html2canvas(contentRef.current, {
-                useCORS: true,
-                scale: 2, // Higher quality for PDF
-            })
-            const imgData = canvas.toDataURL('image/png')
-            const pdf = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4',
-            })
-            const imgWidth = 210 // A4 width in mm
-            const pageHeight = 295 // A4 height in mm
-            const imgHeight = (canvas.height * imgWidth) / canvas.width
-            let heightLeft = imgHeight
-            let position = 0
-
-            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
-            heightLeft -= pageHeight
-
-            while (heightLeft >= 0) {
-                position = heightLeft - imgHeight
-                pdf.addPage()
-                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
-                heightLeft -= pageHeight
+        },
+        onPrintError: () => {
+            setLoading(false)
+        },
+        pageStyle: `
+            @page {
+                size: A4;
+                margin: 10mm;
             }
+            @media print {
+                body {
+                    font-size: 12px;
+                    line-height: 1.4;
+                    color: black !important;
+                    background: white !important;
+                }
+                .grid {
+                    display: grid !important;
+                }
+                .grid-cols-12 {
+                    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+                }
+                .col-span-1 { grid-column: span 1 / span 1 !important; }
+                .col-span-2 { grid-column: span 2 / span 2 !important; }
+                .col-span-3 { grid-column: span 3 / span 3 !important; }
+                .col-span-4 { grid-column: span 4 / span 4 !important; }
+                .col-span-5 { grid-column: span 5 / span 5 !important; }
+                .col-span-6 { grid-column: span 6 / span 6 !important; }
+                .col-span-7 { grid-column: span 7 / span 7 !important; }
+                .col-span-8 { grid-column: span 8 / span 8 !important; }
+                .col-span-9 { grid-column: span 9 / span 9 !important; }
+                .col-span-10 { grid-column: span 10 / span 10 !important; }
+                .col-span-11 { grid-column: span 11 / span 11 !important; }
+                .col-span-12 { grid-column: span 12 / span 12 !important; }
+                .flex { display: flex !important; }
+                .border { border: 1px solid black !important; }
+                .border-t { border-top: 1px solid black !important; }
+                .border-b { border-bottom: 1px solid black !important; }
+                .border-l { border-left: 1px solid black !important; }
+                .border-r { border-right: 1px solid black !important; }
+                .bg-gray-100 { background-color: #f3f4f6 !important; }
+                .bg-gray-200 { background-color: #e5e7eb !important; }
+                .text-center { text-align: center !important; }
+                .text-left { text-align: left !important; }
+                .text-right { text-align: right !important; }
+                .font-bold { font-weight: bold !important; }
+                .font-semibold { font-weight: 600 !important; }
+                .text-xs { font-size: 0.75rem !important; }
+                .text-sm { font-size: 0.875rem !important; }
+                .text-base { font-size: 1rem !important; }
+                .text-lg { font-size: 1.125rem !important; }
+                .text-xl { font-size: 1.25rem !important; }
+                .p-1 { padding: 0.25rem !important; }
+                .p-2 { padding: 0.5rem !important; }
+                .p-3 { padding: 0.75rem !important; }
+                .p-4 { padding: 1rem !important; }
+                .px-1 { padding-left: 0.25rem; padding-right: 0.25rem !important; }
+                .px-2 { padding-left: 0.5rem; padding-right: 0.5rem !important; }
+                .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem !important; }
+                .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem !important; }
+                .h-4 { height: 1rem !important; }
+                .h-6 { height: 1.5rem !important; }
+                .h-8 { height: 2rem !important; }
+                .w-full { width: 100% !important; }
+                .min-h-screen { min-height: auto !important; }
+                .rotate-90 { transform: rotate(90deg) !important; }
+                .rotate-180 { transform: rotate(180deg) !important; }
+                .rotate-270 { transform: rotate(270deg) !important; }
+                .no-print { display: none !important; }
+            }
+        `,
+    })
 
-            pdf.save(`${filename}.pdf`)
-            setLoading(false)
-        }
-    }
+    const handlePrintPDF = handlePrint
 
     const tagValues = useAtomValue(tagValuesAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(
@@ -168,20 +182,20 @@ const SecondHalf = () => {
 
     const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
 
-    function sortItemsByValueAndName(
-        items: ComputedActivity[],
-    ): ComputedActivity[] {
-        return [...items].sort((a, b) => {
-            // const a1 = a?.name as string
-            // const b1 = b?.name as string
-            if (b.value !== a.value) {
-                return (
-                    parseInt(b?.value as string) - parseInt(a?.value as string)
-                ) // Sort "1" before "0"
-            }
-            // return a1.localeCompare(b1) // Sort alphabetically
-        })
-    }
+   function sortItemsByValueAndName(
+    items: ComputedActivity[],
+): ComputedActivity[] {
+    return [...items].sort((a: ComputedActivity, b: ComputedActivity) => {
+        const aValue = a?.value as string | undefined;
+        const bValue = b?.value as string | undefined;
+
+        if (!aValue || !bValue) return 0;
+        if (bValue !== aValue) {
+            return parseInt(bValue) - parseInt(aValue); // Sort "1" before "0"
+        }
+        return 0;
+    });
+}
 
     const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =

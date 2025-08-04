@@ -4,6 +4,8 @@ import { StudentD, toSentenceCase, trimText } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useRef, useState } from 'react'
 import html2canvas from 'html2canvas-pro'
+import { useReactToPrint } from 'react-to-print'
+// import jsPDF from 'jspdf'
 // import Heading from '../../../results-view/components/ResultHeading'
 // import Title from '../../../results-view/components/ResultTitle'
 import { useBroadSheet } from '../../util/useBroadSheet'
@@ -12,11 +14,60 @@ import Header from './Header'
 import Heading from '../../../view/components/ResultHeading'
 import Title from '../../../view/components/ResultTitle'
 import { getScoreRemark } from '../../../view/util/constant'
+import { useAtomValue } from 'jotai'
+import { tagValuesAtom } from '../../util/store'
 // import { getScoreRemark } from '../../../results-view/util/constant'
 
 const PreSchool = () => {
     const contentRef = useRef<HTMLDivElement>(null)
     const [loading, setLoading] = useState(false)
+
+    const generateFilename = () => {
+        const { user } = useDesignation()
+        const tagValues = useAtomValue(tagValuesAtom)
+        const classN = (user?.class_assigned || user?.class || 'CLASS')
+            .replace(/\s+/g, '-')
+            .toUpperCase()
+        const half = (tagValues?.period?.label || 'Half').replace(
+            /\s+/g,
+            '-',
+        )
+        const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+        let session = (tagValues?.session?.label || 'Session').replace(
+            /\s*[/_\s]+\s*/g,
+            '-',
+        )
+        const classSan = classN.replace(/[^A-Z0-9-]/gi, '')
+        const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+        const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+        session = session.replace(/[^0-9-]/g, '')
+        let filename = `${classSan}_${halfSan}_${termSan}_${session}`
+        filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+        filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+        if (!filename) filename = 'Broadsheet'
+        return filename
+    }
+
+    const handlePrintPDF = useReactToPrint({
+        contentRef,
+        documentTitle: `Broadsheet - ${generateFilename()}`,
+        onBeforePrint: () => {
+            console.log('PDF button clicked')
+            console.log('contentRef.current:', contentRef.current)
+            setLoading(true)
+            return Promise.resolve()
+        },
+        onAfterPrint: () => {
+            console.log('Print dialog closed')
+            setTimeout(() => setLoading(false), 100)
+        },
+        onPrintError: (error) => {
+            console.error('Print error:', error)
+            setLoading(false)
+        },
+        
+    })
+
     const handlePrint = async () => {
         if (contentRef.current) {
             setLoading(true)
@@ -29,28 +80,7 @@ const PreSchool = () => {
                     })
                 }),
             )
-            // Compose filename (customize as needed)
-            const { user, tagValues } = useDesignation()
-            const classN = (user?.class_assigned || user?.class || 'CLASS')
-                .replace(/\s+/g, '-')
-                .toUpperCase()
-            const half = (tagValues?.period?.label || 'Half').replace(
-                /\s+/g,
-                '-',
-            )
-            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
-            let session = (tagValues?.session?.label || 'Session').replace(
-                /\s*[/_\s]+\s*/g,
-                '-',
-            )
-            const classSan = classN.replace(/[^A-Z0-9-]/gi, '')
-            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
-            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
-            session = session.replace(/[^0-9-]/g, '')
-            let filename = `${classSan}_${halfSan}_${termSan}_${session}`
-            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
-            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
-            if (!filename) filename = 'Broadsheet'
+            const filename = generateFilename()
             const canvas = await html2canvas(contentRef.current, {
                 useCORS: true,
             })
@@ -157,6 +187,7 @@ const PreSchool = () => {
                     <Header
                         subjectsLoading={allFetching}
                         handlePrint={handlePrint}
+                        handlePrintPDF={handlePrintPDF}
                         loading={loading}
                     />
                 ),

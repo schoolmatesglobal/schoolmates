@@ -3,8 +3,7 @@ import { Button, Skeleton } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtomValue } from 'jotai'
 import React from 'react'
-import { HiDownload } from 'react-icons/hi'
-import { VscFilePdf } from 'react-icons/vsc'
+import { HiDownload, HiPrinter } from 'react-icons/hi'
 import {
     cognitiveDevelopmentAtom2,
     evaluationReportAtom2,
@@ -55,11 +54,11 @@ const SecondHalfHeader: React.FC<Props> = ({
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<VscFilePdf />}
+                        icon={<HiPrinter />}
                         loading={loading}
                         onClick={() => handlePrintPDF()}
                     >
-                        PDF
+                        Print
                     </Button>
                 </div>
                 {!isStudent && (

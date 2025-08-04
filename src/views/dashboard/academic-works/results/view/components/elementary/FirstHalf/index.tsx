@@ -3,9 +3,9 @@ import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import html2canvas from 'html2canvas-pro'
-import jsPDF from 'jspdf'
+import { useReactToPrint } from 'react-to-print'
 // import html2canvas from 'html2canvas'
+import html2canvas from 'html2canvas-pro'
 import { mergedArrays } from '../../../util/constant'
 import {
     assessmentAtom,
@@ -23,7 +23,6 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 import FirstHalfHeader from './FirstHalfHeader'
-import _ from 'lodash'
 
 const FirstHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -181,7 +180,6 @@ const FirstHalf = () => {
         if (!filename) filename = 'Result'
         return filename
     }
-
     const handlePrint = async () => {
         if (contentRef.current) {
             setLoading(true)
@@ -207,49 +205,22 @@ const FirstHalf = () => {
         }
     }
 
-    const handlePrintPDF = async () => {
-        if (contentRef.current) {
+    const handlePrintPDF = useReactToPrint({
+        contentRef,
+        documentTitle: generateFilename(),
+        onBeforePrint: () => {
             setLoading(true)
-            const images = contentRef.current.querySelectorAll('img')
-            await Promise.all(
-                Array.from(images).map((img) => {
-                    if (img.complete) return Promise.resolve()
-                    return new Promise((resolve) => {
-                        img.onload = img.onerror = resolve
-                    })
-                }),
-            )
-            const filename = generateFilename()
-            const canvas = await html2canvas(contentRef.current, {
-                useCORS: true,
-                scale: 2, // Higher quality for PDF
-            })
-            const imgData = canvas.toDataURL('image/png')
-            const pdf = new jsPDF({
-                orientation: 'portrait',
-                unit: 'mm',
-                format: 'a4',
-            })
-            const imgWidth = 210 // A4 width in mm
-            const pageHeight = 295 // A4 height in mm
-            const imgHeight = (canvas.height * imgWidth) / canvas.width
-            let heightLeft = imgHeight
-            let position = 0
-
-            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
-            heightLeft -= pageHeight
-
-            while (heightLeft >= 0) {
-                position = heightLeft - imgHeight
-                pdf.addPage()
-                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
-                heightLeft -= pageHeight
-            }
-
-            pdf.save(`${filename}.pdf`)
+            return Promise.resolve()
+        },
+        onAfterPrint: () => {
             setLoading(false)
-        }
-    }
+        },
+        onPrintError: () => {
+            setLoading(false)
+        },
+    })
+
+    // const handlePrintPDF = handlePrint
 
     const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =

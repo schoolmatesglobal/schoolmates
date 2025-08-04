@@ -51,10 +51,10 @@ import Heading from '../../ResultHeading'
 import Title from '../../ResultTitle'
 import SchoolHeader from '../../SchoolHeader'
 // import SecondHalfHeader from './SecondHalfHeader'
-import SecondHalfEndHeader from './SecondHalfEndHeader'
-import _ from 'lodash'
 import { useResumption } from '@/views/dashboard/school/academic-setup/academic-dates/util/useResumption'
 import html2canvas from 'html2canvas-pro'
+import _ from 'lodash'
+import SecondHalfEndHeader from './SecondHalfEndHeader'
 
 const SecondHalf = () => {
     const setResultStatus = useSetAtom(resultStatusAtom)
@@ -71,13 +71,13 @@ const SecondHalf = () => {
 
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom2)
-    const resultStatus = useAtomValue(resultStatusAtom)
-    const resultStatus2 = useAtomValue(resultStatusAtom2)
+    // const resultStatus = useAtomValue(resultStatusAtom)
+    // const resultStatus2 = useAtomValue(resultStatusAtom2)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
 
     const [schoolOpened, setSchoolOpened] = useAtom(schoolOpenedAtom)
     const [timesPresent, setTimesPresent] = useAtom(timesPresentAtom)
-    const [abacus, setAbacus] = useAtom(abacusAtom)
+    const setAbacus = useSetAtom(abacusAtom)
     const [extraActivities, setExtraActivities] = useAtom(extraActivitiesAtom)
     const [hosComment, setHosComment] = useAtom(hosCommentAtom)
     const timesAbsent = useAtomValue(timesAbsentAtom)
@@ -343,6 +343,41 @@ const SecondHalf = () => {
 
     const contentRef = useRef<HTMLDivElement>(null) // Reference for the content to print
 
+    const newSelectedStudent = isStudent ? user : selectedStudent
+
+    const generateFilename = () => {
+        const student = newSelectedStudent
+        const surname = (student?.surname || '')
+            .replace(/\s+/g, '')
+            .toUpperCase()
+        const firstname = (student?.firstname || '')
+            .replace(/\s+/g, '')
+            .toUpperCase()
+        const middlename = (student?.middlename || '')
+            .replace(/\s+/g, '')
+            .toUpperCase()
+        let namePart =
+            surname && firstname
+                ? `${surname}-${firstname}`
+                : surname || firstname
+        if (middlename) namePart += `_${middlename}`
+        const half = (tagValues?.period?.label || 'Half').replace(/\s+/g, '-')
+        const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+        let session = (tagValues?.session?.label || 'Session').replace(
+            /\s*[/_\s]+\s*/g,
+            '-',
+        )
+        namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
+        const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+        const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+        session = session.replace(/[^0-9-]/g, '')
+        let filename = `${namePart}_${halfSan}_${termSan}_${session}`
+        filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+        filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+        if (!filename) filename = 'Result'
+        return filename
+    }
+
     const handlePrint = async () => {
         if (contentRef.current) {
             setLoading(true)
@@ -355,39 +390,7 @@ const SecondHalf = () => {
                     })
                 }),
             )
-            // Compose filename (customize as needed)
-            const student = newSelectedStudent
-            const surname = (student?.surname || '')
-                .replace(/\s+/g, '')
-                .toUpperCase()
-            const firstname = (student?.firstname || '')
-                .replace(/\s+/g, '')
-                .toUpperCase()
-            const middlename = (student?.middlename || '')
-                .replace(/\s+/g, '')
-                .toUpperCase()
-            let namePart =
-                surname && firstname
-                    ? `${surname}-${firstname}`
-                    : surname || firstname
-            if (middlename) namePart += `_${middlename}`
-            const half = (tagValues?.period?.label || 'Half').replace(
-                /\s+/g,
-                '-',
-            )
-            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
-            let session = (tagValues?.session?.label || 'Session').replace(
-                /\s*[/_\s]+\s*/g,
-                '-',
-            )
-            namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
-            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
-            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
-            session = session.replace(/[^0-9-]/g, '')
-            let filename = `${namePart}_${halfSan}_${termSan}_${session}`
-            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
-            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
-            if (!filename) filename = 'Result'
+            const filename = generateFilename()
             const canvas = await html2canvas(contentRef.current, {
                 useCORS: true,
             })
@@ -400,7 +403,23 @@ const SecondHalf = () => {
         }
     }
 
-    const newSelectedStudent = isStudent ? user : selectedStudent
+    const handlePrintPDF = useReactToPrint({
+        contentRef,
+        documentTitle: generateFilename(),
+        onBeforePrint: () => {
+            setLoading(true)
+            return Promise.resolve()
+        },
+        onAfterPrint: () => {
+            setLoading(false)
+        },
+        onPrintError: () => {
+            setLoading(false)
+        },
+    })
+
+    // const handlePrintPDF = handlePrint
+
     const placeholder =
         newSelectedStudent?.gender?.toLowerCase() === 'male'
             ? '/img/avatars/placeholder.png'
@@ -651,6 +670,7 @@ const SecondHalf = () => {
                     <SecondHalfEndHeader
                         subjectsLoading={subjectsLoading}
                         handlePrint={handlePrint}
+                        handlePrintPDF={handlePrintPDF}
                         loading={loading}
                     />
                 ),
@@ -888,9 +908,9 @@ const SecondHalf = () => {
                                                 <Block
                                                     title="GRADE POINT"
                                                     value={
-                                                         endOfTermResults?.gpa
-                                                        ? endOfTermResults?.gpa
-                                                        : '---'
+                                                        endOfTermResults?.gpa
+                                                            ? endOfTermResults?.gpa
+                                                            : '---'
                                                     }
                                                     className="col-span-2"
                                                     titleWrap={false}
@@ -1154,9 +1174,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={Number(rs?.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs?.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1207,7 +1227,8 @@ const SecondHalf = () => {
                                             })}
                                         {!subjectsLoading &&
                                             is2020 &&
-                                            merged3?.map((rs) => {
+                                            //eslint-disable-next-line
+                                            merged3?.map((rs: any) => {
                                                 return (
                                                     <div
                                                         key={rs.id}
@@ -1223,7 +1244,7 @@ const SecondHalf = () => {
                                                         <div className="col-span-2 flex">
                                                             <Title
                                                                 text={
-                                                                    rs.assessment1
+                                                                    rs?.assessment1
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1232,7 +1253,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    rs.assessment2
+                                                                    rs?.assessment2
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1254,9 +1275,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={Number(rs?.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs?.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1307,7 +1328,8 @@ const SecondHalf = () => {
                                             })}
                                         {!subjectsLoading &&
                                             is201010 &&
-                                            merged4?.map((rs) => {
+                                            //eslint-disable-next-line
+                                            merged4?.map((rs: any) => {
                                                 return (
                                                     <div
                                                         key={rs.id}
@@ -1323,7 +1345,7 @@ const SecondHalf = () => {
                                                         <div className="col-span-2 flex">
                                                             <Title
                                                                 text={
-                                                                    rs.assessment1
+                                                                    rs?.assessment1
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1363,9 +1385,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={Number(rs.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -1416,7 +1438,8 @@ const SecondHalf = () => {
                                             })}
                                         {!subjectsLoading &&
                                             is10101010 &&
-                                            merged5?.map((rs) => {
+                                            //eslint-disable-next-line
+                                            merged5?.map((rs: any) => {
                                                 return (
                                                     <div
                                                         key={rs.id}
@@ -1450,7 +1473,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    (rs?.assessment3)
+                                                                    rs?.assessment3
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1481,9 +1504,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={Number(rs?.subject_average)?.toFixed(
-                                                                1,
-                                                            )}
+                                                            text={Number(
+                                                                rs?.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
@@ -2522,8 +2545,12 @@ const SecondHalf = () => {
                                                         state.options as ApexOptions
                                                     }
                                                     series={
-                                                        state.series as ApexAxisChartSeries
+                                                        //eslint-disable-next-line
+                                                        state.series as any
                                                     }
+                                                    // series={
+                                                    //     state.series as ApexAxisChartSeries
+                                                    // }
                                                     type="bar"
                                                     height={450}
                                                     width={1250}
