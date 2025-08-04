@@ -5,8 +5,8 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
 import React, { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { IoPrintOutline } from 'react-icons/io5'
 import { HiDownload } from 'react-icons/hi'
+import { VscFilePdf } from 'react-icons/vsc'
 import {
     assess1StatusAtom,
     assess2StatusAtom,
@@ -22,12 +22,14 @@ import { useView } from '../../../util/useView'
 interface SecondHalfHeaderProps {
     subjectsLoading: boolean
     handlePrint: () => void
+    handlePrintPDF: () => void
     loading?: boolean
 }
 
 const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     subjectsLoading,
     handlePrint,
+    handlePrintPDF,
     loading = false,
 }) => {
     const midtermStatus = useAtomValue(midtermStatusAtom)
@@ -130,15 +132,24 @@ const SecondHalfHeader: React.FC<SecondHalfHeaderProps> = ({
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
             <div className="w-full">
-                <div className="flex items-center space-x-[20px]">
+                <div className="flex items-center space-x-[10px] md:space-x-[20px]">
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<HiDownload />} // Use download icon
-                        onClick={() => handlePrint()}
+                        icon={<HiDownload />}
                         loading={loading}
+                        onClick={() => handlePrint()}
                     >
-                        Save Result
+                        Image
+                    </Button>
+                    <Button
+                        size="md"
+                        variant="solid"
+                        icon={<VscFilePdf />}
+                        loading={loading}
+                        onClick={() => handlePrintPDF()}
+                    >
+                        PDF
                     </Button>
                     {!isStudent && (
                         <>

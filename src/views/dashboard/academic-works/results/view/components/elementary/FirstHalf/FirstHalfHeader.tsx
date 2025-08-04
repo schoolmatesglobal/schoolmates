@@ -14,16 +14,19 @@ import {
 import { useDesignation } from '@/utils/useDesignation'
 import { toastUtil } from '@/utils/toastUtil'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
+import { VscFilePdf } from 'react-icons/vsc'
 
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
     handlePrint: () => void
+    handlePrintPDF: () => void
     loading?: boolean
 }
 
 const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     subjectsLoading,
     handlePrint,
+    handlePrintPDF,
     loading = false,
 }) => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
@@ -154,15 +157,24 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
             <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row md:items-center md:justify-between">
-                <div className="flex items-center space-x-[20px]">
+                <div className="flex items-center space-x-[10px] md:space-x-[20px]">
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<HiDownload />} // Use download icon
+                        icon={<HiDownload />}
                         onClick={() => handlePrint()}
                         loading={loading}
                     >
-                        Save Result
+                        Image
+                    </Button>
+                    <Button
+                        size="md"
+                        variant="solid"
+                        icon={<VscFilePdf />}
+                        onClick={() => handlePrintPDF()}
+                        loading={loading}
+                    >
+                        PDF
                     </Button>
                     {!isStudent && (
                         <>

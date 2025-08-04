@@ -4,6 +4,7 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useAtomValue } from 'jotai'
 import React from 'react'
 import { HiDownload } from 'react-icons/hi'
+import { VscFilePdf } from 'react-icons/vsc'
 import {
     cognitiveDevelopmentAtom,
     evaluationReportAtom,
@@ -12,12 +13,14 @@ import {
 interface FirstHalfHeaderProps {
     subjectsLoading: boolean
     handlePrint: () => void
+    handlePrintPDF: () => void
     loading?: boolean
 }
 
 const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     subjectsLoading,
     handlePrint,
+    handlePrintPDF,
     loading = false,
 }) => {
     const { isStudent } = useDesignation()
@@ -40,15 +43,24 @@ const FirstHalfHeader: React.FC<FirstHalfHeaderProps> = ({
     return (
         <div className="pt-3 pb-3 md:pt-3 md:pb-5 border-b">
             <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row md:items-center md:justify-between">
-                <div className="flex items-center space-x-[20px]">
+                <div className="flex items-center space-x-[10px] md:space-x-[20px]">
                     <Button
                         size="md"
                         variant="solid"
-                        icon={<HiDownload />} // Use download icon
-                        onClick={() => handlePrint()}
+                        icon={<HiDownload />}
                         loading={loading}
+                        onClick={() => handlePrint()}
                     >
-                        Save Result
+                        Image
+                    </Button>
+                    <Button
+                        size="md"
+                        variant="solid"
+                        icon={<VscFilePdf />}
+                        loading={loading}
+                        onClick={() => handlePrintPDF()}
+                    >
+                        PDF
                     </Button>
                     {/* {!isStudent && (
                         <>

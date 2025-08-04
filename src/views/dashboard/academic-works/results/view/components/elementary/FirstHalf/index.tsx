@@ -4,6 +4,7 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import html2canvas from 'html2canvas-pro'
+import jsPDF from 'jspdf'
 // import html2canvas from 'html2canvas'
 import { mergedArrays } from '../../../util/constant'
 import {
@@ -145,10 +146,45 @@ const FirstHalf = () => {
                     ? 'FOURTH ASSESSMENT REPORT'
                     : 'ASSESSMENT REPORT'
 
+    const generateFilename = () => {
+        const student = newSelectedStudent
+        const surname = (student?.surname || '')
+            .replace(/\s+/g, '')
+            .toUpperCase()
+        const firstname = (student?.firstname || '')
+            .replace(/\s+/g, '')
+            .toUpperCase()
+        const middlename = (student?.middlename || '')
+            .replace(/\s+/g, '')
+            .toUpperCase()
+        let namePart =
+            surname && firstname
+                ? `${surname}-${firstname}`
+                : surname || firstname
+        if (middlename) namePart += `_${middlename}`
+        const half = (tagValues?.period?.label || 'Half').replace(
+            /\s+/g,
+            '-',
+        )
+        const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
+        let session = (tagValues?.session?.label || 'Session').replace(
+            /\s*[/_\s]+\s*/g,
+            '-',
+        )
+        namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
+        const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
+        const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
+        session = session.replace(/[^0-9-]/g, '')
+        let filename = `${namePart}_${halfSan}_${termSan}_${session}`
+        filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
+        filename = filename.replace(/^[_-]+|[_-]+$/g, '')
+        if (!filename) filename = 'Result'
+        return filename
+    }
+
     const handlePrint = async () => {
         if (contentRef.current) {
             setLoading(true)
-            // Wait for all images in the content to load
             const images = contentRef.current.querySelectorAll('img')
             await Promise.all(
                 Array.from(images).map((img) => {
@@ -158,48 +194,7 @@ const FirstHalf = () => {
                     })
                 }),
             )
-
-            // Gather info for filename in the requested format
-            const student = newSelectedStudent
-            const surname = (student?.surname || '')
-                .replace(/\s+/g, '')
-                .toUpperCase()
-            const firstname = (student?.firstname || '')
-                .replace(/\s+/g, '')
-                .toUpperCase()
-            const middlename = (student?.middlename || '')
-                .replace(/\s+/g, '')
-                .toUpperCase()
-            let namePart =
-                surname && firstname
-                    ? `${surname}-${firstname}`
-                    : surname || firstname
-            if (middlename) namePart += `_${middlename}`
-
-            // Half, Term, Session
-            const half = (tagValues?.period?.label || 'Half').replace(
-                /\s+/g,
-                '-',
-            )
-            const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
-            let session = (tagValues?.session?.label || 'Session').replace(
-                /\s*[/_\s]+\s*/g,
-                '-',
-            )
-            // Remove any non-alphanumeric, hyphen, or underscore
-            namePart = namePart.replace(/[^A-Z0-9-_]/gi, '')
-            const halfSan = half.replace(/[^A-Za-z0-9-]/g, '')
-            const termSan = term.replace(/[^A-Za-z0-9-]/g, '')
-            session = session.replace(/[^0-9-]/g, '')
-
-            // Join all parts
-            let filename = `${namePart}_${halfSan}_${termSan}_${session}`
-            // Remove double underscores or hyphens
-            filename = filename.replace(/_{2,}/g, '_').replace(/-{2,}/g, '-')
-            // Remove leading/trailing underscores or hyphens
-            filename = filename.replace(/^[_-]+|[_-]+$/g, '')
-            if (!filename) filename = 'Result'
-
+            const filename = generateFilename()
             const canvas = await html2canvas(contentRef.current, {
                 useCORS: true,
             })
@@ -208,6 +203,50 @@ const FirstHalf = () => {
             link.href = image
             link.download = `${filename}.png`
             link.click()
+            setLoading(false)
+        }
+    }
+
+    const handlePrintPDF = async () => {
+        if (contentRef.current) {
+            setLoading(true)
+            const images = contentRef.current.querySelectorAll('img')
+            await Promise.all(
+                Array.from(images).map((img) => {
+                    if (img.complete) return Promise.resolve()
+                    return new Promise((resolve) => {
+                        img.onload = img.onerror = resolve
+                    })
+                }),
+            )
+            const filename = generateFilename()
+            const canvas = await html2canvas(contentRef.current, {
+                useCORS: true,
+                scale: 2, // Higher quality for PDF
+            })
+            const imgData = canvas.toDataURL('image/png')
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4',
+            })
+            const imgWidth = 210 // A4 width in mm
+            const pageHeight = 295 // A4 height in mm
+            const imgHeight = (canvas.height * imgWidth) / canvas.width
+            let heightLeft = imgHeight
+            let position = 0
+
+            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
+            heightLeft -= pageHeight
+
+            while (heightLeft >= 0) {
+                position = heightLeft - imgHeight
+                pdf.addPage()
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight)
+                heightLeft -= pageHeight
+            }
+
+            pdf.save(`${filename}.pdf`)
             setLoading(false)
         }
     }
@@ -335,6 +374,7 @@ const FirstHalf = () => {
                     <FirstHalfHeader
                         subjectsLoading={subjectsLoading}
                         handlePrint={handlePrint}
+                        handlePrintPDF={handlePrintPDF}
                         loading={loading}
                     />
                 ),
