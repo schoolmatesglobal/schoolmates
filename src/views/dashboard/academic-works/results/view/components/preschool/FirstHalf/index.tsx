@@ -38,10 +38,20 @@ const FirstHalf = () => {
     } = useView()
 
     const { isStudent, user } = useDesignation()
+    const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
 
     const contentRef = useRef<HTMLDivElement>(null)
 
+    const tagValues = useAtomValue(tagValuesAtom)
+    const [subjectsLoading, setSubjectsLoading] = useAtom(
+        subjectsLoadingPreAtom,
+    )
+    const [evaR, setEvaluationReport] = useAtom(evaluationReportAtom)
+    const [cogD, setCognitiveDevelopment] = useAtom(cognitiveDevelopmentAtom)
+
     const [loading, setLoading] = useState(false)
+
+    const newSelectedStudent = isStudent ? user : selectedStudent
 
     const generateFilename = () => {
         const student = newSelectedStudent
@@ -160,14 +170,7 @@ const FirstHalf = () => {
 
     const handlePrintPDF = handlePrint
 
-    const tagValues = useAtomValue(tagValuesAtom)
-    const [subjectsLoading, setSubjectsLoading] = useAtom(
-        subjectsLoadingPreAtom,
-    )
-    const [evaR, setEvaluationReport] = useAtom(evaluationReportAtom)
-    const [cogD, setCognitiveDevelopment] = useAtom(cognitiveDevelopmentAtom)
-
-    const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
+    
 
     // const preSubjectScores = [
     //     {
@@ -188,22 +191,21 @@ const FirstHalf = () => {
     //     },
     // ]
 
-function sortItemsByValueAndName(
-    items: ComputedActivity[],
-): ComputedActivity[] {
-    return [...items].sort((a: ComputedActivity, b: ComputedActivity) => {
-        const aValue = a?.value as string | undefined;
-        const bValue = b?.value as string | undefined;
+    function sortItemsByValueAndName(
+        items: ComputedActivity[],
+    ): ComputedActivity[] {
+        return [...items].sort((a: ComputedActivity, b: ComputedActivity) => {
+            const aValue = a?.value as string | undefined
+            const bValue = b?.value as string | undefined
 
-        if (!aValue || !bValue) return 0;
-        if (bValue !== aValue) {
-            return parseInt(bValue) - parseInt(aValue); // Sort "1" before "0"
-        }
-        return 0;
-    });
-}
+            if (!aValue || !bValue) return 0
+            if (bValue !== aValue) {
+                return parseInt(bValue) - parseInt(aValue) // Sort "1" before "0"
+            }
+            return 0
+        })
+    }
 
-    const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =
         newSelectedStudent?.gender?.toLowerCase() === 'male'
             ? '/img/avatars/placeholder.png'

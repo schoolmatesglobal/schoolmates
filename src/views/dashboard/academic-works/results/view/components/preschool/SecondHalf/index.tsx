@@ -50,7 +50,14 @@ const SecondHalf = () => {
 
     const contentRef = useRef<HTMLDivElement>(null)
 
+    const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
+    const tagValues = useAtomValue(tagValuesAtom)
+    const [subjectsLoading, setSubjectsLoading] = useAtom(
+        subjectsLoadingPreAtom,
+    )
     const [loading, setLoading] = useState(false)
+
+    const newSelectedStudent = isStudent ? user : selectedStudent
 
     const generateFilename = () => {
         const student = newSelectedStudent
@@ -68,10 +75,7 @@ const SecondHalf = () => {
                 ? `${surname}-${firstname}`
                 : surname || firstname
         if (middlename) namePart += `_${middlename}`
-        const half = (tagValues?.period?.label || 'Half').replace(
-            /\s+/g,
-            '-',
-        )
+        const half = (tagValues?.period?.label || 'Half').replace(/\s+/g, '-')
         const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
         let session = (tagValues?.session?.label || 'Session').replace(
             /\s*[/_\s]+\s*/g,
@@ -172,32 +176,24 @@ const SecondHalf = () => {
 
     const handlePrintPDF = handlePrint
 
-    const tagValues = useAtomValue(tagValuesAtom)
-    const [subjectsLoading, setSubjectsLoading] = useAtom(
-        subjectsLoadingPreAtom,
-    )
-
     const [evaR, setEvaluationReport] = useAtom(evaluationReportAtom2)
     const [cogD, setCognitiveDevelopment] = useAtom(cognitiveDevelopmentAtom2)
 
-    const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
+    function sortItemsByValueAndName(
+        items: ComputedActivity[],
+    ): ComputedActivity[] {
+        return [...items].sort((a: ComputedActivity, b: ComputedActivity) => {
+            const aValue = a?.value as string | undefined
+            const bValue = b?.value as string | undefined
 
-   function sortItemsByValueAndName(
-    items: ComputedActivity[],
-): ComputedActivity[] {
-    return [...items].sort((a: ComputedActivity, b: ComputedActivity) => {
-        const aValue = a?.value as string | undefined;
-        const bValue = b?.value as string | undefined;
+            if (!aValue || !bValue) return 0
+            if (bValue !== aValue) {
+                return parseInt(bValue) - parseInt(aValue) // Sort "1" before "0"
+            }
+            return 0
+        })
+    }
 
-        if (!aValue || !bValue) return 0;
-        if (bValue !== aValue) {
-            return parseInt(bValue) - parseInt(aValue); // Sort "1" before "0"
-        }
-        return 0;
-    });
-}
-
-    const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =
         newSelectedStudent?.gender?.toLowerCase() === 'male'
             ? '/img/avatars/placeholder.png'
