@@ -167,6 +167,14 @@ export const searchQueryPoolData = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'people.director-details',
+        path: `people/director-details`,
+        title: 'Director Of Studies',
+        icon: 'groupSingleMenu',
+        category: 'People',
+        categoryTitle: 'People',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -265,6 +273,14 @@ export const searchQueryPoolData11 = [
         icon: 'academicSetup',
         category: 'Academic Setup',
         categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'people.director-details',
+        path: `people/director-details`,
+        title: 'Director Of Studies',
+        icon: 'groupSingleMenu',
+        category: 'People',
+        categoryTitle: 'People',
     },
     {
         key: 'results.view',
@@ -487,6 +503,14 @@ export const searchQueryPoolData4 = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'people.director-details',
+        path: `people/director-details`,
+        title: 'Director Of Studies',
+        icon: 'groupSingleMenu',
+        category: 'People',
+        categoryTitle: 'People',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -561,6 +585,14 @@ export const searchQueryPoolData44 = [
         icon: 'academicSetup',
         category: 'Academic Setup',
         categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'people.director-details',
+        path: `people/director-details`,
+        title: 'Director Of Studies',
+        icon: 'groupSingleMenu',
+        category: 'People',
+        categoryTitle: 'People',
     },
     {
         key: 'results.view',
@@ -711,6 +743,14 @@ export const searchQueryPoolData5 = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'people.director-details',
+        path: `people/director-details`,
+        title: 'Director Of Studies',
+        icon: 'groupSingleMenu',
+        category: 'People',
+        categoryTitle: 'People',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -769,6 +809,14 @@ export const recommendedSearch: SearchResult[] = [
                 categoryTitle: 'Academic Setup',
             },
             {
+        key: 'people.director-details',
+        path: 'people/director-details',
+        title: 'Director Of Studies',
+        icon: 'groupSingleMenu',
+        category: 'People',
+        categoryTitle: 'People',
+    },
+            {
                 key: 'results.view',
                 path: 'academic-works/results/view',
                 title: 'View Results',
@@ -817,6 +865,14 @@ export const recommendedSearch11: SearchResult[] = [
                 categoryTitle: 'Academic Setup',
             },
             {
+            key: 'people.director-details',
+            path: 'people/director-details',
+            title: 'Director Of Studies',
+            icon: 'groupSingleMenu',
+            category: 'People',
+            categoryTitle: 'People',
+        },
+            {
                 key: 'results.view',
                 path: 'academic-works/results/view',
                 title: 'View Results',
@@ -848,6 +904,14 @@ export const recommendedSearch2: SearchResult[] = [
                 icon: 'reports',
                 category: 'Results',
                 categoryTitle: 'Results',
+            },
+            {
+                key: 'people.director-details',
+                path: 'people/director-details',
+                title: 'Director Of Studies',
+                icon: 'groupSingleMenu',
+                category: 'People',
+                categoryTitle: 'People',
             },
             {
                 key: 'results.view',
@@ -996,6 +1060,14 @@ export const recommendedSearch4: SearchResult[] = [
                 categoryTitle: 'Academic Setup',
             },
             {
+                key: 'people.director-details',
+                path: 'people/director-details',
+                title: 'Director Of Studies',
+                icon: 'groupSingleMenu',
+                category: 'People',
+                categoryTitle: 'People',
+            },
+            {
                 key: 'results.view',
                 path: 'academic-works/results/view',
                 title: 'View Results',
@@ -1050,6 +1122,14 @@ export const recommendedSearch44: SearchResult[] = [
                 icon: 'academicSetup',
                 category: 'Academic Setup',
                 categoryTitle: 'Academic Setup',
+            },
+            {
+                key: 'people.director-details',
+                path: 'people/director-details',
+                title: 'Director Of Studies',
+                icon: 'groupSingleMenu',
+                category: 'People',
+                categoryTitle: 'People',
             },
             {
                 key: 'results.view',

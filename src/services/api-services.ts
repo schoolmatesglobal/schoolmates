@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { User } from '@/@types/auth'
+import { OptionType } from '@/@types/common'
 import { backendAPI } from '@/config'
 import { SignInFormSchema } from '@/views/auth/SignIn/components/SignInForm'
 import axios from 'axios'
 import {
+    AddDirectorOfStudiesAPR,
+    AddDirectorOfStudiesD,
     ComputeEndOfTermResultD,
     ComputeMidTermResultD,
     GetAcademicPeriodAPR,
@@ -13,6 +15,7 @@ import {
     GetBroadSheetAPR,
     GetCummulativeScoreAPR,
     GetCurrentAcademicPeriodAPR,
+    GetDirectorOfStudiesAPR,
     GetDynamicResultAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
@@ -34,13 +37,12 @@ import {
     GetSheetSettingsAPR,
     GetSkillsAPR,
     GetStudentByClassAPR,
-    GetSubjectByClassAPR,
     GetSubjectByClass2APR,
+    GetSubjectByClassAPR,
     GetYearlyClassAverageAPR,
     ReleaseResultD,
 } from './api-types'
 import Helpers from './helpers'
-import { OptionType } from '@/@types/common'
 
 class APIServices extends Helpers {
     async login(body: SignInFormSchema) {
@@ -1158,6 +1160,29 @@ class APIServices extends Helpers {
 
     async addSubject(body) {
         const { data } = await axios.post(`${backendAPI}/subjects`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    /////DOS////
+    async addDirectorOfStudies(body: AddDirectorOfStudiesD): Promise<AddDirectorOfStudiesAPR> {
+        const { data } = await axios.post(`${backendAPI}/add-dos`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getDirectorOfStudies(): Promise<GetDirectorOfStudiesAPR> {
+        const { data } = await axios.get(`${backendAPI}/dos`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,

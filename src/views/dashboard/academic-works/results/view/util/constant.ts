@@ -119,6 +119,7 @@ export type MergedEntry = {
     exam: number
     total: number
     remark: string
+    [key: string]: number | string
 }
 export type MergedEntry2 = {
     id: number
@@ -128,6 +129,7 @@ export type MergedEntry2 = {
     exam: number
     total: number
     remark: string
+    [key: string]: number | string
 }
 export type MergedEntry3 = {
     id: number
@@ -138,6 +140,7 @@ export type MergedEntry3 = {
     exam: number
     total: number
     remark: string
+    [key: string]: number | string
 }
 
 export const preSubjectScores = [
@@ -201,6 +204,8 @@ export function ensureEvenGrade(arr?: GetScoreGradingD[]) {
 
     return arr
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function ensureEvenGrade2(arr?: any[]) {
     const extraItem = {
         campus: 'extra',
@@ -354,16 +359,21 @@ export function mergedArrays2(
     subject: any[] | undefined,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     exam: ComputedSubject[] | undefined,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     test?: any[],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     assess1?: any[],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     assess2?: any[],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     assess3?: any[],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     assess4?: any[],
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ) {
     if (settings?.length === 2) {
-        const mg: MergedEntry[] | undefined =
+        const mg =
             subject &&
             subject.map((subjectItem) => {
                 const examItem =

@@ -930,3 +930,24 @@ export type GetAcademicPeriodAPR = {
     message: string
     data: GetAcademicPeriodD[]
 }
+
+///// Director of Studies APIs /////
+export type AddDirectorOfStudiesD = {
+    dos: string
+}
+
+export type AddDirectorOfStudiesAPR = {
+    status: string
+    message: string
+    attributes: AddDirectorOfStudiesD
+}
+
+export type GetDirectorOfStudiesD = {
+    dos: string
+}
+
+export type GetDirectorOfStudiesAPR = {
+    status: string
+    message: string
+    attributes: GetDirectorOfStudiesD
+}

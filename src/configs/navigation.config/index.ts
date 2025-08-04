@@ -201,6 +201,7 @@ const navigationConfig: NavigationTree[] = [
                         ],
                         subMenu: [],
                     },
+
                     // Subjects
                     {
                         key: 'academic-setup.subjects',
@@ -478,6 +479,39 @@ const navigationConfig: NavigationTree[] = [
                         subMenu: [],
                     },
                 ],
+            },
+        ],
+    },
+
+    // People
+    {
+        key: 'people',
+        path: '',
+        title: 'People',
+        translateKey: 'nav.people',
+        icon: 'people',
+        type: NAV_ITEM_TYPE_TITLE,
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        subMenu: [
+            // Director Of Studies
+            {
+                key: 'people.director-details',
+                path: `people/director-details`,
+                title: 'Director Of Studies',
+                translateKey: 'nav.people.director-details',
+                icon: 'groupSingleMenu',
+                type: NAV_ITEM_TYPE_ITEM,
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [
+                    ENTERPRISEPLAN,
+                    PREMIUMPLAN,
+                    STANDARDPLAN,
+                    STARTERPLAN,
+                ],
+                subMenu: [],
             },
         ],
     },

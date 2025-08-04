@@ -424,15 +424,15 @@ const SecondHalf = () => {
         withholdResult.isPending ||
         fakeLoading
 
-    const totalMarks = useMemo(() => {
-        return (
-            newMerged?.reduce((acc, item) => acc + Number(item.total), 0) ?? 0
-        )
-    }, [newMerged])
+    // const totalMarks = useMemo(() => {
+    //     return (
+    //         newMerged?.reduce((acc, item) => acc + Number(item.total), 0) ?? 0
+    //     )
+    // }, [newMerged])
 
-    const subjectsLength = exam?.length ?? 0
+    // const subjectsLength = exam?.length ?? 0
 
-    const studentAvg = (totalMarks / subjectsLength)?.toFixed(2)
+    // const studentAvg = (totalMarks / subjectsLength)?.toFixed(2)
 
     // const sorted = data.sort((a, b) => {
     //     // Sort by value descending (1 before 0)
@@ -536,11 +536,11 @@ const SecondHalf = () => {
     const hideActivities = useMemo(() => {
         return newActivities?.every((na) => na.value === '0')
     }, [newActivities])
-    const hideResult =
-        isStudent &&
-        (exam?.length === 0 ||
-            resultStatus !== 'released' ||
-            resultStatus2 !== 'released')
+    // const hideResult =
+    //     isStudent &&
+    //     (exam?.length === 0 ||
+    //         resultStatus !== 'released' ||
+    //         resultStatus2 !== 'released')
 
     const hideResult2 =
         scoreSettings?.is_default === 1
@@ -1150,11 +1150,11 @@ const SecondHalf = () => {
                                                         <Title
                                                             text={rs.total}
                                                             titleWrap={false}
-                                                            className="col-span-1 text-black "
+                                                            className="col-span-1 text-black"
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={rs.subject_average?.toFixed(
+                                                            text={Number(rs?.subject_average)?.toFixed(
                                                                 1,
                                                             )}
                                                             // text={rs.classAverage}
@@ -1254,7 +1254,7 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={rs?.subject_average?.toFixed(
+                                                            text={Number(rs?.subject_average)?.toFixed(
                                                                 1,
                                                             )}
                                                             // text={rs.classAverage}
@@ -1363,7 +1363,7 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={rs.subject_average?.toFixed(
+                                                            text={Number(rs.subject_average)?.toFixed(
                                                                 1,
                                                             )}
                                                             // text={rs.classAverage}
@@ -1432,7 +1432,7 @@ const SecondHalf = () => {
                                                         <div className="col-span-2 flex">
                                                             <Title
                                                                 text={
-                                                                    rs.assessment1
+                                                                    rs?.assessment1
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1441,7 +1441,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    rs.assessment2
+                                                                    rs?.assessment2
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1450,7 +1450,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    rs.assessment3
+                                                                    (rs?.assessment3)
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1459,7 +1459,7 @@ const SecondHalf = () => {
                                                             />
                                                             <Title
                                                                 text={
-                                                                    rs.assessment4
+                                                                    rs?.assessment4
                                                                 }
                                                                 titleWrap={
                                                                     false
@@ -1481,7 +1481,7 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={rs.subject_average?.toFixed(
+                                                            text={Number(rs?.subject_average)?.toFixed(
                                                                 1,
                                                             )}
                                                             // text={rs.classAverage}

@@ -217,6 +217,28 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
+    // Director Of Studies
+    {
+        key: 'people.director-details',
+        path: `people/director-details`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/director-details'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Director Of Studies',
+                description: 'Director Of Studies Details',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
     // Subjects
     {
         key: 'academic-setup.subjects',
