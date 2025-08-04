@@ -5,8 +5,8 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
 import React, { useCallback, useEffect } from 'react'
 import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { HiDownload } from 'react-icons/hi'
-import { VscFilePdf } from 'react-icons/vsc'
+import { HiDownload, HiPrinter } from 'react-icons/hi'
+// import { VscFilePdf } from 'react-icons/vsc'
 import {
     assess1StatusAtom,
     assess2StatusAtom,
@@ -146,7 +146,7 @@ const SecondHalfEndHeader: React.FC<SecondHalfHeaderProps> = ({
                         <Button
                             size="md"
                             variant="solid"
-                            icon={<VscFilePdf />}
+                            icon={<HiPrinter />}
                             loading={loading}
                             onClick={() => handlePrintPDF()}
                         >
