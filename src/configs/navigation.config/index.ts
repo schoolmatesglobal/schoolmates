@@ -495,14 +495,14 @@ const navigationConfig: NavigationTree[] = [
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         subMenu: [
-            // Director Of Studies
+            // Staffs
             {
-                key: 'people.director-details',
-                path: `people/director-details`,
-                title: 'Director Of Studies',
-                translateKey: 'nav.people.director-details',
-                icon: 'groupSingleMenu',
-                type: NAV_ITEM_TYPE_ITEM,
+                key: 'people.staffs',
+                path: '',
+                title: 'Heads / Staffs',
+                translateKey: 'nav.people.staffs',
+                icon: 'groupMenu',
+                type: NAV_ITEM_TYPE_COLLAPSE,
                 authority: [ADMIN, PRINCIPAL, SUPERADMIN],
                 authority2: [ELEMENTARY, PRESCHOOL],
                 authority3: [
@@ -511,7 +511,26 @@ const navigationConfig: NavigationTree[] = [
                     STANDARDPLAN,
                     STARTERPLAN,
                 ],
-                subMenu: [],
+                subMenu: [
+                    // Director Of Studies
+                    {
+                        key: 'people.staffs.director-details',
+                        path: `people/staffs/director-details`,
+                        title: 'Director Of Studies',
+                        translateKey: 'nav.people.staffs.director-details',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                ],
             },
         ],
     },

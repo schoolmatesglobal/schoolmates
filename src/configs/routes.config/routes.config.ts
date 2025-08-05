@@ -219,12 +219,12 @@ export const protectedRoutes: Routes = [
     },
     // Director Of Studies
     {
-        key: 'people.director-details',
-        path: `people/director-details`,
+        key: 'people.staffs.director-details',
+        path: `people/staffs/director-details`,
         component: lazy(
             () =>
                 import(
-                    '@/views/dashboard/people/director-details'
+                    '@/views/dashboard/people/staffs/director-details'
                 ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
