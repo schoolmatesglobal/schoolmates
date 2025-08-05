@@ -216,9 +216,66 @@ const FirstHalf = () => {
                 bordered: false,
             }}
         >
-            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px]">
+            <div className="min-h-[50vh] md:min-h-[70vh] pb-[30px] pt-[20px]">
                 <div className="relative w-full">
-                    <div className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar">
+                    {/* Scroll buttons */}
+                    <div className="flex gap-2 absolute right-2 top-[-36px] z-10">
+                        <div
+                            className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                            title="Scroll left"
+                            onClick={() => {
+                                const resultDiv =
+                                    document.getElementById('result-div')
+                                if (resultDiv) resultDiv.scrollLeft = 0
+                            }}
+                        >
+                            {/* Left chevron icon */}
+                            <svg
+                                width="20"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M15 19l-7-7 7-7"
+                                />
+                            </svg>
+                        </div>
+                        <div
+                            className="cursor-pointer bg-gray-200 hover:bg-gray-300 rounded-full p-2 shadow border border-gray-300 flex items-center justify-center"
+                            title="Scroll right"
+                            onClick={() => {
+                                const resultDiv =
+                                    document.getElementById('result-div')
+                                if (resultDiv)
+                                    resultDiv.scrollLeft = resultDiv.scrollWidth
+                            }}
+                        >
+                            {/* Right chevron icon */}
+                            <svg
+                                width="20"
+                                height="20"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M9 5l7 7-7 7"
+                                />
+                            </svg>
+                        </div>
+                    </div>
+                    <div
+                        id="result-div"
+                        className="overflow-x-auto overflow-y-hidden  scrollbar-track-slate-200 scrollbar-thumb-slate-600 scrollbar"
+                    >
                         {isStudent && notComputed && !subjectsLoading ? (
                             <div className="w-full flex min-h-[50vh] md:min-h-[70vh] my-auto justify-center items-center">
                                 <div className="flex flex-col items-center space-y-3">
