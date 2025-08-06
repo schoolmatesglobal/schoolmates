@@ -105,7 +105,7 @@ const DirectorDetailsPage = () => {
         <form className="" onSubmit={handleSubmit(handleUpdate)}>
             <div className="min-h-[calc(80vh-80px)]">
                 <Card className="pt-5 pb-10 px-5">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
                         <div className="md:col-span-1">
                             {renderInputField(
                                 'title',
@@ -113,7 +113,7 @@ const DirectorDetailsPage = () => {
                                 'Enter Title',
                             )}
                         </div>
-                        <div className="md:col-span-2">
+                        <div className="md:col-span-5">
                             {renderInputField(
                                 'full_name',
                                 'Full Name',

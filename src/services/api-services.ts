@@ -10,11 +10,15 @@ import {
     ComputeMidTermResultD,
     GetAcademicPeriodAPR,
     GetActivitiesAPR,
+    GetAllCampusesAPR,
     GetAllClassesAPR,
+    GetAllDepartmentListAPR,
+    GetAllStaffsAPR,
     GetAllSubjectsAPR,
     GetBroadSheetAPR,
     GetCummulativeScoreAPR,
     GetCurrentAcademicPeriodAPR,
+    GetDesignationAPR,
     GetDirectorOfStudiesAPR,
     GetDynamicResultAPR,
     GetEndOfTermResultsAPR,
@@ -28,6 +32,7 @@ import {
     GetReportsAPR,
     GetResultTypeAPR,
     GetResumptionDateAPR,
+    GetRoleAPR,
     GetSchoolAPR,
     GetScoreGradingAPR,
     GetScoreGradingD,
@@ -61,8 +66,19 @@ class APIServices extends Helpers {
     //     return data
     // }
 
-    async getDesignation() {
+    async getDesignation(): Promise<GetDesignationAPR> {
         const { data } = await axios.get(`${backendAPI}/designation`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllCampuses(): Promise<GetAllCampusesAPR> {
+        const { data } = await axios.get(`${backendAPI}/campus`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,
@@ -1170,7 +1186,9 @@ class APIServices extends Helpers {
     }
 
     /////DOS////
-    async addDirectorOfStudies(body: AddDirectorOfStudiesD): Promise<AddDirectorOfStudiesAPR> {
+    async addDirectorOfStudies(
+        body: AddDirectorOfStudiesD,
+    ): Promise<AddDirectorOfStudiesAPR> {
         const { data } = await axios.post(`${backendAPI}/add-dos`, body, {
             headers: {
                 'Content-Type': 'application/json',
@@ -1183,6 +1201,98 @@ class APIServices extends Helpers {
 
     async getDirectorOfStudies(): Promise<GetDirectorOfStudiesAPR> {
         const { data } = await axios.get(`${backendAPI}/dos`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    /////STAFFS////
+    async getAllStaffs(): Promise<GetAllStaffsAPR> {
+        const { data } = await axios.get(`${backendAPI}/staff`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async addStaff(body: any) {
+        const { data } = await axios.post(`${backendAPI}/staff`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateStaff({ id, ...body }) {
+        const { data } = await axios.patch(`${backendAPI}/staff/${id}`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteStaff(id: string) {
+        const { data } = await axios.delete(`${backendAPI}/staff/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async disableStaff(id: string) {
+        const { data } = await axios.patch(`${backendAPI}/disablestaff/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async enableStaff(id: string) {
+        const { data } = await axios.patch(`${backendAPI}/enablestaff/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+        return data
+    }
+
+    // async enableStaff(id){
+
+    // }
+
+    async getRole(): Promise<GetRoleAPR> {
+        const { data } = await axios.get(`${backendAPI}/role`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllDepartmentList(): Promise<GetAllDepartmentListAPR> {
+        const { data } = await axios.get(`${backendAPI}/department`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,

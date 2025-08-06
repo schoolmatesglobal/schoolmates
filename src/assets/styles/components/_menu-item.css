@@ -10,7 +10,7 @@
   }
 
   &.submenu-item-active {
-    @apply text-primary hover:text-primary;
+    @apply text-primary hover:text-primary bg-gray-100 hover:bg-gray-100;
   }
 
   a {

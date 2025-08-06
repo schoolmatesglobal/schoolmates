@@ -239,6 +239,70 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
+    // Staffs
+    {
+        key: 'people.staffs.staffs',
+        path: `people/staffs/staffs`,
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/staffs/staffs'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Staffs',
+                description: 'Manage Staffs',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'people.staffs.staffs.staff-create',
+        path: 'people/staffs/staffs/staff-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/staffs/staffs/staff-create'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Staff',
+                description: 'Create staff details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'people.staffs.staffs.staff-edit',
+        path: 'people/staffs/staffs/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/staffs/staffs/staff-edit'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Staff',
+                description: 'Update staff details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // Subjects
     {
         key: 'academic-setup.subjects',

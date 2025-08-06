@@ -1,7 +1,7 @@
 import classNames from 'classnames'
-import type { CommonProps } from '../@types/common'
 import type { ElementType, Ref } from 'react'
-import { PiDotOutlineFill, PiCircleFill } from 'react-icons/pi'
+import { PiCircleFill } from 'react-icons/pi'
+import type { CommonProps } from '../@types/common'
 
 export interface MenuItemProps extends CommonProps {
     asElement?: ElementType

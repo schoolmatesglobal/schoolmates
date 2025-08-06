@@ -175,6 +175,14 @@ export const searchQueryPoolData = [
         categoryTitle: 'Staffs',
     },
     {
+        key: 'people.staffs.staffs',
+        path: `people/staffs/staffs`,
+        title: 'Staffs',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -283,6 +291,14 @@ export const searchQueryPoolData11 = [
         categoryTitle: 'Staffs',
     },
     {
+        key: 'people.staffs.staffs',
+        path: `people/staffs/staffs`,
+        title: 'Staffs',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -290,14 +306,14 @@ export const searchQueryPoolData11 = [
         category: 'Results',
         categoryTitle: 'Results',
     },
-    {
-        key: 'results.broadsheet',
-        path: `academic-works/results/broadsheet`,
-        title: 'Broad Sheet',
-        icon: 'reports',
-        category: 'Results',
-        categoryTitle: 'Results',
-    },
+    // {
+    //     key: 'results.broadsheet',
+    //     path: `academic-works/results/broadsheet`,
+    //     title: 'Broad Sheet',
+    //     icon: 'reports',
+    //     category: 'Results',
+    //     categoryTitle: 'Results',
+    // },
 ]
 
 // For Teacher (Elementary) - No changes needed
@@ -362,14 +378,14 @@ export const searchQueryPoolData22 = [
         category: 'Results',
         categoryTitle: 'Results',
     },
-    {
-        key: 'results.broadsheet',
-        path: `academic-works/results/broadsheet`,
-        title: 'Broad Sheet',
-        icon: 'reports',
-        category: 'Results',
-        categoryTitle: 'Results',
-    },
+    // {
+    //     key: 'results.broadsheet',
+    //     path: `academic-works/results/broadsheet`,
+    //     title: 'Broad Sheet',
+    //     icon: 'reports',
+    //     category: 'Results',
+    //     categoryTitle: 'Results',
+    // },
 ]
 
 // For Student (Elementary) - No changes needed
@@ -511,6 +527,14 @@ export const searchQueryPoolData4 = [
         categoryTitle: 'Staffs',
     },
     {
+        key: 'people.staffs.staffs',
+        path: `people/staffs/staffs`,
+        title: 'Staffs',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -595,6 +619,14 @@ export const searchQueryPoolData44 = [
         categoryTitle: 'Staffs',
     },
     {
+        key: 'people.staffs.staffs',
+        path: `people/staffs/staffs`,
+        title: 'Staffs',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -602,14 +634,14 @@ export const searchQueryPoolData44 = [
         category: 'Results',
         categoryTitle: 'Results',
     },
-    {
-        key: 'results.broadsheet',
-        path: `academic-works/results/broadsheet`,
-        title: 'Broad Sheet',
-        icon: 'reports',
-        category: 'Results',
-        categoryTitle: 'Results',
-    },
+    // {
+    //     key: 'results.broadsheet',
+    //     path: `academic-works/results/broadsheet`,
+    //     title: 'Broad Sheet',
+    //     icon: 'reports',
+    //     category: 'Results',
+    //     categoryTitle: 'Results',
+    // },
 ]
 
 // For Super Admin (PRESCHOOL + ELEMENTARY)
@@ -751,6 +783,14 @@ export const searchQueryPoolData5 = [
         categoryTitle: 'Staffs',
     },
     {
+        key: 'people.staffs.staffs',
+        path: `people/staffs/staffs`,
+        title: 'Staffs',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -817,6 +857,14 @@ export const recommendedSearch: SearchResult[] = [
         categoryTitle: 'Staffs',
     },
             {
+        key: 'people.staffs.staffs',
+        path: 'people/staffs/staffs',
+        title: 'Staffs',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+            {
                 key: 'results.view',
                 path: 'academic-works/results/view',
                 title: 'View Results',
@@ -873,6 +921,14 @@ export const recommendedSearch11: SearchResult[] = [
             categoryTitle: 'Staffs',
         },
             {
+            key: 'people.staffs.staffs',
+            path: 'people/staffs/staffs',
+            title: 'Staffs',
+            icon: 'groupSingleMenu',
+            category: 'Staffs',
+            categoryTitle: 'Staffs',
+        },
+            {
                 key: 'results.view',
                 path: 'academic-works/results/view',
                 title: 'View Results',
@@ -909,6 +965,22 @@ export const recommendedSearch2: SearchResult[] = [
                 key: 'people.staffs.director-details',
                 path: 'people/staffs/director-details',
                 title: 'Director Of Studies',
+                icon: 'groupSingleMenu',
+                category: 'Staffs',
+                categoryTitle: 'Staffs',
+            },
+            {
+                key: 'people.staffs.staffs',
+                path: 'people/staffs/staffs',
+                title: 'Staffs',
+                icon: 'groupSingleMenu',
+                category: 'Staffs',
+                categoryTitle: 'Staffs',
+            },
+            {
+                key: 'people.staffs.staffs',
+                path: 'people/staffs/staffs',
+                title: 'Staffs',
                 icon: 'groupSingleMenu',
                 category: 'Staffs',
                 categoryTitle: 'Staffs',
@@ -961,14 +1033,14 @@ export const recommendedSearch22: SearchResult[] = [
                 category: 'Results',
                 categoryTitle: 'Results',
             },
-            {
-                key: 'results.broadsheet',
-                path: 'academic-works/results/broadsheet',
-                title: 'Broad Sheet',
-                icon: 'reports',
-                category: 'Results',
-                categoryTitle: 'Results',
-            },
+            // {
+            //     key: 'results.broadsheet',
+            //     path: 'academic-works/results/broadsheet',
+            //     title: 'Broad Sheet',
+            //     icon: 'reports',
+            //     category: 'Results',
+            //     categoryTitle: 'Results',
+            // },
         ],
     },
 ]
@@ -1068,6 +1140,14 @@ export const recommendedSearch4: SearchResult[] = [
                 categoryTitle: 'Staffs',
             },
             {
+                key: 'people.staffs.staffs',
+                path: 'people/staffs/staffs',
+                title: 'Staffs',
+                icon: 'groupSingleMenu',
+                category: 'Staffs',
+                categoryTitle: 'Staffs',
+            },
+            {
                 key: 'results.view',
                 path: 'academic-works/results/view',
                 title: 'View Results',
@@ -1139,14 +1219,14 @@ export const recommendedSearch44: SearchResult[] = [
                 category: 'Results',
                 categoryTitle: 'Results',
             },
-            {
-                key: 'results.broadsheet',
-                path: 'academic-works/results/broadsheet',
-                title: 'Broad Sheet',
-                icon: 'reports',
-                category: 'Results',
-                categoryTitle: 'Results',
-            },
+            // {
+            //     key: 'results.broadsheet',
+            //     path: 'academic-works/results/broadsheet',
+            //     title: 'Broad Sheet',
+            //     icon: 'reports',
+            //     category: 'Results',
+            //     categoryTitle: 'Results',
+            // },
         ],
     },
 ]

@@ -774,6 +774,7 @@ export type GetPreSchoolCompiledResultsD = {
         school_opened: string
         times_present: string
         times_absent: string
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         results: any // null in the sample; use appropriate type if structure is known
         evaluation_report: PreSchoolSubjectEvaluation[]
         cognitive_development: PreSchoolSubjectEvaluation[]
@@ -828,6 +829,7 @@ export type GetPresSchoolResultsD = {
         school_opened: string
         times_present: string
         times_absent: string
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         results: any // Can be updated if the structure of "results" is known
         evaluation_report: {
             subject: string
@@ -931,6 +933,90 @@ export type GetAcademicPeriodAPR = {
     data: GetAcademicPeriodD[]
 }
 
+///// Staff APIs /////
+export type GetStaffD = {
+    sch_id: string
+    campus: string
+    designation_id: string
+    designation: string
+    department: string
+    surname: string
+    firstname: string
+    middlename: string
+    username: string
+    email: string
+    phoneno: string
+    address: string
+    image: string
+    class_assigned: string
+    campus_type: string
+    is_preschool: string
+    signature: string
+    teacher_type: string
+    status: string
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    subjects: any[]
+    plan: string
+}
+
+export type GetAllStaffsAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: string
+        attributes: GetStaffD
+    }[]
+    pagination: {
+        current_page: number
+        last_page: number
+        per_page: number
+        total: number
+        prev_page_url: string | null
+        next_page_url: string | null
+    }
+}
+
+export type AddStaffD = {
+    designation_id: string
+    teacher_type: string
+    department: string
+    surname: string
+    firstname: string
+    middlename: string
+    username: string
+    email: string
+    phoneno: string
+    address: string
+    campus: string
+    class_assigned: string
+    signature: string
+    image: string
+    password: string
+}
+
+export type AddStaffAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: string
+        attributes: GetStaffD
+    }
+}
+
+export type UpdateStaffAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: string
+        attributes: GetStaffD
+    }
+}
+
+export type DeleteStaffAPR = {
+    status: boolean
+    message: string
+}
+
 ///// Director of Studies APIs /////
 export type AddDirectorOfStudiesD = {
     dos: string
@@ -950,4 +1036,64 @@ export type GetDirectorOfStudiesAPR = {
     status: string
     message: string
     attributes: GetDirectorOfStudiesD
+}
+
+///// Role APIs /////
+export type GetRoleD = {
+    id: string
+    attributes: {
+        designation_name: string
+    }
+}
+
+export type GetRoleAPR = {
+    data: GetRoleD[]
+}
+
+///// Designation APIs /////
+export type GetDesignationD = {
+    id: string
+    attributes: {
+        designation_name: string
+    }
+}
+
+export type GetDesignationAPR = {
+    data: GetDesignationD[]
+}
+
+///// Department APIs /////
+export type GetDepartmentD = {
+    id: string
+    attributes: {
+        department_id: string
+        department_name: string
+    }
+}
+
+export type GetAllDepartmentListAPR = {
+    status: boolean
+    message: string
+    data: GetDepartmentD[]
+}
+
+/////// getAllCampuses
+export type GetCampusD = {
+    id: string
+    attributes: {
+        name: string
+        email: string
+        image: string
+        phoneno: string
+        address: string
+        state: string
+        campus_type: string
+        is_preschool: string
+        status: string
+    }
+}
+export type GetAllCampusesAPR = {
+    status: boolean
+    message: string
+    data: GetCampusD[]
 }

@@ -51,6 +51,63 @@ const getRouteInfo = (
     return activedRoute
 }
 
+// Helper function to find parent menu item for child routes
+const findParentMenuForChildRoute = (
+    navTree: NavigationTree[],
+    routeKey: string,
+): NavInfo | undefined => {
+    // Check if the route key follows a pattern like 'parent.child.action'
+    // and find the corresponding parent menu item
+    const routeParts = routeKey.split('.')
+    
+    // Try to find parent by removing the last part (action) from the route key
+    if (routeParts.length > 1) {
+        const parentKey = routeParts.slice(0, -1).join('.')
+        
+        // Recursively search for the parent key in navigation tree
+        const findInTree = (tree: NavigationTree[]): NavInfo | undefined => {
+            for (const item of tree) {
+                if (item.key === parentKey) {
+                    return {
+                        ...item,
+                        parentKey: findParentKey(navTree, parentKey)
+                    }
+                }
+                if (item.subMenu && item.subMenu.length > 0) {
+                    const found = findInTree(item.subMenu)
+                    if (found) return found
+                }
+            }
+            return undefined
+        }
+        
+        return findInTree(navTree)
+    }
+    
+    return undefined
+}
+
+// Helper function to find the parent key of a given menu item
+const findParentKey = (
+    navTree: NavigationTree[],
+    targetKey: string,
+): string | undefined => {
+    const findParent = (tree: NavigationTree[], parentKey?: string): string | undefined => {
+        for (const item of tree) {
+            if (item.key === targetKey) {
+                return parentKey
+            }
+            if (item.subMenu && item.subMenu.length > 0) {
+                const found = findParent(item.subMenu, item.key)
+                if (found !== undefined) return found
+            }
+        }
+        return undefined
+    }
+    
+    return findParent(navTree)
+}
+
 const findNestedRoute = (navTree: NavigationTree[], key: string): boolean => {
     const found = navTree.find((node) => {
         return node.key === key
@@ -71,12 +128,32 @@ const getTopRouteKey = (
             foundNav = nav
         }
     })
+    
+    // If no direct match found, try to find parent for child routes
+    if (!foundNav.key && key) {
+        const routeParts = key.split('.')
+        if (routeParts.length > 1) {
+            const parentKey = routeParts.slice(0, -1).join('.')
+            navTree.forEach((nav) => {
+                if (findNestedRoute([nav], parentKey)) {
+                    foundNav = nav
+                }
+            })
+        }
+    }
+    
     return foundNav
 }
 
 function useMenuActive(navTree: NavigationTree[], key: string) {
     const activedRoute = useMemo(() => {
-        const route = getRouteInfo(navTree, key)
+        let route = getRouteInfo(navTree, key)
+        
+        // If no direct match found, try to find parent menu for child routes
+        if (!route && key) {
+            route = findParentMenuForChildRoute(navTree, key)
+        }
+        
         return route
     }, [navTree, key])
 
