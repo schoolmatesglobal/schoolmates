@@ -208,19 +208,36 @@ const StaffEditPage = () => {
         }
     }, [filteredStaff?.image, setValue])
 
-    // Update department field when department options are loaded
+    // Update all form fields when staff data is initially loaded
+    const [isFormInitialized, setIsFormInitialized] = useState(false)
+    
     useEffect(() => {
-        if (filteredStaff?.department && departmentOptions.length > 0) {
-            const matchedDept = departmentOptions.find(
-                (dep) =>
-                    dep?.label?.toLowerCase() ===
-                    filteredStaff?.department?.toLowerCase(),
-            )
-            if (matchedDept) {
-                setValue('department', matchedDept.value)
+        if (filteredStaff && !isFormInitialized) {
+            setValue('designation_id', filteredStaff.designation_id || '')
+            setValue('teacher_type', filteredStaff.teacher_type || '')
+            setValue('surname', filteredStaff.surname || '')
+            setValue('firstname', filteredStaff.firstname || '')
+            setValue('middlename', filteredStaff.middlename || '')
+            setValue('username', filteredStaff.username || '')
+            setValue('email', filteredStaff.email || '')
+            setValue('phoneno', filteredStaff.phoneno || '')
+            setValue('address', filteredStaff.address || '')
+            setValue('campus', filteredStaff.campus || '')
+            setValue('class_assigned', filteredStaff.class_assigned || '')
+            
+            // Handle department field with options matching
+            if (filteredStaff.department && departmentOptions.length > 0) {
+                const matchedDept = departmentOptions.find(
+                    (dep) =>
+                        dep?.label?.toLowerCase() ===
+                        filteredStaff?.department?.toLowerCase(),
+                )
+                setValue('department', matchedDept?.value || '')
             }
+            
+            setIsFormInitialized(true)
         }
-    }, [filteredStaff?.department, departmentOptions, setValue])
+    }, [filteredStaff, departmentOptions, setValue, isFormInitialized])
 
     const convertToBase64 = (file: File): Promise<string> => {
         return new Promise((resolve, reject) => {
@@ -258,8 +275,12 @@ const StaffEditPage = () => {
     }
 
     const handleUpdate = (values: StaffSchema) => {
+        // Remove username from the payload to prevent updates
+        // eslint-disable-next-line
+        const { username, ...updatePayload } = values
+        
         mutateUpdateStaff(
-            { id, ...values },
+            { id, ...updatePayload },
             {
                 onSuccess: () => {
                     refetchStaffs()
@@ -315,6 +336,7 @@ const StaffEditPage = () => {
                             className={classNames({
                                 'ring ring-red-500 focus:ring focus:ring-red-500':
                                     errors[name],
+                                'bg-gray-100 text-gray-400 cursor-not-allowed': readOnly,
                             })}
                             readOnly={readOnly}
                             onChange={(e) => {
@@ -519,6 +541,9 @@ const StaffEditPage = () => {
                                     'username',
                                     'Username *',
                                     'Enter Username',
+                                    undefined,
+                                    undefined,
+                                    true, // readOnly
                                 )}
                                 {renderInputField(
                                     'email',

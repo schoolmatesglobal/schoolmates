@@ -6,6 +6,8 @@ import axios from 'axios'
 import {
     AddDirectorOfStudiesAPR,
     AddDirectorOfStudiesD,
+    AddStaffAttendanceAPR,
+    AddStaffAttendanceD,
     ComputeEndOfTermResultD,
     ComputeMidTermResultD,
     GetAcademicPeriodAPR,
@@ -41,6 +43,7 @@ import {
     GetSheetSectionsAPR,
     GetSheetSettingsAPR,
     GetSkillsAPR,
+    GetStaffAttendanceAPR,
     GetStudentByClassAPR,
     GetSubjectByClass2APR,
     GetSubjectByClassAPR,
@@ -1273,6 +1276,32 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+        return data
+    }
+
+    async getStaffAttendance(): Promise<GetStaffAttendanceAPR> {
+        const { data } = await axios.get(`${backendAPI}/staffattendance`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async addStaffAttendance(body: AddStaffAttendanceD): Promise<AddStaffAttendanceAPR> {
+        const { data } = await axios.post(
+            `${backendAPI}/staffattendance`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
         return data
     }
 

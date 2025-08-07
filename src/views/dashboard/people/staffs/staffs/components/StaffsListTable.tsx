@@ -546,9 +546,16 @@ const StaffsListTable = () => {
             let processedData = cloneDeep(staffList)
 
             // Apply role-based filtering for both tabs
-            processedData = processedData.filter((staff) =>
-                canViewStaffDetails(staff.designation_id?.toString() || ''),
-            )
+            processedData = processedData
+                .filter((staff) =>
+                    canViewStaffDetails(staff.designation_id?.toString() || ''),
+                )
+                ?.map((st, i) => {
+                    return {
+                        ...st,
+                        new_id: i + 1,
+                    }
+                })
 
             // Apply filtering first if query exists
             if (query) {

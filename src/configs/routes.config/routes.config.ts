@@ -303,6 +303,28 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Staff Attendance
+    {
+        key: 'people.staffs.attendance',
+        path: 'people/staffs/attendance',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/staffs/attendance'
+                ),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Staff Attendance',
+                description: 'Manage daily staff attendance',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
     // Subjects
     {
         key: 'academic-setup.subjects',

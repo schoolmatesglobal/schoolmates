@@ -1077,7 +1077,49 @@ export type GetAllDepartmentListAPR = {
     data: GetDepartmentD[]
 }
 
-/////// getAllCampuses
+/////// Staff Attendance APIs /////
+export type GetStaffAttendanceD = {
+    staff_id: string
+    time_in: string
+    date_in: string
+    time_out: string
+    date_out: string
+}
+
+export type GetStaffAttendanceAPR = {
+    status: string
+    message: string
+    data: {
+        id: string
+        attributes: GetStaffAttendanceD
+    }[]
+    pagination: {
+        current_page: number
+        last_page: number
+        per_page: number
+        prev_page_url: string | null
+        next_page_url: string | null
+    }
+}
+
+export type AddStaffAttendanceD = {
+    staff_id: string
+    time_in?: string
+    date_in?: string
+    time_out?: string
+    date_out?: string
+}
+
+export type AddStaffAttendanceAPR = {
+    status: string
+    message: string
+    data: {
+        id: string
+        attributes: GetStaffAttendanceD
+    }
+}
+
+///// getAllCampuses
 export type GetCampusD = {
     id: string
     attributes: {
