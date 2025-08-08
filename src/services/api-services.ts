@@ -1258,24 +1258,32 @@ class APIServices extends Helpers {
         return data
     }
 
-    async disableStaff(id: string) {
-        const { data } = await axios.patch(`${backendAPI}/disablestaff/${id}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${super.getToken()}`,
+    async disableStaff({ id }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/disablestaff/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
             },
-        })
+        )
 
         return data
     }
 
-    async enableStaff(id: string) {
-        const { data } = await axios.patch(`${backendAPI}/enablestaff/${id}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${super.getToken()}`,
+    async enableStaff({ id }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/enablestaff/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
             },
-        })
+        )
         return data
     }
 
@@ -1290,7 +1298,9 @@ class APIServices extends Helpers {
         return data
     }
 
-    async addStaffAttendance(body: AddStaffAttendanceD): Promise<AddStaffAttendanceAPR> {
+    async addStaffAttendance(
+        body: AddStaffAttendanceD,
+    ): Promise<AddStaffAttendanceAPR> {
         const { data } = await axios.post(
             `${backendAPI}/staffattendance`,
             body,

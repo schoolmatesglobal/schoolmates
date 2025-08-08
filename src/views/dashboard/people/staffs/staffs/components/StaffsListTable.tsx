@@ -35,7 +35,11 @@ const StaffsListTable = () => {
     const isMounted = useRef(false)
     const [staffData, setStaffData] = useState([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
+    const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
+    const [disableConfirmationOpen, setDisableConfirmationOpen] = useState(false)
     const [toDeleteId, setToDeleteId] = useState('')
+    const [toToggleId, setToToggleId] = useState('')
+    const [toToggleAction, setToToggleAction] = useState<'enable' | 'disable'>('enable')
     const [selectedRows, setSelectedRows] = useState<string[]>([])
     const [activeTab, setActiveTab] = useState<'all' | 'login'>('all')
 
@@ -58,16 +62,15 @@ const StaffsListTable = () => {
 
     const handleToggleStatus = (row) => {
         const isActive = row.status === 'active'
-        const mutation = isActive ? disableStaff : enableStaff
-
-        mutation.mutate(row.id, {
-            onSuccess: () => {
-                refetch()
-            },
-            onError: (error) => {
-                console.error('Error toggling staff status:', error)
-            },
-        })
+        setToToggleId(row.id)
+        
+        if (isActive) {
+            setToToggleAction('disable')
+            setDisableConfirmationOpen(true)
+        } else {
+            setToToggleAction('enable')
+            setEnableConfirmationOpen(true)
+        }
     }
 
     const handleConfirmDelete = () => {
@@ -84,6 +87,27 @@ const StaffsListTable = () => {
         })
     }
 
+    const handleConfirmToggle = () => {
+        const mutation = toToggleAction === 'disable' ? disableStaff : enableStaff
+        
+        mutation.mutate({id: toToggleId}, {
+            onSuccess: () => {
+                refetch()
+                setEnableConfirmationOpen(false)
+                setDisableConfirmationOpen(false)
+                setToToggleId('')
+                setToToggleAction('enable')
+            },
+            onError: (error) => {
+                console.error('Error toggling staff status:', error)
+                setEnableConfirmationOpen(false)
+                setDisableConfirmationOpen(false)
+                setToToggleId('')
+                setToToggleAction('enable')
+            },
+        })
+    }
+
     const convertRole = (id) => {
         const role = rolesData?.data?.find((item) => item.id === id)
         return role?.attributes?.designation_name
@@ -92,6 +116,13 @@ const StaffsListTable = () => {
     const handleCancel = () => {
         setDeleteConfirmationOpen(false)
         setToDeleteId('')
+    }
+
+    const handleCancelToggle = () => {
+        setEnableConfirmationOpen(false)
+        setDisableConfirmationOpen(false)
+        setToToggleId('')
+        setToToggleAction('enable')
     }
 
     const allColumns: ColumnDef<StaffList>[] = useMemo(
@@ -660,6 +691,36 @@ const StaffsListTable = () => {
                 <p>
                     {`Are you sure you want to delete this staff member? This action
                     can't be undone.`}
+                </p>
+            </ConfirmDialog>
+            
+            <ConfirmDialog
+                confirmButtonProps={{ loading: disableStaff.isPending }}
+                isOpen={disableConfirmationOpen}
+                type="warning"
+                title="Disable Staff"
+                onClose={handleCancelToggle}
+                onRequestClose={handleCancelToggle}
+                onCancel={handleCancelToggle}
+                onConfirm={handleConfirmToggle}
+            >
+                <p>
+                    Are you sure you want to disable this staff member? They will not be able to access the system until re-enabled.
+                </p>
+            </ConfirmDialog>
+            
+            <ConfirmDialog
+                confirmButtonProps={{ loading: enableStaff.isPending }}
+                isOpen={enableConfirmationOpen}
+                type="info"
+                title="Enable Staff"
+                onClose={handleCancelToggle}
+                onRequestClose={handleCancelToggle}
+                onCancel={handleCancelToggle}
+                onConfirm={handleConfirmToggle}
+            >
+                <p>
+                    Are you sure you want to enable this staff member? They will regain access to the system.
                 </p>
             </ConfirmDialog>
         </>
