@@ -561,28 +561,42 @@ const SecondHalf = () => {
     //         resultStatus !== 'released' ||
     //         resultStatus2 !== 'released')
 
-    const hideResult2 =
-        scoreSettings?.is_default === 1
-            ? midtermStatus !== 'released' || examStatus !== 'released'
-            : scoreSettings?.is_default === 0 &&
-                scoreSettings?.segments?.length === 3
-              ? assess1Status !== 'released' ||
-                assess2Status !== 'released' ||
-                examStatus !== 'released'
-              : scoreSettings?.is_default === 0 &&
-                  scoreSettings?.segments?.length === 4
-                ? assess1Status !== 'released' ||
-                  assess2Status !== 'released' ||
-                  assess3Status !== 'released' ||
-                  examStatus !== 'released'
-                : scoreSettings?.is_default === 0 &&
-                    scoreSettings?.segments?.length === 5
-                  ? assess1Status !== 'released' ||
-                    assess2Status !== 'released' ||
-                    assess3Status !== 'released' ||
-                    assess4Status !== 'released' ||
-                    examStatus !== 'released'
-                  : midtermStatus !== 'released' || examStatus !== 'released'
+    // Function to determine if result should be hidden based on score settings and assessment statuses
+    const hideResult2 = useMemo(() => {
+        // Always check if exam is released
+        if (scoreSettings?.is_default === 1 && examStatus !== 'released') {
+            return true
+        }
+
+        // Handle custom scoring systems (is_default === 0)
+        if (scoreSettings?.is_default === 0) {
+            const segmentCount = scoreSettings?.segments?.length
+            
+            switch (segmentCount) {
+                case 3:
+                    return assess1Status !== 'released' || assess2Status !== 'released'
+                case 4:
+                    return (
+                        assess1Status !== 'released' ||
+                        assess2Status !== 'released' ||
+                        assess3Status !== 'released'
+                    )
+                case 5:
+                    return (
+                        assess1Status !== 'released' ||
+                        assess2Status !== 'released' ||
+                        assess3Status !== 'released' ||
+                        assess4Status !== 'released'
+                    )
+                default:
+                    // Fallback to default behavior
+                    return midtermStatus !== 'released'
+            }
+        }
+
+        // Fallback to default behavior
+        return false
+    }, [examStatus, scoreSettings, midtermStatus, assess1Status, assess2Status, assess3Status, assess4Status])
 
     const endOfYearTotal = useMemo(() => {
         return (
@@ -629,7 +643,7 @@ const SecondHalf = () => {
         merged2,
         // merged3,
         // newMerged,
-        // scoreSettings,
+        scoreSettings,
         // assessmentArray,
         // bm: Boolean(merged),
         // extraActivities,
@@ -653,6 +667,7 @@ const SecondHalf = () => {
         cummulativeScores,
         cummScores,
         yearlyClassAverage,
+        hideResult2,
         // is20,
         // is40,
         // is2020,
@@ -661,6 +676,13 @@ const SecondHalf = () => {
         // merged3,
         // merged2,
         // newGradePoint,
+        examStatus,
+        midtermStatus,
+        assess1Status,
+        assess2Status,
+        assess3Status,
+        assess4Status,
+        isStudent,
     })
 
     return (

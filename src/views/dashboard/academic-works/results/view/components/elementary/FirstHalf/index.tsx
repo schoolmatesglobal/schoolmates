@@ -145,6 +145,8 @@ const FirstHalf = () => {
                     ? 'FOURTH ASSESSMENT REPORT'
                     : 'ASSESSMENT REPORT'
 
+    const newSelectedStudent = isStudent ? user : selectedStudent
+
     const generateFilename = () => {
         const student = newSelectedStudent
         const surname = (student?.surname || '')
@@ -161,10 +163,7 @@ const FirstHalf = () => {
                 ? `${surname}-${firstname}`
                 : surname || firstname
         if (middlename) namePart += `_${middlename}`
-        const half = (tagValues?.period?.label || 'Half').replace(
-            /\s+/g,
-            '-',
-        )
+        const half = (tagValues?.period?.label || 'Half').replace(/\s+/g, '-')
         const term = (tagValues?.term?.label || 'Term').replace(/\s+/g, '-')
         let session = (tagValues?.session?.label || 'Session').replace(
             /\s*[/_\s]+\s*/g,
@@ -222,7 +221,6 @@ const FirstHalf = () => {
 
     // const handlePrintPDF = handlePrint
 
-    const newSelectedStudent = isStudent ? user : selectedStudent
     const placeholder =
         newSelectedStudent?.gender?.toLowerCase() === 'male'
             ? '/img/avatars/placeholder.png'
@@ -312,8 +310,8 @@ const FirstHalf = () => {
         // tagValues,
         // midtermResults,
         // subjects,
-        // assessment,
-        // resultData,
+        assessment,
+        resultData,
         // merged,
         // allSubjects,
         // resultStatus,

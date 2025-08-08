@@ -487,7 +487,56 @@ const SecondHalf = () => {
 
     // const maxScore = resultType?.has_two_assessment === 1 ? 20 : 40
 
-    useEffect(() => {
+   
+
+    const hideActivities = useMemo(() => {
+        return newActivities?.every((na) => na.value === '0')
+    }, [newActivities])
+    // const hideResult =
+    //     isStudent &&
+    //     (exam?.length === 0 ||
+    //         resultStatus !== 'released' ||
+    //         resultStatus2 !== 'released')
+
+      const hideResult2 = useMemo(() => {
+        // Always check if exam is released
+        if (scoreSettings?.is_default === 1 && examStatus !== 'released') {
+            return true
+        }
+
+        // Handle custom scoring systems (is_default === 0)
+        if (scoreSettings?.is_default === 0) {
+            const segmentCount = scoreSettings?.segments?.length
+            
+            switch (segmentCount) {
+                case 3:
+                    return assess1Status !== 'released' || assess2Status !== 'released'
+                case 4:
+                    return (
+                        assess1Status !== 'released' ||
+                        assess2Status !== 'released' ||
+                        assess3Status !== 'released'
+                    )
+                case 5:
+                    return (
+                        assess1Status !== 'released' ||
+                        assess2Status !== 'released' ||
+                        assess3Status !== 'released' ||
+                        assess4Status !== 'released'
+                    )
+                default:
+                    // Fallback to default behavior
+                    return midtermStatus !== 'released'
+            }
+        }
+
+        // Fallback to default behavior
+        return false
+    }, [examStatus, scoreSettings, midtermStatus, assess1Status, assess2Status, assess3Status, assess4Status])
+    // const search = window.location.search
+    // const params = new URLSearchParams(search)
+    // const redirectUrl = params.get(REDIRECT_URL_KEY)
+ useEffect(() => {
         if (allFetchings) {
             setSubjectsLoading(true)
         } else {
@@ -536,42 +585,6 @@ const SecondHalf = () => {
         allFetchings,
     ])
 
-    const hideActivities = useMemo(() => {
-        return newActivities?.every((na) => na.value === '0')
-    }, [newActivities])
-    // const hideResult =
-    //     isStudent &&
-    //     (exam?.length === 0 ||
-    //         resultStatus !== 'released' ||
-    //         resultStatus2 !== 'released')
-
-    const hideResult2 =
-        scoreSettings?.is_default === 1
-            ? midtermStatus !== 'released' || examStatus !== 'released'
-            : scoreSettings?.is_default === 0 &&
-                scoreSettings?.segments?.length === 3
-              ? assess1Status !== 'released' ||
-                assess2Status !== 'released' ||
-                examStatus !== 'released'
-              : scoreSettings?.is_default === 0 &&
-                  scoreSettings?.segments?.length === 4
-                ? assess1Status !== 'released' ||
-                  assess2Status !== 'released' ||
-                  assess3Status !== 'released' ||
-                  examStatus !== 'released'
-                : scoreSettings?.is_default === 0 &&
-                    scoreSettings?.segments?.length === 5
-                  ? assess1Status !== 'released' ||
-                    assess2Status !== 'released' ||
-                    assess3Status !== 'released' ||
-                    assess4Status !== 'released' ||
-                    examStatus !== 'released'
-                  : midtermStatus !== 'released' || examStatus !== 'released'
-
-    // const search = window.location.search
-    // const params = new URLSearchParams(search)
-    // const redirectUrl = params.get(REDIRECT_URL_KEY)
-
     useEffect(() => {
         refetchEndOfTermResult()
         // refetchMdr()
@@ -581,64 +594,13 @@ const SecondHalf = () => {
         }, 1000)
     }, [])
 
-    // console.log({
-    //     // scoreType,
-    //     // sheetSettingsData,
-    //     exam,
-    //     dynamicEndTermResults,
-    //     // endOfTermResults2,
-    //     endOfTermResults,
-    //     // subjects,
-    //     // allSubjects,
-    //     // endOfTermResults,
-    //     // assessment1,
-    //     // midtermResults,
-    //     // is40,
-    //     // redirectUrl,
-    //     // search,
-    //     // params,
-    //     // allStudents,
-    //     // extraActivities,
-    //     // merged,
-    //     merged2,
-    //     // merged3,
-    //     // newMerged,
-    //     // scoreSettings,
-    //     // assessmentArray,
-    //     // bm: Boolean(merged),
-    //     // extraActivities,
-    //     // newActivities,
-    //     // hideActivities,
-    //     // scoreGradingData,
-    //     newScoreGrades,
-    //     // newPsychDev,
-    //     // newPsychSkill,
-    //     // newPupilReport,
-    //     // resultStatus2,
-    //     // hideResult,
-    //     // firstAssessmentResults,
-    //     // secondAssessmentResults,
-    //     mdR,
-    //     fdR,
-    //     // fdR2,
-    //     sdR,
-    //     tdR,
-    //     ftdR,
-    //     // is20,
-    //     // is40,
-    //     // is2020,
-    //     // is201010,
-    //     // merged4,
-    //     // merged3,
-    //     // merged2,
-    //     // newGradePoint,
-    // })
-
+   
     console.log({
         newScoreGrades,
         merged2,
         merged3,
         newMerged,
+        hideResult2
     })
 
     return (
