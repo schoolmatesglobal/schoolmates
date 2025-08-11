@@ -49,6 +49,7 @@ const AttendanceActions = ({
                             variant="plain"
                             size="sm"
                             icon={<TbChevronLeft />}
+                            className='bg-gray-100 rounded-full'
                             onClick={() => {
                                 const prevDate = dayjs(selectedDate)
                                     .subtract(1, 'day')
@@ -66,6 +67,7 @@ const AttendanceActions = ({
                         />
                         <Button
                             variant="plain"
+                            className='bg-gray-100 rounded-full'
                             size="sm"
                             icon={<TbChevronRight />}
                             disabled={isToday}
