@@ -1214,8 +1214,9 @@ class APIServices extends Helpers {
     }
 
     /////STAFFS////
-    async getAllStaffs(): Promise<GetAllStaffsAPR> {
-        const { data } = await axios.get(`${backendAPI}/staff`, {
+    async getAllStaffs(searchParams?: string): Promise<GetAllStaffsAPR> {
+        const url = searchParams ? `${backendAPI}/staff?search=${searchParams}` : `${backendAPI}/staff`
+        const { data } = await axios.get(url, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,

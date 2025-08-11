@@ -1,21 +1,29 @@
-import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
-import { Tooltip } from '@/components/ui'
-import { useNavigate } from 'react-router-dom'
-import { TbPencil, TbTrash, TbUserCheck, TbUserX } from 'react-icons/tb'
-import { useStaffs } from '../util/useStaffs'
 import { ConfirmDialog } from '@/components/shared'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import cloneDeep from 'lodash/cloneDeep'
+import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
+import { Button, Input, Tooltip } from '@/components/ui'
+import { toSentenceCase } from '@/utils/logics'
 import paginate from '@/utils/paginate'
 import sortBy from '@/utils/sortBy'
-import wildCardSearch from '@/utils/wildCardSearch'
-import { StaffList } from '../util/constant'
-import { toSentenceCase } from '@/utils/logics'
-import { useDesignation } from '@/utils/useDesignation'
 import { toastUtil } from '@/utils/toastUtil'
+import { useDesignation } from '@/utils/useDesignation'
+import cloneDeep from 'lodash/cloneDeep'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+    TbPencil,
+    TbSearch,
+    TbTrash,
+    TbUserCheck,
+    TbUserX,
+} from 'react-icons/tb'
+import { useNavigate } from 'react-router-dom'
+import { StaffList } from '../util/constant'
+import { useStaffs } from '../util/useStaffs'
 
 const StaffsListTable = () => {
     const navigate = useNavigate()
+    const [searchQuery, setSearchQuery] = useState('')
+    const [searchParams, setSearchParams] = useState('')
+
     const {
         getStaffs: { data, refetch, isLoading: getStaffsLoading },
         postStaff: { isPending: postStaffPending },
@@ -27,7 +35,7 @@ const StaffsListTable = () => {
         deleteStaff,
         enableStaff,
         disableStaff,
-    } = useStaffs()
+    } = useStaffs(searchParams)
 
     const { user: currentUser } = useDesignation()
     // const staffs = data
@@ -46,6 +54,28 @@ const StaffsListTable = () => {
     )
     const [selectedRows, setSelectedRows] = useState<string[]>([])
     const [activeTab, setActiveTab] = useState<'all' | 'login'>('all')
+
+    // Handle search submission
+    const handleSearch = () => {
+        if (searchQuery.trim()) {
+            setSearchParams(searchQuery.trim())
+        } else {
+            setSearchParams('')
+        }
+    }
+
+    // Handle search input key press
+    const handleSearchKeyPress = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            handleSearch()
+        }
+    }
+
+    // Clear search
+    const handleClearSearch = () => {
+        setSearchQuery('')
+        setSearchParams('')
+    }
 
     const handleDelete = (row) => {
         setDeleteConfirmationOpen(true)
@@ -97,7 +127,6 @@ const StaffsListTable = () => {
                     'Failed to delete staff',
                     'danger',
                 )
-
             },
         })
     }
@@ -482,6 +511,18 @@ const StaffsListTable = () => {
             },
             {
                 header: () => (
+                    <p className="text-black font-bold text-center">CLASS</p>
+                ),
+                accessorKey: 'class_assigned',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[150px]">
+                        {props.row.original.class_assigned || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
                     <p className="text-black font-bold text-center">USERNAME</p>
                 ),
                 accessorKey: 'username',
@@ -618,13 +659,13 @@ const StaffsListTable = () => {
                 })
 
             // Apply filtering first if query exists
-            if (query) {
-                processedData = wildCardSearch(
-                    processedData,
-                    query,
-                    filterValue?.value,
-                )
-            }
+            // if (query) {
+            //     processedData = wildCardSearch(
+            //         processedData,
+            //         query,
+            //         filterValue?.value,
+            //     )
+            // }
 
             // Apply sorting if sort is specified
             if (sort?.key && sort?.order) {
@@ -681,6 +722,59 @@ const StaffsListTable = () => {
                 >
                     Login Details
                 </button>
+            </div>
+
+            {/* Search Interface */}
+            <div className="">
+                <div className="flex flex-col lg:flex-row lg:items-end gap-4">
+                    <div className="flex-1 max-w-md">
+                        <Input
+                            value={searchQuery}
+                            placeholder="Enter search term..."
+                            className="w-full h-11 border-gray-300 focus:border-gray-500 focus:ring-gray-500 rounded-lg shadow-sm"
+                            onKeyPress={handleSearchKeyPress}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
+                    <div className="flex gap-3 flex-wrap">
+                        <Button
+                            variant="solid"
+                            disabled={!searchQuery.trim()}
+                            // className="h-11 px-6 bg-gray-800 hover:bg-gray-900 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+                            className="h-11 flex-[1] w-fit"
+                            icon={<TbSearch className="text-lg" />}
+                            onClick={handleSearch}
+                        >
+                            Search
+                        </Button>
+                        {searchParams && (
+                            <Button
+                                variant="default"
+                                className="h-11 px-4 flex-[1] w-fit border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg transition-all duration-200"
+                                onClick={handleClearSearch}
+                            >
+                                Clear Search
+                            </Button>
+                        )}
+                    </div>
+                </div>
+                {searchParams && (
+                    <div className="mt-4 p-3 bg-blue-100/50 rounded-lg border border-blue-300/50">
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 text-sm">
+                            <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-blue-900 rounded-full"></div>
+                                <span className="font-semibold text-blue-900">
+                                    Active search:
+                                </span>
+                            </div>
+                            <span className="text-gray-700 font-mono bg-white px-2 py-1 rounded border">{`"${searchQuery}"`}</span>
+                        </div>
+                    </div>
+                )}
+                <p className="text-[14px]  text-gray-500 mb-1 mt-[10px]">
+                    <span className="font-semibold">NB:</span> Filter by First
+                    Name, Last Name, Email, Username or Class Assigned
+                </p>
             </div>
 
             <div className="relative w-full mt-[0px]">

@@ -6,7 +6,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useStaffStore } from './staffStore'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
-export const useStaffs = () => {
+export const useStaffs = (searchParams?: string) => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useStaffStore((state) => state)
@@ -15,8 +15,8 @@ export const useStaffs = () => {
     // getAllStaffs
     const getStaffs = useQuery({
         ...queryOptions,
-        queryKey: ['GET_STAFFS'],
-        queryFn: () => apiServices.getAllStaffs(),
+        queryKey: ['GET_STAFFS', searchParams],
+        queryFn: () => apiServices.getAllStaffs(searchParams),
         select(data) {
             const sData = data.data?.map((s) => ({
                 id: s.id,
