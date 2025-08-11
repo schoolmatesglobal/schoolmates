@@ -1,13 +1,13 @@
-import { Container } from '@/components/shared'
-import { Card, Tabs } from '@/components/ui'
+import { AdaptiveCard, Container } from '@/components/shared'
+import { Tabs } from '@/components/ui'
+import { GetAllStaffsAPR } from '@/services/api-types'
+import { useDesignation } from '@/utils/useDesignation'
+import dayjs from 'dayjs'
+import { useState } from 'react'
+import AttendanceActions from './components/AttendanceActions'
 import AttendanceTable from './components/AttendanceTable'
 import MonthlyReportsTable from './components/MonthlyReportsTable'
-import AttendanceActions from './components/AttendanceActions'
 import { useStaffAttendance } from './util/useStaffAttendance'
-import { useState } from 'react'
-import { GetAllStaffsAPR } from '@/services/api-types'
-import dayjs from 'dayjs'
-import { useDesignation } from '@/utils/useDesignation'
 
 const StaffAttendance = () => {
     const [selectedDate, setSelectedDate] = useState<Date>(new Date())
@@ -85,10 +85,9 @@ const StaffAttendance = () => {
 
     return (
         <Container className="h-full">
-            <div className="flex flex-col gap-4">
-                <Card className="p-6">
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-                        {/* <div>
+            <AdaptiveCard className="flex flex-col gap-4">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+                    {/* <div>
                             <h3 className="text-xl font-bold text-gray-900">
                                 Staff Daily Attendance
                             </h3>
@@ -96,96 +95,92 @@ const StaffAttendance = () => {
                                 Track and manage daily staff attendance
                             </p>
                         </div> */}
-                        <div className=" ">
-                            <p className="font-semibold text-[18px] text-blue-900 mb-2">
-                                {activeTab === 'input' ? (
-                                    <>
-                                        {/* Attendance for{' '} */}
-                                        {dayjs(
-                                            selectedDate,
-                                            'DD-MM-YYYY',
-                                        ).format('dddd, MMMM Do YYYY')}
-                                    </>
-                                ) : (
-                                    <>
-                                        {/* Monthly Attendance Report for{' '} */}
-                                        {dayjs(selectedDate).format(
-                                            'MMMM YYYY',
-                                        )}
-                                    </>
-                                )}
+                    <div className=" ">
+                        <p className="font-semibold text-[18px] text-blue-900 mb-2">
+                            {activeTab === 'input' ? (
+                                <>
+                                    {/* Attendance for{' '} */}
+                                    {dayjs(selectedDate, 'DD-MM-YYYY').format(
+                                        'dddd, MMMM Do YYYY',
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    {/* Monthly Attendance Report for{' '} */}
+                                    {dayjs(selectedDate).format('MMMM YYYY')}
+                                </>
+                            )}
+                        </p>
+                        {activeTab === 'input' && (
+                            <p className="text-sm text-gray-600">
+                                Total Staff: {staffs.length} | Present:{' '}
+                                {
+                                    attends.filter(
+                                        (r) =>
+                                            r.attributes.date_in ===
+                                            dayjs(selectedDate).format(
+                                                'DD-MM-YYYY',
+                                            ),
+                                    ).length
+                                }
                             </p>
-                            {activeTab === 'input' && (
-                                <p className="text-sm text-gray-600">
-                                    Total Staff: {staffs.length} | Present:{' '}
-                                    {
-                                        attends.filter(
-                                            (r) =>
-                                                r.attributes.date_in ===
-                                                dayjs(selectedDate).format(
-                                                    'DD-MM-YYYY',
-                                                ),
-                                        ).length
-                                    }
-                                </p>
-                            )}
-                            {activeTab === 'reports' && (
-                                <p className="text-sm text-gray-600">
-                                    Total Staff: {staffs.length}
-                                </p>
-                            )}
-                        </div>
-                        <AttendanceActions
-                            selectedDate={selectedDate}
-                            setSelectedDate={setSelectedDate}
-                            activeTab={activeTab}
-                            onRefresh={refetch}
-                        />
+                        )}
+                        {activeTab === 'reports' && (
+                            <p className="text-sm text-gray-600">
+                                Total Staff: {staffs.length}
+                            </p>
+                        )}
                     </div>
+                    <AttendanceActions
+                        selectedDate={selectedDate}
+                        setSelectedDate={setSelectedDate}
+                        activeTab={activeTab}
+                        onRefresh={refetch}
+                    />
+                </div>
 
-                    <Tabs
-                        value={activeTab}
-                        className="w-full mb-[20px]"
-                        onChange={setActiveTab}
-                    >
-                        <Tabs.TabList className="flex border-b border-gray-300 w-full">
-                            <Tabs.TabNav
-                                value="input"
-                                className="px-6 py-3 font-semibold text-sm border-b-2 transition-colors"
-                            >
-                                Input
-                            </Tabs.TabNav>
-                            <Tabs.TabNav
-                                value="reports"
-                                className="px-6 py-3 font-semibold text-sm border-b-2 transition-colors"
-                            >
-                                Reports
-                            </Tabs.TabNav>
-                        </Tabs.TabList>
-                    </Tabs>
+                <Tabs
+                    value={activeTab}
+                    className="w-full mb-[20px]"
+                    onChange={setActiveTab}
+                >
+                    <Tabs.TabList className="flex border-b border-gray-300 w-full">
+                        <Tabs.TabNav
+                            value="input"
+                            className="px-6 py-3 font-semibold text-sm border-b-2 transition-colors"
+                        >
+                            Input
+                        </Tabs.TabNav>
+                        <Tabs.TabNav
+                            value="reports"
+                            className="px-6 py-3 font-semibold text-sm border-b-2 transition-colors"
+                        >
+                            Reports
+                        </Tabs.TabNav>
+                    </Tabs.TabList>
+                </Tabs>
 
-                    {activeTab === 'input' ? (
-                        <AttendanceTable
-                            attendanceData={attendanceData}
-                            staffsData={staffsData as GetAllStaffsAPR}
-                            selectedDate={selectedDate}
-                            attendanceLoading={attendanceLoading}
-                            staffsLoading={staffsLoading}
-                            addingAttendance={addingAttendance}
-                            onAddAttendance={(data, options) =>
-                                addAttendance(data, options)
-                            }
-                        />
-                    ) : (
-                        <MonthlyReportsTable
-                            staffsData={staffsData as GetAllStaffsAPR}
-                            selectedDate={selectedDate}
-                            staffsLoading={staffsLoading}
-                            attendanceData={attendanceData}
-                        />
-                    )}
-                </Card>
-            </div>
+                {activeTab === 'input' ? (
+                    <AttendanceTable
+                        attendanceData={attendanceData}
+                        staffsData={staffsData as GetAllStaffsAPR}
+                        selectedDate={selectedDate}
+                        attendanceLoading={attendanceLoading}
+                        staffsLoading={staffsLoading}
+                        addingAttendance={addingAttendance}
+                        onAddAttendance={(data, options) =>
+                            addAttendance(data, options)
+                        }
+                    />
+                ) : (
+                    <MonthlyReportsTable
+                        staffsData={staffsData as GetAllStaffsAPR}
+                        selectedDate={selectedDate}
+                        staffsLoading={staffsLoading}
+                        attendanceData={attendanceData}
+                    />
+                )}
+            </AdaptiveCard>
         </Container>
     )
 }

@@ -1,5 +1,6 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Button, Card, Input } from '@/components/ui'
+import { AdaptiveCard } from '@/components/shared'
+import { Button, Input } from '@/components/ui'
 import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
 import classNames from 'classnames'
@@ -104,7 +105,7 @@ const DirectorDetailsPage = () => {
     return (
         <form className="" onSubmit={handleSubmit(handleUpdate)}>
             <div className="min-h-[calc(80vh-80px)]">
-                <Card className="pt-5 pb-10 px-5">
+                <AdaptiveCard>
                     <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
                         <div className="md:col-span-1">
                             {renderInputField(
@@ -131,7 +132,7 @@ const DirectorDetailsPage = () => {
                             Update DOS
                         </Button>
                     </div>
-                </Card>
+                </AdaptiveCard>
             </div>
         </form>
     )
