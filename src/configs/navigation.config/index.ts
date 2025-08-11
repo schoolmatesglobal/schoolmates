@@ -568,6 +568,43 @@ const navigationConfig: NavigationTree[] = [
                     },
                 ],
             },
+            // Students / Alumni
+            {
+                key: 'people.students',
+                path: '',
+                title: 'Students / Alumni',
+                translateKey: 'nav.people.students',
+                icon: 'studentsMenu',
+                type: NAV_ITEM_TYPE_COLLAPSE,
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [
+                    ENTERPRISEPLAN,
+                    PREMIUMPLAN,
+                    STANDARDPLAN,
+                    STARTERPLAN,
+                ],
+                subMenu: [
+                    // Students
+                    {
+                        key: 'people.students.students',
+                        path: `people/students/students`,
+                        title: 'Students',
+                        translateKey: 'nav.people.students.students',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                ],
+            },
         ],
     },
 

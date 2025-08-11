@@ -8,14 +8,17 @@ import {
     AddDirectorOfStudiesD,
     AddStaffAttendanceAPR,
     AddStaffAttendanceD,
+    AddStudentAPR,
     ComputeEndOfTermResultD,
     ComputeMidTermResultD,
+    DeleteStudentAPR,
     GetAcademicPeriodAPR,
     GetActivitiesAPR,
     GetAllCampusesAPR,
     GetAllClassesAPR,
     GetAllDepartmentListAPR,
     GetAllStaffsAPR,
+    GetAllStudentsAPR,
     GetAllSubjectsAPR,
     GetBroadSheetAPR,
     GetCummulativeScoreAPR,
@@ -49,6 +52,7 @@ import {
     GetSubjectByClassAPR,
     GetYearlyClassAverageAPR,
     ReleaseResultD,
+    UpdateStudentAPR
 } from './api-types'
 import Helpers from './helpers'
 
@@ -513,7 +517,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    async editPreSchool({ id, ...body }: { id: string; body: any }) {
+    async editPreSchool({ id, ...body }: { id?: string; body: any }) {
         const { data } = await axios.patch(
             `${backendAPI}/preschool/${id}`,
             body,
@@ -1215,7 +1219,9 @@ class APIServices extends Helpers {
 
     /////STAFFS////
     async getAllStaffs(searchParams?: string): Promise<GetAllStaffsAPR> {
-        const url = searchParams ? `${backendAPI}/staff?search=${searchParams}` : `${backendAPI}/staff`
+        const url = searchParams
+            ? `${backendAPI}/staff?search=${searchParams}`
+            : `${backendAPI}/staff`
         const { data } = await axios.get(url, {
             headers: {
                 'Content-Type': 'application/json',
@@ -1338,6 +1344,89 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    /////STUDENTS ////
+
+    async getAllStudents(searchParams?: string): Promise<GetAllStudentsAPR> {
+        const url = searchParams
+            ? `${backendAPI}/student?search=${searchParams}`
+            : `${backendAPI}/student`
+        const { data } = await axios.get(url, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async addStudent(body: any): Promise<AddStudentAPR> {
+        const { data } = await axios.post(`${backendAPI}/student`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateStudent({ id, ...body }): Promise<UpdateStudentAPR> {
+        const { data } = await axios.patch(
+            `${backendAPI}/student/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async deleteStudent(id: string): Promise<DeleteStudentAPR> {
+        const { data } = await axios.delete(`${backendAPI}/student/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async enableStudentStatus({ student_id }: { student_id: string }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/enablestudent/${student_id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+    
+    async disableStudentStatus({ student_id }: { student_id: string }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/disablestudent/${student_id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }

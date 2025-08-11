@@ -308,6 +308,59 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
+    // Students
+    {
+        key: 'people.students.students',
+        path: `people/students/students`,
+        component: lazy(() => import('@/views/dashboard/people/students/students')),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Students',
+                description: 'Manage Students',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'people.students.students.student-create',
+        path: 'people/students/students/student-create',
+        component: lazy(
+            () => import('@/views/dashboard/people/students/students/student-create'),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Student',
+                description: 'Create student details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'people.students.students.student-edit',
+        path: 'people/students/students/:id',
+        component: lazy(
+            () => import('@/views/dashboard/people/students/students/student-edit'),
+        ),
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Student',
+                description: 'Update student details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // Subjects
     {
         key: 'academic-setup.subjects',

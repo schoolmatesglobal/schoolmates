@@ -15,12 +15,14 @@ import {
     TbUserCheck,
     TbUserX,
 } from 'react-icons/tb'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { StaffList } from '../util/constant'
 import { useStaffs } from '../util/useStaffs'
 
 const StaffsListTable = () => {
     const navigate = useNavigate()
+    const location = useLocation()
+    // const queryClient = useQueryClient()
     const [searchQuery, setSearchQuery] = useState('')
     const [searchParams, setSearchParams] = useState('')
 
@@ -696,7 +698,40 @@ const StaffsListTable = () => {
         currentUser?.designation_id,
     ])
 
-    console.log({ staffData, selectedRows, rolesData, currentUser })
+    // Refetch data when returning to the staff list page
+    useEffect(() => {
+        if (location.pathname === '/people/staffs/staffs') {
+            refetch()
+        }
+    }, [location.pathname, refetch])
+
+    // Refetch data on window focus and visibility change
+    useEffect(() => {
+        const handleFocus = () => refetch()
+        const handleVisibilityChange = () => {
+            if (!document.hidden) {
+                refetch()
+            }
+        }
+
+        window.addEventListener('focus', handleFocus)
+        document.addEventListener('visibilitychange', handleVisibilityChange)
+
+        return () => {
+            window.removeEventListener('focus', handleFocus)
+            document.removeEventListener(
+                'visibilitychange',
+                handleVisibilityChange,
+            )
+        }
+    }, [refetch])
+
+    console.log({
+        staffData,
+        selectedRows,
+        rolesData,
+        currentUser,
+    })
 
     return (
         <>

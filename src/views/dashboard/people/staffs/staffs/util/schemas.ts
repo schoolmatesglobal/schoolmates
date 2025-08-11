@@ -18,6 +18,11 @@ const baseStaffSchema = z.object({
     class_assigned: z.string().optional(),
     signature: z.string().optional(),
     image: z.string().optional(),
+    session_admitted: z.string().optional(),
+    nationality: z.string().optional(),
+    state: z.string().optional(),
+    genotype: z.string().optional(),
+    blood_group: z.string().optional(),
 })
 
 export const createStaffValidationSchema = (isTeacherRole: boolean) => {

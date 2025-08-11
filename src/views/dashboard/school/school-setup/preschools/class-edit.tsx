@@ -1,7 +1,7 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
+import { AdaptiveCard, Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
-import { Button, Card, Input } from '@/components/ui'
+import { Button, Input } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -10,6 +10,7 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { PreschoolSchema, preschoolValidationSchema } from './util/schemas'
 import { usePreschools } from './util/usePreschools'
+import { useEffect } from 'react'
 
 const PreschoolEditPage = () => {
     const { id } = useParams()
@@ -31,6 +32,7 @@ const PreschoolEditPage = () => {
     const {
         control,
         handleSubmit,
+        setValue,
         formState: { errors },
     } = useForm<PreschoolSchema>({
         defaultValues: {
@@ -113,10 +115,17 @@ const PreschoolEditPage = () => {
         navigate('/school/school-setup/preschools')
     }
 
+    useEffect(() => {
+        if (filteredPreschool) {
+            setValue('name', filteredPreschool.name)
+            setValue('campus', filteredPreschool.campus)
+        }
+    }, [filteredPreschool, setValue])
+
     return (
         <form className="" onSubmit={handleSubmit(handleUpdate)}>
-            <div className="min-h-[calc(80vh-80px)]">
-                <Card className="pt-5 pb-10 px-5">
+            <Container className="min-h-[calc(80vh-80px)]">
+                <AdaptiveCard>
                     <div className=" grid grid-cols-1 md:grid-cols-2 gap-5">
                         {renderInputField(
                             'name',
@@ -132,8 +141,8 @@ const PreschoolEditPage = () => {
                             true,
                         )}
                     </div>
-                </Card>
-            </div>
+                </AdaptiveCard>
+            </Container>
             <BottomStickyBar>
                 <Container>
                     <div className="flex items-center justify-between px-8">

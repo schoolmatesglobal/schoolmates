@@ -17,10 +17,11 @@ export const useStaffs = (searchParams?: string) => {
         ...queryOptions,
         queryKey: ['GET_STAFFS', searchParams],
         queryFn: () => apiServices.getAllStaffs(searchParams),
+        refetchOnWindowFocus: true,
         select(data) {
             const sData = data.data?.map((s) => ({
                 id: s.id,
-                ...s.attributes
+                ...s.attributes,
             }))
             const sorted = sortArray(sData, 'id', 'asc', 'number')?.map(
                 (st, i) => ({
@@ -28,7 +29,12 @@ export const useStaffs = (searchParams?: string) => {
                     new_id: i + 1,
                 }),
             )
-            const filteredStaff = (id) => sData?.find((s) => s.id === id)
+            const filteredStaff = (id) =>
+                sData?.find(
+                    (s) =>
+                        parseInt(s.id) == parseInt(id) ||
+                        parseInt(s.id) === parseInt(id),
+                )
 
             console.log({
                 sData,
@@ -100,6 +106,13 @@ export const useStaffs = (searchParams?: string) => {
         queryFn: () => apiServices.getAllClasses(),
     })
 
+    // getAcademicPeriod
+    const getAcademicPeriod = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ACADEMIC_PERIOD_STAFFS'],
+        queryFn: () => apiServices.getAcademicPeriod(),
+    })
+
     // updateStaff
     const updateStaff = useMutation({
         mutationFn: apiServices.updateStaff,
@@ -128,6 +141,7 @@ export const useStaffs = (searchParams?: string) => {
         getCampuses.error,
         getClasses.error,
         getPreschools.error,
+        getAcademicPeriod.error,
         deleteStaff.error,
         postStaff.error,
         updateStaff.error,
@@ -148,6 +162,7 @@ export const useStaffs = (searchParams?: string) => {
         getCampuses,
         getClasses,
         getPreschools,
+        getAcademicPeriod,
         tableData,
         setTableData,
         filterValue,

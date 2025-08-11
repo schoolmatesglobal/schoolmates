@@ -108,7 +108,7 @@ const StaffCreatePage = () => {
             },
             //eslint-disable-next-line
             onError: (err: any) => {
-                // console.log({ err })
+                console.log({ err })
                 const errorMessage =
                     err?.response?.data?.message ||
                     err?.message ||

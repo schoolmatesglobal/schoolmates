@@ -1139,3 +1139,97 @@ export type GetAllCampusesAPR = {
     message: string
     data: GetCampusD[]
 }
+
+///// Student APIs /////
+export type GetStudentD = {
+    campus: string
+    campus_type: string
+    surname: string
+    firstname: string
+    middlename: string
+    admission_number: string
+    username: string
+    genotype: string
+    blood_group: string
+    gender: string
+    dob: string
+    age: number
+    nationality: string
+    state: string
+    session_admitted: string
+    class: string
+    class_sub_class: string
+    present_class: string
+    sub_class: string
+    image: string
+    home_address: string
+    phone_number: string
+    email_address: string
+    status: string
+}
+
+export type GetAllStudentsAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: number
+        attributes: GetStudentD
+    }[]
+    pagination: {
+        current_page: number
+        last_page: number
+        per_page: number
+        total: number
+        prev_page_url: string | null
+        next_page_url: string | null
+    }
+     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    meta: any[]
+}
+
+export type AddStudentD = {
+    surname: string
+    firstname: string
+    middlename: string
+    admission_number: string
+    genotype: string
+    blood_group: string
+    gender: string
+    dob: string
+    nationality: string
+    state: string
+    session_admitted: string
+    class: string
+    present_class: string
+    sub_class: string
+    image: string
+    home_address: string
+    phone_number: string
+    email_address: string
+    campus: string
+    password: string
+    password_confirmation: string
+}
+
+export type AddStudentAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: number
+        attributes: GetStudentD
+    }
+}
+
+export type UpdateStudentAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: number
+        attributes: GetStudentD
+    }
+}
+
+export type DeleteStudentAPR = {
+    status: boolean
+    message: string
+}

@@ -10,6 +10,7 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ClassSchema, classValidationSchema } from './util/schemas'
 import { useClasses } from './util/useClasses'
+import { useEffect } from 'react'
 
 const ClassEditPage = () => {
     const { id } = useParams()
@@ -31,6 +32,7 @@ const ClassEditPage = () => {
     const {
         control,
         handleSubmit,
+        setValue,
         formState: { errors },
     } = useForm<ClassSchema>({
         defaultValues: {
@@ -39,6 +41,8 @@ const ClassEditPage = () => {
         },
         resolver: zodResolver(classValidationSchema),
     })
+
+   
 
     const handleUpdate = (values: ClassSchema) => {
         mutateUpdateClass(
@@ -113,10 +117,17 @@ const ClassEditPage = () => {
         navigate('/school/school-setup/classes')
     }
 
+     useEffect(() => {
+        if (filteredClass) {
+            setValue('class_name', filteredClass.class_name)
+            setValue('campus', filteredClass.campus)
+        }
+    }, [filteredClass, control])
+
     return (
         <form className="" onSubmit={handleSubmit(handleUpdate)}>
             <div className="min-h-[calc(80vh-80px)]">
-                <Card className="pt-5 pb-10 px-5">
+                <Card className="">
                     <div className=" grid grid-cols-1 md:grid-cols-2 gap-5">
                         {renderInputField(
                             'class_name',

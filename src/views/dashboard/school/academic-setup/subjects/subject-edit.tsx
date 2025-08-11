@@ -10,6 +10,7 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { SubjectSchema, subjectValidationSchema } from './util/schemas'
 import { useSubjects } from './util/useSubjects'
+import { useEffect } from 'react'
 
 const SubjectEditPage = () => {
     const { id } = useParams()
@@ -33,6 +34,7 @@ const SubjectEditPage = () => {
         control,
         handleSubmit,
         formState: { errors },
+        setValue,
     } = useForm<SubjectSchema>({
         defaultValues: {
             subject: filteredSubject?.subject || '',
@@ -111,12 +113,16 @@ const SubjectEditPage = () => {
         navigate('/school/academic-setup/subjects')
     }
 
+    useEffect(() => {
+        setValue('subject', filteredSubject?.subject || '')
+    }, [filteredSubject?.subject])
+
     const allFetching = fetchingSubjects || updateSubjectPending
 
     return (
         <form className="" onSubmit={handleSubmit(handleUpdate)}>
             <div className="min-h-[calc(80vh-80px)]">
-                <Card className="pt-5 pb-10 px-5">
+                <Card className="">
                     <div className=" grid grid-cols-1 md:grid-cols-2 gap-5">
                         {renderInputField(
                             'subject',
