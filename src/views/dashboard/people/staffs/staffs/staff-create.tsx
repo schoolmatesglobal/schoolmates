@@ -108,13 +108,12 @@ const StaffCreatePage = () => {
             },
             //eslint-disable-next-line
             onError: (err: any) => {
-                console.log({ err });
-                const errorMessage = err?.response?.data?.message || err?.message || 'Staff creation failed';
-                toastUtil(
-                    'Staff Not Created',
-                    errorMessage,
-                    'danger',
-                );
+                // console.log({ err })
+                const errorMessage =
+                    err?.response?.data?.message ||
+                    err?.message ||
+                    'Staff creation failed'
+                toastUtil('Staff Not Created', errorMessage, 'danger')
             },
         })
     }
@@ -265,14 +264,17 @@ const StaffCreatePage = () => {
                                 const cursorPosition =
                                     e.currentTarget.selectionStart || 0
                                 const currentValue = e.currentTarget.value
-                                
+
                                 // Allow clearing the entire field
-                                if (currentValue === '+234' && e.key === 'Backspace') {
+                                if (
+                                    currentValue === '+234' &&
+                                    e.key === 'Backspace'
+                                ) {
                                     e.preventDefault()
                                     field.onChange('')
                                     return
                                 }
-                                
+
                                 // Prevent deletion of +234 prefix when there are digits after it
                                 if (
                                     currentValue.length > 4 &&
@@ -346,7 +348,7 @@ const StaffCreatePage = () => {
     // Function to filter role options based on current user's designation level
     const getFilteredRoleOptions = () => {
         const currentUserDesignationId = user?.designation_id
-        
+
         // All available roles (excluding students)
         const allRoles = [
             {
@@ -375,10 +377,10 @@ const StaffCreatePage = () => {
                 level: 2,
             },
         ]
-        
+
         // If no current user designation, return empty array
         if (!currentUserDesignationId) return []
-        
+
         // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
         const roleHierarchy = {
             '6': 6, // Superadmin
@@ -388,24 +390,27 @@ const StaffCreatePage = () => {
             '4': 2, // Teacher
             '7': 1, // Student
         }
-        
+
         const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
-        
+
         // Filter roles: user can assign roles with equal or lower level
         // Special case: Admin (level 3) can also see Account (level 4)
-        return allRoles.filter(role => {
-            const roleLevel = roleHierarchy[role.value] || 0
-            // Admin can see Account role in addition to equal/lower roles
-            if (currentUserLevel === 3 && role.value === '2') { // Admin can see Account
-                return true
-            }
-            return currentUserLevel >= roleLevel
-        }).map(role => ({
-            value: role.value,
-            label: role.label,
-        }))
+        return allRoles
+            .filter((role) => {
+                const roleLevel = roleHierarchy[role.value] || 0
+                // Admin can see Account role in addition to equal/lower roles
+                if (currentUserLevel === 3 && role.value === '2') {
+                    // Admin can see Account
+                    return true
+                }
+                return currentUserLevel >= roleLevel
+            })
+            .map((role) => ({
+                value: role.value,
+                label: role.label,
+            }))
     }
-    
+
     // Role options filtered based on current user's designation
     const roleOptions = getFilteredRoleOptions()
 
@@ -524,7 +529,7 @@ const StaffCreatePage = () => {
                                     departmentOptions,
                                     departmentsLoading,
                                 )}
-                                 {renderSelectField(
+                                {renderSelectField(
                                     'campus',
                                     'Campus *',
                                     'Select Campus',
@@ -538,14 +543,15 @@ const StaffCreatePage = () => {
                                         'Select Teacher Type',
                                         teacherTypeOptions,
                                     )}
-                               
-                                {isTeacherRole && renderSelectField(
-                                    'class_assigned',
-                                    'Class Assigned *',
-                                    'Select Class Assigned',
-                                    classOptions,
-                                    allClassesLoading,
-                                )}
+
+                                {isTeacherRole &&
+                                    renderSelectField(
+                                        'class_assigned',
+                                        'Class Assigned *',
+                                        'Select Class Assigned',
+                                        classOptions,
+                                        allClassesLoading,
+                                    )}
                             </div>
                         </div>
 
@@ -574,19 +580,19 @@ const StaffCreatePage = () => {
                                     </div>
                                     {imagePreview && (
                                         <div className="relative inline-block w-fit">
-                                        <img
-                                            src={imagePreview}
-                                            alt="Preview"
-                                            className="w-32 h-32 object-cover rounded-lg border"
-                                        />
-                                        <button
-                                            type="button"
-                                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full z-10 flex items-center justify-center w-6 h-6 hover:bg-red-600 transition-colors"
-                                            onClick={handleRemoveImage}
+                                            <img
+                                                src={imagePreview}
+                                                alt="Preview"
+                                                className="w-32 h-32 object-cover rounded-lg border"
+                                            />
+                                            <button
+                                                type="button"
+                                                className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full z-10 flex items-center justify-center w-6 h-6 hover:bg-red-600 transition-colors"
+                                                onClick={handleRemoveImage}
                                             >
-                                            <TbX size={14} />
-                                        </button>
-                                    </div>
+                                                <TbX size={14} />
+                                            </button>
+                                        </div>
                                     )}
                                 </div>
                             </div>

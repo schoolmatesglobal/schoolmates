@@ -25,19 +25,25 @@ const MonthlyReportsTable = ({
     const attendanceRecords = attendanceData?.data || []
 
     // Function to check if current user can view staff details based on designation hierarchy
-    const canViewStaffDetails = (staffDesignationId: string) => {
+    const canViewStaffDetails = (staffEmail: string, staffDesignationId: string) => {
         const currentUserDesignationId = currentUser?.designation_id
+        const currentUserEmail = currentUser?.email
 
         // If no current user designation, deny access
         if (!currentUserDesignationId) return false
 
-        // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
+        // Teachers and Account officers can only view their own details
+        if (currentUserDesignationId === '4' || currentUserDesignationId === '2') {
+            return currentUserEmail === staffEmail
+        }
+
+        // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin
         const roleHierarchy = {
             '6': 6, // Superadmin
             '3': 5, // Principal
-            '2': 4, // Account
             '1': 3, // Admin
             '4': 2, // Teacher
+            '2': 4, // Account
             '7': 1, // Student
         }
 
@@ -50,7 +56,10 @@ const MonthlyReportsTable = ({
 
     // Filter staffs based on role hierarchy
     const staffs = allStaffs.filter((staff) =>
-        canViewStaffDetails(staff.attributes.designation_id?.toString() || ''),
+        canViewStaffDetails(
+            staff.attributes.email,
+            staff.attributes.designation_id?.toString() || ''
+        ),
     )
 
     // Get days in the selected month

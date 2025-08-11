@@ -491,7 +491,7 @@ const navigationConfig: NavigationTree[] = [
         translateKey: 'nav.people',
         icon: 'people',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         subMenu: [
@@ -503,7 +503,7 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.people.staffs',
                 icon: 'groupMenu',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
                 authority2: [ELEMENTARY, PRESCHOOL],
                 authority3: [
                     ENTERPRISEPLAN,
@@ -556,7 +556,7 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.people.staffs.attendance',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
                         authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,

@@ -222,10 +222,7 @@ export const protectedRoutes: Routes = [
         key: 'people.staffs.director-details',
         path: `people/staffs/director-details`,
         component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/people/staffs/director-details'
-                ),
+            () => import('@/views/dashboard/people/staffs/director-details'),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -243,12 +240,7 @@ export const protectedRoutes: Routes = [
     {
         key: 'people.staffs.staffs',
         path: `people/staffs/staffs`,
-        component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/people/staffs/staffs'
-                ),
-        ),
+        component: lazy(() => import('@/views/dashboard/people/staffs/staffs')),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
@@ -265,10 +257,7 @@ export const protectedRoutes: Routes = [
         key: 'people.staffs.staffs.staff-create',
         path: 'people/staffs/staffs/staff-create',
         component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/people/staffs/staffs/staff-create'
-                ),
+            () => import('@/views/dashboard/people/staffs/staffs/staff-create'),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -286,10 +275,7 @@ export const protectedRoutes: Routes = [
         key: 'people.staffs.staffs.staff-edit',
         path: 'people/staffs/staffs/:id',
         component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/people/staffs/staffs/staff-edit'
-                ),
+            () => import('@/views/dashboard/people/staffs/staffs/staff-edit'),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -308,12 +294,9 @@ export const protectedRoutes: Routes = [
         key: 'people.staffs.attendance',
         path: 'people/staffs/attendance',
         component: lazy(
-            () =>
-                import(
-                    '@/views/dashboard/people/staffs/attendance'
-                ),
+            () => import('@/views/dashboard/people/staffs/attendance'),
         ),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
@@ -812,4 +795,3 @@ export const protectedRoutes: Routes = [
     },
     ...othersRoute,
 ]
-

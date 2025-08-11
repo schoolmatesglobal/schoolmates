@@ -74,8 +74,8 @@ interface AttendanceTableProps {
     onAddAttendance: (
         data: {
             staff_id: string
-            time_in: string
-            date_in: string
+            time_in?: string
+            date_in?: string
             time_out?: string
             date_out?: string
         },
@@ -106,32 +106,59 @@ const AttendanceTable = ({
     const attendanceRecords = attendanceData?.data || []
 
     // Function to check if current user can view staff details based on designation hierarchy
-    const canViewStaffDetails = (staffDesignationId: string) => {
+    const canViewStaffDetails = (staffEmail: string, staffDesignationId: string) => {
         const currentUserDesignationId = currentUser?.designation_id
+        const currentUserEmail = currentUser?.email
 
         // If no current user designation, deny access
-        if (!currentUserDesignationId) return false
+        if (!currentUserDesignationId || !currentUserEmail) return false
 
-        // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
+        // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin > 2=Account > 4=Teacher > 7=Student
         const roleHierarchy = {
             '6': 6, // Superadmin
             '3': 5, // Principal
-            '2': 4, // Account
-            '1': 3, // Admin
+            '1': 4, // Admin
+            '2': 3, // Account
             '4': 2, // Teacher
             '7': 1, // Student
         }
 
         const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
-        const staffLevel = roleHierarchy[staffDesignationId] || 0
 
-        // User can view staff details if their level is higher or equal to staff level
-        return currentUserLevel >= staffLevel
+        // Teachers and Account officers can only view their own details
+        if (currentUserDesignationId === '4' || currentUserDesignationId === '2') {
+            return staffEmail === currentUserEmail
+        }
+
+        // Admin, Principal, and Superadmin can view all staff
+        if (currentUserDesignationId === '1' || currentUserDesignationId === '3' || currentUserDesignationId === '6') {
+            return true
+        }
+
+        return false
+    }
+
+    // Function to check if clock in/out buttons should be enabled based on user role and date
+    const canPerformAttendanceAction = () => {
+        const currentUserDesignationId = currentUser?.designation_id
+        const isToday = dayjs(selectedDate).isSame(dayjs(), 'day')
+
+        // Teachers and Account officers can only clock in/out on current date
+        if (currentUserDesignationId === '4' || currentUserDesignationId === '2') {
+            return isToday
+        }
+
+        // Admin, Principal, and Superadmin can clock in/out on any date
+        if (currentUserDesignationId === '1' || currentUserDesignationId === '3' || currentUserDesignationId === '6') {
+            return true
+        }
+
+        return false
     }
 
     // Filter staffs based on role hierarchy
     const staffs = allStaffs.filter((staff) =>
-        canViewStaffDetails(staff.attributes.designation_id?.toString() || ''),
+        canViewStaffDetails(staff.attributes.email || '', staff.attributes.designation_id?.toString() || ''),
     )
 
     // Get attendance record for a specific staff on selected date
@@ -153,27 +180,60 @@ const AttendanceTable = ({
     ) => {
         // Check if selected date is today and validate time
         const isToday = dayjs(selectedDate).isSame(dayjs(), 'day')
-        if (isToday && value) {
-            const selectedTime = dayjs(
-                `${dayjs().format('YYYY-MM-DD')} ${value}`,
-            )
-            const currentTime = dayjs()
+        const isFutureDate = dayjs(selectedDate).isAfter(dayjs(), 'day')
 
-            // Prevent future times on today's date
-            if (selectedTime.isAfter(currentTime)) {
-                toastUtil(
-                    'Invalid Time',
-                    'Cannot select a future time for today',
-                    'warning',
-                )
-                return
+        // Prevent time entry for future dates
+        if (isFutureDate) {
+            toastUtil(
+                'Invalid Date',
+                'Cannot enter time for future dates',
+                'warning',
+            )
+            // Clear the invalid input
+            setTimeInputs((prev) => ({
+                ...prev,
+                [staffId]: {
+                    ...prev[staffId],
+                    [type]: '',
+                },
+            }))
+            return
+        }
+
+        if (value) {
+            const selectedTime = dayjs(
+                `${dayjs(selectedDate).format('YYYY-MM-DD')} ${value}`,
+            )
+
+            // Prevent future times on today's date for both timeIn and timeOut
+            if (isToday) {
+                const currentTime = dayjs()
+                if (selectedTime.isAfter(currentTime)) {
+                    toastUtil(
+                        'Invalid Time',
+                        'Cannot select a future time for today',
+                        'warning',
+                    )
+                    // Clear the invalid input
+                    setTimeInputs((prev) => ({
+                        ...prev,
+                        [staffId]: {
+                            ...prev[staffId],
+                            [type]: '',
+                        },
+                    }))
+                    return
+                }
             }
 
+            // Validate time out is after time in (for any date)
             if (
                 type === 'timeOut' &&
                 minMax &&
                 selectedTime.isBefore(
-                    dayjs(`${dayjs().format('YYYY-MM-DD')} ${minMax}`),
+                    dayjs(
+                        `${dayjs(selectedDate).format('YYYY-MM-DD')} ${minMax}`,
+                    ),
                 )
             ) {
                 toastUtil(
@@ -181,6 +241,14 @@ const AttendanceTable = ({
                     'Time out must be after time in',
                     'warning',
                 )
+                // Clear the invalid input
+                setTimeInputs((prev) => ({
+                    ...prev,
+                    [staffId]: {
+                        ...prev[staffId],
+                        [type]: '',
+                    },
+                }))
                 return
             }
         }
@@ -194,13 +262,23 @@ const AttendanceTable = ({
         }))
     }
 
-    // Get max time for today (current time) or null for past dates
+    // Get max time for today (current time) or null for future dates
     const getMaxTime = () => {
         const isToday = dayjs(selectedDate).isSame(dayjs(), 'day')
+        const isFutureDate = dayjs(selectedDate).isAfter(dayjs(), 'day')
+        
+        // Disable time input for future dates
+        if (isFutureDate) {
+            return null
+        }
+        
+        // For today, set max time to current time
         if (isToday) {
             return dayjs().format('HH:mm')
         }
-        return undefined
+        
+        // For past dates, allow any time
+        return '23:59'
     }
 
     // const getMinTime = () => {
@@ -208,7 +286,11 @@ const AttendanceTable = ({
     // }
 
     // Mark attendance
-    const markAttendance = (staffId: string, type: 'timeIn' | 'timeOut') => {
+    const markAttendance = (
+        staffId: string,
+        type: 'timeIn' | 'timeOut',
+        timeClockedIn?: string,
+    ) => {
         // const currentTime = dayjs().format('HH:mm')
         const timeIn = timeInputs[staffId]?.['timeIn']
         const timeOut = timeInputs[staffId]?.['timeOut']
@@ -216,10 +298,18 @@ const AttendanceTable = ({
         // const timeValue = timeInputs[staffId]?.[type] || currentTime
 
         // Validate that time is provided for manual entry
-        if (!timeIn || !timeOut) {
+        if (type === 'timeIn' && !timeIn) {
             toastUtil(
-                'Invalid Time',
-                'Please input both times before marking attendance',
+                'Select Time',
+                'Please select time in before Clocking In',
+                'warning',
+            )
+            return
+        }
+        if (type === 'timeOut' && !timeOut) {
+            toastUtil(
+                'Select Time',
+                'Please select time out before Clocking Out',
                 'warning',
             )
             return
@@ -235,12 +325,13 @@ const AttendanceTable = ({
                       staff_id: staffId,
                       time_in: timeIn,
                       date_in: dayjs(selectedDate).format('DD-MM-YYYY'),
-                      time_out: timeOut,
+                      time_out: '',
+                      //   time_out: timeOut,
                       date_out: dayjs(selectedDate).format('DD-MM-YYYY'),
                   }
                 : {
                       staff_id: staffId,
-                      time_in: timeIn,
+                      time_in: timeClockedIn,
                       date_in: dayjs(selectedDate).format('DD-MM-YYYY'),
                       time_out: timeOut,
                       date_out: dayjs(selectedDate).format('DD-MM-YYYY'),
@@ -364,8 +455,9 @@ const AttendanceTable = ({
                                         value={
                                             timeInputs[staff.id]?.timeIn || ''
                                         }
-                                        max={getMaxTime()}
                                         className="w-full text-[14px]"
+                                        // max={getMaxTime()}
+                                        disabled={dayjs(selectedDate).isAfter(dayjs(), 'day') || !canPerformAttendanceAction()}
                                         onChange={(e) =>
                                             handleTimeChange(
                                                 staff.id,
@@ -389,9 +481,9 @@ const AttendanceTable = ({
                 cell: (props) => {
                     const staff = props.row.original
                     const attendance = getStaffAttendance(staff.id)
-                    // const hasTimeIn = attendance?.attributes.time_in
+                    const hasTimeIn = attendance?.attributes.time_in
                     const hasTimeOut = attendance?.attributes.time_out
-                    const timeIn = timeInputs[staff.id]?.['timeIn']
+                    // const timeIn = timeInputs[staff.id]?.['timeIn']
                     // const timeOut = timeInputs[staff.id]?.["timeOut"]
 
                     return (
@@ -402,22 +494,22 @@ const AttendanceTable = ({
                                         `2000-01-01 ${attendance.attributes.time_out}`,
                                     ).format('h:mm A')}
                                 </span>
-                            ) : timeIn ? (
+                            ) : hasTimeIn ? (
                                 <div className="flex items-center gap-2 justify-center">
                                     <Input
                                         type="time"
                                         value={
                                             timeInputs[staff.id]?.timeOut || ''
                                         }
-                                        max={getMaxTime()}
-                                        // min={timeIn}
                                         className="w-full text-sm"
+                                        // max={getMaxTime()}
+                                        disabled={dayjs(selectedDate).isAfter(dayjs(), 'day') || !canPerformAttendanceAction()}
                                         onChange={(e) =>
                                             handleTimeChange(
                                                 staff.id,
                                                 'timeOut',
                                                 e.target.value,
-                                                timeIn,
+                                                attendance.attributes.time_in,
                                             )
                                         }
                                     />
@@ -472,19 +564,19 @@ const AttendanceTable = ({
                 cell: (props) => {
                     const staff = props.row.original
                     const attendance = getStaffAttendance(staff.id)
-                    const hasTimeIn = attendance?.attributes.time_in
+                    const timeClockedIn = attendance?.attributes.time_in
                     const hasTimeOut = attendance?.attributes.time_out
 
                     return (
                         <div className="flex gap-1 justify-center">
-                            {!hasTimeIn ? (
+                            {!timeClockedIn ? (
                                 <Button
                                     size="sm"
                                     variant="solid"
                                     color="green"
                                     icon={<TbClock />}
                                     loading={addingAttendance}
-                                    disabled={addingAttendance}
+                                    disabled={addingAttendance || !canPerformAttendanceAction()}
                                     onClick={() =>
                                         markAttendance(staff.id, 'timeIn')
                                     }
@@ -498,9 +590,13 @@ const AttendanceTable = ({
                                     color="blue"
                                     icon={<TbClockOff />}
                                     loading={addingAttendance}
-                                    disabled={addingAttendance}
+                                    disabled={addingAttendance || !canPerformAttendanceAction()}
                                     onClick={() =>
-                                        markAttendance(staff.id, 'timeOut')
+                                        markAttendance(
+                                            staff.id,
+                                            'timeOut',
+                                            timeClockedIn,
+                                        )
                                     }
                                 >
                                     Clock Out

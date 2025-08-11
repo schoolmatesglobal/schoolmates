@@ -12,6 +12,7 @@ import wildCardSearch from '@/utils/wildCardSearch'
 import { StaffList } from '../util/constant'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { toastUtil } from '@/utils/toastUtil'
 
 const StaffsListTable = () => {
     const navigate = useNavigate()
@@ -36,10 +37,13 @@ const StaffsListTable = () => {
     const [staffData, setStaffData] = useState([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
-    const [disableConfirmationOpen, setDisableConfirmationOpen] = useState(false)
+    const [disableConfirmationOpen, setDisableConfirmationOpen] =
+        useState(false)
     const [toDeleteId, setToDeleteId] = useState('')
     const [toToggleId, setToToggleId] = useState('')
-    const [toToggleAction, setToToggleAction] = useState<'enable' | 'disable'>('enable')
+    const [toToggleAction, setToToggleAction] = useState<'enable' | 'disable'>(
+        'enable',
+    )
     const [selectedRows, setSelectedRows] = useState<string[]>([])
     const [activeTab, setActiveTab] = useState<'all' | 'login'>('all')
 
@@ -63,7 +67,7 @@ const StaffsListTable = () => {
     const handleToggleStatus = (row) => {
         const isActive = row.status === 'active'
         setToToggleId(row.id)
-        
+
         if (isActive) {
             setToToggleAction('disable')
             setDisableConfirmationOpen(true)
@@ -79,33 +83,58 @@ const StaffsListTable = () => {
                 refetch()
                 setDeleteConfirmationOpen(false)
                 setToDeleteId('')
+                toastUtil(
+                    'Staff Deleted',
+                    'Staff deleted successfully',
+                    'success',
+                )
             },
             onError: () => {
                 setDeleteConfirmationOpen(false)
                 setToDeleteId('')
+                toastUtil(
+                    'Staff Delete Failed',
+                    'Failed to delete staff',
+                    'danger',
+                )
+
             },
         })
     }
 
     const handleConfirmToggle = () => {
-        const mutation = toToggleAction === 'disable' ? disableStaff : enableStaff
-        
-        mutation.mutate({id: toToggleId}, {
-            onSuccess: () => {
-                refetch()
-                setEnableConfirmationOpen(false)
-                setDisableConfirmationOpen(false)
-                setToToggleId('')
-                setToToggleAction('enable')
+        const mutation =
+            toToggleAction === 'disable' ? disableStaff : enableStaff
+
+        mutation.mutate(
+            { id: toToggleId },
+            {
+                onSuccess: () => {
+                    refetch()
+                    setEnableConfirmationOpen(false)
+                    setDisableConfirmationOpen(false)
+                    setToToggleId('')
+                    setToToggleAction('enable')
+                    toastUtil(
+                        'Staff Status Updated',
+                        `${toToggleAction === 'disable' ? 'Disabled' : 'Enabled'} successfully`,
+                        'success',
+                    )
+                },
+                onError: (error) => {
+                    console.error('Error toggling staff status:', error)
+                    setEnableConfirmationOpen(false)
+                    setDisableConfirmationOpen(false)
+                    setToToggleId('')
+                    setToToggleAction('enable')
+                    toastUtil(
+                        'Staff Status Update Failed',
+                        'Failed to update staff status',
+                        'danger',
+                    )
+                },
             },
-            onError: (error) => {
-                console.error('Error toggling staff status:', error)
-                setEnableConfirmationOpen(false)
-                setDisableConfirmationOpen(false)
-                setToToggleId('')
-                setToToggleAction('enable')
-            },
-        })
+        )
     }
 
     const convertRole = (id) => {
@@ -251,7 +280,7 @@ const StaffsListTable = () => {
                             className={`px-2 py-1 rounded-full text-xs font-medium ${
                                 props.row.original.status === 'active'
                                     ? 'bg-green-100 text-green-800'
-                                    : props.row.original.status === 'inactive'
+                                    : props.row.original.status === 'disabled'
                                       ? 'bg-red-100 text-red-800'
                                       : 'bg-gray-100 text-gray-800'
                             }`}
@@ -693,7 +722,7 @@ const StaffsListTable = () => {
                     can't be undone.`}
                 </p>
             </ConfirmDialog>
-            
+
             <ConfirmDialog
                 confirmButtonProps={{ loading: disableStaff.isPending }}
                 isOpen={disableConfirmationOpen}
@@ -705,10 +734,11 @@ const StaffsListTable = () => {
                 onConfirm={handleConfirmToggle}
             >
                 <p>
-                    Are you sure you want to disable this staff member? They will not be able to access the system until re-enabled.
+                    Are you sure you want to disable this staff member? They
+                    will not be able to access the system until re-enabled.
                 </p>
             </ConfirmDialog>
-            
+
             <ConfirmDialog
                 confirmButtonProps={{ loading: enableStaff.isPending }}
                 isOpen={enableConfirmationOpen}
@@ -720,7 +750,8 @@ const StaffsListTable = () => {
                 onConfirm={handleConfirmToggle}
             >
                 <p>
-                    Are you sure you want to enable this staff member? They will regain access to the system.
+                    Are you sure you want to enable this staff member? They will
+                    regain access to the system.
                 </p>
             </ConfirmDialog>
         </>

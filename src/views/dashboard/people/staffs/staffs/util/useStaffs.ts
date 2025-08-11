@@ -131,8 +131,8 @@ export const useStaffs = () => {
         deleteStaff.error,
         postStaff.error,
         updateStaff.error,
-        // enableStaff.error,
-        // disableStaff.error,
+        enableStaff.error,
+        disableStaff.error,
     ])
 
     return {

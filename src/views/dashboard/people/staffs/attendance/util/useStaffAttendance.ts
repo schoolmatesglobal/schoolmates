@@ -25,8 +25,8 @@ export const useStaffAttendance = () => {
     const addStaffAttendance = useMutation({
         mutationFn: (attendanceData: {
             staff_id: string
-            time_in: string
-            date_in: string
+            time_in?: string
+            date_in?: string
             time_out?: string
             date_out?: string
         }) => apiServices.addStaffAttendance(attendanceData),

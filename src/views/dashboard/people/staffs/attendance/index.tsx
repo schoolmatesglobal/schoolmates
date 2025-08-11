@@ -27,43 +27,60 @@ const StaffAttendance = () => {
         },
     } = useStaffAttendance()
 
-    const canViewStaffDetails = (staffDesignationId: string) => {
+    const canViewStaffDetails = (staffEmail: string) => {
         const currentUserDesignationId = currentUser?.designation_id
+        const currentUserEmail = currentUser?.email
 
         // If no current user designation, deny access
-        if (!currentUserDesignationId) return false
+        if (!currentUserDesignationId || !currentUserEmail) return false
 
-        // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
-        const roleHierarchy = {
-            '6': 6, // Superadmin
-            '3': 5, // Principal
-            '2': 4, // Account
-            '1': 3, // Admin
-            '4': 2, // Teacher
-            '7': 1, // Student
+        // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin > 2=Account > 4=Teacher > 7=Student
+        // const roleHierarchy = {
+        //     '6': 6, // Superadmin
+        //     '3': 5, // Principal
+        //     '1': 4, // Admin
+        //     '2': 3, // Account
+        //     '4': 2, // Teacher
+        //     '7': 1, // Student
+        // }
+
+        // const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
+
+        // Teachers and Account officers can only view their own details
+        if (
+            currentUserDesignationId === '4' ||
+            currentUserDesignationId === '2'
+        ) {
+            return staffEmail === currentUserEmail
         }
 
-        const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
-        const staffLevel = roleHierarchy[staffDesignationId] || 0
+        // Admin, Principal, and Superadmin can view all staff
+        if (
+            currentUserDesignationId === '1' ||
+            currentUserDesignationId === '3' ||
+            currentUserDesignationId === '6'
+        ) {
+            return true
+        }
 
-        // User can view staff details if their level is higher or equal to staff level
-        return currentUserLevel >= staffLevel
+        return false
     }
 
     const attendanceRecords = attendanceData?.data || []
     const allStaffs = staffsData?.data || []
-    
+
     // Filter staffs based on role hierarchy
     const staffs = allStaffs.filter((staff) =>
-        canViewStaffDetails(staff.attributes.designation_id?.toString() || '')
+        canViewStaffDetails(staff.attributes.email || ''),
     )
     const attends = attendanceRecords.filter((record) =>
-        staffs.some((staff) => staff.id === record.attributes.staff_id)
+        staffs.some((staff) => staff.id === record.attributes.staff_id),
     )
 
     console.log({
         attendanceData,
         staffsData,
+        currentUser,
     })
 
     return (
