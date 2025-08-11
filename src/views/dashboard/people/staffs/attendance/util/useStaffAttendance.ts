@@ -5,7 +5,7 @@ import { queryOptions } from '@/config'
 
 const apiServices = new APIServices()
 
-export const useStaffAttendance = () => {
+export const useStaffAttendance = (searchParams?: string) => {
 
     // Get staff attendance
     const getStaffAttendance = useQuery({
@@ -17,8 +17,8 @@ export const useStaffAttendance = () => {
     // Get all staffs
     const getAllStaffs = useQuery({
         ...queryOptions,
-        queryKey: ['allStaffs'],
-        queryFn: () => apiServices.getAllStaffs(),
+        queryKey: ['allStaffs', searchParams],
+        queryFn: () => apiServices.getAllStaffs(searchParams),
     })
 
     // Add staff attendance

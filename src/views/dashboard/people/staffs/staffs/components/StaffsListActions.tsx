@@ -14,7 +14,7 @@ const StaffsListActions = () => {
                     navigate('/people/staffs/staffs/staff-create')
                 }
             >
-                Create
+                Create Staff
             </Button>
         </div>
     )

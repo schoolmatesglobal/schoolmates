@@ -12,6 +12,7 @@ import { useStaffAttendance } from './util/useStaffAttendance'
 const StaffAttendance = () => {
     const [selectedDate, setSelectedDate] = useState<Date>(new Date())
     const [activeTab, setActiveTab] = useState<string>('input')
+    const [searchParams, setSearchParams] = useState('')
     const { user: currentUser } = useDesignation()
 
     const {
@@ -25,7 +26,7 @@ const StaffAttendance = () => {
             mutate: addAttendance,
             isPending: addingAttendance,
         },
-    } = useStaffAttendance()
+    } = useStaffAttendance(searchParams)
 
     const canViewStaffDetails = (staffEmail: string) => {
         const currentUserDesignationId = currentUser?.designation_id
@@ -168,6 +169,8 @@ const StaffAttendance = () => {
                         attendanceLoading={attendanceLoading}
                         staffsLoading={staffsLoading}
                         addingAttendance={addingAttendance}
+                        searchParams={searchParams}
+                        onSearchParamsChange={setSearchParams}
                         onAddAttendance={(data, options) =>
                             addAttendance(data, options)
                         }

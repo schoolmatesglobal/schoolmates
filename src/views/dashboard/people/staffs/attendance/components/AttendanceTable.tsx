@@ -7,7 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import advancedFormat from 'dayjs/plugin/advancedFormat'
 import { useMemo, useState } from 'react'
-import { TbCheck, TbClock, TbClockOff, TbX } from 'react-icons/tb'
+import { TbCheck, TbClock, TbClockOff, TbSearch, TbX } from 'react-icons/tb'
 
 dayjs.extend(advancedFormat)
 
@@ -71,6 +71,8 @@ interface AttendanceTableProps {
     attendanceLoading: boolean
     staffsLoading: boolean
     addingAttendance: boolean
+    searchParams?: string
+    onSearchParamsChange?: (params: string) => void
     onAddAttendance: (
         data: {
             staff_id: string
@@ -94,10 +96,13 @@ const AttendanceTable = ({
     // attendanceLoading,
     staffsLoading,
     addingAttendance,
+    searchParams,
+    onSearchParamsChange,
     onAddAttendance,
 }: AttendanceTableProps) => {
     const queryClient = useQueryClient()
     const { user: currentUser } = useDesignation()
+    const [searchQuery, setSearchQuery] = useState('')
     const [timeInputs, setTimeInputs] = useState<{
         [staffId: string]: { timeIn: string; timeOut: string }
     }>({})
@@ -105,8 +110,35 @@ const AttendanceTable = ({
     const allStaffs = staffsData?.data || []
     const attendanceRecords = attendanceData?.data || []
 
+    // Handle search submission
+    const handleSearch = () => {
+        if (searchQuery.trim() && onSearchParamsChange) {
+            onSearchParamsChange(searchQuery.trim())
+        } else if (onSearchParamsChange) {
+            onSearchParamsChange('')
+        }
+    }
+
+    // Handle search input key press
+    const handleSearchKeyPress = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            handleSearch()
+        }
+    }
+
+    // Clear search
+    const handleClearSearch = () => {
+        setSearchQuery('')
+        if (onSearchParamsChange) {
+            onSearchParamsChange('')
+        }
+    }
+
     // Function to check if current user can view staff details based on designation hierarchy
-    const canViewStaffDetails = (staffEmail: string, staffDesignationId: string) => {
+    const canViewStaffDetails = (
+        staffEmail: string,
+        staffDesignationId: string,
+    ) => {
         const currentUserDesignationId = currentUser?.designation_id
         const currentUserEmail = currentUser?.email
 
@@ -126,12 +158,19 @@ const AttendanceTable = ({
         const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
 
         // Teachers and Account officers can only view their own details
-        if (currentUserDesignationId === '4' || currentUserDesignationId === '2') {
+        if (
+            currentUserDesignationId === '4' ||
+            currentUserDesignationId === '2'
+        ) {
             return staffEmail === currentUserEmail
         }
 
         // Admin, Principal, and Superadmin can view all staff
-        if (currentUserDesignationId === '1' || currentUserDesignationId === '3' || currentUserDesignationId === '6') {
+        if (
+            currentUserDesignationId === '1' ||
+            currentUserDesignationId === '3' ||
+            currentUserDesignationId === '6'
+        ) {
             return true
         }
 
@@ -144,12 +183,19 @@ const AttendanceTable = ({
         const isToday = dayjs(selectedDate).isSame(dayjs(), 'day')
 
         // Teachers and Account officers can only clock in/out on current date
-        if (currentUserDesignationId === '4' || currentUserDesignationId === '2') {
+        if (
+            currentUserDesignationId === '4' ||
+            currentUserDesignationId === '2'
+        ) {
             return isToday
         }
 
         // Admin, Principal, and Superadmin can clock in/out on any date
-        if (currentUserDesignationId === '1' || currentUserDesignationId === '3' || currentUserDesignationId === '6') {
+        if (
+            currentUserDesignationId === '1' ||
+            currentUserDesignationId === '3' ||
+            currentUserDesignationId === '6'
+        ) {
             return true
         }
 
@@ -158,7 +204,10 @@ const AttendanceTable = ({
 
     // Filter staffs based on role hierarchy
     const staffs = allStaffs.filter((staff) =>
-        canViewStaffDetails(staff.attributes.email || '', staff.attributes.designation_id?.toString() || ''),
+        canViewStaffDetails(
+            staff.attributes.email || '',
+            staff.attributes.designation_id?.toString() || '',
+        ),
     )
 
     // Get attendance record for a specific staff on selected date
@@ -266,17 +315,17 @@ const AttendanceTable = ({
     const getMaxTime = () => {
         const isToday = dayjs(selectedDate).isSame(dayjs(), 'day')
         const isFutureDate = dayjs(selectedDate).isAfter(dayjs(), 'day')
-        
+
         // Disable time input for future dates
         if (isFutureDate) {
             return null
         }
-        
+
         // For today, set max time to current time
         if (isToday) {
             return dayjs().format('HH:mm')
         }
-        
+
         // For past dates, allow any time
         return '23:59'
     }
@@ -457,7 +506,12 @@ const AttendanceTable = ({
                                         }
                                         className="w-full text-[14px]"
                                         // max={getMaxTime()}
-                                        disabled={dayjs(selectedDate).isAfter(dayjs(), 'day') || !canPerformAttendanceAction()}
+                                        disabled={
+                                            dayjs(selectedDate).isAfter(
+                                                dayjs(),
+                                                'day',
+                                            ) || !canPerformAttendanceAction()
+                                        }
                                         onChange={(e) =>
                                             handleTimeChange(
                                                 staff.id,
@@ -503,7 +557,12 @@ const AttendanceTable = ({
                                         }
                                         className="w-full text-sm"
                                         // max={getMaxTime()}
-                                        disabled={dayjs(selectedDate).isAfter(dayjs(), 'day') || !canPerformAttendanceAction()}
+                                        disabled={
+                                            dayjs(selectedDate).isAfter(
+                                                dayjs(),
+                                                'day',
+                                            ) || !canPerformAttendanceAction()
+                                        }
                                         onChange={(e) =>
                                             handleTimeChange(
                                                 staff.id,
@@ -576,7 +635,10 @@ const AttendanceTable = ({
                                     color="green"
                                     icon={<TbClock />}
                                     loading={addingAttendance}
-                                    disabled={addingAttendance || !canPerformAttendanceAction()}
+                                    disabled={
+                                        addingAttendance ||
+                                        !canPerformAttendanceAction()
+                                    }
                                     onClick={() =>
                                         markAttendance(staff.id, 'timeIn')
                                     }
@@ -590,7 +652,10 @@ const AttendanceTable = ({
                                     color="blue"
                                     icon={<TbClockOff />}
                                     loading={addingAttendance}
-                                    disabled={addingAttendance || !canPerformAttendanceAction()}
+                                    disabled={
+                                        addingAttendance ||
+                                        !canPerformAttendanceAction()
+                                    }
                                     onClick={() =>
                                         markAttendance(
                                             staff.id,
@@ -634,6 +699,58 @@ const AttendanceTable = ({
 
     return (
         <div className="space-y-4">
+            {/* Search Interface */}
+            <div className="">
+                <div className="flex flex-col lg:flex-row lg:items-end gap-4">
+                    <div className="flex-1 max-w-md">
+                        <Input
+                            value={searchQuery}
+                            placeholder="Enter search term..."
+                            className="w-full h-11 border-gray-300 focus:border-gray-500 focus:ring-gray-500 rounded-lg shadow-sm"
+                            onKeyPress={handleSearchKeyPress}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
+                    <div className="flex gap-3 flex-wrap">
+                        <Button
+                            variant="solid"
+                            disabled={!searchQuery.trim()}
+                            className="h-11 flex-[1] w-fit"
+                            icon={<TbSearch className="text-lg" />}
+                            onClick={handleSearch}
+                        >
+                            Search
+                        </Button>
+                        {searchParams && (
+                            <Button
+                                variant="default"
+                                className="h-11 px-4 flex-[1] w-fit border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg transition-all duration-200"
+                                onClick={handleClearSearch}
+                            >
+                                Clear Search
+                            </Button>
+                        )}
+                    </div>
+                </div>
+                {searchParams && (
+                    <div className="mt-4 p-3 bg-blue-100/50 rounded-lg border border-blue-300/50">
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 text-sm">
+                            <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-blue-900 rounded-full"></div>
+                                <span className="font-semibold text-blue-900">
+                                    Active search:
+                                </span>
+                            </div>
+                            <span className="text-gray-700 font-mono bg-white px-2 py-1 rounded border">{`"${searchQuery}"`}</span>
+                        </div>
+                    </div>
+                )}
+                <p className="text-[14px] text-gray-500 mb-1 mt-[10px]">
+                    <span className="font-semibold">NB: </span>Search by First
+                    Name, Last Name, Email, Username or Class Assigned.
+                </p>
+            </div>
+
             <div className="relative w-full">
                 <DataTable
                     withBorders

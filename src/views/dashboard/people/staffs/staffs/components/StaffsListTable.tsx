@@ -772,8 +772,8 @@ const StaffsListTable = () => {
                     </div>
                 )}
                 <p className="text-[14px]  text-gray-500 mb-1 mt-[10px]">
-                    <span className="font-semibold">Search By:</span> First
-                    Name, Last Name, Email, Username or Class Assigned
+                    <span className="font-semibold">NB: </span>Search by First
+                    Name, Last Name, Email, Username or Class Assigned.
                 </p>
             </div>
 
