@@ -499,7 +499,7 @@ const StudentEditPage = () => {
     return (
         <form className="" onSubmit={handleSubmit(handleUpdate)}>
             <div className="min-h-[calc(80vh-80px)]">
-                <Card className="pt-5 pb-10 px-5">
+                <Card className="">
                     <div className="space-y-8">
                         <div>
                             <h3 className="text-lg font-medium text-gray-900 mb-4">

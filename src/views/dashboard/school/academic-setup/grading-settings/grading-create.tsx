@@ -128,7 +128,7 @@ const GradingCreatePage = () => {
     return (
         <form className="" onSubmit={handleSubmit(handleCreate)}>
             <div className="min-h-[calc(80vh-80px)]">
-                <Card className="pt-5 pb-10 px-5">
+                <Card className="">
                     <div className=" grid grid-cols-1 md:grid-cols-2 gap-5">
                         {renderInputField(
                             'score_from',
