@@ -51,7 +51,7 @@ const ScrollUpMenuNav = () => {
     if (!shouldDisplay) return null
 
     return (
-        <div className="fixed right-[20px] bottom-[20px] md:right-0 md:mr-[20px] z-50 flex flex-col items-center">
+        <div className="fixed right-[20px] bottom-[75px] md:bottom-[70px] md:right-0 md:mr-[20px] z-50 flex flex-col items-center opacity-[0.8]">
             {/* Scroll Up Button */}
             {isVisible && (
                 <div

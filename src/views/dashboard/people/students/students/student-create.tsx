@@ -452,7 +452,7 @@ const StudentCreatePage = () => {
                     <div className="space-y-8">
                         {/* Personal Information Section */}
                         <div>
-                            <h3 className="text-lg font-semibold mb-4">
+                            <h3 className="text-lg font-bold mb-4">
                                 Personal Information
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -627,11 +627,11 @@ const StudentCreatePage = () => {
             </div>
             <BottomStickyBar>
                 <Container>
-                    <div className="flex items-center justify-between px-8">
+                    <div className="flex items-center justify-between px-4 md:px-8">
                         <Button
                             className="ltr:mr-3 rtl:ml-3"
                             type="button"
-                            variant="plain"
+                            variant="default"
                             icon={<TbArrowNarrowLeft />}
                             onClick={handleBack}
                         >

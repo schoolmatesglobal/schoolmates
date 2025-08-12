@@ -5,7 +5,7 @@ import Views from '@/views'
 import ChunkErrorBoundary from '@/components/shared/ChunkErrorBoundary'
 import { setupChunkErrorHandler } from '@/utils/chunkErrorHandler'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+// import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { BrowserRouter } from 'react-router-dom'
 import { useEffect } from 'react'
 import appConfig from './configs/app.config'
@@ -34,10 +34,10 @@ function App() {
                             </Layout>
                         </AuthProvider>
                     </BrowserRouter>
-                    <ReactQueryDevtools
+                    {/* <ReactQueryDevtools
                         initialIsOpen={false}
                         buttonPosition="bottom-left"
-                    />
+                    /> */}
                 </QueryClientProvider>
             </Theme>
         </ChunkErrorBoundary>

@@ -168,11 +168,11 @@ const GradingEditPage = () => {
             </div>
             <BottomStickyBar>
                 <Container>
-                    <div className="flex items-center justify-between px-8">
+                    <div className="flex items-center justify-between px-4 md:px-8">
                         <Button
                             className="ltr:mr-3 rtl:ml-3"
                             type="button"
-                            variant="plain"
+                            variant="default"
                             icon={<TbArrowNarrowLeft />}
                             onClick={handleBack}
                         >
