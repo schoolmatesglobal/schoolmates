@@ -27,9 +27,9 @@ const StaffsListTable = () => {
 
     const {
         getStaffs: { data, refetch, isLoading: getStaffsLoading },
-        postStaff: { isPending: postStaffPending,  },
+        postStaff: { isPending: postStaffPending },
         updateStaff: { isPending: updateStaffPending },
-        getRoles: { data: rolesData, isLoading: rolesLoading,  },
+        getRoles: { data: rolesData, isLoading: rolesLoading },
         tableData,
         setTableData,
         filterValue,
@@ -626,7 +626,21 @@ const StaffsListTable = () => {
         // If no current user designation, deny access
         if (!currentUserDesignationId) return false
 
-        // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
+        // Role IDs: 6=Superadmin, 3=Principal, 2=Account, 1=Admin, 4=Teacher, 7=Student
+        const currentUserId = currentUserDesignationId
+        const staffId = staffDesignationId
+
+        // Superadmin and Principal can view all staff details
+        if (currentUserId === '6' || currentUserId === '3') {
+            return true
+        }
+
+        // Admin can only view Admin and Teacher details
+        if (currentUserId === '1') {
+            return staffId === '1' || staffId === '4'
+        }
+
+        // For other roles (Account, Teacher), use the original hierarchy logic
         const roleHierarchy = {
             '6': 6, // Superadmin
             '3': 3, // Principal
@@ -636,10 +650,9 @@ const StaffsListTable = () => {
             '7': 7, // Student
         }
 
-        const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
-        const staffLevel = roleHierarchy[staffDesignationId] || 0
+        const currentUserLevel = roleHierarchy[currentUserId] || 0
+        const staffLevel = roleHierarchy[staffId] || 0
 
-        // User can view staff details if their level is higher or equal to staff level
         return currentUserLevel >= staffLevel
     }
 
