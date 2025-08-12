@@ -27,9 +27,9 @@ const StaffsListTable = () => {
 
     const {
         getStaffs: { data, refetch, isLoading: getStaffsLoading },
-        postStaff: { isPending: postStaffPending },
+        postStaff: { isPending: postStaffPending,  },
         updateStaff: { isPending: updateStaffPending },
-        getRoles: { data: rolesData, isLoading: rolesLoading },
+        getRoles: { data: rolesData, isLoading: rolesLoading,  },
         tableData,
         setTableData,
         filterValue,
@@ -805,7 +805,7 @@ const StaffsListTable = () => {
                         </div>
                     </div>
                 )}
-                <p className="text-[14px]  text-gray-500 mb-1 mt-[10px]">
+                <p className="text-[13px]  text-gray-500 mb-1 mt-[10px]">
                     <span className="font-semibold">NB: </span>Search by First
                     Name, Last Name, Email, Username or Class Assigned.
                 </p>

@@ -52,7 +52,7 @@ const StudentsListTable = () => {
         'enable',
     )
     const [selectedRows, setSelectedRows] = useState<string[]>([])
-    const [activeTab, setActiveTab] = useState<'all' | 'login'>('all')
+    const [activeTab, setActiveTab] = useState<'all' | 'alumni' | 'login'>('all')
 
     // Handle search submission
     const handleSearch = () => {
@@ -607,6 +607,11 @@ const StudentsListTable = () => {
         if (isMounted.current && studentList) {
             let processedData = cloneDeep(studentList)
 
+            // Apply tab-based filtering
+            if (activeTab === 'alumni') {
+                processedData = processedData?.filter(student => student.status === 'graduated')
+            }
+
             // Apply filtering and mapping
             processedData = processedData?.map((st, i) => {
                 return {
@@ -640,6 +645,7 @@ const StudentsListTable = () => {
         tableData.pageIndex,
         tableData.pageSize,
         filterValue?.value,
+        activeTab,
     ])
 
     console.log({ studentData, selectedRows, currentUser })
@@ -657,6 +663,16 @@ const StudentsListTable = () => {
                     onClick={() => setActiveTab('all')}
                 >
                     All
+                </button>
+                <button
+                    className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors ${
+                        activeTab === 'alumni'
+                            ? 'border-blue-900 text-blue-900 bg-blue-50'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    }`}
+                    onClick={() => setActiveTab('alumni')}
+                >
+                    Alumni
                 </button>
                 <button
                     className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors ${
@@ -716,7 +732,7 @@ const StudentsListTable = () => {
                         </div>
                     </div>
                 )}
-                <p className="text-[14px]  text-gray-500 mb-1 mt-[10px]">
+                <p className="text-[13px]  text-gray-500 mb-1 mt-[10px]">
                     <span className="font-semibold">NB: </span>Search by First
                     Name, Last Name, Email, Username, Admission Number or
                     Present Class.
@@ -730,7 +746,7 @@ const StudentsListTable = () => {
                     pageSizes={[20, 50]}
                     headerClassName="bg-black/10"
                     columns={
-                        activeTab === 'all' ? allColumns : loginDetailsColumns
+                        activeTab === 'login' ? loginDetailsColumns : allColumns
                     }
                     data={studentData}
                     noData={!allLoading && studentData?.length === 0}

@@ -146,16 +146,20 @@ const AttendanceTable = ({
         if (!currentUserDesignationId || !currentUserEmail) return false
 
         // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin > 2=Account > 4=Teacher > 7=Student
-        const roleHierarchy = {
-            '6': 6, // Superadmin
-            '3': 5, // Principal
-            '1': 4, // Admin
-            '2': 3, // Account
-            '4': 2, // Teacher
-            '7': 1, // Student
-        }
+        // const roleHierarchy = {
+        //     '6': 6, // Superadmin
+        //     '3': 5, // Principal
+        //     '1': 4, // Admin
+        //     '2': 3, // Account
+        //     '4': 2, // Teacher
+        //     '7': 1, // Student
+        // }
 
-        const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
+        console.log({
+          staffDesignationId  
+        })
+
+        // const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
 
         // Teachers and Account officers can only view their own details
         if (
@@ -745,7 +749,7 @@ const AttendanceTable = ({
                         </div>
                     </div>
                 )}
-                <p className="text-[14px] text-gray-500 mb-1 mt-[10px]">
+                <p className="text-[13px] text-gray-500 mb-1 mt-[10px]">
                     <span className="font-semibold">NB: </span>Search by First
                     Name, Last Name, Email, Username or Class Assigned.
                 </p>
