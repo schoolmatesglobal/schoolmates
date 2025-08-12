@@ -39,9 +39,9 @@ const StudentsListTable = () => {
 
     const { user: currentUser } = useDesignation()
     const studentList = data?.studentList
-    const { pageIndex, pageSize, sort, query } = tableData
+    // const { pageIndex, pageSize, sort, query } = tableData
     const isMounted = useRef(false)
-    const [studentData, setStudentData] = useState([])
+    const [studentData, setStudentData] = useState<StudentList[]>([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
     const [disableConfirmationOpen, setDisableConfirmationOpen] =
@@ -134,7 +134,7 @@ const StudentsListTable = () => {
             toToggleAction === 'disable' ? disableStudent : enableStudent
 
         mutation.mutate(
-            { id: toToggleId },
+            { student_id: toToggleId },
             {
                 onSuccess: () => {
                     refetch()
@@ -288,7 +288,8 @@ const StudentsListTable = () => {
                                     ? 'bg-green-100 text-green-800'
                                     : props.row.original.status === 'disabled'
                                       ? 'bg-red-100 text-red-800'
-                                      : props.row.original.status === 'graduated'
+                                      : props.row.original.status ===
+                                          'graduated'
                                         ? 'bg-blue-100 text-blue-800'
                                         : 'bg-gray-100 text-gray-800'
                             }`}
@@ -491,10 +492,8 @@ const StudentsListTable = () => {
                 ),
                 accessorKey: 'password',
                 enableSorting: false,
-                cell: (props) => (
-                    <p className="text-center min-w-[100px]">
-                        {'12345678'}
-                    </p>
+                cell: () => (
+                    <p className="text-center min-w-[100px]">{'12345678'}</p>
                 ),
             },
         ],
@@ -563,7 +562,7 @@ const StudentsListTable = () => {
 
     // Refetch data when location changes (returning from edit page)
     useEffect(() => {
-        if (location.pathname === '/people/students/students' ) {
+        if (location.pathname === '/people/students/students') {
             refetch()
         }
     }, [location.pathname, refetch])
@@ -572,20 +571,23 @@ const StudentsListTable = () => {
         const handleFocus = () => {
             refetch()
         }
-        
+
         const handleVisibilityChange = () => {
             if (!document.hidden) {
                 refetch()
             }
         }
-        
+
         // Refetch when window gains focus (user returns from edit page)
         window.addEventListener('focus', handleFocus)
         document.addEventListener('visibilitychange', handleVisibilityChange)
-        
+
         return () => {
             window.removeEventListener('focus', handleFocus)
-            document.removeEventListener('visibilitychange', handleVisibilityChange)
+            document.removeEventListener(
+                'visibilitychange',
+                handleVisibilityChange,
+            )
         }
     }, [refetch])
 
@@ -614,9 +616,9 @@ const StudentsListTable = () => {
             })
 
             // Apply sorting if sort is specified
-            if (sort?.key && sort?.order) {
-                const key = sort.key
-                const order = sort.order
+            if (tableData.sort?.key && tableData.sort?.order) {
+                const key = tableData.sort.key
+                const order = tableData.sort.order
                 if (key === 'new_id') {
                     processedData.sort(sortBy(key, order === 'desc'))
                 }
@@ -625,22 +627,22 @@ const StudentsListTable = () => {
             // Apply pagination
             const paginatedData = paginate(
                 processedData,
-                pageSize,
-                pageIndex,
-            ) as any[]
+                tableData.pageSize ?? 20,
+                tableData.pageIndex ?? 1,
+            ) as StudentList[]
             setStudentData(paginatedData)
         }
     }, [
         studentList,
-        sort?.key,
-        sort?.order,
-        query,
-        pageIndex,
-        pageSize,
+        tableData.sort?.key,
+        tableData.sort?.order,
+        tableData.query,
+        tableData.pageIndex,
+        tableData.pageSize,
         filterValue?.value,
     ])
 
-    console.log({ studentData, selectedRows, currentUser,  })
+    console.log({ studentData, selectedRows, currentUser })
 
     return (
         <>
@@ -716,7 +718,8 @@ const StudentsListTable = () => {
                 )}
                 <p className="text-[14px]  text-gray-500 mb-1 mt-[10px]">
                     <span className="font-semibold">NB: </span>Search by First
-                    Name, Last Name, Email, Username, Admission Number or Present Class.
+                    Name, Last Name, Email, Username, Admission Number or
+                    Present Class.
                 </p>
             </div>
 
@@ -730,7 +733,7 @@ const StudentsListTable = () => {
                         activeTab === 'all' ? allColumns : loginDetailsColumns
                     }
                     data={studentData}
-                    noData={!allLoading  && studentData?.length === 0}
+                    noData={!allLoading && studentData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
                         total: studentList?.length as number,
@@ -771,8 +774,8 @@ const StudentsListTable = () => {
                 onConfirm={handleConfirmToggle}
             >
                 <p>
-                    Are you sure you want to disable this student? They
-                    will not be able to access the system until re-enabled.
+                    Are you sure you want to disable this student? They will not
+                    be able to access the system until re-enabled.
                 </p>
             </ConfirmDialog>
 
@@ -802,7 +805,9 @@ const ActionColumn = ({ onEdit, onDelete, onToggleStatus, studentStatus }) => {
         <div className="flex items-center justify-end gap-5 ">
             <Tooltip
                 title={
-                    studentStatus === 'active' ? 'Disable Student' : 'Enable Student'
+                    studentStatus === 'active'
+                        ? 'Disable Student'
+                        : 'Enable Student'
                 }
             >
                 <div

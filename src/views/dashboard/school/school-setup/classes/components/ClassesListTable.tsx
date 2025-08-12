@@ -11,7 +11,7 @@ import { ConfirmDialog } from '@/components/shared'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import cloneDeep from 'lodash/cloneDeep'
 import paginate from '@/utils/paginate'
-import sortBy from '@/utils/sortBy'
+
 import wildCardSearch from '@/utils/wildCardSearch'
 import { ClassList } from '../util/constant'
 
@@ -30,15 +30,15 @@ const ClassesListTable = () => {
     const classList = classes?.classList
     const { pageIndex, pageSize, sort, query } = tableData
     const isMounted = useRef(false)
-    const [classData, setClassData] = useState([])
+    const [classData, setClassData] = useState<ClassList[]>([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [toDeleteId, setToDeleteId] = useState('')
     const [selectedRows, setSelectedRows] = useState<string[]>([])
-    const handleDelete = (row) => {
+    const handleDelete = (row: ClassList) => {
         setDeleteConfirmationOpen(true)
         setToDeleteId(row.id)
     }
-    const handleEdit = (row) => {
+    const handleEdit = (row: ClassList) => {
         navigate(`/school/school-setup/classes/${row.id}`)
     }
     const handleConfirmDelete = () => {
@@ -113,18 +113,18 @@ const ClassesListTable = () => {
         ],
         [],
     )
-    const handleSetTableData = (data) => setTableData(data)
+    const handleSetTableData = (data: typeof tableData) => setTableData(data)
 
-    const handlePaginationChange = (page) => {
+    const handlePaginationChange = (page: number) => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = page
         handleSetTableData(newTableData)
     }
 
-    const handleSelectChange = (value) => {
+    const handleSelectChange = (value: number) => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = 1
-        newTableData.pageSize = Number(value)
+        newTableData.pageSize = value
         handleSetTableData(newTableData)
     }
 
@@ -160,7 +160,9 @@ const ClassesListTable = () => {
             setSelectedRows([])
         }
     }
-    const handleSort = (sort) => {
+    const handleSort = (
+        sort: { order: '' | 'asc' | 'desc'; key: string | number } | undefined,
+    ) => {
         const newTableData = cloneDeep(tableData)
         newTableData.sort = sort
         handleSetTableData(newTableData)
@@ -184,25 +186,53 @@ const ClassesListTable = () => {
                 const key = sort?.key
                 const order = sort?.order
                 if (key === 'new_id') {
-                    const data = cloneDeep(classList)
-                    data?.sort(sortBy(key, order === 'desc'))
+                    const data = cloneDeep(classList || [])
+                    data.sort((a: ClassList, b: ClassList) => {
+                        const aVal = a[key as keyof ClassList] as number
+                        const bVal = b[key as keyof ClassList] as number
+                        return order === 'desc' ? bVal - aVal : aVal - bVal
+                    })
                     setClassData(data)
                 } else {
-                    setClassData(classList)
+                    setClassData(classList || [])
                 }
             } else if (query) {
+                const searchableData = (classList || []).map((item) => ({
+                    ...item,
+                    sub_class: item.sub_class?.join(', ') || '',
+                }))
                 const filteredData = wildCardSearch(
-                    classData ?? [],
+                    searchableData,
                     query,
-                    filterValue?.value,
+                    filterValue?.value || '',
                 )
-                setClassData(filteredData)
+                setClassData(
+                    filteredData.map((item) => ({
+                        ...item,
+                        sub_class:
+                            typeof item.sub_class === 'string' && item.sub_class
+                                ? item.sub_class.split(', ').filter(Boolean)
+                                : undefined,
+                    })) as ClassList[],
+                )
             } else {
-                const data = paginate(classList, pageSize, pageIndex)
+                const data = paginate(
+                    classList || [],
+                    pageSize || 20,
+                    pageIndex || 1,
+                )
                 setClassData(data)
             }
         }
-    }, [classList, sort?.order, query, pageIndex, pageSize, filterValue?.value])
+    }, [
+        classList,
+        sort?.order,
+        query,
+        pageIndex,
+        pageSize,
+        filterValue?.value,
+        classData,
+    ])
 
     console.log({ classData, selectedRows })
     return (
@@ -249,7 +279,13 @@ const ClassesListTable = () => {
 
 export default ClassesListTable
 
-const ActionColumn = ({ onEdit, onDelete }) => {
+const ActionColumn = ({
+    onEdit,
+    onDelete,
+}: {
+    onEdit: () => void
+    onDelete: () => void
+}) => {
     return (
         <div className="flex items-center justify-end gap-5 ">
             <Tooltip title="Edit">

@@ -3,7 +3,6 @@ import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
 import { Button, Input, Tooltip } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import paginate from '@/utils/paginate'
-import sortBy from '@/utils/sortBy'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
@@ -42,9 +41,9 @@ const StaffsListTable = () => {
     const { user: currentUser } = useDesignation()
     // const staffs = data
     const staffList = data?.staffList
-    const { pageIndex, pageSize, sort, query } = tableData
+    // const { pageIndex, pageSize, sort, query } = tableData
     const isMounted = useRef(false)
-    const [staffData, setStaffData] = useState([])
+    const [staffData, setStaffData] = useState<StaffList[]>([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
     const [disableConfirmationOpen, setDisableConfirmationOpen] =
@@ -660,21 +659,19 @@ const StaffsListTable = () => {
                     }
                 })
 
-            // Apply filtering first if query exists
-            // if (query) {
-            //     processedData = wildCardSearch(
-            //         processedData,
-            //         query,
-            //         filterValue?.value,
-            //     )
-            // }
-
             // Apply sorting if sort is specified
-            if (sort?.key && sort?.order) {
-                const key = sort.key
-                const order = sort.order
+            if (tableData.sort?.key && tableData.sort?.order) {
+                const key = tableData.sort.key
+                const order = tableData.sort.order
                 if (key === 'new_id') {
-                    processedData.sort(sortBy(key, order === 'desc'))
+                    processedData.sort((a, b) => {
+                        const aValue = a.new_id
+                        const bValue = b.new_id
+                        if (order === 'desc') {
+                            return bValue - aValue
+                        }
+                        return aValue - bValue
+                    })
                 }
                 // For other sorting keys, you can add more conditions here
             }
@@ -682,22 +679,24 @@ const StaffsListTable = () => {
             // Apply pagination
             const paginatedData = paginate(
                 processedData,
-                pageSize,
-                pageIndex,
-            ) as any[]
+                tableData.pageSize ?? 20,
+                tableData.pageIndex ?? 1,
+            ) as StaffList[]
             setStaffData(paginatedData)
         }
     }, [
         staffList,
-        sort?.key,
-        sort?.order,
-        query,
-        pageIndex,
-        pageSize,
+        tableData.sort?.key,
+        tableData.sort?.order,
+        tableData.query,
+        tableData.pageIndex,
+        tableData.pageSize,
         filterValue?.value,
         currentUser?.designation_id,
     ])
 
+    // Invalidate and refetch staff data when navigating back to the staff list page
+    // This ensures fresh data after creating/editing staff
     // Refetch data when returning to the staff list page
     useEffect(() => {
         if (location.pathname === '/people/staffs/staffs') {
@@ -822,7 +821,7 @@ const StaffsListTable = () => {
                         activeTab === 'all' ? allColumns : loginDetailsColumns
                     }
                     data={staffData}
-                    noData={!allLoading &&  staffData?.length === 0}
+                    noData={!allLoading && staffData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
                         total: staffList?.length as number,
