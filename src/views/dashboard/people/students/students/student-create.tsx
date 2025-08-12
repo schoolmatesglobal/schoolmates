@@ -9,7 +9,7 @@ import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft, TbX } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
@@ -60,6 +60,7 @@ const StudentCreatePage = () => {
         getClasses: { data: classesData, isLoading: classesLoading },
         getPreschools: { data: preschoolsData, isLoading: preschoolsLoading },
         addStudent: { isPending: postStudentPending, mutateAsync: postStudent },
+        getAdmissionNoSettings,
     } = useStudents()
 
     const academicPds = academicPeriods || []
@@ -77,6 +78,15 @@ const StudentCreatePage = () => {
         preschoolsLoading ||
         postStudentPending ||
         allClassesLoading
+
+    // Fetch admission number settings on component mount
+    useEffect(() => {
+        getAdmissionNoSettings.refetch()
+    }, [getAdmissionNoSettings])
+
+    // Check if auto-generate is enabled
+    const isAutoGenerate =
+        getAdmissionNoSettings.data?.data?.auto_generate || false
 
     const {
         handleSubmit,
@@ -422,6 +432,19 @@ const StudentCreatePage = () => {
         navigate('/people/students/students')
     }
 
+    // Set admission number to "auto-generated" when auto-generate is enabled
+    useEffect(() => {
+        if (isAutoGenerate) {
+            setValue('admission_number', 'auto-generated')
+        } else {
+            setValue('admission_number', '')
+        }
+    }, [isAutoGenerate, setValue])
+
+    console.log({
+        academicPeriods,
+    })
+
     return (
         <form className="" onSubmit={handleSubmit(handleCreate)}>
             <div className="min-h-[calc(80vh-80px)]">
@@ -451,7 +474,12 @@ const StudentCreatePage = () => {
                                 {renderInputField(
                                     'admission_number',
                                     'Admission Number*',
-                                    'Enter Admission Number',
+                                    isAutoGenerate
+                                        ? 'auto-generated'
+                                        : 'Enter Admission Number',
+                                    undefined,
+                                    undefined,
+                                    isAutoGenerate,
                                 )}
                                 {renderSelectField(
                                     'genotype',

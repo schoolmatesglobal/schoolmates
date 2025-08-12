@@ -505,11 +505,14 @@ const StaffEditPage = () => {
 
     console.log({
         filteredStaff,
+        staffs,
+        id,
         roleOptions,
         departmentOptions,
         dept,
         getValues: getValues(),
-        roles
+        roles,
+        // Superadmin
     })
 
     return (

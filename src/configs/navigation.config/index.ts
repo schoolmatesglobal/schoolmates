@@ -593,7 +593,7 @@ const navigationConfig: NavigationTree[] = [
                         translateKey: 'nav.people.students.students',
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+                        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
                         authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,

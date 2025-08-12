@@ -1233,3 +1233,29 @@ export type DeleteStudentAPR = {
     status: boolean
     message: string
 }
+
+///// Admission Number Settings APIs /////
+export type GetAdmissionNoSettingsD = {
+    id: number
+    sch_id: string
+    auto_generate: boolean
+    admission_number_initial: string
+}
+
+export type GetAdmissionNoSettingsAPR = {
+    status: boolean
+    message: string
+    data: GetAdmissionNoSettingsD
+}
+
+export type PostAdmissionNoSettingsD = {
+    sch_id: string
+    auto_generate: number
+    initial: string
+}
+
+export type PostAdmissionNoSettingsAPR = {
+    status: boolean
+    message: string
+    data: GetAdmissionNoSettingsD
+}

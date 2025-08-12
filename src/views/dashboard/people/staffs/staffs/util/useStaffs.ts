@@ -30,7 +30,7 @@ export const useStaffs = (searchParams?: string) => {
                 }),
             )
             const filteredStaff = (id) =>
-                sData?.find(
+                sorted?.find(
                     (s) =>
                         parseInt(s.id) == parseInt(id) ||
                         parseInt(s.id) === parseInt(id),
@@ -109,7 +109,7 @@ export const useStaffs = (searchParams?: string) => {
     // getAcademicPeriod
     const getAcademicPeriod = useQuery({
         ...queryOptions,
-        queryKey: ['GET_ACADEMIC_PERIOD_STAFFS'],
+        queryKey: ['GET_ACADEMIC_PERIOD'],
         queryFn: () => apiServices.getAcademicPeriod(),
     })
 

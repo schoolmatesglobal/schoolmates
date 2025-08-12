@@ -1,18 +1,19 @@
+import { OptionType } from '@/@types/common'
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { useSessionUser } from '@/store/authStore'
-import { sortArray } from '@/utils/logics'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useStudentStore } from './studentStore'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
-import { OptionType } from '@/@types/common'
+import { sortArray } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import _ from 'lodash'
+import { useStudentStore } from './studentStore'
 
 export const useStudents = (searchParams?: string) => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useStudentStore((state) => state)
-    const user = useSessionUser((state) => state.user)
+    // const user = useSessionUser((state) => state.user)
+    const { mergedClass, user } = useDesignation()
 
     // getAllStudents
     const getStudents = useQuery({
@@ -31,7 +32,40 @@ export const useStudents = (searchParams?: string) => {
                     new_id: i + 1,
                 }),
             )
-            const filteredStudent = (id) => sData?.find((s) => s.id == id || s.id === parseInt(id))
+            const filteredStudent = (id) =>
+                sorted?.find((s) => Number(s.new_id) === Number(id))
+
+            console.log({
+                sData,
+                gsData: data,
+                sorted,
+            })
+
+            return {
+                filteredStudent,
+                studentList: sorted,
+            }
+        },
+    })
+
+    /////// getStudentByClassName/////////////
+    const getStudentByClassName = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_STUDENT_BY_CLASS_VIEW', mergedClass],
+        queryFn: () => apiServices.getStudentByClass(mergedClass),
+        enabled: Boolean(mergedClass),
+        select(data) {
+            const sData = data.data?.map((s) => ({
+                ...s.attributes,
+            }))
+            const sorted = sortArray(sData, 'id', 'asc', 'number')?.map(
+                (st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                }),
+            )
+            const filteredStudent = (id) =>
+                sorted?.find((s) => Number(s.new_id) === Number(id))
 
             console.log({
                 sData,
@@ -92,7 +126,7 @@ export const useStudents = (searchParams?: string) => {
     // get academic period ////
     const getAcademicPeriod = useQuery({
         ...queryOptions,
-        queryKey: ['GET_ACADEMIC_PERIOD_STUDENTS'],
+        queryKey: ['GET_ACADEMIC_PERIOD'],
         queryFn: apiServices.getAcademicPeriod,
         enabled: true,
         select: (data) => {
@@ -128,17 +162,33 @@ export const useStudents = (searchParams?: string) => {
         mutationFn: apiServices.disableStudentStatus,
     })
 
+    // getAdmissionNoSettings
+    const getAdmissionNoSettings = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ADMISSION_NO_SETTINGS', user?.sch_id],
+        queryFn: () => apiServices.getAdmissionNoSettings(user?.sch_id || ''),
+        enabled: !!user?.sch_id,
+    })
+
+    // postAdmissionNoSettings
+    const postAdmissionNoSettings = useMutation({
+        mutationFn: apiServices.postAdmissionNoSettings,
+    })
+
     useAutoSignOutOn401([
         getStudents.error,
         getCampuses.error,
         getClasses.error,
         getPreschools.error,
         getAcademicPeriod.error,
+        getStudentByClassName.error,
         deleteStudent.error,
         postStudent.error,
         updateStudent.error,
         enableStudent.error,
         disableStudent.error,
+        getAdmissionNoSettings.error,
+        postAdmissionNoSettings.error,
     ])
 
     return {
@@ -153,6 +203,9 @@ export const useStudents = (searchParams?: string) => {
         getClasses,
         getPreschools,
         getAcademicPeriod,
+        getAdmissionNoSettings,
+        getStudentByClassName,
+        postAdmissionNoSettings,
         tableData,
         setTableData,
         filterValue,

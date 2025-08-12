@@ -14,6 +14,7 @@ import {
     DeleteStudentAPR,
     GetAcademicPeriodAPR,
     GetActivitiesAPR,
+    GetAdmissionNoSettingsAPR,
     GetAllCampusesAPR,
     GetAllClassesAPR,
     GetAllDepartmentListAPR,
@@ -51,6 +52,8 @@ import {
     GetSubjectByClass2APR,
     GetSubjectByClassAPR,
     GetYearlyClassAverageAPR,
+    PostAdmissionNoSettingsAPR,
+    PostAdmissionNoSettingsD,
     ReleaseResultD,
     UpdateStudentAPR
 } from './api-types'
@@ -1426,6 +1429,36 @@ class APIServices extends Helpers {
                     Authorization: `Bearer ${super.getToken()}`,
                 },
             },
+        )
+
+        return data
+    }
+
+    ////ADMISSION NUMBER SETTINGS ////
+    async getAdmissionNoSettings(sch_id: string): Promise<GetAdmissionNoSettingsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/admission-number/settings/${sch_id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            }
+        )
+
+        return data
+    }
+
+    async postAdmissionNoSettings(body: PostAdmissionNoSettingsD): Promise<PostAdmissionNoSettingsAPR> {
+        const { data } = await axios.post(
+            `${backendAPI}/admission-number/settings`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            }
         )
 
         return data

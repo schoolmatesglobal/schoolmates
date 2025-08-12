@@ -41,14 +41,19 @@ type StudentFormData = z.infer<typeof studentSchema>
 const StudentEditPage = () => {
     const { id } = useParams()
     const navigate = useNavigate()
-    const { isPreSchool } = useDesignation()
+    const { isPreSchool, user: currentUser } = useDesignation()
     const [imagePreview, setImagePreview] = useState<string>('')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const {
         getStudents: {
             data: students,
-            isFetching: fetchingStudents,
             refetch: refetchStudents,
+            isLoading: fetchingStudents,
+        },
+        getStudentByClassName: {
+            data: getStudentByClassNameData,
+            refetch: getStudentByClassNameRefetch,
+            isLoading: getStudentByClassNameLoading,
         },
         updateStudent: {
             mutate: mutateUpdateStudent,
@@ -61,9 +66,24 @@ const StudentEditPage = () => {
             isLoading: academicPeriodsLoading,
         },
         getPreschools: { data: preschoolsData, isLoading: preschoolsLoading },
+        getAdmissionNoSettings,
     } = useStudents()
 
-    const filteredStudent = students?.filteredStudent(id)
+    const isTeacher = currentUser?.designation_id === '4'
+
+    const allRefetch = isTeacher
+        ? getStudentByClassNameRefetch
+        : refetchStudents
+    const allData = isTeacher ? getStudentByClassNameData : students
+    const allStudentLoading = isTeacher
+        ? getStudentByClassNameLoading
+        : fetchingStudents
+
+    const filteredStudent = allData?.filteredStudent(id)
+
+    // Check if auto-generate is enabled for admission numbers
+    const isAutoGenerate =
+        getAdmissionNoSettings.data?.data?.auto_generate || false
 
     // Extract data from React Query responses
     const campuses = campusesData?.data || []
@@ -78,7 +98,7 @@ const StudentEditPage = () => {
         campusesLoading ||
         allClassesLoading ||
         updateStudentPending ||
-        fetchingStudents
+        allStudentLoading
 
     // Campus options from API
     const campusOptions = campuses.map((campus) => ({
@@ -156,6 +176,18 @@ const StudentEditPage = () => {
         }
     }, [filteredStudent?.image, setValue])
 
+    // Fetch admission number settings on component mount
+    useEffect(() => {
+        getAdmissionNoSettings.refetch()
+    }, [])
+
+    // Handle auto-generate logic for admission number
+    useEffect(() => {
+        if (isAutoGenerate && filteredStudent) {
+            setValue('admission_number', 'auto-generated')
+        }
+    }, [isAutoGenerate, setValue, filteredStudent])
+
     // Update all form fields when student data is initially loaded
     const [isFormInitialized, setIsFormInitialized] = useState(false)
 
@@ -164,7 +196,13 @@ const StudentEditPage = () => {
             setValue('firstname', filteredStudent.firstname || '')
             setValue('surname', filteredStudent.surname || '')
             setValue('middlename', filteredStudent.middlename || '')
-            setValue('admission_number', filteredStudent.admission_number || '')
+            // Only set admission number if auto-generate is disabled
+            if (!isAutoGenerate) {
+                setValue(
+                    'admission_number',
+                    filteredStudent.admission_number || '',
+                )
+            }
             setValue('genotype', filteredStudent.genotype || '')
             setValue('blood_group', filteredStudent.blood_group || 'A+')
             setValue('dob', filteredStudent.dob || '')
@@ -182,7 +220,7 @@ const StudentEditPage = () => {
 
             setIsFormInitialized(true)
         }
-    }, [filteredStudent, setValue, isFormInitialized])
+    }, [filteredStudent, setValue, isFormInitialized, isAutoGenerate])
 
     const convertToBase64 = (file: File): Promise<string> => {
         return new Promise((resolve, reject) => {
@@ -231,7 +269,7 @@ const StudentEditPage = () => {
             { id, ...payload },
             {
                 onSuccess: () => {
-                    refetchStudents()
+                    allRefetch()
                     toastUtil(
                         'Student Updated',
                         'Student updated successfully',
@@ -454,6 +492,8 @@ const StudentEditPage = () => {
         campusOptions,
         classOptions,
         getValues: getValues(),
+        allData,
+        id,
     })
 
     return (
@@ -484,7 +524,12 @@ const StudentEditPage = () => {
                                 {renderInputField(
                                     'admission_number',
                                     'Admission Number *',
-                                    'Enter Admission Number',
+                                    isAutoGenerate
+                                        ? 'auto-generated'
+                                        : 'Enter Admission Number',
+                                    undefined,
+                                    undefined,
+                                    isAutoGenerate,
                                 )}
                                 {renderSelectField(
                                     'genotype',

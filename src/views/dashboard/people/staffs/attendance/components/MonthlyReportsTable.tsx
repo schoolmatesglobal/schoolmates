@@ -40,11 +40,11 @@ const MonthlyReportsTable = ({
         // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin
         const roleHierarchy = {
             '6': 6, // Superadmin
-            '3': 5, // Principal
-            '1': 3, // Admin
-            '4': 2, // Teacher
-            '2': 4, // Account
-            '7': 1, // Student
+            '3': 3, // Principal
+            '1': 1, // Admin
+            '4': 4, // Teacher
+            '2': 2, // Account
+            '7': 7, // Student
         }
 
         const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0

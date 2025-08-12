@@ -3,7 +3,6 @@ import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
 import { Button, Input, Tooltip } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import paginate from '@/utils/paginate'
-import sortBy from '@/utils/sortBy'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
@@ -27,6 +26,11 @@ const StudentsListTable = () => {
 
     const {
         getStudents: { data, refetch, isLoading: getStudentsLoading },
+        getStudentByClassName: {
+            data: getStudentByClassNameData,
+            refetch: getStudentByClassNameRefetch,
+            isLoading: getStudentByClassNameLoading,
+        },
         addStudent: { isPending: postStudentPending },
         updateStudent: { isPending: updateStudentPending },
         tableData,
@@ -38,7 +42,13 @@ const StudentsListTable = () => {
     } = useStudents(searchParams)
 
     const { user: currentUser } = useDesignation()
-    const studentList = data?.studentList
+
+    const isTeacher = currentUser?.designation_id === '4'
+
+    const allRefetch = isTeacher ? getStudentByClassNameRefetch : refetch
+    const allData = isTeacher ? getStudentByClassNameData : data
+
+    const studentList = allData?.studentList
     // const { pageIndex, pageSize, sort, query } = tableData
     const isMounted = useRef(false)
     const [studentData, setStudentData] = useState<StudentList[]>([])
@@ -52,7 +62,9 @@ const StudentsListTable = () => {
         'enable',
     )
     const [selectedRows, setSelectedRows] = useState<string[]>([])
-    const [activeTab, setActiveTab] = useState<'all' | 'alumni' | 'login'>('all')
+    const [activeTab, setActiveTab] = useState<'all' | 'alumni' | 'login'>(
+        'all',
+    )
 
     // Handle search submission
     const handleSearch = () => {
@@ -83,13 +95,14 @@ const StudentsListTable = () => {
 
     const allLoading =
         getStudentsLoading ||
+        getStudentByClassNameLoading ||
         postStudentPending ||
         updateStudentPending ||
         enableStudent.isPending ||
         disableStudent.isPending
 
     const handleEdit = (row) => {
-        navigate(`/people/students/students/${row.id}`)
+        navigate(`/people/students/students/${row.new_id}`)
     }
 
     const handleToggleStatus = (row) => {
@@ -108,7 +121,7 @@ const StudentsListTable = () => {
     const handleConfirmDelete = () => {
         deleteStudent.mutate(toDeleteId, {
             onSuccess: () => {
-                refetch()
+                allRefetch()
                 setDeleteConfirmationOpen(false)
                 setToDeleteId('')
                 toastUtil(
@@ -137,7 +150,7 @@ const StudentsListTable = () => {
             { student_id: toToggleId },
             {
                 onSuccess: () => {
-                    refetch()
+                    allRefetch()
                     setEnableConfirmationOpen(false)
                     setDisableConfirmationOpen(false)
                     setToToggleId('')
@@ -557,39 +570,8 @@ const StudentsListTable = () => {
     // Refetch data when component mounts or when cache is invalidated
     useEffect(() => {
         // Refetch data when component mounts
-        refetch()
-    }, [])
-
-    // Refetch data when location changes (returning from edit page)
-    useEffect(() => {
-        if (location.pathname === '/people/students/students') {
-            refetch()
-        }
-    }, [location.pathname, refetch])
-
-    useEffect(() => {
-        const handleFocus = () => {
-            refetch()
-        }
-
-        const handleVisibilityChange = () => {
-            if (!document.hidden) {
-                refetch()
-            }
-        }
-
-        // Refetch when window gains focus (user returns from edit page)
-        window.addEventListener('focus', handleFocus)
-        document.addEventListener('visibilitychange', handleVisibilityChange)
-
-        return () => {
-            window.removeEventListener('focus', handleFocus)
-            document.removeEventListener(
-                'visibilitychange',
-                handleVisibilityChange,
-            )
-        }
-    }, [refetch])
+        allRefetch()
+    }, [location.pathname])
 
     useEffect(() => {
         if (!isMounted.current) {
@@ -605,15 +587,17 @@ const StudentsListTable = () => {
 
     useEffect(() => {
         if (isMounted.current && studentList) {
-            let processedData = cloneDeep(studentList)
+            let processedData = cloneDeep(studentList) as StudentList[]
 
             // Apply tab-based filtering
             if (activeTab === 'alumni') {
-                processedData = processedData?.filter(student => student.status === 'graduated')
+                processedData = processedData.filter(
+                    (student) => student.status === 'graduated',
+                )
             }
 
             // Apply filtering and mapping
-            processedData = processedData?.map((st, i) => {
+            processedData = processedData.map((st, i) => {
                 return {
                     ...st,
                     new_id: i + 1,
@@ -625,7 +609,14 @@ const StudentsListTable = () => {
                 const key = tableData.sort.key
                 const order = tableData.sort.order
                 if (key === 'new_id') {
-                    processedData.sort(sortBy(key, order === 'desc'))
+                    processedData.sort((a, b) => {
+                        const aValue = a.new_id
+                        const bValue = b.new_id
+                        if (order === 'desc') {
+                            return bValue - aValue
+                        }
+                        return aValue - bValue
+                    })
                 }
             }
 
@@ -648,7 +639,7 @@ const StudentsListTable = () => {
         activeTab,
     ])
 
-    console.log({ studentData, selectedRows, currentUser })
+    console.log({ studentData, selectedRows, currentUser, allData })
 
     return (
         <>

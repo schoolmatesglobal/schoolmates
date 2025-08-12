@@ -313,7 +313,7 @@ export const protectedRoutes: Routes = [
         key: 'people.students.students',
         path: `people/students/students`,
         component: lazy(() => import('@/views/dashboard/people/students/students')),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
@@ -331,7 +331,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/people/students/students/student-create'),
         ),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
@@ -349,7 +349,7 @@ export const protectedRoutes: Routes = [
         component: lazy(
             () => import('@/views/dashboard/people/students/students/student-edit'),
         ),
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {

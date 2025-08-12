@@ -89,7 +89,6 @@ const IndeterminateCheckbox = (props: IndeterminateCheckboxProps) => {
         if (typeof indeterminate === 'boolean' && ref.current) {
             ref.current.indeterminate = !rest.checked && indeterminate
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [ref, indeterminate])
 
     const handleChange = (e: CheckBoxChangeEvent) => {
@@ -149,6 +148,7 @@ function DataTable<T>(props: DataTableProps<T>) {
     const { pageSize, pageIndex, total } = pagingData
 
     const [sorting, setSorting] = useState<ColumnSort[] | null>(null)
+    const [wasLoading, setWasLoading] = useState(false)
 
     const pageSizeOption = useMemo(
         () =>
@@ -166,8 +166,16 @@ function DataTable<T>(props: DataTableProps<T>) {
             const id = sorting.length > 0 ? sorting[0].id : ''
             onSort?.({ order: sortOrder, key: id })
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [sorting])
+
+    // Track loading state to prevent premature "no data" display
+    useEffect(() => {
+        if (loading) {
+            setWasLoading(true)
+        } else if (wasLoading && data.length > 0) {
+            setWasLoading(false)
+        }
+    }, [loading, data.length, wasLoading])
 
     const handleIndeterminateCheckBoxChange = (
         checked: boolean,
@@ -234,7 +242,6 @@ function DataTable<T>(props: DataTableProps<T>) {
             ]
         }
         return columns
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [columnsProp, selectable, loading, checkboxChecked])
 
     const table = useReactTable({
@@ -355,7 +362,7 @@ function DataTable<T>(props: DataTableProps<T>) {
                         />
                     ) : (
                         <TBody>
-                            {noData ? (
+                            {noData && !wasLoading ? (
                                 <Tr
                                     className={
                                         withBorders
