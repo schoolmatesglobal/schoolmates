@@ -2,7 +2,8 @@ import { Card, Spinner } from '@/components/ui'
 // import { fillMissingSubjects } from '@/utils/logics'
 import { StudentD, toSentenceCase, trimText } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
-import { useRef, useState } from 'react'
+import { useThemeStore } from '@/store/themeStore'
+import { useEffect, useRef, useState } from 'react'
 import html2canvas from 'html2canvas-pro'
 import { useReactToPrint } from 'react-to-print'
 // import jsPDF from 'jspdf'
@@ -19,8 +20,14 @@ import { tagValuesAtom } from '../../util/store'
 // import { getScoreRemark } from '../../../results-view/util/constant'
 
 const PreSchool = () => {
+    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
     const contentRef = useRef<HTMLDivElement>(null)
     const [loading, setLoading] = useState(false)
+
+    // Auto-collapse sidebar when component mounts for better view space
+    useEffect(() => {
+        setSideNavCollapse(true)
+    }, [setSideNavCollapse])
 
     const generateFilename = () => {
         const { user } = useDesignation()

@@ -2,6 +2,7 @@ import { Card, Checkbox, Skeleton } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { calculateAgeWithMonths, toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { useThemeStore } from '@/store/themeStore'
 import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FaCheck } from 'react-icons/fa6'
@@ -27,6 +28,7 @@ import FirstHalfHeader from './FirstHalfHeader'
 import html2canvas from 'html2canvas-pro'
 
 const FirstHalf = () => {
+    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
     const {
         getStudentByClassName: {
             data: students,
@@ -42,6 +44,11 @@ const FirstHalf = () => {
     const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
 
     const contentRef = useRef<HTMLDivElement>(null)
+
+    // Auto-collapse sidebar when component mounts for better view space
+    useEffect(() => {
+        setSideNavCollapse(true)
+    }, [setSideNavCollapse])
 
     const tagValues = useAtomValue(tagValuesAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(

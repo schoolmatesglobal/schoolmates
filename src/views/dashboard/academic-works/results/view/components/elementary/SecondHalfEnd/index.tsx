@@ -2,6 +2,7 @@ import { Card, Checkbox, Skeleton } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { useThemeStore } from '@/store/themeStore'
 // import { useResumption } from '@/views/dashboard/results/results-settings/resumption/util/useResumption'
 import type { ApexOptions } from 'apexcharts'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
@@ -57,6 +58,7 @@ import _ from 'lodash'
 import SecondHalfEndHeader from './SecondHalfEndHeader'
 
 const SecondHalf = () => {
+    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
     const setResultStatus = useSetAtom(resultStatusAtom)
     const setResultStatus2 = useSetAtom(resultStatusAtom2)
     const [midtermStatus, setMidtermStatus] = useAtom(midtermStatusAtom)
@@ -68,6 +70,11 @@ const SecondHalf = () => {
 
     const [fakeLoading, setFakeLoading] = useState(false)
     const [loading, setLoading] = useState(false)
+
+    // Auto-collapse sidebar when component mounts for better view space
+    useEffect(() => {
+        setSideNavCollapse(true)
+    }, [setSideNavCollapse])
 
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom2)
     const [teacherComment, setTeacherComment] = useAtom(teacherCommentAtom2)

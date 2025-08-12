@@ -1,6 +1,7 @@
 import { Card, Checkbox, Skeleton } from '@/components/ui'
 import { calculateAgeWithMonths, toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { useThemeStore } from '@/store/themeStore'
 // import { useResumption } from '@/views/dashboard/results/results-settings/resumption/util/useResumption'
 import classNames from 'classnames'
 import { useAtom, useAtomValue } from 'jotai'
@@ -29,6 +30,7 @@ import { useResumption } from '@/views/dashboard/school/academic-setup/academic-
 import html2canvas from 'html2canvas-pro'
 
 const SecondHalf = () => {
+    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
     const {
         getStudentByClassName: {
             data: students,
@@ -50,6 +52,11 @@ const SecondHalf = () => {
     const { isStudent, user } = useDesignation()
 
     const contentRef = useRef<HTMLDivElement>(null)
+
+    // Auto-collapse sidebar when component mounts for better view space
+    useEffect(() => {
+        setSideNavCollapse(true)
+    }, [setSideNavCollapse])
 
     const selectedStudent = isStudent ? user : useAtomValue(selectedStudentAtom)
     const tagValues = useAtomValue(tagValuesAtom)

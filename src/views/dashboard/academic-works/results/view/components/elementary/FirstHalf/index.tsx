@@ -1,6 +1,7 @@
 import { Card, Skeleton } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
+import { useThemeStore } from '@/store/themeStore'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useReactToPrint } from 'react-to-print'
@@ -25,6 +26,7 @@ import SchoolHeader from '../../SchoolHeader'
 import FirstHalfHeader from './FirstHalfHeader'
 
 const FirstHalf = () => {
+    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
     const setResultStatus = useSetAtom(resultStatusAtom)
     const [subjectsLoading, setSubjectsLoading] = useAtom(subjectsLoadingAtom)
     const setTeacherComment = useSetAtom(teacherCommentAtom)
@@ -35,6 +37,11 @@ const FirstHalf = () => {
 
     const [fakeLoading, setFakeLoading] = useState(false)
     const [loading, setLoading] = useState(false)
+
+    // Auto-collapse sidebar when component mounts for better view space
+    useEffect(() => {
+        setSideNavCollapse(true)
+    }, [setSideNavCollapse])
 
     // const resultStatus = useAtomValue(resultStatusAtom)
     const scoreSettings = useAtomValue(scoreSettingsAtom)
