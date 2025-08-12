@@ -75,7 +75,10 @@ const Dialog = (props: DialogProps) => {
     return (
         <Modal
             className={{
-                base: classNames('dialog', className as string),
+                base: classNames(
+                    'dialog min-w-[95vw] sm:min-w-[90vw] md:min-w-fit',
+                    className as string,
+                ),
                 afterOpen: 'dialog-after-open',
                 beforeClose: 'dialog-before-close',
             }}

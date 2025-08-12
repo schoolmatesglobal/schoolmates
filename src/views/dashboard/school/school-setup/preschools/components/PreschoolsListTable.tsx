@@ -77,7 +77,7 @@ const PreschoolsListTable = () => {
                 enableSorting: false,
                 minSize: 300,
                 cell: (props) => (
-                    <p className="text-center">{props.row.original.name}</p>
+                    <p className="text-center min-w-[250px]">{props.row.original.name}</p>
                 ),
             },
             {
@@ -88,7 +88,7 @@ const PreschoolsListTable = () => {
                 enableSorting: false,
                 minSize: 300,
                 cell: (props) => (
-                    <p className="text-center">{props.row.original.campus}</p>
+                    <p className="text-center min-w-[250px]">{props.row.original.campus}</p>
                 ),
             },
             {

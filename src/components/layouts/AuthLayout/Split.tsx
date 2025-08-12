@@ -8,8 +8,8 @@ interface SplitProps extends CommonProps {
 
 const Split = ({ children, content, ...rest }: SplitProps) => {
     return (
-        <div className="grid lg:grid-cols-2 h-full px-2 py-4 md:p-6 bg-white dark:bg-gray-800">
-            <div className="bg-no-repeat bg-cover py-6 px-16 flex-col justify-center items-center hidden lg:flex bg-primary rounded-3xl">
+        <div className="grid lg:grid-cols-2 h-full  mb-auto px-[10px] py-0 md:p-6 bg-gray-200 md:bg-white dark:bg-gray-800">
+            <div className="bg-no-repeat bg-cover lg:py-6 lg:px-16 flex-col justify-center items-center hidden lg:flex bg-primary rounded-3xl">
                 <div className="flex flex-col items-center gap-12">
                     <img
                         className="max-w-[450px] 2xl:max-w-[900px]"
@@ -25,14 +25,16 @@ const Split = ({ children, content, ...rest }: SplitProps) => {
                     </div>
                 </div>
             </div>
-            <div className="flex flex-col justify-center items-center ">
-                <div className="w-full xl:max-w-[450px] px-2 md:px-8 max-w-[380px]">
-                    <div className="mb-4 md:mb-8">{content}</div>
-                    {children
-                        ? cloneElement(children as React.ReactElement, {
-                              ...rest,
-                          })
-                        : null}
+            <div className="flex flex-col justify-center items-center min-h-full ">
+                <div className="w-full xl:max-w-[480px] px-0 md:px-0 max-w-[420px]">
+                    <div className="bg-white dark:bg-gray-900/20 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/30 dark:border-gray-700/30 py-[40px] px-[20px] md:p-10 min-h-[500px] flex justify-center items-center">
+                        <div className="mb-0 ">{content}</div>
+                        {children
+                            ? cloneElement(children as React.ReactElement, {
+                                  ...rest,
+                              })
+                            : null}
+                    </div>
                 </div>
             </div>
         </div>

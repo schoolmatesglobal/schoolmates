@@ -155,7 +155,7 @@ const AssignSubjectListTable = ({
                 enableSorting: false,
                 minSize: 300,
                 cell: (props) => (
-                    <p className="text-center">{props.row.original.subject}</p>
+                    <p className="text-center min-w-[300px]">{props.row.original.subject}</p>
                 ),
             },
             {
@@ -165,7 +165,7 @@ const AssignSubjectListTable = ({
                 accessorKey: 'class_name',
                 enableSorting: false,
                 cell: () => (
-                    <p className="text-center">{getClassName(selectedClass)}</p>
+                    <p className="text-center min-w-[200px]">{getClassName(selectedClass)}</p>
                 ),
             },
         ],

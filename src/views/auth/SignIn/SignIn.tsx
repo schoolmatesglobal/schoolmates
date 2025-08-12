@@ -1,6 +1,5 @@
 import ActionLink from '@/components/shared/ActionLink'
 import Logo from '@/components/template/Logo'
-import Alert from '@/components/ui/Alert'
 import { useThemeStore } from '@/store/themeStore'
 import useTimeOutMessage from '@/utils/hooks/useTimeOutMessage'
 import SignInForm from './components/SignInForm'
@@ -13,7 +12,7 @@ type SignInProps = {
 
 export const SignInBase = ({
     signUpUrl = 'https://schmates.vercel.app/pricing#price',
-    forgetPasswordUrl = '/forgot-password',
+    // forgetPasswordUrl = '/forgot-password',
     disableSubmit,
 }: SignInProps) => {
     const [message, setMessage] = useTimeOutMessage()
@@ -21,19 +20,21 @@ export const SignInBase = ({
     const mode = useThemeStore((state) => state.mode)
 
     return (
-        <>
-            <div className="mb-8">
+        <div className='h-full'>
+            <div className="mb-8 text-center w-full flex justify-center">
                 <Logo
                     type="full"
                     mode={mode}
                     imgClass="mx-auto"
-                    logoWidth={200}
+                    logoWidth={180}
                 />
             </div>
-            <div className="mb-10">
-                <h2 className="mb-2">Welcome back!</h2>
-                <p className="font-semibold heading-text">
-                    Please enter your credentials to sign in!
+            <div className="mb-8 text-center">
+                <h2 className="mb-3 text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+                    Welcome back!
+                </h2>
+                <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">
+                    Please enter your credentials to sign in to your account
                 </p>
             </div>
             {/* {message && (
@@ -69,20 +70,22 @@ export const SignInBase = ({
                     setMessage={setMessage}
                 />
             </div> */}
-            <div>
-                <div className="mt-6 text-center">
-                    <span>{`Don't have an account yet?`} </span>
+            <div className="mt-8">
+                <div className="text-center">
+                    <span className="text-gray-600 dark:text-gray-400 text-sm">
+                        {`Don't have an account yet?`}{' '}
+                    </span>
                     <ActionLink
                         href={signUpUrl}
                         target="_blank"
-                        className="heading-text font-bold"
+                        className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-semibold text-sm transition-colors"
                         themeColor={false}
                     >
                         Sign up
                     </ActionLink>
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 

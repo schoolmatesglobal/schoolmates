@@ -76,7 +76,7 @@ const ClassesListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">NAME</p>
+                    <p className="text-black font-bold text-center min-w-[150px]">NAME</p>
                 ),
                 accessorKey: 'class_name',
                 enableSorting: false,
@@ -89,7 +89,7 @@ const ClassesListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">CAMPUS</p>
+                    <p className="text-black font-bold text-center min-w-[200px]">CAMPUS</p>
                 ),
                 accessorKey: 'campus',
                 enableSorting: false,

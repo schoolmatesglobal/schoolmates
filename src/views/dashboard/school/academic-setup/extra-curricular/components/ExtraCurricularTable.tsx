@@ -129,7 +129,7 @@ const ExtraCurricularTable = () => {
                 minSize: 300,
                 cell: (props) => {
                     const row = props.row.original
-                    return <p className="text-center">{row.name}</p>
+                    return <p className="text-center min-w-[200px]">{row.name}</p>
                 },
             },
             {

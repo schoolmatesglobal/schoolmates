@@ -99,6 +99,7 @@ const SignInForm = (props: SignInFormProps) => {
                     label="Username"
                     invalid={Boolean(errors.username)}
                     errorMessage={errors.username?.message}
+                    className="mb-6"
                 >
                     <Controller
                         name="username"
@@ -106,8 +107,9 @@ const SignInForm = (props: SignInFormProps) => {
                         render={({ field }) => (
                             <Input
                                 type="username"
-                                placeholder="Username"
+                                placeholder="Enter your username"
                                 autoComplete="off"
+                                className="h-12 text-base"
                                 {...field}
                             />
                         )}
@@ -117,7 +119,7 @@ const SignInForm = (props: SignInFormProps) => {
                     label="Password"
                     invalid={Boolean(errors.password)}
                     errorMessage={errors.password?.message}
-                    className={classNames('', {
+                    className={classNames('mb-6', {
                         'mb-0': passwordHint,
                         'mb-8': errors.password?.message,
                     })}
@@ -129,8 +131,9 @@ const SignInForm = (props: SignInFormProps) => {
                         render={({ field }) => (
                             <PasswordInput
                                 type="text"
-                                placeholder="Password"
+                                placeholder="Enter your password"
                                 autoComplete="off"
+                                className="h-12 text-base"
                                 {...field}
                             />
                         )}
@@ -142,6 +145,7 @@ const SignInForm = (props: SignInFormProps) => {
                     loading={isSubmitting}
                     variant="solid"
                     type="submit"
+                    className="h-12 text-base font-semibold mt-8 "
                 >
                     {isSubmitting ? 'Signing in...' : 'Sign In'}
                 </Button>

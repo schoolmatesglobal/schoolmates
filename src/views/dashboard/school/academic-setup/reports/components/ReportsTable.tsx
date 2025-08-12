@@ -138,7 +138,7 @@ const ReportsTable = () => {
                 cell: (props) => {
                     const row = props.row.original
                     return (
-                        <p className="text-center">
+                        <p className="text-center min-w-[200px]">
                             {toSentenceCase(row.report_type)}
                         </p>
                     )

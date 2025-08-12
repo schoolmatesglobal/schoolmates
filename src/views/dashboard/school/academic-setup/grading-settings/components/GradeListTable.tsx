@@ -148,7 +148,7 @@ const GradeListTable = () => {
                 enableSorting: false,
                 cell: (props) => {
                     const row = props.row.original
-                    return <p className="text-center">{row.remark}</p>
+                    return <p className="text-center min-w-[200px]">{row.remark}</p>
                 },
             },
             {

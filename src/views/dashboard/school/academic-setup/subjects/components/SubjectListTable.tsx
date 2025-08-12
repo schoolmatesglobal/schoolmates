@@ -77,7 +77,7 @@ const SubjectListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">SUBJECT</p>
+                    <p className="text-black font-bold text-center min-w-[300px]">SUBJECT</p>
                 ),
                 accessorKey: 'subject',
                 enableSorting: false,
