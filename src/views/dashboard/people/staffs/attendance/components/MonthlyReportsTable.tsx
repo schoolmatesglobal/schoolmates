@@ -25,7 +25,10 @@ const MonthlyReportsTable = ({
     const attendanceRecords = attendanceData?.data || []
 
     // Function to check if current user can view staff details based on designation hierarchy
-    const canViewStaffDetails = (staffEmail: string, staffDesignationId: string) => {
+    const canViewStaffDetails = (
+        staffEmail: string,
+        staffDesignationId: string,
+    ) => {
         const currentUserDesignationId = currentUser?.designation_id
         const currentUserEmail = currentUser?.email
 
@@ -33,7 +36,10 @@ const MonthlyReportsTable = ({
         if (!currentUserDesignationId) return false
 
         // Teachers and Account officers can only view their own details
-        if (currentUserDesignationId === '4' || currentUserDesignationId === '2') {
+        if (
+            currentUserDesignationId === '4' ||
+            currentUserDesignationId === '2'
+        ) {
             return currentUserEmail === staffEmail
         }
 
@@ -58,7 +64,7 @@ const MonthlyReportsTable = ({
     const staffs = allStaffs.filter((staff) =>
         canViewStaffDetails(
             staff.attributes.email,
-            staff.attributes.designation_id?.toString() || ''
+            staff.attributes.designation_id?.toString() || '',
         ),
     )
 
@@ -192,6 +198,11 @@ const MonthlyReportsTable = ({
         )
     }
 
+    console.log({ staffs })
+
+    // If there are no attendance records, show empty table
+    const tableData = attendanceRecords.length > 0 ? staffs : []
+
     return (
         <div className="space-y-4">
             <div className="relative w-full overflow-x-auto">
@@ -199,8 +210,12 @@ const MonthlyReportsTable = ({
                     withBorders
                     headerClassName="bg-black/10"
                     columns={monthlyColumns}
-                    data={staffs}
-                    noData={!staffsLoading && staffs?.length === 0}
+                    data={tableData}
+                    noData={
+                        !staffsLoading &&
+                        (attendanceRecords.length === 0 ||
+                            tableData.length === 0)
+                    }
                     loading={staffsLoading}
                 />
             </div>
