@@ -1,14 +1,14 @@
 import { ScoreSettings } from '@/@types/common'
 import { Card } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
-import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 import { useEffect } from 'react'
 import StudentRow from './components/StudentRow'
 import ViewHeader from './components/ViewHeader'
 import Elementary from './components/elementary'
+import PreSchool from './components/preschool'
 import { scoreSettingsAtom, tagValuesAtom } from './util/store'
 import { useView } from './util/useView'
-import PreSchool from './components/preschool'
 
 /** Example purpose only */
 const ResultView = () => {
