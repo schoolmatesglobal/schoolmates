@@ -180,7 +180,7 @@ const SubjectListTable = () => {
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={subjectData}
-                noData={!getSubjects.isFetching && subjectData?.length === 0}
+                noData={!allFetching && subjectData?.length === 0}
                 loading={allFetching}
                 pagingData={{
                     total: subjectList?.length as number,

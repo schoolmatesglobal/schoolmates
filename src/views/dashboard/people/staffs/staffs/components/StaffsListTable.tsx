@@ -822,7 +822,7 @@ const StaffsListTable = () => {
                         activeTab === 'all' ? allColumns : loginDetailsColumns
                     }
                     data={staffData}
-                    noData={!getStaffsLoading && staffData?.length === 0}
+                    noData={!allLoading &&  staffData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
                         total: staffList?.length as number,

@@ -211,6 +211,10 @@ const PreschoolsListTable = () => {
         filterValue?.value as string | undefined,
     ])
 
+    console.log({
+        selectedRows,
+    })
+
     return (
         <>
             <DataTable<PreschoolList>
@@ -220,9 +224,7 @@ const PreschoolsListTable = () => {
                 headerClassName="bg-black/10"
                 columns={columns}
                 data={preschoolData}
-                noData={
-                    !getPreschools.isFetching && preschoolData?.length === 0
-                }
+                noData={!allFetching && preschoolData?.length === 0}
                 loading={allFetching}
                 pagingData={{
                     total: preschoolList?.length as number,

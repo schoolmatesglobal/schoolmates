@@ -5,19 +5,18 @@ import DataTable, {
     ColumnDef,
     OnSortParam,
 } from '@/components/shared/DataTable'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import paginate from '@/utils/paginate'
 import sortBy from '@/utils/sortBy'
-import wildCardSearch from '@/utils/wildCardSearch'
+import { toastUtil } from '@/utils/toastUtil'
 import cloneDeep from 'lodash/cloneDeep'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useAssignSubjects } from '../util/useAssignSubjects'
-import { toastUtil } from '@/utils/toastUtil'
 import { AssignSubjectList } from '../util/constant'
-import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { useAssignSubjects } from '../util/useAssignSubjects'
 
 const AssignSubjectListTable = ({
     selectedClass,
-    triggerAssign,
+    // triggerAssign,
     selectedSubjects,
     setSelectedSubjects,
     assignDialogOpen,
@@ -251,7 +250,7 @@ const AssignSubjectListTable = ({
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={subjectData}
-                noData={!getSubjects.isFetching && subjectData?.length === 0}
+                noData={!allFetching && subjectData?.length === 0}
                 loading={allFetching || isFetchingAssignedSubjects}
                 pagingData={{
                     total: subjectList?.length as number,

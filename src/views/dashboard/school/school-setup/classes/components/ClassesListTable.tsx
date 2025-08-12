@@ -215,7 +215,7 @@ const ClassesListTable = () => {
                 headerClassName="bg-black/10"
                 columns={columns}
                 data={classData}
-                noData={!getClasses.isFetching && classData?.length === 0}
+                noData={!allFetching && classData?.length === 0}
                 loading={allFetching}
                 pagingData={{
                     total: classList?.length as number,

@@ -228,7 +228,7 @@ const ExtraCurricularTable = () => {
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={ECData}
-                noData={!fetchingExtraCurricular && ECData?.length === 0}
+                noData={!allFetching && ECData?.length === 0}
                 // skeletonAvatarColumns={[0]}
                 // skeletonAvatarProps={{ width: 28, height: 28 }}
                 loading={allFetching}

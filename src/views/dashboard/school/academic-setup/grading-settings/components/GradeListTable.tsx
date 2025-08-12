@@ -269,7 +269,7 @@ const GradeListTable = () => {
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={gradeData}
-                noData={!fetchingGradeList && gradeData?.length === 0}
+                noData={!allFetching && gradeData?.length === 0}
                 // skeletonAvatarColumns={[0]}
                 // skeletonAvatarProps={{ width: 28, height: 28 }}
                 loading={allFetching}

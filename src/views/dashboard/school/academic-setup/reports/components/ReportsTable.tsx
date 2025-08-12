@@ -218,7 +218,7 @@ const ReportsTable = () => {
                 headerClassName="bg-black/10 "
                 columns={columns}
                 data={skillsData}
-                noData={!fetchingSkills && skillsData?.length === 0}
+                noData={!allFetching && skillsData?.length === 0}
                 // skeletonAvatarColumns={[0]}
                 // skeletonAvatarProps={{ width: 28, height: 28 }}
                 loading={allFetching}

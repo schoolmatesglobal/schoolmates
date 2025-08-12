@@ -563,7 +563,7 @@ const StudentsListTable = () => {
 
     // Refetch data when location changes (returning from edit page)
     useEffect(() => {
-        if (location.pathname === '/people/students/students') {
+        if (location.pathname === '/people/students/students' ) {
             refetch()
         }
     }, [location.pathname, refetch])
@@ -730,7 +730,7 @@ const StudentsListTable = () => {
                         activeTab === 'all' ? allColumns : loginDetailsColumns
                     }
                     data={studentData}
-                    noData={!getStudentsLoading && studentData?.length === 0}
+                    noData={!allLoading  && studentData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
                         total: studentList?.length as number,
