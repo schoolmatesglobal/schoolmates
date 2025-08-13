@@ -19,6 +19,10 @@ export const SignInBase = ({
 
     const mode = useThemeStore((state) => state.mode)
 
+    console.log({
+        message
+    })
+
     return (
         <div className='h-full'>
             <div className="mb-8 text-center w-full flex justify-center">
@@ -34,7 +38,7 @@ export const SignInBase = ({
                     Welcome back!
                 </h2>
                 <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base">
-                    Please enter your credentials to sign in to your account
+                    Please enter your credentials to sign in
                 </p>
             </div>
             {/* {message && (

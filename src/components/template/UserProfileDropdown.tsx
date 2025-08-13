@@ -1,11 +1,11 @@
+import { useAuth } from '@/auth'
 import Avatar from '@/components/ui/Avatar'
 import Dropdown from '@/components/ui/Dropdown'
-import withHeaderItem from '@/utils/hoc/withHeaderItem'
 import { useSessionUser } from '@/store/authStore'
-import { Link, useNavigate } from 'react-router-dom'
-import { PiUserDuotone, PiSignOutDuotone } from 'react-icons/pi'
-import { useAuth } from '@/auth'
+import withHeaderItem from '@/utils/hoc/withHeaderItem'
 import type { JSX } from 'react'
+import { PiSignOutDuotone, PiUserDuotone } from 'react-icons/pi'
+import { Link } from 'react-router-dom'
 
 type DropdownList = {
     label: string
@@ -13,7 +13,13 @@ type DropdownList = {
     icon: JSX.Element
 }
 
-const dropdownItemList: DropdownList[] = []
+const dropdownItemList: DropdownList[] = [
+    {
+        label: 'Profile',
+        path: '/profile',
+        icon: <PiUserDuotone />,
+    },
+]
 
 const _UserDropdown = () => {
     const user = useSessionUser((state) => state.user)
@@ -75,13 +81,17 @@ const _UserDropdown = () => {
             ))}
             <Dropdown.Item
                 eventKey="Sign Out"
-                className="gap-2"
+                className="px-0"
                 onClick={handleSignOut}
             >
-                <span className="text-xl">
-                    <PiSignOutDuotone />
-                </span>
-                <span>Sign Out</span>
+                <div className="flex px-2">
+                    <span className="flex gap-2 items-center w-full">
+                        <span className="text-xl">
+                            <PiSignOutDuotone />
+                        </span>
+                        <span>Sign Out</span>
+                    </span>
+                </div>
             </Dropdown.Item>
         </Dropdown>
     )

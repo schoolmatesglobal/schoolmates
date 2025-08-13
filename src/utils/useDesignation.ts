@@ -1,4 +1,3 @@
-import { useAuth } from '@/auth'
 import {
     ADMIN,
     PRINCIPAL,

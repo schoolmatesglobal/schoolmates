@@ -846,5 +846,22 @@ export const protectedRoutes: Routes = [
         authority2: [ELEMENTARY],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
     },
+    // Profile
+    {
+        key: 'profile',
+        path: '/profile',
+        component: lazy(() => import('@/views/dashboard/profile')),
+        authority: [],
+        authority2: [],
+        authority3: [],
+        meta: {
+            header: {
+                title: 'Profile',
+                description: 'Manage your profile',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     ...othersRoute,
 ]
