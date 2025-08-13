@@ -392,16 +392,16 @@ const StudentCreatePage = () => {
     // Campus options from API
     const campusOptions =
         campuses?.map((campus) => ({
-            value: campus.attributes.name,
-            label: campus.attributes.name,
-        })) || []
+            value: campus?.attributes?.name || '',
+            label: campus?.attributes?.name || '',
+        })).filter(option => option.value && option.label) || []
 
     // Class options from API
     const classOptions =
         allClasses?.map((classItem) => ({
-            value: classItem.attributes.class_name,
-            label: classItem.attributes.class_name,
-        })) || []
+            value: classItem?.attributes?.class_name || '',
+            label: classItem?.attributes?.class_name || '',
+        })).filter(option => option.value && option.label) || []
 
     const genderOptions = [
         { value: 'male', label: 'Male' },
