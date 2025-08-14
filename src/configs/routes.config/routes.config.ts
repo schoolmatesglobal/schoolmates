@@ -39,6 +39,55 @@ export const protectedRoutes: Routes = [
         authority: [SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Campus',
+                description: 'Campus management',
+                contained: true,
+            },
+        },
+    },
+    {
+        key: 'school-setup.campus.campus-create',
+        path: 'school/school-setup/campus/campus-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/campus/campus-create'
+                ),
+        ),
+        authority: [SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Add Campus',
+                description: 'Add new campus',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'school-setup.campus.campus-edit',
+        path: 'school/school-setup/campus/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/campus/campus-edit'
+                ),
+        ),
+        authority: [SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Campus',
+                description: 'Edit campus information',
+                contained: true,
+            },
+            footer: false,
+        },
     },
     // Department
     {
@@ -50,6 +99,53 @@ export const protectedRoutes: Routes = [
         authority: [SUPERADMIN],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Departments',
+                description: 'Department settings',
+                contained: true,
+            },
+        },
+    },
+    {
+        key: 'school-setup.department.department-create',
+        path: 'school/school-setup/department/department-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/department/department-create'
+                ),
+        ),
+        authority: [SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Add Department',
+                description: 'Add new department',
+                contained: true,
+            },
+        },
+    },
+    {
+        key: 'school-setup.department.department-edit',
+        path: 'school/school-setup/department/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/school-setup/department/department-edit'
+                ),
+        ),
+        authority: [SUPERADMIN],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Department',
+                description: 'Edit department information',
+                contained: true,
+            },
+        },
     },
     // Classes (Elementary only)
     {
@@ -312,7 +408,9 @@ export const protectedRoutes: Routes = [
     {
         key: 'people.students.students',
         path: `people/students/students`,
-        component: lazy(() => import('@/views/dashboard/people/students/students')),
+        component: lazy(
+            () => import('@/views/dashboard/people/students/students'),
+        ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
@@ -329,7 +427,10 @@ export const protectedRoutes: Routes = [
         key: 'people.students.students.student-create',
         path: 'people/students/students/student-create',
         component: lazy(
-            () => import('@/views/dashboard/people/students/students/student-create'),
+            () =>
+                import(
+                    '@/views/dashboard/people/students/students/student-create'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],
@@ -347,7 +448,10 @@ export const protectedRoutes: Routes = [
         key: 'people.students.students.student-edit',
         path: 'people/students/students/:id',
         component: lazy(
-            () => import('@/views/dashboard/people/students/students/student-edit'),
+            () =>
+                import(
+                    '@/views/dashboard/people/students/students/student-edit'
+                ),
         ),
         authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
         authority2: [ELEMENTARY, PRESCHOOL],

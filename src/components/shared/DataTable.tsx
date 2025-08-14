@@ -356,7 +356,8 @@ function DataTable<T>(props: DataTableProps<T>) {
                     {loading && data.length === 0 ? (
                         <TableRowSkeleton
                             columns={(finalColumns as Array<T>).length}
-                            rows={pagingData.pageSize}
+                            rows={5}
+                            // rows={pagingData.pageSize}
                             avatarInColumns={skeletonAvatarColumns}
                             avatarProps={skeletonAvatarProps}
                         />

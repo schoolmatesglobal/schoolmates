@@ -55,7 +55,7 @@ import {
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
     ReleaseResultD,
-    UpdateStudentAPR
+    UpdateStudentAPR,
 } from './api-types'
 import Helpers from './helpers'
 
@@ -94,6 +94,56 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    async addCampus(body) {
+        const { data } = await axios.post(`${backendAPI}/campus`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateCampus({ id, ...body }) {
+        const { data } = await axios.patch(`${backendAPI}/campus/${id}`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteCampus(id) {
+        const { data } = await axios.delete(`${backendAPI}/campus/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async toggleCampusStatus({ id, status }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/${
+                status === 'disabled' ? 'disablecampus' : 'enablecampus'
+            }/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }
@@ -1351,6 +1401,43 @@ class APIServices extends Helpers {
         return data
     }
 
+    async deleteDepartment(id) {
+        const { data } = await axios.delete(`${backendAPI}/department/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async createDepartment(body) {
+        const { data } = await axios.post(`${backendAPI}/department`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateDepartment({ id, ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/department/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
     /////STUDENTS ////
 
     async getAllStudents(searchParams?: string): Promise<GetAllStudentsAPR> {
@@ -1418,7 +1505,7 @@ class APIServices extends Helpers {
 
         return data
     }
-    
+
     async disableStudentStatus({ student_id }: { student_id: string }) {
         const { data } = await axios.patch(
             `${backendAPI}/disablestudent/${student_id}`,
@@ -1435,7 +1522,9 @@ class APIServices extends Helpers {
     }
 
     ////ADMISSION NUMBER SETTINGS ////
-    async getAdmissionNoSettings(sch_id: string): Promise<GetAdmissionNoSettingsAPR> {
+    async getAdmissionNoSettings(
+        sch_id: string,
+    ): Promise<GetAdmissionNoSettingsAPR> {
         const { data } = await axios.get(
             `${backendAPI}/admission-number/settings/${sch_id}`,
             {
@@ -1443,13 +1532,15 @@ class APIServices extends Helpers {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${super.getToken()}`,
                 },
-            }
+            },
         )
 
         return data
     }
 
-    async postAdmissionNoSettings(body: PostAdmissionNoSettingsD): Promise<PostAdmissionNoSettingsAPR> {
+    async postAdmissionNoSettings(
+        body: PostAdmissionNoSettingsD,
+    ): Promise<PostAdmissionNoSettingsAPR> {
         const { data } = await axios.post(
             `${backendAPI}/admission-number/settings`,
             body,
@@ -1458,21 +1549,25 @@ class APIServices extends Helpers {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${super.getToken()}`,
                 },
-            }
+            },
         )
 
         return data
     }
 
     async updateProfile({ id, ...body }) {
-    const { data } = await axios.patch(`${backendAPI}/profile/${id}`, body, {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${super.getToken()}`,
-      },
-    });
-    return data;
-  }
+        const { data } = await axios.patch(
+            `${backendAPI}/profile/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
 }
 
 export default APIServices
