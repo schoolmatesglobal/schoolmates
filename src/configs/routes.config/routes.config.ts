@@ -917,6 +917,68 @@ export const protectedRoutes: Routes = [
         },
     },
 
+    // Comments
+    {
+        key: 'academic-setup.comments',
+        path: 'school/academic-setup/comments',
+        component: lazy(
+            () => import('@/views/dashboard/school/academic-setup/comments'),
+        ),
+        authority: [PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Comments',
+                description: 'Principal comments management',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'academic-setup.comments.comment-create',
+        path: 'school/academic-setup/comments/comment-create',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/comments/comment-create'
+                ),
+        ),
+        authority: [PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Comment',
+                description: 'Create new comment',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'academic-setup.comments.comment-edit',
+        path: 'school/academic-setup/comments/:id',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/school/academic-setup/comments/comment-edit'
+                ),
+        ),
+        authority: [PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Comment',
+                description: 'Update comment details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+
     // Compute
     {
         key: 'results.compute',

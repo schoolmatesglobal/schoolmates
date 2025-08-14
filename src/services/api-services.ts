@@ -11,6 +11,7 @@ import {
     AddStudentAPR,
     ComputeEndOfTermResultD,
     ComputeMidTermResultD,
+    DeletePrincipalCommentAPR,
     DeleteStudentAPR,
     GetAcademicPeriodAPR,
     GetActivitiesAPR,
@@ -35,6 +36,7 @@ import {
     GetPreSchoolsAPR,
     GetPreSchoolSubjectsByClassAPR,
     GetPresSchoolResultsAPR,
+    GetPrincipalCommentsAPR,
     GetReportsAPR,
     GetResultTypeAPR,
     GetResumptionDateAPR,
@@ -54,7 +56,10 @@ import {
     GetYearlyClassAverageAPR,
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
+    PostPrincipalCommentAPR,
+    PostPrincipalCommentD,
     ReleaseResultD,
+    UpdatePrincipalCommentAPR,
     UpdateStudentAPR,
 } from './api-types'
 import Helpers from './helpers'
@@ -1171,17 +1176,6 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getPrincipalComments() {
-        const { data } = await axios.get(`${backendAPI}/principalcomment`, {
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${super.getToken()}`,
-            },
-        })
-
-        return data
-    }
-
     async postPreSchoolResult(body: any) {
         const { data } = await axios.post(
             `${backendAPI}/preschoolresult`,
@@ -1566,6 +1560,114 @@ class APIServices extends Helpers {
                 },
             },
         )
+        return data
+    }
+
+    async getSchoolPopulation() {
+        const { data } = await axios.get(`${backendAPI}/schoolpopulation`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getStudentPopulation() {
+        const { data } = await axios.get(`${backendAPI}/studentpopulation`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getStaffPopulation() {
+        const { data } = await axios.get(`${backendAPI}/staffpopulation`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getTeacherPopulation() {
+        const { data } = await axios.get(`${backendAPI}/teacherpopulation`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getPrincipalComments(): Promise<GetPrincipalCommentsAPR> {
+        const { data } = await axios.get(`${backendAPI}/principalcomment`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async postPrincipalComment(
+        body: PostPrincipalCommentD,
+    ): Promise<PostPrincipalCommentAPR> {
+        const { data } = await axios.post(
+            `${backendAPI}/principalcomment`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async updatePrincipalComment({
+        id,
+        ...body
+    }: {
+        id: string
+    } & PostPrincipalCommentD): Promise<UpdatePrincipalCommentAPR> {
+        const { data } = await axios.patch(
+            `${backendAPI}/principalcomment/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async deletePrincipalComment(
+        id: string,
+    ): Promise<DeletePrincipalCommentAPR> {
+        const { data } = await axios.delete(
+            `${backendAPI}/principalcomment/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
         return data
     }
 }

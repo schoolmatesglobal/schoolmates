@@ -1183,7 +1183,7 @@ export type GetAllStudentsAPR = {
         prev_page_url: string | null
         next_page_url: string | null
     }
-     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     meta: any[]
 }
 
@@ -1258,4 +1258,43 @@ export type PostAdmissionNoSettingsAPR = {
     status: boolean
     message: string
     data: GetAdmissionNoSettingsD
+}
+
+///// Principal Comments APIs /////
+export type GetPrincipalCommentD = {
+    id: string
+    attributes: {
+        hos_id: string
+        hos_fullname: string
+        hos_comment: string
+        signature: string
+    }
+}
+
+export type GetPrincipalCommentsAPR = {
+    status: string
+    message: string
+    data: GetPrincipalCommentD[]
+}
+
+export type PostPrincipalCommentD = {
+    hos_comment: string
+    hos_id: string
+}
+
+export type PostPrincipalCommentAPR = {
+    status: boolean
+    message: string
+    data: GetPrincipalCommentD
+}
+
+export type UpdatePrincipalCommentAPR = {
+    status: boolean
+    message: string
+    data: GetPrincipalCommentD
+}
+
+export type DeletePrincipalCommentAPR = {
+    status: boolean
+    message: string
 }
