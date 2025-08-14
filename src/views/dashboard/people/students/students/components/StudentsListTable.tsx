@@ -568,10 +568,10 @@ const StudentsListTable = () => {
     }
 
     // Refetch data when component mounts or when cache is invalidated
-    // useEffect(() => {
-    //     // Refetch data when component mounts
-    //     // allRefetch()
-    // }, [location.pathname])
+    useEffect(() => {
+        // Refetch data when component mounts
+        allRefetch()
+    }, [location.pathname])
 
     useEffect(() => {
         if (!isMounted.current) {
@@ -583,7 +583,7 @@ const StudentsListTable = () => {
                 sort: { order: '', key: '' },
             })
         }
-        allRefetch()
+        // allRefetch()
     }, [])
 
     useEffect(() => {

@@ -604,6 +604,11 @@ const StaffsListTable = () => {
         handleSetTableData(newTableData)
     }
 
+    useEffect(() => {
+        // Refetch data when component mounts
+        refetch()
+    }, [location.pathname])
+
     // const allFetching =
     //     getStaffs.isFetching || postStaffPending || updateStaffPending
 
@@ -617,7 +622,7 @@ const StaffsListTable = () => {
                 sort: { order: '', key: '' },
             })
             // Force refetch when component mounts to ensure fresh data
-            refetch()
+            // refetch()
         }
     }, [isMounted, setTableData, refetch])
 
