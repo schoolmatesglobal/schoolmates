@@ -26,11 +26,11 @@ const MonthlyReportsTable = ({
 
     // Function to check if current user can view staff details based on designation hierarchy
     const canViewStaffDetails = (
-        staffEmail: string,
+        staffUsername: string,
         staffDesignationId: string,
     ) => {
         const currentUserDesignationId = currentUser?.designation_id
-        const currentUserEmail = currentUser?.email
+        const currentUserUsername = currentUser?.username
 
         // If no current user designation, deny access
         if (!currentUserDesignationId) return false
@@ -40,7 +40,7 @@ const MonthlyReportsTable = ({
             currentUserDesignationId === '4' ||
             currentUserDesignationId === '2'
         ) {
-            return currentUserEmail === staffEmail
+            return currentUserUsername === staffUsername
         }
 
         // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin
@@ -63,7 +63,7 @@ const MonthlyReportsTable = ({
     // Filter staffs based on role hierarchy
     const staffs = allStaffs.filter((staff) =>
         canViewStaffDetails(
-            staff.attributes.email,
+            staff.attributes.username,
             staff.attributes.designation_id?.toString() || '',
         ),
     )

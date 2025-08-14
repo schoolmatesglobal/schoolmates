@@ -6,7 +6,7 @@ import paginate from '@/utils/paginate'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
     TbPencil,
     TbSearch,
@@ -14,13 +14,13 @@ import {
     TbUserCheck,
     TbUserX,
 } from 'react-icons/tb'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { StaffList } from '../util/constant'
 import { useStaffs } from '../util/useStaffs'
 
 const StaffsListTable = () => {
     const navigate = useNavigate()
-    const location = useLocation()
+    // const location = useLocation()
     // const queryClient = useQueryClient()
     const [searchQuery, setSearchQuery] = useState('')
     const [searchParams, setSearchParams] = useState('')
@@ -42,7 +42,7 @@ const StaffsListTable = () => {
     // const staffs = data
     const staffList = data?.staffList
     // const { pageIndex, pageSize, sort, query } = tableData
-    const isMounted = useRef(false)
+    const [isMounted, setIsMounted] = useState(false)
     const [staffData, setStaffData] = useState<StaffList[]>([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
@@ -608,16 +608,18 @@ const StaffsListTable = () => {
     //     getStaffs.isFetching || postStaffPending || updateStaffPending
 
     useEffect(() => {
-        if (!isMounted.current) {
-            isMounted.current = true
+        if (!isMounted) {
+            setIsMounted(true)
             setTableData({
                 pageIndex: 1,
                 pageSize: 20,
                 query: '',
                 sort: { order: '', key: '' },
             })
+            // Force refetch when component mounts to ensure fresh data
+            refetch()
         }
-    }, [])
+    }, [isMounted, setTableData, refetch])
 
     // Function to check if current user can view staff details based on designation hierarchy
     const canViewStaffDetails = (staffDesignationId: string) => {
@@ -657,7 +659,7 @@ const StaffsListTable = () => {
     }
 
     useEffect(() => {
-        if (isMounted.current && staffList) {
+        if (isMounted && staffList) {
             let processedData = cloneDeep(staffList)
 
             // Apply role-based filtering for both tabs
@@ -706,37 +708,8 @@ const StaffsListTable = () => {
         tableData.pageSize,
         filterValue?.value,
         currentUser?.designation_id,
+        isMounted,
     ])
-
-    // Invalidate and refetch staff data when navigating back to the staff list page
-    // This ensures fresh data after creating/editing staff
-    // Refetch data when returning to the staff list page
-    useEffect(() => {
-        if (location.pathname === '/people/staffs/staffs') {
-            refetch()
-        }
-    }, [location.pathname, refetch])
-
-    // Refetch data on window focus and visibility change
-    useEffect(() => {
-        const handleFocus = () => refetch()
-        const handleVisibilityChange = () => {
-            if (!document.hidden) {
-                refetch()
-            }
-        }
-
-        window.addEventListener('focus', handleFocus)
-        document.addEventListener('visibilitychange', handleVisibilityChange)
-
-        return () => {
-            window.removeEventListener('focus', handleFocus)
-            document.removeEventListener(
-                'visibilitychange',
-                handleVisibilityChange,
-            )
-        }
-    }, [refetch])
 
     console.log({
         staffData,

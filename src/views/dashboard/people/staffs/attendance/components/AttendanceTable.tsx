@@ -136,14 +136,14 @@ const AttendanceTable = ({
 
     // Function to check if current user can view staff details based on designation hierarchy
     const canViewStaffDetails = (
-        staffEmail: string,
+        staffUsername: string,
         staffDesignationId: string,
     ) => {
         const currentUserDesignationId = currentUser?.designation_id
-        const currentUserEmail = currentUser?.email
+        const currentUserUsername = currentUser?.username
 
         // If no current user designation, deny access
-        if (!currentUserDesignationId || !currentUserEmail) return false
+        if (!currentUserDesignationId || !currentUserUsername) return false
 
         // Role hierarchy: 6=Superadmin > 3=Principal > 1=Admin > 2=Account > 4=Teacher > 7=Student
         // const roleHierarchy = {
@@ -166,7 +166,7 @@ const AttendanceTable = ({
             currentUserDesignationId === '4' ||
             currentUserDesignationId === '2'
         ) {
-            return staffEmail === currentUserEmail
+            return staffUsername === currentUserUsername
         }
 
         // Admin, Principal, and Superadmin can view all staff
@@ -209,7 +209,7 @@ const AttendanceTable = ({
     // Filter staffs based on role hierarchy
     const staffs = allStaffs.filter((staff) =>
         canViewStaffDetails(
-            staff.attributes.email || '',
+            staff.attributes.username || '',
             staff.attributes.designation_id?.toString() || '',
         ),
     )

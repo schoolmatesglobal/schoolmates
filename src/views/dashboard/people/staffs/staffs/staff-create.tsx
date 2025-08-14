@@ -6,7 +6,7 @@ import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { TbArrowNarrowLeft, TbX } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
@@ -19,9 +19,8 @@ const StaffCreatePage = () => {
     const [imagePreview, setImagePreview] = useState<string>('')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const {
-        getStaffs: { refetch: refetchStaffList, isLoading: getStaffsFetching },
+        getStaffs: { isLoading: getStaffsFetching,  },
         postStaff: { mutate: mutatePostStaff, isPending: postStaffPending },
-        getRoles: { data: rolesData, isLoading: rolesLoading },
         getDepartments: {
             data: departmentsData,
             isLoading: departmentsLoading,
@@ -29,26 +28,27 @@ const StaffCreatePage = () => {
         getCampuses: { data: campusesData, isLoading: campusesLoading },
         getClasses: { data: classesData, isLoading: classesLoading },
         getPreschools: { data: preschoolsData, isLoading: preschoolsLoading },
-        user,
+        getRoles,
+        // user,
     } = useStaffs()
 
     // Extract data from React Query responses
-    const roles = rolesData?.data || []
     const departments = departmentsData?.data || []
     const campuses = campusesData?.data || []
     const preClasses = preschoolsData?.preschoolList || []
     const classes = classesData?.data || []
+    const roles = getRoles?.data?.data || []
 
     const allClasses = isPreSchool ? preClasses : classes
     const allClassesLoading = preschoolsLoading || classesLoading
 
     const allLoading =
-        rolesLoading ||
         departmentsLoading ||
         campusesLoading ||
         allClassesLoading ||
         postStaffPending ||
-        getStaffsFetching
+        getStaffsFetching ||
+        getRoles?.isLoading
 
     const {
         control,
@@ -98,7 +98,8 @@ const StaffCreatePage = () => {
 
         mutatePostStaff(payload, {
             onSuccess: () => {
-                refetchStaffList()
+                // Refetch staff data to ensure fresh data when navigating back
+                // refetchStaffs()
                 toastUtil(
                     'Staff Created',
                     'Staff created successfully',
@@ -345,74 +346,12 @@ const StaffCreatePage = () => {
         />
     )
 
-    // Function to filter role options based on current user's designation level
-    const getFilteredRoleOptions = () => {
-        const currentUserDesignationId = user?.designation_id
-
-        // All available roles (excluding students)
-        const allRoles = [
-            {
-                value: '6',
-                label: 'Superadmin',
-                level: 6,
-            },
-            {
-                value: '3',
-                label: 'Principal',
-                level: 5,
-            },
-            {
-                value: '2',
-                label: 'Account',
-                level: 4,
-            },
-            {
-                value: '1',
-                label: 'Admin',
-                level: 3,
-            },
-            {
-                value: '4',
-                label: 'Teacher',
-                level: 2,
-            },
-        ]
-
-        // If no current user designation, return empty array
-        if (!currentUserDesignationId) return []
-
-        // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
-         const roleHierarchy = {
-            '6': 6, // Superadmin
-            '3': 3, // Principal
-            '1': 1, // Admin
-            '4': 4, // Teacher
-            '2': 2, // Account
-            '7': 7, // Student
-        }
-
-        const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
-
-        // Filter roles: user can assign roles with equal or lower level
-        // Special case: Admin (level 3) can also see Account (level 4)
-        return allRoles
-            .filter((role) => {
-                const roleLevel = roleHierarchy[role.value] || 0
-                // Admin can see Account role in addition to equal/lower roles
-                if (currentUserLevel === 3 && role.value === '2') {
-                    // Admin can see Account
-                    return true
-                }
-                return currentUserLevel >= roleLevel
-            })
-            .map((role) => ({
-                value: role.value,
-                label: role.label,
-            }))
-    }
-
-    // Role options filtered based on current user's designation
-    const roleOptions = getFilteredRoleOptions()
+    // Use roles from API without filtering
+    const roleOptions =
+        roles?.map((role) => ({
+            value: role.id,
+            label: role.attributes.designation_name,
+        })) || []
 
     // Department options from API
     const departmentOptions = departments.map((department) => ({
@@ -452,6 +391,7 @@ const StaffCreatePage = () => {
         allClasses,
         classes,
         imagePreview,
+        // roles
     })
 
     return (
@@ -497,7 +437,7 @@ const StaffCreatePage = () => {
                                 {renderPhoneField(
                                     'phoneno',
                                     'Phone Number',
-                                    'Enter Phone Number (+234xxxxxxxxx)',
+                                    'Enter Phone Number',
                                 )}
                             </div>
                             <div className="mt-5">
@@ -520,7 +460,7 @@ const StaffCreatePage = () => {
                                     'Role *',
                                     'Select Role',
                                     roleOptions,
-                                    rolesLoading,
+                                    getRoles?.isLoading,
                                 )}
                                 {renderSelectField(
                                     'department',

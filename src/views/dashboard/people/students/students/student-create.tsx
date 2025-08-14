@@ -521,7 +521,7 @@ const StudentCreatePage = () => {
                                 {renderPhoneField(
                                     'phone_number',
                                     'Phone Number',
-                                    'Enter Phone Number (+234xxxxxxxxx)',
+                                    'Enter Phone Number',
                                 )}
                                 {renderInputField(
                                     'email_address',

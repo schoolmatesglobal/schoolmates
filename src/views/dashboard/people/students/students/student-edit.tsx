@@ -269,7 +269,7 @@ const StudentEditPage = () => {
             { id, ...payload },
             {
                 onSuccess: () => {
-                    allRefetch()
+                    // allRefetch()
                     toastUtil(
                         'Student Updated',
                         'Student updated successfully',
@@ -571,7 +571,7 @@ const StudentEditPage = () => {
                                 {renderPhoneField(
                                     'phone_number',
                                     'Phone Number',
-                                    'Enter Phone Number (+234xxxxxxxxx)',
+                                    'Enter Phone Number',
                                 )}
                                 {renderInputField(
                                     'email_address',

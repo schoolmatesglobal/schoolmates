@@ -453,7 +453,7 @@ const ProfilePage = () => {
                                     {renderPhoneField(
                                         'phoneno',
                                         'Phone Number',
-                                        'Enter Phone Number (+234xxxxxxxxx)',
+                                        'Enter Phone Number',
                                     )}
                                 </div>
                                 <div className="mt-5">

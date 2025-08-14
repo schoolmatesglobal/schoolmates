@@ -23,7 +23,6 @@ const StaffEditPage = () => {
         getStaffs: {
             data: staffs,
             isFetching: fetchingStaffs,
-            refetch: refetchStaffs,
         },
         updateStaff: {
             mutate: mutateUpdateStaff,
@@ -37,7 +36,7 @@ const StaffEditPage = () => {
         getCampuses: { data: campusesData, isLoading: campusesLoading },
         getClasses: { data: classesData, isLoading: classesLoading },
         getPreschools: { data: preschoolsData, isLoading: preschoolsLoading },
-    user: currentUser,
+        user: currentUser,
     } = useStaffs()
 
     const filteredStaff = staffs?.filteredStaff(id)
@@ -63,7 +62,7 @@ const StaffEditPage = () => {
     // Function to filter role options based on current user's designation level
     const getFilteredRoleOptions = () => {
         const currentUserDesignationId = currentUser?.designation_id
-        
+
         // All available roles (excluding students)
         const allRoles = [
             {
@@ -92,10 +91,10 @@ const StaffEditPage = () => {
                 level: 2,
             },
         ]
-        
+
         // If no current user designation, return empty array
         if (!currentUserDesignationId) return []
-        
+
         // Role hierarchy: 6=Superadmin > 3=Principal > 2=Account > 1=Admin > 4=Teacher > 7=Student
         const roleHierarchy = {
             '6': 6, // Superadmin
@@ -105,24 +104,27 @@ const StaffEditPage = () => {
             '4': 2, // Teacher
             '7': 1, // Student
         }
-        
+
         const currentUserLevel = roleHierarchy[currentUserDesignationId] || 0
-        
+
         // Filter roles: user can assign roles with equal or lower level
         // Special case: Admin (level 3) can also see Account (level 4)
-        return allRoles.filter(role => {
-            const roleLevel = roleHierarchy[role.value] || 0
-            // Admin can see Account role in addition to equal/lower roles
-            if (currentUserLevel === 3 && role.value === '2') { // Admin can see Account
-                return true
-            }
-            return currentUserLevel >= roleLevel
-        }).map(role => ({
-            value: role.value,
-            label: role.label,
-        }))
+        return allRoles
+            .filter((role) => {
+                const roleLevel = roleHierarchy[role.value] || 0
+                // Admin can see Account role in addition to equal/lower roles
+                if (currentUserLevel === 3 && role.value === '2') {
+                    // Admin can see Account
+                    return true
+                }
+                return currentUserLevel >= roleLevel
+            })
+            .map((role) => ({
+                value: role.value,
+                label: role.label,
+            }))
     }
-    
+
     // Role options filtered based on current user's designation
     const roleOptions = getFilteredRoleOptions()
 
@@ -210,7 +212,7 @@ const StaffEditPage = () => {
 
     // Update all form fields when staff data is initially loaded
     const [isFormInitialized, setIsFormInitialized] = useState(false)
-    
+
     useEffect(() => {
         if (filteredStaff && !isFormInitialized) {
             setValue('designation_id', filteredStaff.designation_id || '')
@@ -224,7 +226,7 @@ const StaffEditPage = () => {
             setValue('address', filteredStaff.address || '')
             setValue('campus', filteredStaff.campus || '')
             setValue('class_assigned', filteredStaff.class_assigned || '')
-            
+
             // Handle department field with options matching
             if (filteredStaff.department && departmentOptions.length > 0) {
                 const matchedDept = departmentOptions.find(
@@ -234,7 +236,7 @@ const StaffEditPage = () => {
                 )
                 setValue('department', matchedDept?.value || '')
             }
-            
+
             setIsFormInitialized(true)
         }
     }, [filteredStaff, departmentOptions, setValue, isFormInitialized])
@@ -278,12 +280,13 @@ const StaffEditPage = () => {
         // Remove username from the payload to prevent updates
         // eslint-disable-next-line
         const { username, ...updatePayload } = values
-        
+
         mutateUpdateStaff(
             { id, ...updatePayload },
             {
                 onSuccess: () => {
-                    refetchStaffs()
+                    // Refetch staff data to ensure fresh data when navigating back
+                    // refetchStaffs()
                     toastUtil(
                         'Staff Updated',
                         'Staff updated successfully',
@@ -291,15 +294,14 @@ const StaffEditPage = () => {
                     )
                     navigate('/people/staffs/staffs')
                 },
-                 //eslint-disable-next-line
+                //eslint-disable-next-line
                 onError: (err: any) => {
                     console.log({ err })
-                    const errorMessage = err?.response?.data?.message || err?.message || 'Staff update failed'
-                    toastUtil(
-                        'Staff Not Updated',
-                        errorMessage,
-                        'danger',
-                    )
+                    const errorMessage =
+                        err?.response?.data?.message ||
+                        err?.message ||
+                        'Staff update failed'
+                    toastUtil('Staff Not Updated', errorMessage, 'danger')
                 },
             },
         )
@@ -336,7 +338,8 @@ const StaffEditPage = () => {
                             className={classNames({
                                 'ring ring-red-500 focus:ring focus:ring-red-500':
                                     errors[name],
-                                'bg-gray-100 text-gray-400 cursor-not-allowed': readOnly,
+                                'bg-gray-100 text-gray-400 cursor-not-allowed':
+                                    readOnly,
                             })}
                             readOnly={readOnly}
                             onChange={(e) => {
@@ -418,14 +421,17 @@ const StaffEditPage = () => {
                                 const cursorPosition =
                                     e.currentTarget.selectionStart || 0
                                 const currentValue = e.currentTarget.value
-                                
+
                                 // Allow clearing the entire field
-                                if (currentValue === '+234' && e.key === 'Backspace') {
+                                if (
+                                    currentValue === '+234' &&
+                                    e.key === 'Backspace'
+                                ) {
                                     e.preventDefault()
                                     field.onChange('')
                                     return
                                 }
-                                
+
                                 // Prevent deletion of +234 prefix when there are digits after it
                                 if (
                                     currentValue.length > 4 &&
@@ -560,7 +566,7 @@ const StaffEditPage = () => {
                                 {renderPhoneField(
                                     'phoneno',
                                     'Phone Number',
-                                    'Enter Phone Number (+234xxxxxxxxx)',
+                                    'Enter Phone Number',
                                 )}
                             </div>
                             <div className="mt-5">
@@ -609,13 +615,14 @@ const StaffEditPage = () => {
                                         )}
                                     </>
                                 )}
-                                {isTeacherRole && renderSelectField(
-                                    'class_assigned',
-                                    'Class Assigned *',
-                                    'Select Class Assigned',
-                                    classOptions,
-                                    allClassesLoading,
-                                )}
+                                {isTeacherRole &&
+                                    renderSelectField(
+                                        'class_assigned',
+                                        'Class Assigned *',
+                                        'Select Class Assigned',
+                                        classOptions,
+                                        allClassesLoading,
+                                    )}
                             </div>
                         </div>
 
