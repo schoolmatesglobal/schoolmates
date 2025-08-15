@@ -71,7 +71,7 @@ const ReportChart = ({
 
     return (
         <div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between mb-4 md:mb-0">
                 <h4>Students</h4>
             </div>
             {!loading && (
