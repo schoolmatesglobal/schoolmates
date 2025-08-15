@@ -1,9 +1,17 @@
-import { Card, Checkbox, Input, Select, Skeleton } from '@/components/ui'
+import {
+    Card,
+    Checkbox,
+    Dialog,
+    Input,
+    Select,
+    Skeleton,
+} from '@/components/ui'
 // import { scoreTypeAtom } from '@/views/dashboard/Home/util/store'
 import { toSentenceCase } from '@/utils/logics'
 import classNames from 'classnames'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { HiOutlineClipboardList } from 'react-icons/hi'
 import { abacusOptions, reportOptions } from '../../../util/constant'
 import {
     abacusAtom,
@@ -19,6 +27,7 @@ import {
 import { useCompute } from '../../../util/useCompute'
 import SecondHalfFooter from './SecondHalfFooter'
 import SecondHalfHeader from './SecondHalfHeader'
+import { GetPrincipalCommentD } from '@/services/api-types'
 
 const SecondHalf = () => {
     const selectedStudent = useAtomValue(selectedStudentAtom)
@@ -40,6 +49,9 @@ const SecondHalf = () => {
         computedSubjectsAtom2,
     )
 
+    // State for HOS Comments dialog
+    const [isCommentsDialogOpen, setIsCommentsDialogOpen] = useState(false)
+
     const {
         // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
         getActivities: { data: activities, isFetching: isFetchingActivities },
@@ -57,6 +69,10 @@ const SecondHalf = () => {
         getSheetSettings: {
             data: sheetSettingsData,
             isFetching: isFetchingSheetSettings,
+        },
+        getPrincipalComments: {
+            data: principalComments,
+            isFetching: isFetchingPrincipalComments,
         },
         user,
     } = useCompute()
@@ -212,6 +228,7 @@ const SecondHalf = () => {
         activities,
         getEndOfTermResults,
         dynamicEndTermResults,
+        principalComments,
         // extraActivities,
         // reportsData,
         // sheetSettingsData,
@@ -766,7 +783,19 @@ const SecondHalf = () => {
                         </div>
                         {/* hos's comment */}
                         <div className="pt-5">
-                            <h5 className="mb-3">{`HOS's Comment`} </h5>
+                            <div className="flex items-center gap-2 mb-3">
+                                <h5>{`HOS's Comment`}</h5>
+                                <button
+                                    type="button"
+                                    className="text-blue-600 hover:text-blue-800 transition-colors p-1 rounded hover:bg-blue-50"
+                                    title="Select from existing comments"
+                                    onClick={() =>
+                                        setIsCommentsDialogOpen(true)
+                                    }
+                                >
+                                    <HiOutlineClipboardList size={24} />
+                                </button>
+                            </div>
                             {!subjectsLoading && (
                                 <Input
                                     textArea
@@ -786,6 +815,76 @@ const SecondHalf = () => {
                     </div>
                 }
             </div>
+
+            {/* HOS Comments Dialog */}
+            <Dialog
+                isOpen={isCommentsDialogOpen}
+                onClose={() => setIsCommentsDialogOpen(false)}
+                onRequestClose={() => setIsCommentsDialogOpen(false)}
+            >
+                <div className="p-6">
+                    <h4 className="text-lg font-semibold mb-4">HOS Comments</h4>
+
+                    {isFetchingPrincipalComments ? (
+                        <div className="space-y-2">
+                            <Skeleton className="h-12 w-full" />
+                            <Skeleton className="h-12 w-full" />
+                            <Skeleton className="h-12 w-full" />
+                        </div>
+                    ) : (
+                        <div className="max-h-96 overflow-y-auto space-y-2">
+                            {principalComments &&
+                            principalComments.length > 0 ? (
+                                principalComments.map(
+                                    (comment: GetPrincipalCommentD) => (
+                                        <div
+                                            key={comment?.id}
+                                            className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                                            onClick={() => {
+                                                setHosComment(
+                                                    comment?.attributes
+                                                        ?.hos_comment,
+                                                )
+                                                setIsCommentsDialogOpen(false)
+                                            }}
+                                        >
+                                            <p className="text-sm text-gray-700">
+                                                {
+                                                    comment?.attributes
+                                                        ?.hos_comment
+                                                }
+                                            </p>
+                                            {comment.attributes
+                                                ?.hos_fullname && (
+                                                <p className="text-xs text-gray-500 mt-1">
+                                                    {
+                                                        comment?.attributes
+                                                            ?.hos_fullname
+                                                    }
+                                                </p>
+                                            )}
+                                        </div>
+                                    ),
+                                )
+                            ) : (
+                                <p className="text-gray-500 text-center py-4">
+                                    No comments available
+                                </p>
+                            )}
+                        </div>
+                    )}
+
+                    <div className="flex justify-end mt-4">
+                        <button
+                            type="button"
+                            onClick={() => setIsCommentsDialogOpen(false)}
+                            className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </Dialog>
         </Card>
     )
 }

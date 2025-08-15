@@ -1,17 +1,17 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
-import { Button, Card, Input } from '@/components/ui'
+import { Button, Card } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { CommentSchema, commentValidationSchema } from './util/schemas'
 import { useComments } from './util/useComments'
-import { useEffect } from 'react'
 
 const CommentEditPage = () => {
     const { id } = useParams()
@@ -48,7 +48,7 @@ const CommentEditPage = () => {
         const payload = {
             id: id!,
             ...values,
-            hos_id: user?.id || '',
+            hos_id: Number(user?.id) || "",
         }
 
         mutateUpdateComment(payload, {
