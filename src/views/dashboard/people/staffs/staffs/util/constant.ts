@@ -13,7 +13,7 @@ export type StaffList = {
     middlename?: string
     username?: string
     status?: string
-phoneno?: string
+    phoneno?: string
     address?: string
     role?: string
     class_assigned?: string
@@ -21,6 +21,7 @@ phoneno?: string
     designation_id?: string
     designation?: string
     pass_word?: string
+    gender?: string
 }
 
 export const filterOptions: OptionType[] = [

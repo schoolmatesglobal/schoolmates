@@ -1302,21 +1302,16 @@ export type DeletePrincipalCommentAPR = {
 }
 
 ///// School Population APIs /////
-export type GetSchoolPopulationStaffD = {
-    male: number
-    female: number
-    total: number
-}
-
-export type GetSchoolPopulationStudentD = {
+export type GetSchoolPopulationData = {
     male: number
     female: number
     total: number
 }
 
 export type GetSchoolPopulationD = {
-    staff: GetSchoolPopulationStaffD
-    student: GetSchoolPopulationStudentD
+    staffs: GetSchoolPopulationData
+    students: GetSchoolPopulationData
+    teachers: GetSchoolPopulationData
     total_school_population: number
 }
 

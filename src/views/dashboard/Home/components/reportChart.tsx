@@ -44,20 +44,20 @@ const ReportChart = ({
     const studentGenderData = {
         labels: ['Boys', 'Girls'],
         series: [
-            studentData?.student?.male || 0,
-            studentData?.student?.female || 0,
+            studentData?.students?.male || 0,
+            studentData?.students?.female || 0,
         ],
         percentage: [
-            studentData?.student?.total
+            studentData?.students?.total
                 ? Math.round(
-                      (studentData.student.male / studentData.student.total) *
+                      (studentData.students.male / studentData.students.total) *
                           100 *
                           10,
                   ) / 10
                 : 0,
-            studentData?.student?.total
+            studentData?.students?.total
                 ? Math.round(
-                      (studentData.student.female / studentData.student.total) *
+                      (studentData.students.female / studentData.students.total) *
                           100 *
                           10,
                   ) / 10

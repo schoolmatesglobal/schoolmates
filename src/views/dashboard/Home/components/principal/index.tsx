@@ -38,7 +38,7 @@ const PrincipalHome = () => {
                                     displayType="text"
                                     value={
                                         Number(
-                                            schoolPopulation?.staff?.total,
+                                            schoolPopulation?.staffs?.total,
                                         ) || 0
                                     }
                                     thousandSeparator={true}
@@ -55,7 +55,7 @@ const PrincipalHome = () => {
                                     displayType="text"
                                     value={
                                         Number(
-                                            schoolPopulation?.staff?.total,
+                                            schoolPopulation?.teachers?.total,
                                         ) || 0
                                     }
                                     thousandSeparator={true}

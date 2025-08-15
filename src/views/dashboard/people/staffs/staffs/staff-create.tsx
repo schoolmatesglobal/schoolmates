@@ -456,7 +456,7 @@ const StaffCreatePage = () => {
                                 <div className="md:col-span-1">
                                     {renderSelectField(
                                         'gender',
-                                        'Gender',
+                                        'Gender *',
                                         'Select Gender',
                                         genderOptions,
                                     )}

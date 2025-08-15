@@ -14,7 +14,7 @@ const baseStaffSchema = z.object({
     email: z.string().email({ message: 'Please enter a valid email' }),
     phoneno: z.string().regex(nigerianPhoneRegex, { message: 'Please enter a valid phone number' }).optional().or(z.literal('')),
     address: z.string().optional(),
-    gender: z.string().optional(),
+    gender: z.string().min(1, 'Gender is required'),
     campus: z.string().min(1, { message: 'Please select campus' }),
     class_assigned: z.string().optional(),
     signature: z.string().optional(),

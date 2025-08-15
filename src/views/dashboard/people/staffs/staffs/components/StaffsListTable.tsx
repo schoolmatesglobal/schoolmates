@@ -351,6 +351,20 @@ const StaffsListTable = () => {
             {
                 header: () => (
                     <p className="text-black font-bold text-center">
+                        GENDER
+                    </p>
+                ),
+                accessorKey: 'gender',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[100px]">
+                        {toSentenceCase(props.row.original.gender) || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
                         PHONE NO.
                     </p>
                 ),
