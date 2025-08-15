@@ -179,6 +179,7 @@ const StudentEditPage = () => {
     // Fetch admission number settings on component mount
     useEffect(() => {
         getAdmissionNoSettings.refetch()
+        allRefetch()
     }, [])
 
     // Handle auto-generate logic for admission number

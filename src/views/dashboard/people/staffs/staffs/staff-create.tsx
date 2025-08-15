@@ -67,6 +67,7 @@ const StaffCreatePage = () => {
             email: '',
             phoneno: '',
             address: '',
+            gender: '',
             campus: '',
             class_assigned: '',
             signature: '',
@@ -371,6 +372,17 @@ const StaffCreatePage = () => {
         },
     ]
 
+    const genderOptions = [
+        {
+            value: 'male',
+            label: 'Male',
+        },
+        {
+            value: 'female',
+            label: 'Female',
+        },
+    ]
+
     // Campus options from API
     const campusOptions = campuses.map((campus) => ({
         value: campus.attributes.name,
@@ -440,12 +452,22 @@ const StaffCreatePage = () => {
                                     'Enter Phone Number',
                                 )}
                             </div>
-                            <div className="mt-5">
-                                {renderInputField(
-                                    'address',
-                                    'Address',
-                                    'Enter Address',
-                                )}
+                            <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+                                <div className="md:col-span-1">
+                                    {renderSelectField(
+                                        'gender',
+                                        'Gender',
+                                        'Select Gender',
+                                        genderOptions,
+                                    )}
+                                </div>
+                                <div className="md:col-span-2">
+                                    {renderInputField(
+                                        'address',
+                                        'Address',
+                                        'Enter Address',
+                                    )}
+                                </div>
                             </div>
                         </div>
 

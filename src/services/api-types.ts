@@ -947,6 +947,7 @@ export type GetStaffD = {
     email: string
     phoneno: string
     address: string
+    gender: string
     image: string
     class_assigned: string
     campus_type: string
@@ -987,6 +988,7 @@ export type AddStaffD = {
     email: string
     phoneno: string
     address: string
+    gender: string
     campus: string
     class_assigned: string
     signature: string
@@ -1297,4 +1299,29 @@ export type UpdatePrincipalCommentAPR = {
 export type DeletePrincipalCommentAPR = {
     status: boolean
     message: string
+}
+
+///// School Population APIs /////
+export type GetSchoolPopulationStaffD = {
+    male: number
+    female: number
+    total: number
+}
+
+export type GetSchoolPopulationStudentD = {
+    male: number
+    female: number
+    total: number
+}
+
+export type GetSchoolPopulationD = {
+    staff: GetSchoolPopulationStaffD
+    student: GetSchoolPopulationStudentD
+    total_school_population: number
+}
+
+export type GetSchoolPopulationAPR = {
+    status: boolean
+    message: string
+    data: GetSchoolPopulationD
 }

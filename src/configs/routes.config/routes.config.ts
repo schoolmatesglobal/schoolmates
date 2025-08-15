@@ -24,7 +24,8 @@ export const protectedRoutes: Routes = [
     {
         key: 'home',
         path: '/home',
-        component: lazy(() => import('@/views/dashboard/Home')),
+        // component: lazy(() => import('@/views/dashboard/Home')),
+        component: lazy(()=> import('@/views/dashboard/Home')),
         authority: [],
         authority2: [],
         authority3: [],

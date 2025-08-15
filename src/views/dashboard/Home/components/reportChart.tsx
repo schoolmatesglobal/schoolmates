@@ -1,0 +1,149 @@
+import Chart from '@/components/shared/Chart'
+import Spinner from '@/components/ui/Spinner'
+import { GetSchoolPopulationD } from '@/services/api-types'
+import { BiFemale, BiMale } from 'react-icons/bi'
+
+const ReportChart = ({
+    loading,
+    data: studentData,
+}: {
+    loading: boolean
+    data?: GetSchoolPopulationD
+}) => {
+    const COLOR_1 = '#2a85ff'
+    const COLOR_2 = '#7cbc7d'
+    const COLOR_3 = '#ff6a55'
+    const COLOR_4 = '#8C62FF'
+    const COLOR_5 = '#fbc13e'
+    const COLOR_6 = '#00C7BE'
+    const COLOR_7 = '#FE964A'
+    const COLOR_8 = '#febb7b'
+    const COLOR_9 = '#7cd2fa'
+    const COLOR_10 = '#bee9d3'
+
+    const COLORS = [
+        COLOR_1,
+        COLOR_2,
+        COLOR_3,
+        COLOR_4,
+        COLOR_5,
+        COLOR_6,
+        COLOR_7,
+        COLOR_8,
+        COLOR_9,
+        COLOR_10,
+    ]
+
+    // const data = {
+    //     labels: ['Desktop', 'Mobile', 'Tablet'],
+    //     series: [35103, 24633, 14441],
+    //     percentage: [42.1, 33.7, 19.6],
+    // }
+
+    // Student data based on gender from studentData
+    const studentGenderData = {
+        labels: ['Boys', 'Girls'],
+        series: [
+            studentData?.student?.male || 0,
+            studentData?.student?.female || 0,
+        ],
+        percentage: [
+            studentData?.student?.total
+                ? Math.round(
+                      (studentData.student.male / studentData.student.total) *
+                          100 *
+                          10,
+                  ) / 10
+                : 0,
+            studentData?.student?.total
+                ? Math.round(
+                      (studentData.student.female / studentData.student.total) *
+                          100 *
+                          10,
+                  ) / 10
+                : 0,
+        ],
+    }
+
+    console.log({
+        studentData,
+    })
+
+    return (
+        <div>
+            <div className="flex items-center justify-between">
+                <h4>Total Students</h4>
+            </div>
+            {!loading && (
+                <div className="">
+                    <div className="mt-0">
+                        <Chart
+                            height={280}
+                            series={studentGenderData.series}
+                            customOptions={{
+                                colors: [COLORS[0], COLORS[6]],
+                                labels: studentGenderData.labels,
+                                plotOptions: {
+                                    pie: {
+                                        donut: {
+                                            labels: {
+                                                show: true,
+                                                total: {
+                                                    show: true,
+                                                    showAlways: true,
+                                                    label: '',
+                                                    formatter: function () {
+                                                        return ''
+                                                    },
+                                                },
+                                            },
+                                            size: '50%',
+                                        },
+                                    },
+                                },
+                                tooltip: {
+                                    theme: 'dark',
+                                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                                         const label = w.config.labels[dataPointIndex] || studentGenderData.labels[seriesIndex];
+                                         return '<div style="background: #000; color: #fff; padding: 8px; border-radius: 4px;">' +
+                                                '<span>' + label + ': ' + series[seriesIndex] + '</span>' +
+                                                '</div>'
+                                     }
+                                },
+                            }}
+                            type="donut"
+                            
+                        />
+                    </div>
+                    <div className="mt-0 flex justify-center gap-12 mx-auto">
+                        <div className="flex flex-col items-center justify-center gap-2">
+                            <BiMale
+                                className={`text-[60px] text-[#2a85ff]`}
+                            />
+                            <div className="text-center">
+                                <span>Boys</span>
+                                <h4>{studentGenderData.series[0]}</h4>
+                            </div>
+                        </div>
+                        <div className="flex flex-col items-center justify-center gap-2">
+                            <BiFemale
+                                className={`text-[60px] text-[#f48739]`}
+                            />
+                            <div className="text-center">
+                                <span>Girls</span>
+                                <h4>{studentGenderData.series[1]}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+            {loading && (
+                <div className="flex items-center justify-center min-h-[200px]">
+                    <Spinner size={40} />
+                </div>
+            )}
+        </div>
+    )
+}
+
+export default ReportChart

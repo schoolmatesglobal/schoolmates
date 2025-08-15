@@ -42,6 +42,7 @@ import {
     GetResumptionDateAPR,
     GetRoleAPR,
     GetSchoolAPR,
+    GetSchoolPopulationAPR,
     GetScoreGradingAPR,
     GetScoreGradingD,
     GetScoresAPR,
@@ -1563,7 +1564,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getSchoolPopulation() {
+    async getSchoolPopulation(): Promise<GetSchoolPopulationAPR> {
         const { data } = await axios.get(`${backendAPI}/schoolpopulation`, {
             headers: {
                 'Content-Type': 'application/json',
@@ -1670,6 +1671,7 @@ class APIServices extends Helpers {
 
         return data
     }
+
 }
 
 export default APIServices

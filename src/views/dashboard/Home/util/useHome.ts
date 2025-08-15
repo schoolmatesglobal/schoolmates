@@ -20,9 +20,24 @@ export const useHome = () => {
         },
     })
 
-    useAutoSignOutOn401([getCurrentAcademicPeriod.error])
+    const getSchoolPopulation = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_SCHOOL_POPULATION'],
+        queryFn: apiServices.getSchoolPopulation,
+        enabled: true,
+        select: (data) => {
+            const res = data?.data
+            return res
+        },
+    })
+
+    useAutoSignOutOn401([
+        getCurrentAcademicPeriod.error,
+        getSchoolPopulation.error,
+    ])
 
     return {
         getCurrentAcademicPeriod,
+        getSchoolPopulation,
     }
 }
