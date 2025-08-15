@@ -72,10 +72,28 @@ const ReportChart = ({
     return (
         <div>
             <div className="flex items-center justify-between">
-                <h4>Total Students</h4>
+                <h4>Students</h4>
             </div>
             {!loading && (
                 <div className="">
+                    <div className="mt-0 flex justify-center gap-12 mx-auto">
+                        <div className="flex flex-col items-center justify-center gap-2">
+                            <BiMale className={`text-[60px] text-[#2a85ff]`} />
+                            <div className="text-center">
+                                <span>Boys</span>
+                                <h4>{studentGenderData.series[0]}</h4>
+                            </div>
+                        </div>
+                        <div className="flex flex-col items-center justify-center gap-2">
+                            <BiFemale
+                                className={`text-[60px] text-[#f48739]`}
+                            />
+                            <div className="text-center">
+                                <span>Girls</span>
+                                <h4>{studentGenderData.series[1]}</h4>
+                            </div>
+                        </div>
+                    </div>
                     <div className="mt-0">
                         <Chart
                             height={280}
@@ -103,37 +121,31 @@ const ReportChart = ({
                                 },
                                 tooltip: {
                                     theme: 'dark',
-                                    custom: function({series, seriesIndex, dataPointIndex, w}) {
-                                         const label = w.config.labels[dataPointIndex] || studentGenderData.labels[seriesIndex];
-                                         return '<div style="background: #000; color: #fff; padding: 8px; border-radius: 4px;">' +
-                                                '<span>' + label + ': ' + series[seriesIndex] + '</span>' +
-                                                '</div>'
-                                     }
+                                    custom: function ({
+                                        series,
+                                        seriesIndex,
+                                        dataPointIndex,
+                                        w,
+                                    }) {
+                                        const label =
+                                            w.config.labels[dataPointIndex] ||
+                                            studentGenderData.labels[
+                                                seriesIndex
+                                            ]
+                                        return (
+                                            '<div style="background: #000; color: #fff; padding: 8px; border-radius: 4px;">' +
+                                            '<span>' +
+                                            label +
+                                            ': ' +
+                                            series[seriesIndex] +
+                                            '</span>' +
+                                            '</div>'
+                                        )
+                                    },
                                 },
                             }}
                             type="donut"
-                            
                         />
-                    </div>
-                    <div className="mt-0 flex justify-center gap-12 mx-auto">
-                        <div className="flex flex-col items-center justify-center gap-2">
-                            <BiMale
-                                className={`text-[60px] text-[#2a85ff]`}
-                            />
-                            <div className="text-center">
-                                <span>Boys</span>
-                                <h4>{studentGenderData.series[0]}</h4>
-                            </div>
-                        </div>
-                        <div className="flex flex-col items-center justify-center gap-2">
-                            <BiFemale
-                                className={`text-[60px] text-[#f48739]`}
-                            />
-                            <div className="text-center">
-                                <span>Girls</span>
-                                <h4>{studentGenderData.series[1]}</h4>
-                            </div>
-                        </div>
                     </div>
                 </div>
             )}
