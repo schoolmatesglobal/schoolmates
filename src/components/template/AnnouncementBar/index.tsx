@@ -123,7 +123,7 @@ const AnnouncementBar = ({
                 {/* Close Button */}
                 <button
                     className={classNames(
-                        'flex-shrink-0 p-2 md:p-3 bg-white/20 active:bg-white/30',
+                        'flex-shrink-0 p-2 md:p-3 bg-white/20 active:bg-white/30 mr-[5px]',
                         'transition-all duration-200 focus:outline-none focus:ring-2',
                         'focus:ring-white/50 rounded-full backdrop-blur-sm relative z-10',
                         'hover:shadow-lg hover:bg-white/10',
