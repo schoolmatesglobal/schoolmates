@@ -1281,8 +1281,7 @@ export type GetPrincipalCommentsAPR = {
 
 export type PostPrincipalCommentD = {
     hos_comment: string
-    hos_id: string | number
-    id?: string
+    hos_id: string
 }
 
 export type PostPrincipalCommentAPR = {

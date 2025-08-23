@@ -6,15 +6,29 @@ import LayoutBase from '@/components//template/LayoutBase'
 import useResponsive from '@/utils/hooks/useResponsive'
 import { LAYOUT_STACKED_SIDE } from '@/constants/theme.constant'
 import type { CommonProps } from '@/@types/common'
+import AnnouncementBar from '@/components/template/AnnouncementBar'
+import { useState } from 'react'
 
 const StackedSide = ({ children }: CommonProps) => {
     const { larger, smaller } = useResponsive()
+    
+    // Hardcoded boolean for announcement visibility - will be replaced with API value later
+    const [showAnnouncement, setShowAnnouncement] = useState(true)
+    const isAnnouncementEnabled = true // This will come from API later
 
     return (
         <LayoutBase
             type={LAYOUT_STACKED_SIDE}
             className="app-layout-stacked-side flex flex-auto flex-col"
         >
+            {/* Announcement Bar - Always at the top */}
+            {isAnnouncementEnabled && (
+                <AnnouncementBar 
+                    isVisible={showAnnouncement}
+                    onClose={() => setShowAnnouncement(false)}
+                />
+            )}
+            
             <div className="flex flex-auto min-w-0">
                 {larger.lg && <StackedSideNav />}
                 <div className="flex flex-col flex-auto min-h-screen min-w-0 relative w-full">
