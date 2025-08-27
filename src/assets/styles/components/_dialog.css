@@ -33,7 +33,7 @@
 
 .dialog-overlay {
   transition: all 0.15s ease-in-out;
-  @apply bg-opacity-60 inset-0 fixed z-30 bg-black dark:bg-opacity-80 backdrop-blur-md flex items-center justify-center;
+  @apply bg-opacity-20 inset-0 fixed z-30 bg-black dark:bg-opacity-30 backdrop-blur-md flex items-center justify-center;
 }
 
 .dialog-overlay-after-open {

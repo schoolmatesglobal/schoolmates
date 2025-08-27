@@ -20,10 +20,7 @@ const StaffEditPage = () => {
     const [imagePreview, setImagePreview] = useState<string>('')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const {
-        getStaffs: {
-            data: staffs,
-            isFetching: fetchingStaffs,
-        },
+        getStaffs: { data: staffs, isFetching: fetchingStaffs },
         updateStaff: {
             mutate: mutateUpdateStaff,
             isPending: updateStaffPending,
@@ -158,16 +155,18 @@ const StaffEditPage = () => {
     ]
 
     // Campus options from API
-    const campusOptions = campuses.map((campus) => ({
-        value: campus.attributes.name,
-        label: campus.attributes.name,
-    }))
+    const campusOptions =
+        campuses?.map((campus) => ({
+            value: campus.attributes.name,
+            label: campus.attributes.name,
+        })) || []
 
     // Class options from API
-    const classOptions = allClasses.map((classItem) => ({
-        value: classItem.attributes.class_name,
-        label: classItem.attributes.class_name,
-    }))
+    const classOptions =
+        allClasses?.map((classItem) => ({
+            value: classItem?.attributes?.class_name,
+            label: classItem?.attributes?.class_name,
+        })) || []
 
     const dept = departmentOptions.find(
         (dep) =>

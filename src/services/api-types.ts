@@ -1320,3 +1320,55 @@ export type GetSchoolPopulationAPR = {
     message: string
     data: GetSchoolPopulationD
 }
+
+/////// getSubjectByTeacher
+export type GetSubjectByTeacherSubject = {
+    name: string
+}
+
+export type GetSubjectByTeacherD = {
+    id: string
+    attributes: {
+        subject: GetSubjectByTeacherSubject[]
+    }
+}
+
+export type GetSubjectByTeacherAPR = {
+    status: boolean
+    message: string
+    data: GetSubjectByTeacherD[]
+}
+
+/////// getAssignment
+export type GetAssignmentAttributes = {
+    sch_id: string
+    campus: string
+    session: string
+    staff: string
+    question_type: string
+    question: string
+    question_number: string
+    answer: string
+    subject_id: string
+    subject: string
+    option1: string
+    option2: string
+    option3: string
+    option4: string
+    total_question: string
+    question_mark: string
+    total_mark: string
+    week: string
+    status: string
+}
+
+export type GetAssignmentD = {
+    id: string
+    attributes: GetAssignmentAttributes
+}
+
+export type GetAssignmentAPR = {
+    status: string
+    message: string
+    data: GetAssignmentD[]
+}

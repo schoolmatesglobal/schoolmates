@@ -25,7 +25,7 @@ export const protectedRoutes: Routes = [
         key: 'home',
         path: '/home',
         // component: lazy(() => import('@/views/dashboard/Home')),
-        component: lazy(()=> import('@/views/dashboard/Home')),
+        component: lazy(() => import('@/views/dashboard/Home')),
         authority: [],
         authority2: [],
         authority3: [],
@@ -1012,6 +1012,88 @@ export const protectedRoutes: Routes = [
         authority: [ADMIN, TEACHER, PRINCIPAL, SUPERADMIN],
         authority2: [ELEMENTARY],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+    },
+    // Assignment Create
+    {
+        key: 'assignment.create',
+        path: 'academic-works/assignment/create',
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/assignment/create'),
+        ),
+        authority: [TEACHER],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create',
+                description: 'Create Assignment',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // Assignment Submissions
+    {
+        key: 'assignment.submissions',
+        path: 'academic-works/assignment/submissions',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/academic-works/assignment/submissions'
+                ),
+        ),
+        authority: [TEACHER],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Submissions',
+                description: 'Assignment Submissions',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // Assignment Results
+    {
+        key: 'assignment.results',
+        path: 'academic-works/assignment/results',
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/assignment/results'),
+        ),
+        authority: [TEACHER, STUDENT],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Results',
+                description: 'Assignment Results',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // Assignment Performance
+    {
+        key: 'assignment.performance',
+        path: 'academic-works/assignment/performance',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/academic-works/assignment/performance'
+                ),
+        ),
+        authority: [TEACHER, STUDENT],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Performance',
+                description: 'Assignment Performance',
+                contained: true,
+            },
+            footer: false,
+        },
     },
     // Profile
     {

@@ -18,7 +18,7 @@ const AnnouncementBar = ({
 
     const announcements = [
         '🚀 Exciting News! SchoolMates Global is undergoing a major transformation to serve you better in the upcoming academic session!',
-        '📚 Enhanced features and improved user experience are coming your way. Stay tuned for the revolutionary update!',
+        '📚 Enhanced features and improved user experience are coming your way. Stay tuned for the update!',
     ]
 
     const combinedAnnouncements = announcements.join(' >>>>>>> ')

@@ -1,0 +1,151 @@
+import { queryOptions } from '@/config'
+import APIServices from '@/services/api-services'
+import { GetCurrentAcademicPeriodD } from '@/services/api-types'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { uniqueArray } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useAtomValue } from 'jotai'
+import { selectedTypeAtom, selectedWeekAtom } from './store'
+
+const apiServices = new APIServices()
+
+export const useCreate = () => {
+    const {
+        mergedClass: classN,
+        // isStudent,
+        // user,
+        isPreSchool,
+    } = useDesignation()
+
+    const questionType = useAtomValue(selectedTypeAtom)
+    const week = useAtomValue(selectedWeekAtom)
+
+    // get current academic period ////
+    const { data, error } = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+        queryFn: apiServices.getCurrentAcademicPeriod,
+        enabled: true,
+        select: (data) => {
+            // console.log({ capData: data })
+            const res = data?.data
+            return res ?? ({} as GetCurrentAcademicPeriodD)
+        },
+    })
+
+    /////////////// getSubjectByClass  /////////////
+    const getSubjectByClass = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_SUBJECTS_BY_CLASS_ASSIGNMENT', classN],
+        queryFn: () => apiServices.getSubjectByTeacher(),
+        // queryFn: () => apiServices.getSubjectByClass2(classN),
+        enabled: Boolean(classN && !isPreSchool),
+        select(data) {
+            const uniqueSub = uniqueArray(
+                data?.data[0]?.attributes?.subject,
+                'name',
+            )
+            //eslint-disable-next-line
+            const newsub = uniqueSub?.map((sub: any) => ({
+                value: sub.name,
+                label: sub.name,
+            }))
+
+            console.log({
+                data,
+                uniqueSub,
+                newsub,
+                classN,
+            })
+
+            return newsub
+        },
+    })
+
+    ////////getAssignment////////
+    const getAssignment = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_ASSIGNMENT',
+            data?.period,
+            data?.term,
+            data?.session,
+            questionType,
+            week,
+        ],
+        queryFn: () =>
+            apiServices.getAssignment(
+                data?.period as string,
+                data?.term as string,
+                data?.session as string,
+                questionType,
+                week,
+            ),
+        enabled: Boolean(
+            data?.period && data?.term && data?.session && questionType && week,
+        ),
+        select(data) {
+            const dt = data?.data
+            console.log({ data, dt })
+            return dt
+        },
+    })
+
+    ///////addEndOfTermResult ///////////////////////
+    const addObjectiveAssignment = useMutation({
+        mutationFn: apiServices.addObjectiveAssignment,
+    })
+
+    ///////addTheoryAssignment ///////////////////////
+    const addTheoryAssignment = useMutation({
+        mutationFn: apiServices.addTheoryAssignment,
+    })
+
+    //////editObjectiveAssignment/////////
+    const editObjectiveAssignment = useMutation({
+        mutationFn: apiServices.editObjectiveAssignment,
+    })
+
+    //////editTheoryAssignment/////////
+    const editTheoryAssignment = useMutation({
+        mutationFn: apiServices.editTheoryAssignment,
+    })
+
+    ////deleteAssignment////////
+    const deleteAssignment = useMutation({
+        mutationFn: apiServices.deleteAssignment,
+    })
+
+    ////////publishAssignment/////
+    const publishAssignment = useMutation({
+        mutationFn: apiServices.publishAssignment,
+    })
+
+    console.log({
+        data,
+    })
+
+    useAutoSignOutOn401([
+        getSubjectByClass.error,
+        error,
+        addObjectiveAssignment.error,
+        addTheoryAssignment.error,
+        editObjectiveAssignment.error,
+        editTheoryAssignment.error,
+        deleteAssignment.error,
+        publishAssignment.error,
+        getAssignment.error,
+    ])
+
+    return {
+        getSubjectByClass,
+        getAssignment,
+        addObjectiveAssignment,
+        addTheoryAssignment,
+        editObjectiveAssignment,
+        editTheoryAssignment,
+        deleteAssignment,
+        publishAssignment,
+    }
+}

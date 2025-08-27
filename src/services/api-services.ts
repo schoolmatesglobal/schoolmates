@@ -22,6 +22,7 @@ import {
     GetAllStaffsAPR,
     GetAllStudentsAPR,
     GetAllSubjectsAPR,
+    GetAssignmentAPR,
     GetBroadSheetAPR,
     GetCummulativeScoreAPR,
     GetCurrentAcademicPeriodAPR,
@@ -54,6 +55,7 @@ import {
     GetStudentByClassAPR,
     GetSubjectByClass2APR,
     GetSubjectByClassAPR,
+    GetSubjectByTeacherAPR,
     GetYearlyClassAverageAPR,
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
@@ -835,13 +837,18 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getSubjectByClass2(id: string): Promise<GetSubjectByClass2APR> {
-        const { data } = await axios.get(`${backendAPI}/subjectby/${id}`, {
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${super.getToken()}`,
+    async getSubjectByClass2(
+        className: string | OptionType | null | undefined,
+    ): Promise<GetSubjectByClass2APR> {
+        const { data } = await axios.get(
+            `${backendAPI}/subjectby/${className}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
             },
-        })
+        )
 
         return data
     }
@@ -1672,6 +1679,123 @@ class APIServices extends Helpers {
         return data
     }
 
+    async getSubjectByTeacher(): Promise<GetSubjectByTeacherAPR> {
+        const { data } = await axios.get(`${backendAPI}/teacher-subject`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    ////////// ASSIGNMENT //////
+    async addObjectiveAssignment(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/objective-assignment`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async editObjectiveAssignment(body) {
+        const { data } = await axios.patch(
+            `${backendAPI}/edit-obj-assignment`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getAssignment(
+        period: string,
+        term: string,
+        session: string,
+        question_type: string,
+        week: string,
+    ): Promise<GetAssignmentAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/assignment/${period}/${term}/${session}/${question_type}/${week}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async addTheoryAssignment(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/theory-assignment`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async editTheoryAssignment({ id, body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/edit-thoery-assignment/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async deleteAssignment(id) {
+        const { data } = await axios.delete(`${backendAPI}/assignment/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async publishAssignment(body) {
+        const { data } = await axios.patch(
+            `${backendAPI}/publish/assignment`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
 }
 
 export default APIServices

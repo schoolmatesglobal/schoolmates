@@ -16,6 +16,7 @@ import {
     PiChalkboardDuotone,
     PiClipboardTextDuotone,
     PiStudentDuotone,
+    PiBookDuotone,
 } from 'react-icons/pi'
 import type { JSX } from 'react'
 
@@ -39,6 +40,7 @@ const navigationIcon: NavigationIcons = {
     schoolSetup: <PiGraduationCapDuotone />,
     academicSetup: <PiChalkboardDuotone />,
     reports: <PiClipboardTextDuotone />,
+    assignment: <PiBookDuotone />,
 }
 
 export default navigationIcon

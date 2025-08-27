@@ -1,0 +1,31 @@
+import { atom } from 'jotai'
+
+// Form selection atoms
+export const selectedWeekAtom = atom<string>('')
+export const selectedSubjectAtom = atom<string>('')
+export const selectedTypeAtom = atom<string>('')
+
+// Modal state atoms for objective questions
+export const isModalOpenAtom = atom<boolean>(false)
+export const isPreviewModeAtom = atom<boolean>(false)
+export const isEditModeAtom = atom<boolean>(false)
+export const editingQuestionIdAtom = atom<string>('')
+
+// Modal state atoms for theory questions
+export const isTheoryModalOpenAtom = atom<boolean>(false)
+export const isTheoryPreviewModeAtom = atom<boolean>(false)
+export const isTheoryEditModeAtom = atom<boolean>(false)
+export const editingTheoryQuestionIdAtom = atom<string>('')
+
+// Question data atom
+export const questionDataAtom = atom<{
+    question: string
+    options: string[]
+    correctAnswer: string
+    mark: string
+}>({
+    question: '',
+    options: ['', '', '', ''],
+    correctAnswer: '',
+    mark: ''
+})
