@@ -384,16 +384,16 @@ const StaffCreatePage = () => {
     ]
 
     // Campus options from API
-    const campusOptions = campuses.map((campus) => ({
-        value: campus.attributes.name,
-        label: campus.attributes.name,
-    }))
+    const campusOptions = campuses?.map((campus) => ({
+        value: campus.attributes?.name,
+        label: campus.attributes?.name,
+    })) || []
 
     // Class options from API
-    const classOptions = allClasses.map((classItem) => ({
-        value: classItem.attributes.class_name,
-        label: classItem.attributes.class_name,
-    }))
+    const classOptions = allClasses?.map((classItem) => ({
+        value: classItem?.attributes?.class_name,
+        label: classItem?.attributes?.class_name,
+    })) || []
 
     const handleBack = () => {
         navigate('/people/staffs/staffs')

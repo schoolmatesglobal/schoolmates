@@ -157,8 +157,8 @@ const StaffEditPage = () => {
     // Campus options from API
     const campusOptions =
         campuses?.map((campus) => ({
-            value: campus.attributes.name,
-            label: campus.attributes.name,
+            value: campus?.attributes?.name,
+            label: campus?.attributes?.name,
         })) || []
 
     // Class options from API
