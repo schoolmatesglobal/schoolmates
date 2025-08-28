@@ -76,9 +76,6 @@ export const useStaffs = (searchParams?: string) => {
         queryKey: ['GET_PRESCHOOLS_STAFFS'],
         queryFn: () => apiServices.getPreSchools(),
         select(data) {
-            // console.log({
-            //     dataP: data,
-            // })
             const pData = data.data?.map((p) => ({
                 id: p.id,
                 name: p.attributes.name,
@@ -91,6 +88,12 @@ export const useStaffs = (searchParams?: string) => {
                 }),
             )
             const filteredPreschool = (id) => pData?.find((p) => p.id === id)
+
+            console.log({
+                dataP: data,
+                filteredPreschool,
+                sorted,
+            })
 
             return {
                 filteredPreschool,

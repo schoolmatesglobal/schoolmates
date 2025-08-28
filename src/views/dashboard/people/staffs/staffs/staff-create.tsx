@@ -19,7 +19,7 @@ const StaffCreatePage = () => {
     const [imagePreview, setImagePreview] = useState<string>('')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const {
-        getStaffs: { isLoading: getStaffsFetching,  },
+        getStaffs: { isLoading: getStaffsFetching },
         postStaff: { mutate: mutatePostStaff, isPending: postStaffPending },
         getDepartments: {
             data: departmentsData,
@@ -384,16 +384,28 @@ const StaffCreatePage = () => {
     ]
 
     // Campus options from API
-    const campusOptions = campuses?.map((campus) => ({
-        value: campus.attributes?.name,
-        label: campus.attributes?.name,
-    })) || []
+    const campusOptions =
+        campuses?.map((campus) => ({
+            value: campus.attributes?.name,
+            label: campus.attributes?.name,
+        })) || []
 
     // Class options from API
-    const classOptions = allClasses?.map((classItem) => ({
-        value: classItem?.attributes?.class_name,
-        label: classItem?.attributes?.class_name,
-    })) || []
+    const classOptions =
+        allClasses?.map((classItem) => ({
+            value: classItem?.attributes?.class_name,
+            label: classItem?.attributes?.class_name,
+        })) || []
+
+    const classOptions2 =
+        allClasses?.map((classItem) => ({
+            value: classItem?.name,
+            label: classItem?.name,
+        })) || []
+
+    
+
+    const allClassOptions = isPreSchool ? classOptions2 : classOptions
 
     const handleBack = () => {
         navigate('/people/staffs/staffs')
@@ -403,6 +415,8 @@ const StaffCreatePage = () => {
         allClasses,
         classes,
         imagePreview,
+        preClasses,
+        allClassOptions
         // roles
     })
 
@@ -511,7 +525,7 @@ const StaffCreatePage = () => {
                                         'class_assigned',
                                         'Class Assigned *',
                                         'Select Class Assigned',
-                                        classOptions,
+                                        allClassOptions,
                                         allClassesLoading,
                                     )}
                             </div>

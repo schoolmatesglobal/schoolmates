@@ -168,6 +168,14 @@ const StaffEditPage = () => {
             label: classItem?.attributes?.class_name,
         })) || []
 
+    const classOptions2 =
+        allClasses?.map((classItem) => ({
+            value: classItem?.name,
+            label: classItem?.name,
+        })) || []
+
+    const allClassOptions = isPreSchool ? classOptions2 : classOptions
+
     const dept = departmentOptions.find(
         (dep) =>
             dep?.label?.toLowerCase() ===
@@ -640,7 +648,7 @@ const StaffEditPage = () => {
                                         'class_assigned',
                                         'Class Assigned *',
                                         'Select Class Assigned',
-                                        classOptions,
+                                        allClassOptions,
                                         allClassesLoading,
                                     )}
                             </div>
