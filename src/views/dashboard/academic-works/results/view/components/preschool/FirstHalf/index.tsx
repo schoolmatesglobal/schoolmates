@@ -28,7 +28,9 @@ import FirstHalfHeader from './FirstHalfHeader'
 import html2canvas from 'html2canvas-pro'
 
 const FirstHalf = () => {
-    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
+    const setSideNavCollapse = useThemeStore(
+        (state) => state.setSideNavCollapse,
+    )
     const {
         getStudentByClassName: {
             data: students,
@@ -753,61 +755,72 @@ const FirstHalf = () => {
                                         </>
                                     )}
                                     {/* Extra curricular ACtivities */}
-                                    <>
-                                        {/* Heading */}
-                                        <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
-                                            <Heading text="EXTRA CURRICULAR ACTIVITIES" />
-                                        </div>
-                                        {/* Details */}
-                                        <div className="w-full grid grid-cols-12">
-                                            <div className="col-span-12 grid grid-cols-6">
-                                                {sortItemsByValueAndName(
-                                                    newActivities,
-                                                )?.map((at, i) => {
-                                                    return (
-                                                        <Title
-                                                            key={i}
-                                                            titleWrap={true}
-                                                            className="col-span-1 px-2 text-black uppercase"
-                                                        >
-                                                            <div className="flex flex-col items-center justify-center space-y-2 py-6">
-                                                                <p
-                                                                    className={classNames(
-                                                                        {
-                                                                            'text-white':
-                                                                                at.name?.toLowerCase() ===
-                                                                                'extra',
-                                                                        },
-                                                                    )}
-                                                                >
-                                                                    {at.name}
-                                                                </p>
-                                                                <Checkbox
-                                                                    readOnly={
+                                    {Array.isArray(
+                                        compiledResults?.extra_curricular_activities,
+                                    ) &&
+                                        compiledResults
+                                            ?.extra_curricular_activities
+                                            ?.length > 0 && (
+                                            <>
+                                                {/* Heading */}
+                                                <div className="w-full border border-black flex justify-center py-2 bg-lime-200/20">
+                                                    <Heading text="EXTRA CURRICULAR ACTIVITIES" />
+                                                </div>
+                                                {/* Details */}
+                                                <div className="w-full grid grid-cols-12">
+                                                    <div className="col-span-12 grid grid-cols-6">
+                                                        {sortItemsByValueAndName(
+                                                            newActivities,
+                                                        )?.map((at, i) => {
+                                                            return (
+                                                                <Title
+                                                                    key={i}
+                                                                    titleWrap={
                                                                         true
                                                                     }
-                                                                    checked={Boolean(
-                                                                        Number(
-                                                                            at.value,
-                                                                        ),
-                                                                    )}
-                                                                    checkboxClass="text-green-500"
-                                                                    className={classNames(
-                                                                        'cursor-default',
-                                                                        {
-                                                                            'opacity-0':
-                                                                                at.name?.toLowerCase() ===
-                                                                                'extra',
-                                                                        },
-                                                                    )}
-                                                                />
-                                                            </div>
-                                                        </Title>
-                                                    )
-                                                })}
-                                            </div>
-                                        </div>
-                                    </>
+                                                                    className="col-span-1 px-2 text-black uppercase"
+                                                                >
+                                                                    <div className="flex flex-col items-center justify-center space-y-2 py-6">
+                                                                        <p
+                                                                            className={classNames(
+                                                                                {
+                                                                                    'text-white':
+                                                                                        at.name?.toLowerCase() ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        >
+                                                                            {
+                                                                                at.name
+                                                                            }
+                                                                        </p>
+                                                                        <Checkbox
+                                                                            readOnly={
+                                                                                true
+                                                                            }
+                                                                            checked={Boolean(
+                                                                                Number(
+                                                                                    at.value,
+                                                                                ),
+                                                                            )}
+                                                                            checkboxClass="text-green-500"
+                                                                            className={classNames(
+                                                                                'cursor-default',
+                                                                                {
+                                                                                    'opacity-0':
+                                                                                        at.name?.toLowerCase() ===
+                                                                                        'extra',
+                                                                                },
+                                                                            )}
+                                                                        />
+                                                                    </div>
+                                                                </Title>
+                                                            )
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            </>
+                                        )}
                                     {/* Class Teacher Comment */}
                                     <>
                                         {/* Heading */}
