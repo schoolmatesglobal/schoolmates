@@ -50,6 +50,13 @@ const SecondHalfFooter = () => {
         },
     } = useCompute()
 
+    const preSchoolCog = preSchoolSubjects?.filter(
+        ({ category }) => category === 'Cognitive Development',
+    )
+    const preSchoolEva = preSchoolSubjects?.filter(
+        ({ category }) => category === 'Evaluation Report',
+    )
+
     const checkAllSelectsFilled = (
         reportArray: PreschoolEvaluation[],
         category: string,
@@ -66,7 +73,7 @@ const SecondHalfFooter = () => {
             return false
         }
 
-        return relevantSubjects.every((subject) => {
+        return relevantSubjects.some((subject) => {
             const reportSubject = reportArray.find(
                 (item) => item.subject === subject.name,
             )
@@ -80,18 +87,18 @@ const SecondHalfFooter = () => {
 
             return (
                 subjectTopics.every((topic) => reportTopics.includes(topic)) &&
-                reportSubject.topic.every(
+                reportSubject.topic.some(
                     (topic) => topic.score && topic.score !== '',
                 )
             )
         })
     }
 
-    const checkExtraActivitiesHasChecked = () => {
-        return (
-            extraActivities?.some((activity) => activity.value === '1') || false
-        )
-    }
+    // const checkExtraActivitiesHasChecked = () => {
+    //     return (
+    //         extraActivities?.some((activity) => activity.value === '1') || false
+    //     )
+    // }
 
     const handleComputeClick = () => {
         if (!schoolOpened) {
@@ -103,18 +110,20 @@ const SecondHalfFooter = () => {
             return
         }
         if (
-            evaluationReport?.length &&
+            Array.isArray(preSchoolEva) &&
+            preSchoolEva?.length > 0 &&
             !checkAllSelectsFilled(evaluationReport, 'Evaluation Report')
         ) {
             toastUtil(
                 'Empty Evaluation Report',
-                `Please fill in all fields`,
+                `All fields should not be empty`,
                 'warning',
             )
             return
         }
         if (
-            cognitiveDevelopment?.length &&
+            Array.isArray(preSchoolCog) &&
+            preSchoolCog?.length > 0 &&
             !checkAllSelectsFilled(
                 cognitiveDevelopment,
                 'Cognitive Development',
@@ -122,19 +131,19 @@ const SecondHalfFooter = () => {
         ) {
             toastUtil(
                 'Empty Cognitive Development',
-                `Please fill in all fields`,
+                `All fields should not be empty`,
                 'warning',
             )
             return
         }
-        if (!checkExtraActivitiesHasChecked()) {
-            toastUtil(
-                'Empty Extra Curricular',
-                `Please check at least one field`,
-                'warning',
-            )
-            return
-        }
+        // if (!checkExtraActivitiesHasChecked()) {
+        //     toastUtil(
+        //         'Empty Extra Curricular',
+        //         `Please check at least one field`,
+        //         'warning',
+        //     )
+        //     return
+        // }
         if (!teacherComment) {
             toastUtil(
                 "No Teacher's Comment",
@@ -172,7 +181,8 @@ const SecondHalfFooter = () => {
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
                 hos_comment: headOfNurseryComment,
-                hos_id: principalComments[0]?.hos_id ?? '1',
+                hos_id: '1',
+                // hos_id: principalComments[0]?.hos_id || '1',
                 extra_curricular_activities: extraActivities,
             },
             {
@@ -208,6 +218,10 @@ const SecondHalfFooter = () => {
     //         'Cognitive Development',
     //     ),
     // })
+
+    console.log({
+        principalComments,
+    })
 
     return (
         <div className="w-full flex justify-end">

@@ -554,6 +554,7 @@ const TheoryQuestions = ({
 
     console.log({
         editingQuestionId,
+        assignmentData
     })
 
     return (
@@ -596,7 +597,7 @@ const TheoryQuestions = ({
                             </div>
                         )}
                     </div>
-                    <div className="flex items-center space-x-3">
+                    {/* <div className="flex items-center space-x-3">
                         {assignmentData && assignmentData.length > 0 && (
                             <>
                                 <Switcher
@@ -631,7 +632,7 @@ const TheoryQuestions = ({
                                 Week {selectedWeek?.replace('week ', '')}
                             </div>
                         )}
-                    </div>
+                    </div> */}
                 </div>
 
                 {allLoading ? (
@@ -716,7 +717,9 @@ const TheoryQuestions = ({
                         <div className="space-y-[10px]">
                             {/* Question Input */}
                             <div className="mb-[0px]">
+
                                 <ModalLabel>Question</ModalLabel>
+
                                 <textarea
                                     className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                     rows={4}
@@ -729,6 +732,7 @@ const TheoryQuestions = ({
                                         })
                                     }
                                 />
+
                             </div>
 
                             {/* Answer Input */}

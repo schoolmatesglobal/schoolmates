@@ -16,7 +16,7 @@ import {
     hosCommentAtom,
     selectedStudentAtom,
     tagValuesAtom,
-    teacherCommentAtom2
+    teacherCommentAtom2,
 } from '../../../util/store'
 import { useCompute } from '../../../util/useCompute'
 // import { useView } from '@/views/dashboard/results/results-view/util/useView'
@@ -118,7 +118,7 @@ const SecondHalfFooter = ({
                 (pupilReport?.some((pr) => pr.score === undefined) ||
                     pupilReport?.length === 0)) ||
             (hasMonitoringData &&
-                (psychomotorPerformance?.some((pr) => pr.score === undefined) || 
+                (psychomotorPerformance?.some((pr) => pr.score === undefined) ||
                     psychomotorPerformance?.length === 0))
         ) {
             toastUtil(
@@ -195,7 +195,8 @@ const SecondHalfFooter = ({
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
                 hos_comment: hosComment,
-                hos_id: user.id,
+                hos_id: '1',
+                // hos_id: user.id,
                 performance_remark: teacherComment,
                 abacus: {
                     name: user?.campus?.includes('College')

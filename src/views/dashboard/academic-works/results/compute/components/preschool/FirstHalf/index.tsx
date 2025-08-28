@@ -1,4 +1,11 @@
-import { Card, Checkbox, Input, Select, Skeleton } from '@/components/ui'
+import {
+    Card,
+    Checkbox,
+    Dialog,
+    Input,
+    Select,
+    Skeleton,
+} from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import { useAtom, useAtomValue } from 'jotai'
 import { preSchoolComputeOptions } from '../../../util/constant'
@@ -16,8 +23,10 @@ import { useCompute } from '../../../util/useCompute'
 import FirstHalfFooter from './FirstHalfFooter'
 import FirstHalfHeader from './FirstHalfHeader'
 import { OptionType, PreschoolEvaluation } from '@/@types/common'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import classNames from '@/utils/classNames'
+import { GetPrincipalCommentD } from '@/services/api-types'
+import { HiOutlineClipboardList } from 'react-icons/hi'
 
 const FirstHalf = () => {
     // const scoreType = useAtomValue(scoreTypeAtom)
@@ -38,6 +47,9 @@ const FirstHalf = () => {
         extraActivitiesPreAtom,
     )
     const selectedStudent = useAtomValue(selectedStudentAtom)
+
+    // State for HOS Comments dialog
+    const [isCommentsDialogOpen, setIsCommentsDialogOpen] = useState(false)
 
     const getTopicValue = (
         evArray: PreschoolEvaluation[],
@@ -74,35 +86,55 @@ const FirstHalf = () => {
 
             let updatedTopics
             if (topicIndex !== -1) {
-                // Update existing topic
-                updatedTopics = existingSubject.topic.map((t, i) =>
-                    i === topicIndex ? { topic, score } : t,
-                )
-            } else {
-                // Add new topic
+                if (score === '') {
+                    // Remove topic if score is empty (Clear Selection)
+                    updatedTopics = existingSubject.topic.filter(
+                        (t, i) => i !== topicIndex,
+                    )
+                } else {
+                    // Update existing topic
+                    updatedTopics = existingSubject.topic.map((t, i) =>
+                        i === topicIndex ? { topic, score } : t,
+                    )
+                }
+            } else if (score !== '') {
+                // Add new topic only if score is not empty
                 updatedTopics = [...existingSubject.topic, { topic, score }]
+            } else {
+                // Don't add topic if score is empty
+                updatedTopics = existingSubject.topic
             }
 
-            const newSubject = {
-                ...existingSubject,
-                topic: updatedTopics,
+            if (updatedTopics.length === 0) {
+                // Remove subject if no topics remain
+                const newEvArray = [
+                    ...evArray.slice(0, subjectIndex),
+                    ...evArray.slice(subjectIndex + 1),
+                ]
+                setEvArray(newEvArray)
+            } else {
+                const newSubject = {
+                    ...existingSubject,
+                    topic: updatedTopics,
+                }
+
+                const newEvArray = [
+                    ...evArray.slice(0, subjectIndex),
+                    newSubject,
+                    ...evArray.slice(subjectIndex + 1),
+                ]
+
+                setEvArray(newEvArray)
             }
-
-            const newEvArray = [
-                ...evArray.slice(0, subjectIndex),
-                newSubject,
-                ...evArray.slice(subjectIndex + 1),
-            ]
-
-            setEvArray(newEvArray)
-        } else {
-            // Add new subject with topic
+        } else if (score !== '') {
+            // Add new subject with topic only if score is not empty
             const subjectObject = {
                 subject,
                 topic: [{ topic, score }],
             }
             setEvArray([...(evArray || []), subjectObject])
         }
+        // If score is empty and subject doesn't exist, do nothing
     }
 
     const {
@@ -213,6 +245,13 @@ const FirstHalf = () => {
             )
             setTeacherComment(compiledResults?.teacher_comment)
             setHeadOfNurseryComment(compiledResults?.hos_comment)
+        } else {
+            // Clear state when no compiled results (student hasn't been computed)
+            setEvaluationReport([])
+            setCognitiveDevelopment([])
+            setExtraActivities([])
+            setTeacherComment('')
+            setHeadOfNurseryComment('')
         }
     }, [compiledResults, selectedStudent, allFetchings])
 
@@ -477,98 +516,114 @@ const FirstHalf = () => {
                             )} */}
                         </div>
                         {/* Extra curricular activities */}
-                        <div className="pt-[15px] border-t mt-[20px]">
-                            <div className="mb-[10px] flex items-center space-x-[10px]">
-                                <h6 className="">
-                                    Extra Curricular Activities:
-                                </h6>
-                            </div>
-                            <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
-                                {!subjectsLoading &&
-                                    Array.isArray(preExtraCurricular) &&
-                                    preExtraCurricular?.length > 0 &&
-                                    preExtraCurricular?.map((ac) => {
-                                        return (
-                                            <div
-                                                key={ac.id}
-                                                className="border rounded-[10px] py-3 px-5 col-span-2"
-                                            >
-                                                <Checkbox
-                                                    checked={extraActivities?.some(
-                                                        (x) =>
-                                                            x.name ===
-                                                                ac.name &&
-                                                            x.value === '1',
-                                                    )}
-                                                    checkboxClass="text-blue-500"
-                                                    className="w-full"
-                                                    onChange={(value) => {
-                                                        setExtraActivities(
-                                                            () => {
-                                                                const updatedActivities =
-                                                                    (
-                                                                        extraActivities ||
-                                                                        []
-                                                                    ).filter(
-                                                                        (
-                                                                            activity,
-                                                                        ) =>
-                                                                            activity.name !==
-                                                                            ac.name,
-                                                                    )
+                        {!subjectsLoading &&
+                            Array.isArray(preExtraCurricular) &&
+                            preExtraCurricular?.length > 0 && (
+                                <div className="pt-[15px] border-t mt-[20px]">
+                                    <div className="mb-[10px] flex items-center space-x-[10px]">
+                                        <h6 className="">
+                                            Extra Curricular Activities:
+                                        </h6>
+                                    </div>
+                                    <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-4 sm:gap-5 md:grid-cols-6  lg:grid-cols-8 lg:gap-5 items-start">
+                                        {!subjectsLoading &&
+                                            Array.isArray(preExtraCurricular) &&
+                                            preExtraCurricular?.length > 0 &&
+                                            preExtraCurricular?.map((ac) => {
+                                                return (
+                                                    <div
+                                                        key={ac.id}
+                                                        className="border rounded-[10px] py-3 px-5 col-span-2"
+                                                    >
+                                                        <Checkbox
+                                                            checked={extraActivities?.some(
+                                                                (x) =>
+                                                                    x.name ===
+                                                                        ac.name &&
+                                                                    x.value ===
+                                                                        '1',
+                                                            )}
+                                                            checkboxClass="text-blue-500"
+                                                            className="w-full"
+                                                            onChange={(
+                                                                value,
+                                                            ) => {
+                                                                setExtraActivities(
+                                                                    () => {
+                                                                        const updatedActivities =
+                                                                            (
+                                                                                extraActivities ||
+                                                                                []
+                                                                            ).filter(
+                                                                                (
+                                                                                    activity,
+                                                                                ) =>
+                                                                                    activity.name !==
+                                                                                    ac.name,
+                                                                            )
 
-                                                                updatedActivities.push(
-                                                                    {
-                                                                        name: ac?.name,
-                                                                        value: value
-                                                                            ? '1'
-                                                                            : '0',
+                                                                        updatedActivities.push(
+                                                                            {
+                                                                                name: ac?.name,
+                                                                                value: value
+                                                                                    ? '1'
+                                                                                    : '0',
+                                                                            },
+                                                                        )
+
+                                                                        return updatedActivities
                                                                     },
                                                                 )
-
-                                                                return updatedActivities
-                                                            },
-                                                        )
-                                                    }}
-                                                >
-                                                    {toSentenceCase(ac?.name)}
-                                                </Checkbox>
-                                            </div>
-                                        )
-                                    })}
-                                {subjectsLoading &&
-                                    Array.from(new Array(8))?.map((_, i) => {
-                                        return (
-                                            <div
-                                                key={i}
-                                                className="flex flex-col space-y-3 col-span-2"
-                                            >
-                                                {/* <Skeleton animation={true} /> */}
-                                                <Skeleton
-                                                    height={50}
-                                                    animation={true}
-                                                />
-                                            </div>
-                                        )
-                                    })}
-                                {!subjectsLoading &&
-                                    Boolean(preSchoolSubjects) === false &&
-                                    Array.from(new Array(8))?.map((_, i) => {
-                                        return (
-                                            <div
-                                                key={i}
-                                                className="flex flex-col col-span-2"
-                                            >
-                                                {/* <Skeleton animation={false} /> */}
-                                                <Skeleton
-                                                    height={50}
-                                                    animation={false}
-                                                />
-                                            </div>
-                                        )
-                                    })}
-                            </div>
-                        </div>
+                                                            }}
+                                                        >
+                                                            {toSentenceCase(
+                                                                ac?.name,
+                                                            )}
+                                                        </Checkbox>
+                                                    </div>
+                                                )
+                                            })}
+                                        {subjectsLoading &&
+                                            Array.from(new Array(8))?.map(
+                                                (_, i) => {
+                                                    return (
+                                                        <div
+                                                            key={i}
+                                                            className="flex flex-col space-y-3 col-span-2"
+                                                        >
+                                                            {/* <Skeleton animation={true} /> */}
+                                                            <Skeleton
+                                                                height={50}
+                                                                animation={true}
+                                                            />
+                                                        </div>
+                                                    )
+                                                },
+                                            )}
+                                        {!subjectsLoading &&
+                                            Boolean(preSchoolSubjects) ===
+                                                false &&
+                                            Array.from(new Array(8))?.map(
+                                                (_, i) => {
+                                                    return (
+                                                        <div
+                                                            key={i}
+                                                            className="flex flex-col col-span-2"
+                                                        >
+                                                            {/* <Skeleton animation={false} /> */}
+                                                            <Skeleton
+                                                                height={50}
+                                                                animation={
+                                                                    false
+                                                                }
+                                                            />
+                                                        </div>
+                                                    )
+                                                },
+                                            )}
+                                    </div>
+                                </div>
+                            )}
 
                         {/* teacher's comment */}
                         <div className="pt-[15px] border-t mt-[25px]">
@@ -597,9 +652,21 @@ const FirstHalf = () => {
 
                         {/* Head of nursery's comment */}
                         <div className="pt-[15px] border-t mt-[20px]">
-                            <h6 className="mb-[10px]">
-                                {`Head of Nursery's Comment`}{' '}
-                            </h6>
+                            <div className="mb-[10px] flex items-center gap-2 ">
+                                <h6 className="">
+                                    {`Head of Nursery's Comment`}{' '}
+                                </h6>
+                                <button
+                                    type="button"
+                                    className="text-blue-600 hover:text-blue-800 transition-colors p-1 rounded hover:bg-blue-50"
+                                    title="Select from existing comments"
+                                    onClick={() =>
+                                        setIsCommentsDialogOpen(true)
+                                    }
+                                >
+                                    <HiOutlineClipboardList size={24} />
+                                </button>
+                            </div>
                             {!subjectsLoading && (
                                 <Input
                                     textArea
@@ -622,6 +689,76 @@ const FirstHalf = () => {
                     </div>
                 }
             </div>
+
+            {/* HOS Comments Dialog */}
+            <Dialog
+                isOpen={isCommentsDialogOpen}
+                onClose={() => setIsCommentsDialogOpen(false)}
+                onRequestClose={() => setIsCommentsDialogOpen(false)}
+            >
+                <div className="p-6">
+                    <h4 className="text-lg font-semibold mb-4">Head Of Nursery Comments</h4>
+
+                    {isFetchingPrincipalComments ? (
+                        <div className="space-y-2">
+                            <Skeleton className="h-12 w-full" />
+                            <Skeleton className="h-12 w-full" />
+                            <Skeleton className="h-12 w-full" />
+                        </div>
+                    ) : (
+                        <div className="max-h-96 overflow-y-auto space-y-2">
+                            {principalComments &&
+                            principalComments.length > 0 ? (
+                                principalComments.map(
+                                    (comment: GetPrincipalCommentD) => (
+                                        <div
+                                            key={comment?.id}
+                                            className="p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                                            onClick={() => {
+                                                setHeadOfNurseryComment(
+                                                    comment?.attributes
+                                                        ?.hos_comment,
+                                                )
+                                                setIsCommentsDialogOpen(false)
+                                            }}
+                                        >
+                                            <p className="text-sm text-gray-700">
+                                                {
+                                                    comment?.attributes
+                                                        ?.hos_comment
+                                                }
+                                            </p>
+                                            {comment.attributes
+                                                ?.hos_fullname && (
+                                                <p className="text-xs text-gray-500 mt-1">
+                                                    {
+                                                        comment?.attributes
+                                                            ?.hos_fullname
+                                                    }
+                                                </p>
+                                            )}
+                                        </div>
+                                    ),
+                                )
+                            ) : (
+                                <p className="text-gray-500 text-center py-4">
+                                    No comments available
+                                </p>
+                            )}
+                        </div>
+                    )}
+
+                    <div className="flex justify-end mt-4">
+                        <button
+                            type="button"
+                            className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                            onClick={() => setIsCommentsDialogOpen(false)}
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </Dialog>
         </Card>
     )
 }

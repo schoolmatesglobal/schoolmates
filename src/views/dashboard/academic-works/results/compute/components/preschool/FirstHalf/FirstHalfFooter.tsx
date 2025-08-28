@@ -35,10 +35,10 @@ const FirstHalfFooter = () => {
             data: preSchoolSubjects,
             // isFetching: isFetchingPreSchoolSubjects,
         },
-        getPrincipalComments: {
-            data: principalComments,
+        // getPrincipalComments: {
+        //     data: principalComments,
             // isFetching: isFetchingPrincipalComments,
-        },
+        // },
         getPreschoolCompiledResults,
         addPreschoolResult: {
             mutate: addPreschoolResult,
@@ -74,7 +74,7 @@ const FirstHalfFooter = () => {
             return false
         }
 
-        return relevantSubjects.every((subject) => {
+        return relevantSubjects.some((subject) => {
             const reportSubject = reportArray.find(
                 (item) => item.subject === subject.name,
             )
@@ -88,18 +88,18 @@ const FirstHalfFooter = () => {
 
             return (
                 subjectTopics.every((topic) => reportTopics.includes(topic)) &&
-                reportSubject.topic.every(
+                reportSubject.topic.some(
                     (topic) => topic.score && topic.score !== '',
                 )
             )
         })
     }
 
-    const checkExtraActivitiesHasChecked = () => {
-        return (
-            extraActivities?.some((activity) => activity.value === '1') || false
-        )
-    }
+    // const checkExtraActivitiesHasChecked = () => {
+    //     return (
+    //         extraActivities?.some((activity) => activity.value === '1') || false
+    //     )
+    // }
 
     // const {
     //     addMidTermResult: {
@@ -122,12 +122,11 @@ const FirstHalfFooter = () => {
         if (
             Array.isArray(preSchoolEva) &&
             preSchoolEva?.length > 0 &&
-            // evaluationReport?.length &&
             !checkAllSelectsFilled(evaluationReport, 'Evaluation Report')
         ) {
             toastUtil(
                 'Empty Evaluation Report',
-                `Please fill in all fields`,
+                `All fields should not be empty`,
                 'warning',
             )
             return
@@ -142,19 +141,21 @@ const FirstHalfFooter = () => {
         ) {
             toastUtil(
                 'Empty Cognitive Development',
-                `Please fill in all fields`,
+                `All fields should not be empty`,
                 'warning',
             )
             return
         }
-        if (!checkExtraActivitiesHasChecked()) {
-            toastUtil(
-                'Empty Extra Activities',
-                `Please check at least one field`,
-                'warning',
-            )
-            return
-        }
+
+        // if (!checkExtraActivitiesHasChecked()) {
+        //     toastUtil(
+        //         'Empty Extra Activities',
+        //         `Please check at least one field`,
+        //         'warning',
+        //     )
+        //     return
+        // }
+
         if (!teacherComment) {
             toastUtil(
                 "No Teacher's Comment",
@@ -192,7 +193,11 @@ const FirstHalfFooter = () => {
                 teacher_comment: teacherComment,
                 teacher_id: user.id,
                 hos_comment: headOfNurseryComment,
-                hos_id: principalComments[0]?.hos_id ?? '1',
+                hos_id: '1',
+                // hos_id:
+                //     (Array.isArray(principalComments) &&
+                //         principalComments[0]?.hos_id) ||
+                //     '1',
                 extra_curricular_activities: extraActivities,
             },
             {

@@ -95,6 +95,7 @@ export const preSchoolComputeOptions: OptionType[] = [
     { value: 'Fair', label: 'Fair' },
     { value: 'Good', label: 'Good' },
     { value: 'Excellent', label: 'Excellent' },
+    { value: '', label: 'Clear Selection ❌' },
 ]
 
 export const students: Student[] = [

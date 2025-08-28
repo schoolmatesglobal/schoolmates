@@ -18,7 +18,9 @@ const AssignmentCreate = () => {
     const [triggerObjectiveAdd, setTriggerObjectiveAdd] = useState(false)
     const [triggerTheoryAdd, setTriggerTheoryAdd] = useState(false)
 
-    const { getSubjectByClass } = useCreate()
+    const {
+        getSubjectByClass: { data: subjects, isLoading: isLoadingSubjects },
+    } = useCreate()
 
     // Week options (Week 1 to Week 13)
     const weekOptions = Array.from({ length: 13 }, (_, i) => ({
@@ -36,6 +38,7 @@ const AssignmentCreate = () => {
         selectedWeek,
         selectedType,
         selectedSubject,
+        subjects,
     })
 
     return (
@@ -67,12 +70,12 @@ const AssignmentCreate = () => {
                             </label>
                             <Select
                                 placeholder="Select Subject"
-                                options={getSubjectByClass.data || []}
-                                value={getSubjectByClass.data?.find(
+                                options={subjects || []}
+                                value={subjects?.find(
                                     (option) =>
                                         option.value === selectedSubject,
                                 )}
-                                isLoading={getSubjectByClass.isLoading}
+                                isLoading={isLoadingSubjects}
                                 onChange={(option) =>
                                     setSelectedSubject(option?.value || '')
                                 }

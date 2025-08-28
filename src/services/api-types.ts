@@ -148,10 +148,12 @@ export type ComputeEndOfTermResultD = {
     hos_comment: string | undefined
     hos_id: string | undefined | number
     performance_remark: string | undefined
-    // extra_curricular_activities: ComputedActivity[] | undefined
+    // extra_curricular_activities?: ComputedActivity[] | undefined
     abacus: {
         name: string | null | undefined
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    extra_curricular_activities?: any[]
 }
 
 ////////releaseResult ////////

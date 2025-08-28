@@ -6,7 +6,11 @@ import { uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
-import { selectedTypeAtom, selectedWeekAtom } from './store'
+import {
+    selectedSubjectAtom,
+    selectedTypeAtom,
+    selectedWeekAtom,
+} from './store'
 
 const apiServices = new APIServices()
 
@@ -15,8 +19,10 @@ export const useCreate = () => {
         mergedClass: classN,
         // isStudent,
         // user,
-        isPreSchool,
+        // isPreSchool,
     } = useDesignation()
+
+    const selectedSubject = useAtomValue(selectedSubjectAtom)
 
     const questionType = useAtomValue(selectedTypeAtom)
     const week = useAtomValue(selectedWeekAtom)
@@ -40,7 +46,7 @@ export const useCreate = () => {
         queryKey: ['GET_SUBJECTS_BY_CLASS_ASSIGNMENT', classN],
         queryFn: () => apiServices.getSubjectByTeacher(),
         // queryFn: () => apiServices.getSubjectByClass2(classN),
-        enabled: Boolean(classN && !isPreSchool),
+        enabled: Boolean(classN),
         select(data) {
             const uniqueSub = uniqueArray(
                 data?.data[0]?.attributes?.subject,
@@ -48,7 +54,7 @@ export const useCreate = () => {
             )
             //eslint-disable-next-line
             const newsub = uniqueSub?.map((sub: any) => ({
-                value: sub.name,
+                value: sub.id,
                 label: sub.name,
             }))
 
@@ -80,14 +86,25 @@ export const useCreate = () => {
                 data?.term as string,
                 data?.session as string,
                 questionType,
+
                 week,
             ),
         enabled: Boolean(
-            data?.period && data?.term && data?.session && questionType && week,
+            data?.period &&
+                data?.term &&
+                data?.session &&
+                questionType &&
+                week &&
+                selectedSubject,
         ),
         select(data) {
-            const dt = data?.data
-            console.log({ data, dt })
+            const dt =
+                data?.data?.filter(
+                    (d) =>
+                        Number(d?.attributes?.subject_id) ===
+                        Number(selectedSubject),
+                ) || []
+            // console.log({ data, dt, selectedSubject })
             return dt
         },
     })
