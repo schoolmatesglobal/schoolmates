@@ -258,8 +258,8 @@ const TheoryQuestions = ({
                         id: q.id,
                         question: q.attributes.question,
                         answer: q.attributes.answer,
-                        question_number: q.attributes.question_number,
-                        question_mark: q.attributes.question_mark,
+                        // question_number: q.attributes.question_number,
+                        question_mark: Number(q.attributes.question_mark),
                         image: '',
                         // image: q.attributes.image,
                         status: q.attributes.status,
@@ -269,9 +269,15 @@ const TheoryQuestions = ({
                 // If there are questions to renumber, update them
                 if (
                     updatedQuestions.some(
+                        // (q) =>
+                        //     Number(q.question_number) >
+                        //     Number(deletedQuestionNumber),
                         (q) =>
-                            Number(q.question_number) >
-                            Number(deletedQuestionNumber),
+                            q.question_number !==
+                            Number(
+                                assignmentData?.find((orig) => orig.id === q.id)
+                                    ?.attributes.question_number,
+                            ),
                     )
                 ) {
                     editTheoryAssignment(
@@ -431,16 +437,18 @@ const TheoryQuestions = ({
             editTheoryAssignment(
                 {
                     id: editingQuestionId,
-                    body: {
-                        question: questionData.question,
-                        answer: questionData.answer,
-                        question_number:
-                            assignmentData?.find(
-                                (q) => q.id === editingQuestionId,
-                            )?.attributes.question_number || 1,
-                        question_mark: Number(questionData.mark),
-                        status: questionStatus,
-                    },
+                    body: [
+                        {
+                            question: questionData.question,
+                            answer: questionData.answer,
+                            question_number:
+                                assignmentData?.find(
+                                    (q) => q.id === editingQuestionId,
+                                )?.attributes.question_number || 1,
+                            question_mark: Number(questionData.mark),
+                            status: questionStatus,
+                        },
+                    ],
                 },
                 {
                     onSuccess: () => {
@@ -483,9 +491,10 @@ const TheoryQuestions = ({
                     question_type: selectedType,
                     question: questionData.question,
                     answer: questionData.answer,
-                    subject_id: Number(1),
-                    // subject_id: Number(selectedSubject),
-                    image: questionData.image,
+                    // subject_id: Number(1),
+                    subject_id: Number(selectedSubject),
+                    image: "",
+                    // image: questionData.image,
                     total_question: Number(totalQuestions),
                     total_mark: Number(theoryTotalMark),
                     question_mark: Number(questionData.mark),
@@ -554,7 +563,7 @@ const TheoryQuestions = ({
 
     console.log({
         editingQuestionId,
-        assignmentData
+        assignmentData,
     })
 
     return (
@@ -567,6 +576,18 @@ const TheoryQuestions = ({
                         {assignmentData && assignmentData.length > 0 && (
                             <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
                                 <div className="flex items-center gap-3">
+                                    {/* Questions */}
+                                    <div className="text-center">
+                                        <div className="text-2xl font-bold text-blue-800">
+                                            {assignmentData.length}
+                                        </div>
+                                        <div className="text-xs text-blue-800 font-medium">
+                                            Questions
+                                        </div>
+                                    </div>
+                                    {/* divider */}
+                                    <div className="w-px h-8 bg-blue-200"></div>
+                                    {/* Total Marks */}
                                     <div className="text-center">
                                         <div className="text-2xl font-bold text-blue-800">
                                             {assignmentData.reduce(
@@ -584,20 +605,11 @@ const TheoryQuestions = ({
                                             Total Marks
                                         </div>
                                     </div>
-                                    <div className="w-px h-8 bg-blue-200"></div>
-                                    <div className="text-center">
-                                        <div className="text-2xl font-bold text-blue-800">
-                                            {assignmentData.length}
-                                        </div>
-                                        <div className="text-xs text-blue-800 font-medium">
-                                            Questions
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         )}
                     </div>
-                    {/* <div className="flex items-center space-x-3">
+                    <div className="flex items-center space-x-3">
                         {assignmentData && assignmentData.length > 0 && (
                             <>
                                 <Switcher
@@ -632,7 +644,7 @@ const TheoryQuestions = ({
                                 Week {selectedWeek?.replace('week ', '')}
                             </div>
                         )}
-                    </div> */}
+                    </div>
                 </div>
 
                 {allLoading ? (
@@ -717,11 +729,10 @@ const TheoryQuestions = ({
                         <div className="space-y-[10px]">
                             {/* Question Input */}
                             <div className="mb-[0px]">
-
                                 <ModalLabel>Question</ModalLabel>
 
                                 <textarea
-                                    className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    className="w-full p-3 text-black border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                     rows={4}
                                     placeholder="Type the assignment question"
                                     value={questionData.question}
@@ -732,14 +743,13 @@ const TheoryQuestions = ({
                                         })
                                     }
                                 />
-
                             </div>
 
                             {/* Answer Input */}
                             <div className="mb-[0px]">
                                 <ModalLabel>Answer</ModalLabel>
                                 <textarea
-                                    className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    className="w-full p-3 border text-black border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                     rows={4}
                                     placeholder="Type the answer to the question"
                                     value={questionData.answer}
@@ -882,16 +892,20 @@ const TheoryQuestions = ({
                         <div className="space-y-4">
                             <div>
                                 <ModalLabel>Question</ModalLabel>
-                                <p className="text-gray-700">
-                                    {questionData.question}
-                                </p>
+                                <div className="p-4 bg-gray-50 rounded-lg">
+                                    <p className="text-gray-800">
+                                        {questionData.question}
+                                    </p>
+                                </div>
                             </div>
 
                             <div>
                                 <ModalLabel>Answer</ModalLabel>
-                                <p className="text-gray-700">
-                                    {questionData.answer}
-                                </p>
+                                <div className="p-4 bg-gray-50 rounded-lg">
+                                    <p className="text-gray-700">
+                                        {questionData.answer}
+                                    </p>
+                                </div>
                             </div>
 
                             {imagePreview && (
@@ -907,9 +921,11 @@ const TheoryQuestions = ({
 
                             <div>
                                 <ModalLabel>Mark</ModalLabel>
-                                <p className="text-gray-700">
-                                    {questionData.mark} mk(s)
-                                </p>
+                                <div className="p-4 bg-gray-50 rounded-lg">
+                                    <p className="text-gray-800">
+                                        {questionData.mark} mk(s)
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Preview Actions */}

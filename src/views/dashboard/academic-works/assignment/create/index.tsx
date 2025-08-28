@@ -19,8 +19,22 @@ const AssignmentCreate = () => {
     const [triggerTheoryAdd, setTriggerTheoryAdd] = useState(false)
 
     const {
+        getSubjects: { data: allSubjects, isLoading: isLoadingAllSubjects },
         getSubjectByClass: { data: subjects, isLoading: isLoadingSubjects },
     } = useCreate()
+
+    const newSubjects =
+        subjects?.map((itm) => {
+            const val = allSubjects?.subjectList?.find(
+                (as) => as.subject === itm.label,
+            )
+            return {
+                value: val?.id,
+                label: val?.subject,
+            }
+        }) || []
+
+    const allLoading = isLoadingAllSubjects || isLoadingSubjects
 
     // Week options (Week 1 to Week 13)
     const weekOptions = Array.from({ length: 13 }, (_, i) => ({
@@ -39,6 +53,8 @@ const AssignmentCreate = () => {
         selectedType,
         selectedSubject,
         subjects,
+        allSubjects,
+        newSubjects,
     })
 
     return (
@@ -70,12 +86,12 @@ const AssignmentCreate = () => {
                             </label>
                             <Select
                                 placeholder="Select Subject"
-                                options={subjects || []}
-                                value={subjects?.find(
+                                options={newSubjects || []}
+                                value={newSubjects?.find(
                                     (option) =>
                                         option.value === selectedSubject,
                                 )}
-                                isLoading={isLoadingSubjects}
+                                isLoading={allLoading}
                                 onChange={(option) =>
                                     setSelectedSubject(option?.value || '')
                                 }

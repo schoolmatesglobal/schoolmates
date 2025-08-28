@@ -1756,8 +1756,10 @@ class APIServices extends Helpers {
         return data
     }
 
+    // async editTheoryAssignment(body) {
     async editTheoryAssignment({ id, body }) {
         const { data } = await axios.patch(
+            // `${backendAPI}/edit-thoery-assignment`,
             `${backendAPI}/edit-thoery-assignment/${id}`,
             body,
             {

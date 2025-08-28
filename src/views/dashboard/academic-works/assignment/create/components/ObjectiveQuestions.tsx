@@ -126,7 +126,8 @@ const ObjectiveQuestions = ({
                 question_type: selectedType,
                 question: questionData.question,
                 answer: correctAnswerText,
-                subject_id: Number(1),
+                // subject_id: Number(1),
+                subject_id: Number(selectedSubject),
                 option1: questionData.options[0],
                 option2: questionData.options[1],
                 option3: questionData.options[2],
@@ -615,6 +616,18 @@ const ObjectiveQuestions = ({
                             <div className="flex items-center gap-4">
                                 <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
                                     <div className="flex items-center gap-3">
+                                        {/* Total Questions */}
+                                        <div className="text-center">
+                                            <div className="text-2xl font-bold text-blue-800">
+                                                {assignmentData.length}
+                                            </div>
+                                            <div className="text-xs text-blue-800 font-medium">
+                                                Questions
+                                            </div>
+                                        </div>
+                                        {/* Divider */}
+                                        <div className="w-px h-8 bg-blue-200"></div>
+                                        {/* Total Marks */}
                                         <div className="text-center">
                                             <div className="text-2xl font-bold text-blue-800">
                                                 {assignmentData.reduce(
@@ -630,15 +643,6 @@ const ObjectiveQuestions = ({
                                             </div>
                                             <div className="text-xs text-blue-800 font-medium">
                                                 Total Marks
-                                            </div>
-                                        </div>
-                                        <div className="w-px h-8 bg-blue-200"></div>
-                                        <div className="text-center">
-                                            <div className="text-2xl font-bold text-blue-800">
-                                                {assignmentData.length}
-                                            </div>
-                                            <div className="text-xs text-blue-800 font-medium">
-                                                Questions
                                             </div>
                                         </div>
                                     </div>
@@ -763,7 +767,7 @@ const ObjectiveQuestions = ({
                             <div className="mb-[0px]">
                                 <ModalLabel>Question</ModalLabel>
                                 <textarea
-                                    className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    className="w-full p-3 border border-gray-300 text-black rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                     rows={4}
                                     placeholder="Type the assignment question"
                                     value={questionData.question}
@@ -942,7 +946,7 @@ const ObjectiveQuestions = ({
                             {/* Options Display */}
                             <div>
                                 <ModalLabel>Options</ModalLabel>
-                                <div className="space-y-2">
+                                <div className="space-y-2 p-4 bg-gray-50 rounded-lg">
                                     {questionData.options.map(
                                         (option, index) => (
                                             <div
@@ -975,9 +979,11 @@ const ObjectiveQuestions = ({
                             {/* Mark Display */}
                             <div>
                                 <ModalLabel>Mark</ModalLabel>
-                                <p className="text-gray-800">
-                                    {questionData.mark} mk(s)
-                                </p>
+                                <div className="p-4 bg-gray-50 rounded-lg">
+                                    <p className="text-gray-800">
+                                        {questionData.mark} mk(s)
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Preview Actions */}

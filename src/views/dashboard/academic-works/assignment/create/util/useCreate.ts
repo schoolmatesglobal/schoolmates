@@ -2,7 +2,7 @@ import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { GetCurrentAcademicPeriodD } from '@/services/api-types'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
-import { uniqueArray } from '@/utils/logics'
+import { sortArray, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
@@ -40,12 +40,47 @@ export const useCreate = () => {
         },
     })
 
+    // getAllSubjects
+    const getSubjects = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_SUBJECTS'],
+        queryFn: () => apiServices.getAllSubjects(),
+        select(data) {
+            const sData = data.data?.map((s) => ({
+                id: s.id,
+                subject: s.attributes.subject,
+                class_name: s.attributes.class_name,
+            }))
+            // Remove duplicates by subject (case-insensitive), keeping first occurrence
+            const seenSubjects = new Set<string>()
+            const uniqueSData = sData?.filter((st) => {
+                const subj = st.subject?.toLowerCase() || ''
+                if (seenSubjects.has(subj)) return false
+                seenSubjects.add(subj)
+                return true
+            })
+            const sorted = sortArray(uniqueSData, 'id', 'desc', 'number')?.map(
+                (st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                }),
+            )
+            const filteredSubject = (id?: string) =>
+                uniqueSData?.find((s) => s.id === id)
+
+            return {
+                filteredSubject,
+                subjectList: sorted,
+            }
+        },
+    })
+
     /////////////// getSubjectByClass  /////////////
     const getSubjectByClass = useQuery({
         ...queryOptions,
         queryKey: ['GET_SUBJECTS_BY_CLASS_ASSIGNMENT', classN],
-        queryFn: () => apiServices.getSubjectByTeacher(),
-        // queryFn: () => apiServices.getSubjectByClass2(classN),
+        // queryFn: () => apiServices.getSubjectByTeacher(),
+        queryFn: () => apiServices.getSubjectByClass2(classN),
         enabled: Boolean(classN),
         select(data) {
             const uniqueSub = uniqueArray(
@@ -86,7 +121,6 @@ export const useCreate = () => {
                 data?.term as string,
                 data?.session as string,
                 questionType,
-
                 week,
             ),
         enabled: Boolean(
@@ -104,7 +138,7 @@ export const useCreate = () => {
                         Number(d?.attributes?.subject_id) ===
                         Number(selectedSubject),
                 ) || []
-            // console.log({ data, dt, selectedSubject })
+            console.log({ data, dt, selectedSubject })
             return dt
         },
     })
@@ -139,11 +173,12 @@ export const useCreate = () => {
         mutationFn: apiServices.publishAssignment,
     })
 
-    console.log({
-        data,
-    })
+    // console.log({
+    //     data,
+    // })
 
     useAutoSignOutOn401([
+        getSubjects.error,
         getSubjectByClass.error,
         error,
         addObjectiveAssignment.error,
@@ -156,6 +191,7 @@ export const useCreate = () => {
     ])
 
     return {
+        getSubjects,
         getSubjectByClass,
         getAssignment,
         addObjectiveAssignment,
