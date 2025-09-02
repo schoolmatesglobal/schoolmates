@@ -1374,3 +1374,40 @@ export type GetAssignmentAPR = {
     message: string
     data: GetAssignmentD[]
 }
+
+/////// getSubmittedAssignment
+export type GetSubmittedAssignmentAttributes = {
+    sch_id: string
+    campus: string
+    session: string
+    student: string
+    student_id: string
+    assignment_id: string
+    question_type: string
+    question: string
+    question_number: string
+    answer: string
+    subject: string
+    subject_id: string
+    correct_answer: string
+    mark: string
+    submitted: string
+    total_question: string
+    question_mark: string
+    total_mark: string
+    week: string
+    period?: string
+    term?: string
+    id?: string
+}
+
+export type GetSubmittedAssignmentD = {
+    id: string
+    attributes: GetSubmittedAssignmentAttributes
+}
+
+export type GetSubmittedAssignmentAPR = {
+    status: boolean
+    message: string
+    data: GetSubmittedAssignmentD[]
+}

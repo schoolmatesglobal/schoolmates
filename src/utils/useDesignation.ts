@@ -11,7 +11,6 @@ export const useDesignation = () => {
 
     // const { currentAcademicPeriod } = useAuth()
 
-
     // const {
     //     getCurrentAcademicPeriod: { data: academicPeriod },
     // } = useAcademicPeriod()
@@ -33,12 +32,15 @@ export const useDesignation = () => {
         ? user?.class_assigned
         : user?.present_class
 
+    const classID = user?.class_id
+
     const mergedClass = isStudent ? user?.present_class : classN
 
     // console.log({ user })
 
     return {
         mergedClass,
+        classID,
         isAdminPrincipal,
         isStudent,
         user,

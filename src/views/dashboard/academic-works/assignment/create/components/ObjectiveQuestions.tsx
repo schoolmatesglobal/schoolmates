@@ -42,7 +42,7 @@ const ObjectiveQuestions = ({
     const [editingQuestionId, setEditingQuestionId] = useAtom(
         editingQuestionIdAtom,
     )
-    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+
     const [isPublished, setIsPublished] = useState(false)
     const [questionStatus, setQuestionStatus] = useState('unpublished')
 
@@ -105,7 +105,7 @@ const ObjectiveQuestions = ({
             // Reset the trigger after handling
             onTriggerReset?.()
         }
-    }, [triggerAdd, onTriggerReset])
+    }, [triggerAdd])
 
     const handleAddObjectiveQuestion = () => {
         // Calculate next question number based on existing questions
@@ -368,7 +368,6 @@ const ObjectiveQuestions = ({
                     editObjectiveAssignment(updatedQuestions, {
                         onSuccess: () => {
                             refetchAssignment()
-                            setShowDeleteConfirm(false)
                             toastUtil(
                                 'Question Deleted',
                                 'Question deleted successfully and remaining questions renumbered',
@@ -387,7 +386,6 @@ const ObjectiveQuestions = ({
                 } else {
                     // No renumbering needed, just refetch
                     refetchAssignment()
-                    setShowDeleteConfirm(false)
                     toastUtil(
                         'Question Deleted',
                         'Question deleted successfully',
@@ -551,7 +549,7 @@ const ObjectiveQuestions = ({
         } else {
             setIsPublished(false)
         }
-    }, [assignmentData])
+    }, [assignmentData?.length])
 
     const isFormValid = () => {
         return (
@@ -705,8 +703,6 @@ const ObjectiveQuestions = ({
                                 <ObjectiveQuestionCard
                                     key={question.id}
                                     question={question}
-                                    showDeleteConfirm={showDeleteConfirm}
-                                    setShowDeleteConfirm={setShowDeleteConfirm}
                                     isPendingDeleteAssignment={
                                         isPendingDeleteAssignment
                                     }

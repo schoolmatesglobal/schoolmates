@@ -2,7 +2,8 @@ import { atom } from 'jotai'
 
 // Form selection atoms
 export const selectedWeekAtom = atom<string>('')
-export const selectedSubjectAtom = atom<string | number>('')
+export const selectedSubjectAtom = atom<string>('')
+// export const selectedSubjectAtom = atom<string | number>('')
 export const selectedTypeAtom = atom<string>('')
 
 // Modal state atoms for objective questions

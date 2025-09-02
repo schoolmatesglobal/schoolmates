@@ -56,6 +56,7 @@ import {
     GetSubjectByClass2APR,
     GetSubjectByClassAPR,
     GetSubjectByTeacherAPR,
+    GetSubmittedAssignmentAPR,
     GetYearlyClassAverageAPR,
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
@@ -838,17 +839,14 @@ class APIServices extends Helpers {
     }
 
     async getSubjectByClass2(
-        className: string | OptionType | null | undefined,
+        classID: string | OptionType | null | undefined,
     ): Promise<GetSubjectByClass2APR> {
-        const { data } = await axios.get(
-            `${backendAPI}/subjectby/${className}`,
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${super.getToken()}`,
-                },
+        const { data } = await axios.get(`${backendAPI}/subjectby/${classID}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
             },
-        )
+        })
 
         return data
     }
@@ -1756,11 +1754,11 @@ class APIServices extends Helpers {
         return data
     }
 
-    // async editTheoryAssignment(body) {
-    async editTheoryAssignment({ id, body }) {
+    // async editTheoryAssignment({ id, body }) {
+    async editTheoryAssignment(body) {
         const { data } = await axios.patch(
-            // `${backendAPI}/edit-thoery-assignment`,
-            `${backendAPI}/edit-thoery-assignment/${id}`,
+            // `${backendAPI}/edit-thoery-assignment/${id}`,
+            `${backendAPI}/edit-thoery-assignment`,
             body,
             {
                 headers: {
@@ -1788,6 +1786,185 @@ class APIServices extends Helpers {
         const { data } = await axios.patch(
             `${backendAPI}/publish/assignment`,
             body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async submitObjectiveAssignment(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/objective-assignment-answer`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async submitTheoryAssignment(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/theory-assignment-answer`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getSubmittedAssignment(
+        period: string,
+        term: string,
+        session: string,
+        question_type: string,
+        week: string,
+    ): Promise<GetSubmittedAssignmentAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/assignment-answer/${period}/${term}/${session}/${question_type}/${week}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getMarkedAssignment(period, term, session, question_type, week) {
+        const { data } = await axios.get(
+            `${backendAPI}/marked-assignment/${period}/${term}/${session}/${question_type}/${week}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getMarkedAssignmentByStudentId(
+        student_id,
+        period,
+        term,
+        session,
+        question_type,
+        week,
+    ) {
+        const { data } = await axios.get(
+            `${backendAPI}/marked-assignments/${student_id}/${period}/${term}/${session}/${question_type}/${week}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async submitAssignmentResult(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/assignment-result`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async submitMarkedObjectiveAssignment(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/objective-assignment-mark`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+    async submitMarkedTheoryAssignment(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/theory-assignment-mark`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async editMarkedTheoryAssignment(body) {
+        const { data } = await axios.patch(
+            `${backendAPI}/update/theory/assignment/mark`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getAssignmentResult(period, term, session, question_type, week) {
+        const { data } = await axios.get(
+            `${backendAPI}/get-assignment-result/${period}/${term}/${session}/${question_type}/${week}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+    
+    async getAssignmentResultByStudentId(
+        student_id,
+        period,
+        term,
+        session,
+        question_type,
+        week,
+    ) {
+        const { data } = await axios.get(
+            `${backendAPI}/get-student-result/${student_id}/${period}/${term}/${session}/${question_type}/${week}`,
             {
                 headers: {
                     'Content-Type': 'application/json',

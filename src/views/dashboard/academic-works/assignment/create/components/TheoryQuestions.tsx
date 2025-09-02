@@ -49,7 +49,7 @@ const TheoryQuestions = ({
         editingTheoryQuestionIdAtom,
     )
     const [questionData, setQuestionData] = useState(theoryQuestionDataAtom)
-    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+
     const [questionStatus, setQuestionStatus] = useState('unpublished')
     const [imagePreview, setImagePreview] = useState<string>('')
     const [isPublished, setIsPublished] = useState(false)
@@ -129,7 +129,7 @@ const TheoryQuestions = ({
         } else {
             setIsPublished(false)
         }
-    }, [assignmentData])
+    }, [assignmentData?.length])
 
     const allLoading = isLoadingAssignment || isPendingAddAssignment
 
@@ -196,7 +196,7 @@ const TheoryQuestions = ({
             // Reset the trigger after handling
             onTriggerReset?.()
         }
-    }, [triggerAdd, onTriggerReset])
+    }, [triggerAdd])
 
     // Handle edit question
     const handleEditQuestion = (questionId: string) => {
@@ -249,8 +249,7 @@ const TheoryQuestions = ({
                             question_number:
                                 Number(q.attributes.question_number) - 1, // Decrement by 1
                             question_mark: q.attributes.question_mark,
-                            image: '',
-                            // image: q.attributes.image,
+                            // image: '',
                             status: q.attributes.status,
                         }
                     }
@@ -258,10 +257,9 @@ const TheoryQuestions = ({
                         id: q.id,
                         question: q.attributes.question,
                         answer: q.attributes.answer,
-                        // question_number: q.attributes.question_number,
-                        question_mark: Number(q.attributes.question_mark),
-                        image: '',
-                        // image: q.attributes.image,
+                        question_number: Number(q.attributes.question_number),
+                        question_mark: q.attributes.question_mark,
+                        // image: '',
                         status: q.attributes.status,
                     }
                 })
@@ -280,35 +278,27 @@ const TheoryQuestions = ({
                             ),
                     )
                 ) {
-                    editTheoryAssignment(
-                        {
-                            id: questionId,
-                            body: updatedQuestions,
+                    editTheoryAssignment(updatedQuestions, {
+                        onSuccess: () => {
+                            refetchAssignment()
+                            toastUtil(
+                                'Question Deleted',
+                                'Question deleted successfully and remaining questions renumbered',
+                                'success',
+                            )
                         },
-                        {
-                            onSuccess: () => {
-                                refetchAssignment()
-                                setShowDeleteConfirm(false)
-                                toastUtil(
-                                    'Question Deleted',
-                                    'Question deleted successfully and remaining questions renumbered',
-                                    'success',
-                                )
-                            },
-                            //eslint-disable-next-line
-                            onError: (error: any) => {
-                                const errorMessage =
-                                    error?.response?.data?.message ||
-                                    error?.message ||
-                                    'Failed to renumber questions after deletion'
-                                toastUtil('Error', errorMessage, 'danger')
-                            },
+                        //eslint-disable-next-line
+                        onError: (error: any) => {
+                            const errorMessage =
+                                error?.response?.data?.message ||
+                                error?.message ||
+                                'Failed to renumber questions after deletion'
+                            toastUtil('Error', errorMessage, 'danger')
                         },
-                    )
+                    })
                 } else {
                     // No renumbering needed, just refetch
                     refetchAssignment()
-                    setShowDeleteConfirm(false)
                     toastUtil(
                         'Question Deleted',
                         'Question deleted successfully',
@@ -344,6 +334,7 @@ const TheoryQuestions = ({
 
         // Update question numbers - flatten the structure to match API expectations
         const updatedQuestions = reorderedQuestions.map((question, index) => ({
+            id: question.id,
             question: question.attributes.question,
             answer: question.attributes.answer,
             question_number: index + 1,
@@ -351,31 +342,30 @@ const TheoryQuestions = ({
             status: question.attributes.status,
         }))
 
-        // Submit the reordered questions
-        editTheoryAssignment(
-            {
-                id: questionId,
-                body: updatedQuestions,
-            },
-            {
-                onSuccess: () => {
-                    refetchAssignment()
-                    toastUtil(
-                        'Question Moved',
-                        `Question moved to position ${currentIndex}`,
-                        'success',
-                    )
-                },
-                //eslint-disable-next-line
-                onError: (error: any) => {
-                    const errorMessage =
-                        error?.response?.data?.message ||
-                        error?.message ||
-                        'Failed to move question'
-                    toastUtil('Error', errorMessage, 'danger')
-                },
-            },
+        console.log(
+            'TheoryQuestions handleMoveQuestionUp - updatedQuestions:',
+            updatedQuestions,
         )
+
+        // Submit the reordered questions
+        editTheoryAssignment(updatedQuestions, {
+            onSuccess: () => {
+                refetchAssignment()
+                toastUtil(
+                    'Question Moved',
+                    `Question moved to position ${currentIndex}`,
+                    'success',
+                )
+            },
+            //eslint-disable-next-line
+            onError: (error: any) => {
+                const errorMessage =
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    'Failed to move question'
+                toastUtil('Error', errorMessage, 'danger')
+            },
+        })
     }
 
     // console.log({ questionId })
@@ -396,6 +386,7 @@ const TheoryQuestions = ({
 
         // Update question numbers - flatten the structure to match API expectations
         const updatedQuestions = reorderedQuestions.map((question, index) => ({
+            id: question.id,
             question: question.attributes.question,
             answer: question.attributes.answer,
             question_number: index + 1,
@@ -403,31 +394,30 @@ const TheoryQuestions = ({
             status: question.attributes.status,
         }))
 
-        // Submit the reordered questions
-        editTheoryAssignment(
-            {
-                id: questionId,
-                body: updatedQuestions,
-            },
-            {
-                onSuccess: () => {
-                    refetchAssignment()
-                    toastUtil(
-                        'Question Moved',
-                        `Question moved to position ${currentIndex + 2}`,
-                        'success',
-                    )
-                },
-                //eslint-disable-next-line
-                onError: (error: any) => {
-                    const errorMessage =
-                        error?.response?.data?.message ||
-                        error?.message ||
-                        'Failed to move question'
-                    toastUtil('Error', errorMessage, 'danger')
-                },
-            },
+        console.log(
+            'TheoryQuestions handleMoveQuestionDown - updatedQuestions:',
+            updatedQuestions,
         )
+
+        // Submit the reordered questions
+        editTheoryAssignment(updatedQuestions, {
+            onSuccess: () => {
+                refetchAssignment()
+                toastUtil(
+                    'Question Moved',
+                    `Question moved to position ${currentIndex + 2}`,
+                    'success',
+                )
+            },
+            //eslint-disable-next-line
+            onError: (error: any) => {
+                const errorMessage =
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    'Failed to move question'
+                toastUtil('Error', errorMessage, 'danger')
+            },
+        })
     }
 
     // Handle form submission
@@ -435,21 +425,19 @@ const TheoryQuestions = ({
         if (isEditMode) {
             // Edit existing question
             editTheoryAssignment(
-                {
-                    id: editingQuestionId,
-                    body: [
-                        {
-                            question: questionData.question,
-                            answer: questionData.answer,
-                            question_number:
-                                assignmentData?.find(
-                                    (q) => q.id === editingQuestionId,
-                                )?.attributes.question_number || 1,
-                            question_mark: Number(questionData.mark),
-                            status: questionStatus,
-                        },
-                    ],
-                },
+                [
+                    {
+                        id: editingQuestionId,
+                        question: questionData.question,
+                        answer: questionData.answer,
+                        question_number:
+                            assignmentData?.find(
+                                (q) => q.id === editingQuestionId,
+                            )?.attributes.question_number || 1,
+                        question_mark: Number(questionData.mark),
+                        status: questionStatus,
+                    },
+                ],
                 {
                     onSuccess: () => {
                         refetchAssignment()
@@ -493,7 +481,7 @@ const TheoryQuestions = ({
                     answer: questionData.answer,
                     // subject_id: Number(1),
                     subject_id: Number(selectedSubject),
-                    image: "",
+                    image: '',
                     // image: questionData.image,
                     total_question: Number(totalQuestions),
                     total_mark: Number(theoryTotalMark),
@@ -570,117 +558,136 @@ const TheoryQuestions = ({
         <>
             {/* Theory Questions Content */}
             <div className="flex-1 min-h-[300px] py-6">
-                {/* Header with Total Marks/Questions and Switcher */}
-                <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row items-center justify-between mb-6">
-                    <div className="flex items-center gap-4">
-                        {assignmentData && assignmentData.length > 0 && (
-                            <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
-                                <div className="flex items-center gap-3">
-                                    {/* Questions */}
-                                    <div className="text-center">
-                                        <div className="text-2xl font-bold text-blue-800">
-                                            {assignmentData.length}
+                {allLoading ? (
+                    /* Loading State */
+                    <div className="flex items-center justify-center min-h-[200px]">
+                        <div className="text-center flex flex-col justify-center items-center">
+                            <Spinner enableTheme={false} size={40} />
+                            <p className="text-gray-500 mt-[20px]">
+                                Loading questions...
+                            </p>
+                        </div>
+                    </div>
+                ) : assignmentData && assignmentData.length > 0 ? (
+                    /* Display Questions */
+                    <div className="space-y-4">
+                        <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row items-center justify-between mb-6">
+                            <div className="flex items-center gap-4">
+                                <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
+                                    <div className="flex items-center gap-3">
+                                        {/* Questions */}
+                                        <div className="text-center">
+                                            <div className="text-2xl font-bold text-blue-800">
+                                                {assignmentData.length}
+                                            </div>
+                                            <div className="text-xs text-blue-800 font-medium">
+                                                Questions
+                                            </div>
                                         </div>
-                                        <div className="text-xs text-blue-800 font-medium">
-                                            Questions
-                                        </div>
-                                    </div>
-                                    {/* divider */}
-                                    <div className="w-px h-8 bg-blue-200"></div>
-                                    {/* Total Marks */}
-                                    <div className="text-center">
-                                        <div className="text-2xl font-bold text-blue-800">
-                                            {assignmentData.reduce(
-                                                (total, question) =>
-                                                    total +
-                                                    parseInt(
-                                                        question.attributes
-                                                            .question_mark ||
-                                                            '0',
-                                                    ),
-                                                0,
-                                            )}
-                                        </div>
-                                        <div className="text-xs text-blue-800 font-medium">
-                                            Total Marks
+                                        {/* divider */}
+                                        <div className="w-px h-8 bg-blue-200"></div>
+                                        {/* Total Marks */}
+                                        <div className="text-center">
+                                            <div className="text-2xl font-bold text-blue-800">
+                                                {assignmentData.reduce(
+                                                    (total, question) =>
+                                                        total +
+                                                        parseInt(
+                                                            question.attributes
+                                                                .question_mark ||
+                                                                '0',
+                                                        ),
+                                                    0,
+                                                )}
+                                            </div>
+                                            <div className="text-xs text-blue-800 font-medium">
+                                                Total Marks
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        )}
-                    </div>
-                    <div className="flex items-center space-x-3">
-                        {assignmentData && assignmentData.length > 0 && (
-                            <>
-                                <Switcher
-                                    unCheckedContent={
-                                        <BiLockOpen className="text-lg" />
-                                    }
-                                    checkedContent={
-                                        <BiLock className="text-lg" />
-                                    }
-                                    disabled={isPendingPublishAssignment}
-                                    checked={isPublished}
-                                    switcherClass={`${
-                                        isPublished
-                                            ? 'bg-green-500'
-                                            : 'bg-gray-500'
-                                    }`}
-                                    onChange={handlePublishToggle}
-                                />
-                                <TagComp
-                                    value={
-                                        isPublished
-                                            ? 'Published'
-                                            : 'Unpublished'
-                                    }
-                                    state={isPublished ? 'Success' : 'Error'}
-                                />
-                            </>
-                        )}
-                        {(!assignmentData || assignmentData.length === 0) && (
-                            <div className="text-sm text-gray-500">
-                                {selectedType && toSentenceCase(selectedType)} •
-                                Week {selectedWeek?.replace('week ', '')}
+                            <div className="flex items-center space-x-3">
+                                {assignmentData &&
+                                    assignmentData.length > 0 && (
+                                        <>
+                                            <Switcher
+                                                unCheckedContent={
+                                                    <BiLockOpen className="text-lg" />
+                                                }
+                                                checkedContent={
+                                                    <BiLock className="text-lg" />
+                                                }
+                                                disabled={
+                                                    isPendingPublishAssignment
+                                                }
+                                                checked={isPublished}
+                                                switcherClass={`${
+                                                    isPublished
+                                                        ? 'bg-green-500'
+                                                        : 'bg-gray-500'
+                                                }`}
+                                                onChange={handlePublishToggle}
+                                            />
+                                            <TagComp
+                                                value={
+                                                    isPublished
+                                                        ? 'Published'
+                                                        : 'Unpublished'
+                                                }
+                                                state={
+                                                    isPublished
+                                                        ? 'Success'
+                                                        : 'Error'
+                                                }
+                                            />
+                                        </>
+                                    )}
+                                {(!assignmentData ||
+                                    assignmentData.length === 0) && (
+                                    <div className="text-sm text-gray-500">
+                                        {selectedType &&
+                                            toSentenceCase(selectedType)}{' '}
+                                        • Week{' '}
+                                        {selectedWeek?.replace('week ', '')}
+                                    </div>
+                                )}
                             </div>
-                        )}
-                    </div>
-                </div>
-
-                {allLoading ? (
-                    <div className="flex justify-center items-center h-64">
-                        <Spinner size="40px" />
-                    </div>
-                ) : assignmentData && assignmentData.length > 0 ? (
-                    <div className="space-y-4">
-                        {assignmentData.map((question, index) => (
-                            <TheoryQuestionCard
-                                key={question.id}
-                                question={question}
-                                showDeleteConfirm={showDeleteConfirm}
-                                setShowDeleteConfirm={setShowDeleteConfirm}
-                                isPendingDeleteAssignment={
-                                    isPendingDeleteAssignment
-                                }
-                                isFirst={index === 0}
-                                isLast={index === assignmentData.length - 1}
-                                moveLoading={
-                                    isPendingEditAssignment ||
-                                    isPendingDeleteAssignment ||
-                                    isPendingPublishAssignment
-                                }
-                                onEdit={() => handleEditQuestion(question.id)}
-                                onDelete={() =>
-                                    handleDeleteQuestion(question.id)
-                                }
-                                onMoveUp={() =>
-                                    handleMoveQuestionUp(question.id)
-                                }
-                                onMoveDown={() =>
-                                    handleMoveQuestionDown(question.id)
-                                }
-                            />
-                        ))}
+                        </div>
+                        {assignmentData
+                            ?.sort(
+                                (a, b) =>
+                                    Number(a.attributes.question_number) -
+                                    Number(b.attributes.question_number),
+                            )
+                            ?.map((question, index) => (
+                                <TheoryQuestionCard
+                                    key={question.id}
+                                    question={question}
+                                    isPendingDeleteAssignment={
+                                        isPendingDeleteAssignment
+                                    }
+                                    isFirst={index === 0}
+                                    isLast={index === assignmentData.length - 1}
+                                    moveLoading={
+                                        isPendingEditAssignment ||
+                                        isPendingDeleteAssignment ||
+                                        isPendingPublishAssignment
+                                    }
+                                    onEdit={() =>
+                                        handleEditQuestion(question.id)
+                                    }
+                                    onDelete={() =>
+                                        handleDeleteQuestion(question.id)
+                                    }
+                                    onMoveUp={() =>
+                                        handleMoveQuestionUp(question.id)
+                                    }
+                                    onMoveDown={() =>
+                                        handleMoveQuestionDown(question.id)
+                                    }
+                                />
+                            ))}
                     </div>
                 ) : (
                     /* Empty State - No questions created yet */

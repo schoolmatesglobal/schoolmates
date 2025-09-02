@@ -533,6 +533,24 @@ const navigationConfig: NavigationTree[] = [
                         ],
                         subMenu: [],
                     },
+                    // Assignment Questions
+                    {
+                        key: 'assignment.questions',
+                        path: `academic-works/assignment/questions`,
+                        title: 'Questions',
+                        translateKey: 'nav.assignment.questions',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [STUDENT],
+                        authority2: [ELEMENTARY],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
                     // Submissions
                     {
                         key: 'assignment.submissions',

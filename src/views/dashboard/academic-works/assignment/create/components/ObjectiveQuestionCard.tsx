@@ -1,7 +1,7 @@
 import { ConfirmDialog } from '@/components/shared'
 import { Button, Card, Spinner } from '@/components/ui'
 import { GetAssignmentD } from '@/services/api-types'
-import React from 'react'
+import React, { useState } from 'react'
 import { FaLongArrowAltDown, FaLongArrowAltUp } from 'react-icons/fa'
 import { HiPencil, HiTrash } from 'react-icons/hi'
 // import ModalLabel from './ModalLabel'
@@ -12,8 +12,6 @@ interface ObjectiveQuestionCardProps {
     onDelete: (questionId: string) => void
     onMoveUp?: (questionId: string) => void
     onMoveDown?: (questionId: string) => void
-    showDeleteConfirm: boolean
-    setShowDeleteConfirm: (boolean) => void
     isPendingDeleteAssignment: boolean
     isFirst?: boolean
     isLast?: boolean
@@ -26,14 +24,12 @@ const ObjectiveQuestionCard: React.FC<ObjectiveQuestionCardProps> = ({
     onDelete,
     onMoveUp,
     onMoveDown,
-    showDeleteConfirm,
-    setShowDeleteConfirm,
     isPendingDeleteAssignment,
     isFirst = false,
     isLast = false,
     moveLoading = false,
 }) => {
-    // const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
 
     const handleEdit = () => {
         onEdit(question.id)
@@ -57,7 +53,7 @@ const ObjectiveQuestionCard: React.FC<ObjectiveQuestionCardProps> = ({
 
     const confirmDelete = () => {
         onDelete(question.id)
-        // setShowDeleteConfirm(false)
+        setShowDeleteConfirm(false)
     }
 
     const cancelDelete = () => {
@@ -118,7 +114,7 @@ const ObjectiveQuestionCard: React.FC<ObjectiveQuestionCardProps> = ({
                         </span> */}
                         {/* <span className="text-sm text-gray-400">•</span> */}
                         <span className="text-sm  text-blue-800">
-                            {question.attributes.question_mark} marks
+                            {question.attributes.question_mark} mark(s)
                         </span>
                         <span className="text-sm text-gray-400">•</span>
                         <span

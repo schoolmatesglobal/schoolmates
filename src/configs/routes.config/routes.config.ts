@@ -1095,6 +1095,28 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Assignment Questions
+    {
+        key: 'assignment.questions',
+        path: 'academic-works/assignment/questions',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/academic-works/assignment/questions'
+                ),
+        ),
+        authority: [STUDENT],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Questions',
+                description: 'Assignment Questions',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // Profile
     {
         key: 'profile',

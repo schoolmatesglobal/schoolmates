@@ -17,6 +17,7 @@ const apiServices = new APIServices()
 export const useCreate = () => {
     const {
         mergedClass: classN,
+        classID,
         // isStudent,
         // user,
         // isPreSchool,
@@ -78,10 +79,10 @@ export const useCreate = () => {
     /////////////// getSubjectByClass  /////////////
     const getSubjectByClass = useQuery({
         ...queryOptions,
-        queryKey: ['GET_SUBJECTS_BY_CLASS_ASSIGNMENT', classN],
+        queryKey: ['GET_SUBJECTS_BY_CLASS_ASSIGNMENT', classID],
         // queryFn: () => apiServices.getSubjectByTeacher(),
-        queryFn: () => apiServices.getSubjectByClass2(classN),
-        enabled: Boolean(classN),
+        queryFn: () => apiServices.getSubjectByClass2(classID as string),
+        enabled: Boolean(classID),
         select(data) {
             const uniqueSub = uniqueArray(
                 data?.data[0]?.attributes?.subject,

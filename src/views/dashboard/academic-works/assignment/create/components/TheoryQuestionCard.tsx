@@ -1,7 +1,7 @@
 import { ConfirmDialog } from '@/components/shared'
 import { Button, Card, Spinner } from '@/components/ui'
 import { GetAssignmentD } from '@/services/api-types'
-import React from 'react'
+import React, { useState } from 'react'
 import { FaLongArrowAltDown, FaLongArrowAltUp } from 'react-icons/fa'
 import { HiPencil, HiTrash } from 'react-icons/hi'
 
@@ -11,8 +11,6 @@ interface TheoryQuestionCardProps {
     onDelete: (questionId: string) => void
     onMoveUp?: (questionId: string) => void
     onMoveDown?: (questionId: string) => void
-    showDeleteConfirm: boolean
-    setShowDeleteConfirm: (boolean) => void
     isPendingDeleteAssignment: boolean
     isFirst?: boolean
     isLast?: boolean
@@ -25,13 +23,12 @@ const TheoryQuestionCard: React.FC<TheoryQuestionCardProps> = ({
     onDelete,
     onMoveUp,
     onMoveDown,
-    showDeleteConfirm,
-    setShowDeleteConfirm,
     isPendingDeleteAssignment,
     isFirst = false,
     isLast = false,
     moveLoading = false,
 }) => {
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
     const handleEdit = () => {
         onEdit(question.id)
     }
@@ -54,7 +51,7 @@ const TheoryQuestionCard: React.FC<TheoryQuestionCardProps> = ({
 
     const confirmDelete = () => {
         onDelete(question.id)
-        // setShowDeleteConfirm(false)
+        setShowDeleteConfirm(false)
     }
 
     const cancelDelete = () => {
@@ -68,13 +65,16 @@ const TheoryQuestionCard: React.FC<TheoryQuestionCardProps> = ({
                     <div className="mb-4">
                         <p className="font-medium text-[18px] md:text-[16px]/[20px] text-gray-900 mb-2 break-all overflow-wrap-anywhere">
                             {moveLoading ? (
-                                <Spinner className="inline-block mr-2" size="sm" />
+                                <Spinner
+                                    className="inline-block mr-2"
+                                    size="sm"
+                                />
                             ) : (
                                 `${question.attributes.question_number}. `
                             )}
                             {question.attributes.question}
                         </p>
-                        
+
                         {/* Display image if available */}
                         {/* {question.attributes.image && (
                             <div className="mb-4">
@@ -88,7 +88,9 @@ const TheoryQuestionCard: React.FC<TheoryQuestionCardProps> = ({
                     </div>
 
                     <div className="bg-green-50 border border-green-200 p-3 rounded">
-                        <p className="text-sm font-medium text-green-800 mb-2">Answer:</p>
+                        <p className="text-sm font-medium text-green-800 mb-2">
+                            Answer:
+                        </p>
                         <p className="text-gray-700 whitespace-pre-wrap break-all overflow-wrap-anywhere">
                             {question.attributes.answer}
                         </p>
@@ -98,7 +100,7 @@ const TheoryQuestionCard: React.FC<TheoryQuestionCardProps> = ({
                 <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row md:justify-between md:items-center">
                     <div className="flex items-center gap-2 font-semibold">
                         <span className="text-sm text-blue-800">
-                            {question.attributes.question_mark} marks
+                            {question.attributes.question_mark} mark(s)
                         </span>
                         <span className="text-sm text-gray-400">•</span>
                         <span

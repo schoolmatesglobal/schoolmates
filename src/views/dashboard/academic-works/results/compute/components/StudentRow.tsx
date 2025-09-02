@@ -13,6 +13,7 @@ import {
 
 type Props = {
     // students: GetStudentByClassD[] | undefined
+    //eslint-disable-next-line
     students: any[] | undefined
     isFetching: boolean
 }

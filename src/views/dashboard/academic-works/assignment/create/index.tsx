@@ -21,6 +21,7 @@ const AssignmentCreate = () => {
     const {
         getSubjects: { data: allSubjects, isLoading: isLoadingAllSubjects },
         getSubjectByClass: { data: subjects, isLoading: isLoadingSubjects },
+     
     } = useCreate()
 
     const newSubjects =
@@ -55,6 +56,7 @@ const AssignmentCreate = () => {
         subjects,
         allSubjects,
         newSubjects,
+        // user,
     })
 
     return (
@@ -69,6 +71,7 @@ const AssignmentCreate = () => {
                                 Week
                             </label>
                             <Select
+                                isSearchable={false}
                                 placeholder="Select Week"
                                 options={weekOptions}
                                 value={weekOptions.find(
@@ -85,6 +88,7 @@ const AssignmentCreate = () => {
                                 Subject
                             </label>
                             <Select
+                                isSearchable={false}
                                 placeholder="Select Subject"
                                 options={newSubjects || []}
                                 value={newSubjects?.find(
@@ -103,6 +107,7 @@ const AssignmentCreate = () => {
                                 Assignment Type
                             </label>
                             <Select
+                                isSearchable={false}
                                 placeholder="Select Type"
                                 options={assignmentTypeOptions}
                                 value={assignmentTypeOptions.find(
