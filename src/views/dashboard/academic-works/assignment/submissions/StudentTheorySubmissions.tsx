@@ -133,7 +133,7 @@ const StudentTheorySubmissions = ({
     // Clear teacher marks when student changes
     useEffect(() => {
         setTeacherMarks({})
-    }, [selectedStudent?.id, selectedWeek, selectedSubject, selectedType])
+    }, [selectedStudent?.id])
 
     // Prefill teacher marks from marked assignments
     useEffect(() => {
