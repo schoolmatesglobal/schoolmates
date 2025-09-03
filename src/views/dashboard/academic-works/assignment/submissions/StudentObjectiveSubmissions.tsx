@@ -85,18 +85,21 @@ const StudentObjectiveSubmissions = ({
         selectedStudent?.id,
     ])
 
-    // Clear objectiveAnswers when selection parameters change (only if not submitted)
+    // Clear objectiveAnswers when selection parameters change (only if no submissions and not loading)
     useEffect(() => {
-        if (!isSubmitted) {
+        if (!isLoadingSubmitted && (!submittedAssignments || submittedAssignments.length === 0)) {
             setObjectiveAnswers([])
             setSelectedAnswers({})
+            setIsSubmitted(false)
         }
     }, [
         selectedWeek,
         selectedSubject,
         selectedType,
+        selectedStudent?.id,
         setObjectiveAnswers,
-        isSubmitted,
+        isLoadingSubmitted,
+        submittedAssignments,
     ])
 
     const handleAnswerChange = (questionId: string, answer: string) => {

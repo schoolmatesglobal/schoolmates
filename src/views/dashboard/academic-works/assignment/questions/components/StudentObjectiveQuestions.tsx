@@ -3,10 +3,9 @@ import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom } from 'jotai'
 import { useEffect, useState } from 'react'
-import { HiCheckCircle } from 'react-icons/hi'
+import { FaFlagCheckered } from 'react-icons/fa6'
 import { studentObjectiveAnswersAtom } from '../util/store'
 import { useQuestions } from '../util/useQuestions'
-import { FaFlagCheckered } from 'react-icons/fa6'
 
 interface StudentObjectiveQuestionsProps {
     selectedWeek: string
@@ -89,17 +88,21 @@ const StudentObjectiveQuestions = ({
     }, [submittedAssignments, currentPeriod, setObjectiveAnswers])
 
     // Clear objectiveAnswers when selection parameters change (only if not submitted)
+    // But preserve answers if we have submitted assignments for the current parameters
     useEffect(() => {
-        if (!isSubmitted) {
+        // Only clear if we don't have submitted assignments and we're not currently loading
+        if (!isLoadingSubmitted && (!submittedAssignments || submittedAssignments.length === 0)) {
             setObjectiveAnswers([])
             setSelectedAnswers({})
+            setIsSubmitted(false)
         }
     }, [
         selectedWeek,
         selectedSubject,
         selectedType,
         setObjectiveAnswers,
-        isSubmitted,
+        isLoadingSubmitted,
+        submittedAssignments,
     ])
 
     const handleAnswerChange = (questionId: string, answer: string) => {
@@ -303,7 +306,7 @@ const StudentObjectiveQuestions = ({
                     ]
 
                     const selectedAnswer = selectedAnswers[question.id]
-                    const correctAnswer = question.answer
+                    // const correctAnswer = question.answer
 
                     return (
                         <Card
@@ -331,24 +334,15 @@ const StudentObjectiveQuestions = ({
                                             )
                                         const isSelected =
                                             selectedAnswer === option
-                                        const isCorrect =
-                                            isSubmitted &&
-                                            option === correctAnswer
-                                        const isWrong =
-                                            isSubmitted &&
-                                            isSelected &&
-                                            option !== correctAnswer
 
                                         return (
                                             <label
                                                 key={optionIndex}
                                                 className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors duration-200 ${
                                                     isSubmitted
-                                                        ? isCorrect
-                                                            ? 'bg-green-50 border-green-200'
-                                                            : isWrong
-                                                              ? 'bg-red-50 border-red-200'
-                                                              : 'bg-gray-50 border-gray-200'
+                                                        ? isSelected
+                                                            ? 'bg-blue-50 border-blue-200'
+                                                            : 'bg-gray-50 border-gray-200'
                                                         : isSelected
                                                           ? 'bg-blue-50 border-blue-200'
                                                           : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
@@ -371,11 +365,9 @@ const StudentObjectiveQuestions = ({
                                                 <span
                                                     className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium ${
                                                         isSubmitted
-                                                            ? isCorrect
-                                                                ? 'bg-green-100 text-green-800'
-                                                                : isWrong
-                                                                  ? 'bg-red-100 text-red-800'
-                                                                  : 'bg-gray-100 text-gray-600'
+                                                            ? isSelected
+                                                                ? 'bg-blue-100 text-blue-800'
+                                                                : 'bg-gray-100 text-gray-600'
                                                             : isSelected
                                                               ? 'bg-blue-100 text-blue-800'
                                                               : 'bg-white border border-gray-300 text-gray-600'
@@ -384,21 +376,10 @@ const StudentObjectiveQuestions = ({
                                                     {optionLetter}
                                                 </span>
                                                 <span
-                                                    className={`flex-1 ${
-                                                        isSubmitted
-                                                            ? isCorrect
-                                                                ? 'text-green-800'
-                                                                : isWrong
-                                                                  ? 'text-red-800'
-                                                                  : 'text-gray-700'
-                                                            : 'text-gray-700'
-                                                    }`}
+                                                    className={`flex-1 text-gray-700`}
                                                 >
                                                     {option}
                                                 </span>
-                                                {isSubmitted && isCorrect && (
-                                                    <HiCheckCircle className="text-green-600 text-lg" />
-                                                )}
                                             </label>
                                         )
                                     })}

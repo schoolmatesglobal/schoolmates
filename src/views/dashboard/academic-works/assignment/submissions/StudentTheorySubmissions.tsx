@@ -371,7 +371,7 @@ const StudentTheorySubmissions = ({
         <div className="flex-1 py-6">
             <div className="space-y-4">
                 {/* Assignment Status */}
-                {isSubmitted && (
+                {markedAssignments && markedAssignments.length > 0 && (
                     <Card className="bg-green-50 border-green-200">
                         <div className="flex flex-col md:flex-row items-center p-0 md:gap-3 md:p-0">
                             <FaFlagCheckered className="text-green-600 text-2xl" />
@@ -381,7 +381,7 @@ const StudentTheorySubmissions = ({
                                     ${selectedStudent?.surname}`}
                                 </h4>
                                 <p className="text-green-600 text-sm text-center md:text-start">
-                                    Theory Assignment Submitted
+                                    Theory Assignment marked
                                 </p>
                             </div>
                         </div>
@@ -507,7 +507,7 @@ const StudentTheorySubmissions = ({
                             {/* Teacher Mark Input */}
                             <div className="space-y-2 mt-4">
                                 <label className="block text-sm font-semibold text-gray-700">
-                                    Mark ({teacherMarks[assignment.id] || '0'} out of{' '}
+                                    Mark ({teacherMarks[assignment.id] || '0'} /{' '}
                                     {assignment?.question_mark}):
                                 </label>
                                 <input

@@ -116,7 +116,7 @@ export const useQuestions = () => {
     const getAssignment = useQuery({
         ...queryOptions,
         queryKey: [
-            'GET_STUDENT_ASSIGNMENT',
+            'GET_STUDENT_ASSIGNMENT_2',
             data?.period,
             data?.term,
             data?.session,
@@ -174,6 +174,7 @@ export const useQuestions = () => {
             data?.session,
             questionType,
             week,
+            user?.id,
         ],
         queryFn: () =>
             apiServices.getSubmittedAssignment(
@@ -189,14 +190,21 @@ export const useQuestions = () => {
                 data?.session &&
                 questionType &&
                 week &&
-                selectedSubject,
+                selectedSubject &&
+                user?.id,
         ),
         select(data) {
             const dt =
-                data?.data?.map((d) => ({
-                    ...d?.attributes,
-                    id: d?.id,
-                })) || []
+                data?.data
+                    ?.map((d) => ({
+                        ...d?.attributes,
+                        id: d?.id,
+                    }))
+                    ?.filter(
+                        (d) =>
+                            d?.subject_id === selectedSubject &&
+                            Number(d?.student_id) === Number(user?.id),
+                    ) || []
 
             // Group by assignment_id and question_number, then get the latest submission (highest id)
             const latestSubmissions = dt.reduce((acc, current) => {
