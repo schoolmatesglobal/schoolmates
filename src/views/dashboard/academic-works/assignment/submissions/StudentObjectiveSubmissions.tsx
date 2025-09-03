@@ -78,16 +78,14 @@ const StudentObjectiveSubmissions = ({
             setObjectiveAnswers([])
             setIsSubmitted(false)
         }
-    }, [
-        submittedAssignments,
-        currentPeriod,
-        
-        selectedStudent?.id,
-    ])
+    }, [submittedAssignments, currentPeriod, selectedStudent?.id])
 
     // Clear objectiveAnswers when selection parameters change (only if no submissions and not loading)
     useEffect(() => {
-        if (!isLoadingSubmitted && (!submittedAssignments || submittedAssignments.length === 0)) {
+        if (
+            !isLoadingSubmitted &&
+            (!submittedAssignments || submittedAssignments.length === 0)
+        ) {
             setObjectiveAnswers([])
             setSelectedAnswers({})
             setIsSubmitted(false)
@@ -236,7 +234,7 @@ const StudentObjectiveSubmissions = ({
                             <FaFlagCheckered className="text-green-600 text-2xl" />
                             <div>
                                 <h4 className="font-semibold text-green-800 text-center md:text-start">
-                                   {`${selectedStudent?.firstname}
+                                    {`${selectedStudent?.firstname}
                                     ${selectedStudent?.surname}`}
                                 </h4>
                                 <p className="text-green-600 text-sm text-center md:text-start">
@@ -432,9 +430,11 @@ const StudentObjectiveSubmissions = ({
                                                 {isSubmitted && isCorrect && (
                                                     <HiCheckCircle className="text-green-600 text-lg" />
                                                 )}
-                                                {isSubmitted && !isCorrect && isSelected && (
-                                                    <HiCheckCircle className="text-gray-600 text-lg" />
-                                                )}
+                                                {isSubmitted &&
+                                                    !isCorrect &&
+                                                    isSelected && (
+                                                        <HiCheckCircle className="text-gray-600 text-lg" />
+                                                    )}
                                             </label>
                                         )
                                     })}

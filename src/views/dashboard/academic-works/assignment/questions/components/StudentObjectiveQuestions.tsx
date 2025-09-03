@@ -91,7 +91,10 @@ const StudentObjectiveQuestions = ({
     // But preserve answers if we have submitted assignments for the current parameters
     useEffect(() => {
         // Only clear if we don't have submitted assignments and we're not currently loading
-        if (!isLoadingSubmitted && (!submittedAssignments || submittedAssignments.length === 0)) {
+        if (
+            !isLoadingSubmitted &&
+            (!submittedAssignments || submittedAssignments.length === 0)
+        ) {
             setObjectiveAnswers([])
             setSelectedAnswers({})
             setIsSubmitted(false)

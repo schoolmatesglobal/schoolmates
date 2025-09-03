@@ -21,7 +21,7 @@ export const submissionFiltersAtom = atom({
     showMarked: true,
     showUnmarked: true,
     sortBy: 'submitted_at' as 'submitted_at' | 'student_name' | 'marks',
-    sortOrder: 'desc' as 'asc' | 'desc'
+    sortOrder: 'desc' as 'asc' | 'desc',
 })
 
 export const selectedWeekAtom = atom<string>('')

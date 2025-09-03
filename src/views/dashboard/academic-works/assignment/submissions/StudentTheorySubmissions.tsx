@@ -10,6 +10,7 @@ import {
 } from './util/store'
 import { useSubmissions } from './util/useSubmissions'
 import { toastUtil } from '@/utils/toastUtil'
+import { useQueryClient } from '@tanstack/react-query'
 
 interface StudentTheorySubmissionsProps {
     selectedWeek: string
@@ -23,6 +24,7 @@ const StudentTheorySubmissions = ({
     selectedType,
 }: StudentTheorySubmissionsProps) => {
     const { user } = useDesignation()
+    const queryClient = useQueryClient()
 
     const selectedStudent = useAtomValue(selectedStudentAtom)
 
@@ -217,6 +219,9 @@ const StudentTheorySubmissions = ({
         apiFunction(submissionPayload, {
             onSuccess: () => {
                 refetchMarkedAssignments()
+                // Invalidate queries for real-time updates in results section
+                queryClient.invalidateQueries({ queryKey: ['GET_MARKED_ASSIGNMENT_BY_STUDENT_ID'] })
+                queryClient.invalidateQueries({ queryKey: ['GET_SUBMITTED_ASSIGNMENT'] })
                 toastUtil(
                     'Success',
                     hasBeenMarked

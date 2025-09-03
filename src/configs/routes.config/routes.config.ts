@@ -1029,7 +1029,7 @@ export const protectedRoutes: Routes = [
                 description: 'Create Assignment',
                 contained: true,
             },
-            footer: false,
+            footer: true,
         },
     },
     // Assignment Submissions
@@ -1051,7 +1051,7 @@ export const protectedRoutes: Routes = [
                 description: 'Assignment Submissions',
                 contained: true,
             },
-            footer: false,
+            footer: true,
         },
     },
     // Assignment Results
@@ -1070,7 +1070,7 @@ export const protectedRoutes: Routes = [
                 description: 'Assignment Results',
                 contained: true,
             },
-            footer: false,
+            footer: true,
         },
     },
     // Assignment Performance
@@ -1092,7 +1092,7 @@ export const protectedRoutes: Routes = [
                 description: 'Assignment Performance',
                 contained: true,
             },
-            footer: false,
+            footer: true,
         },
     },
     // Assignment Questions
@@ -1101,9 +1101,7 @@ export const protectedRoutes: Routes = [
         path: 'academic-works/assignment/questions',
         component: lazy(
             () =>
-                import(
-                    '@/views/dashboard/academic-works/assignment/questions'
-                ),
+                import('@/views/dashboard/academic-works/assignment/questions'),
         ),
         authority: [STUDENT],
         authority2: [ELEMENTARY],
@@ -1114,7 +1112,7 @@ export const protectedRoutes: Routes = [
                 description: 'Assignment Questions',
                 contained: true,
             },
-            footer: false,
+            footer: true,
         },
     },
     // Profile
