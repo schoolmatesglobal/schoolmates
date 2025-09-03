@@ -1726,9 +1726,11 @@ class APIServices extends Helpers {
         session: string,
         question_type: string,
         week: string,
+        subject_id: string,
     ): Promise<GetAssignmentAPR> {
         const { data } = await axios.get(
-            `${backendAPI}/assignment/${period}/${term}/${session}/${question_type}/${week}`,
+            // `${backendAPI}/assignment/${period}/${term}/${session}/${question_type}/${week}`,
+            `${backendAPI}/assignment?period=${period}&term=${term}&session=${session}&type=${question_type}&week=${week}&subject_id=${subject_id}`,
             {
                 headers: {
                     'Content-Type': 'application/json',
@@ -1955,7 +1957,7 @@ class APIServices extends Helpers {
 
         return data
     }
-    
+
     async getAssignmentResultByStudentId(
         student_id,
         period,

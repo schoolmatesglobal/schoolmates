@@ -115,6 +115,7 @@ export const useCreate = () => {
             data?.session,
             questionType,
             week,
+            selectedSubject
         ],
         queryFn: () =>
             apiServices.getAssignment(
@@ -123,6 +124,7 @@ export const useCreate = () => {
                 data?.session as string,
                 questionType,
                 week,
+                selectedSubject
             ),
         enabled: Boolean(
             data?.period &&
