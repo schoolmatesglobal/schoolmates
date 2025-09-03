@@ -4,6 +4,7 @@ import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useState } from 'react'
 import { selectedStudentAtom, studentTheoryAnswersAtom } from './util/store'
 import { useResults } from './util/useResults'
+import { toastUtil } from '@/utils/toastUtil'
 
 interface StudentTheoryResultsProps {
     selectedWeek: string
@@ -16,7 +17,6 @@ const StudentTheoryResults = ({
     selectedSubject,
     selectedType,
 }: StudentTheoryResultsProps) => {
-
     const { user, isStudent } = useDesignation()
     const selectedStudent = useAtomValue(selectedStudentAtom)
 
@@ -31,6 +31,10 @@ const StudentTheoryResults = ({
         getMarkedAssignmentByStudentId: {
             data: markedAssignments,
             isLoading: isLoadingMarked,
+        },
+        submitAssignmentResult: {
+            mutate: submitAssignmentResult,
+            // isPending: isSubmitting,
         },
         currentPeriod,
     } = useResults()
@@ -197,8 +201,65 @@ const StudentTheoryResults = ({
         )
     }
 
+    const handleSubmitResult = () => {
+        // Calculate student's score based on teacher marks
+        let studentScore = 0
+        const totalMarks =
+            assignments?.reduce(
+                (total, assignment) =>
+                    total + parseInt(assignment?.question_mark || '0'),
+                0,
+            ) || 0
+
+        // Sum up teacher marks
+        assignments?.forEach((assignment) => {
+            const teacherMark = teacherMarks[assignment.id]
+            if (teacherMark && teacherMark.trim() !== '') {
+                studentScore += parseFloat(teacherMark)
+            }
+        })
+
+        const percentage =
+            totalMarks > 0 ? Math.round((studentScore / totalMarks) * 100) : 0
+
+        const payload = [
+            {
+                period: currentPeriod?.period,
+                term: currentPeriod?.term,
+                session: currentPeriod?.session,
+                student_id: selectedStudentAll?.id?.toString() || '',
+                subject_id: assignments?.[0]?.subject_id?.toString() || '',
+                question_type: 'theory' as const,
+                assignment_id: assignments?.[0]?.id?.toString() || '',
+                mark: percentage,
+                total_mark: studentScore,
+                score: percentage,
+                week: selectedWeek,
+            },
+        ]
+
+        submitAssignmentResult(payload, {
+            onSuccess: () => {
+                toastUtil(
+                    'Success',
+                    'Result submitted successfully!',
+                    'success',
+                )
+            },
+            //eslint-disable-next-line
+            onError: (error: any) => {
+                const errorMessage =
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    'Failed to submit result'
+                toastUtil('Error', errorMessage, 'danger')
+            },
+        })
+    }
+
     console.log({
         theoryAnswers,
+        handleSubmitResult,
     })
 
     return (
@@ -366,6 +427,24 @@ const StudentTheoryResults = ({
                         </div>
                     </Card>
                 ))}
+
+                {/* Submit Result Button */}
+                {/* <div className="flex justify-center pt-6">
+                    <Button
+                        variant="solid"
+                        size="lg"
+                        disabled={
+                            !assignments ||
+                            assignments.length === 0 ||
+                            isSubmitting
+                        }
+                        className="px-8 py-3"
+                        loading={isSubmitting}
+                        onClick={handleSubmitResult}
+                    >
+                        Submit Result
+                    </Button>
+                </div> */}
             </div>
         </div>
     )

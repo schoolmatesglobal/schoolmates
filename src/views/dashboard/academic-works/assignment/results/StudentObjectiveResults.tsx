@@ -2,10 +2,11 @@ import { Card, Spinner } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
 // import { FaFlagCheckered } from 'react-icons/fa6'
+import { toastUtil } from '@/utils/toastUtil'
+import { useEffect, useState } from 'react'
 import { HiCheckCircle } from 'react-icons/hi'
 import { selectedStudentAtom, studentObjectiveAnswersAtom } from './util/store'
 import { useResults } from './util/useResults'
-import { useEffect, useState } from 'react'
 
 interface StudentObjectiveResultsProps {
     selectedWeek: string
@@ -29,6 +30,10 @@ const StudentObjectiveResults = ({
         getSubmittedAssignment: {
             data: submittedAssignments,
             isLoading: isLoadingSubmitted,
+        },
+        submitAssignmentResult: {
+            mutate: submitAssignmentResult,
+            // isPending: isSubmitting,
         },
         currentPeriod,
     } = useResults()
@@ -149,9 +154,67 @@ const StudentObjectiveResults = ({
         )
     }
 
+    const handleSubmitResult = () => {
+        // Calculate student's score
+        let studentScore = 0
+        const totalMarks =
+            assignments?.reduce(
+                (total, question) =>
+                    total + parseInt(question.question_mark || '0'),
+                0,
+            ) || 0
+
+        // Count correct answers
+        assignments?.forEach((question) => {
+            const studentAnswer = selectedAnswers[question.id]
+            if (studentAnswer === question.answer) {
+                studentScore += parseInt(question.question_mark || '0')
+            }
+        })
+
+        const percentage =
+            totalMarks > 0 ? Math.round((studentScore / totalMarks) * 100) : 0
+
+        const payload = [
+            {
+                period: currentPeriod?.period,
+                term: currentPeriod?.term,
+                session: currentPeriod?.session,
+                student_id: selectedStudentAll?.id?.toString() || '',
+                subject_id: assignments?.[0]?.subject_id?.toString() || '',
+                question_type: 'objective' as const,
+                assignment_id: assignments?.[0]?.id?.toString() || '',
+                mark: percentage,
+                total_mark: studentScore,
+                score: percentage,
+                week: selectedWeek,
+            },
+        ]
+
+        submitAssignmentResult(payload, {
+            onSuccess: () => {
+                toastUtil(
+                    'Success',
+                    'Result submitted successfully!',
+                    'success',
+                )
+            },
+            //eslint-disable-next-line
+            onError: (error: any) => {
+                const errorMessage =
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    'Failed to submit result'
+                toastUtil('Error', errorMessage, 'danger')
+            },
+        })
+    }
+
     console.log({
         user,
         objectiveAnswers,
+        assignments,
+        handleSubmitResult,
     })
 
     return (
@@ -366,6 +429,20 @@ const StudentObjectiveResults = ({
                         </Card>
                     )
                 })}
+
+                {/* Submit Result Button */}
+                {/* <div className="flex justify-center pt-6">
+                    <Button
+                        variant="solid"
+                        size="lg"
+                        disabled={isSubmitting}
+                        loading={isSubmitting}
+                        className="px-8 py-3"
+                        onClick={handleSubmitResult}
+                    >
+                        {isSubmitting ? 'Submitting...' : 'Submit Result'}
+                    </Button>
+                </div> */}
             </div>
         </div>
     )

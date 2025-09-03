@@ -8,7 +8,7 @@ import {
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { sortArray, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
 import {
     selectedStudentAtom,
@@ -283,12 +283,18 @@ export const useResults = () => {
         enabled: false, // Will be enabled when assignment and student are selected
     })
 
+    // submitAssignmentResult - mark theory assignment submission
+    const submitAssignmentResult = useMutation({
+        mutationFn: apiServices.submitAssignmentResult,
+    })
+
     useAutoSignOutOn401([
         error,
         getSubmittedAssignment.error,
         getAssignmentResults.error,
         getAssignment.error,
         getMarkedAssignmentByStudentId.error,
+        submitAssignmentResult.error,
     ])
 
     return {
@@ -304,5 +310,8 @@ export const useResults = () => {
 
         // User info
         user,
+
+        // Mutation hooks
+        submitAssignmentResult,
     }
 }
