@@ -78,7 +78,12 @@ const StudentObjectiveSubmissions = ({
             setObjectiveAnswers([])
             setIsSubmitted(false)
         }
-    }, [submittedAssignments, currentPeriod, setObjectiveAnswers])
+    }, [
+        submittedAssignments,
+        currentPeriod,
+        
+        selectedStudent?.id,
+    ])
 
     // Clear objectiveAnswers when selection parameters change (only if not submitted)
     useEffect(() => {
@@ -224,16 +229,15 @@ const StudentObjectiveSubmissions = ({
                 {/* Assignment Status */}
                 {isSubmitted && (
                     <Card className="bg-green-50 border-green-200">
-                        <div className="flex flex-col md:flex-row items-center p-0 md:gap-3 md:p-4">
+                        <div className="flex flex-col md:flex-row items-center p-0 md:gap-3 md:p-0">
                             <FaFlagCheckered className="text-green-600 text-2xl" />
-                            {/* <HiCheckCircle className="text-green-600 text-xl" /> */}
                             <div>
                                 <h4 className="font-semibold text-green-800 text-center md:text-start">
-                                    Assignment Submitted
+                                   {`${selectedStudent?.firstname}
+                                    ${selectedStudent?.surname}`}
                                 </h4>
                                 <p className="text-green-600 text-sm text-center md:text-start">
-                                    {` ${selectedStudent?.firstname}
-                                    ${selectedStudent?.surname}'s Submission`}
+                                    Objective Assignment Submitted
                                 </p>
                             </div>
                         </div>

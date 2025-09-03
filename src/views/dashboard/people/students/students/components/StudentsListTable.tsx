@@ -640,7 +640,7 @@ const StudentsListTable = () => {
         activeTab,
     ])
 
-    console.log({ studentData, selectedRows, currentUser, allData })
+    console.log({ studentData, selectedRows, currentUser, allData, toDeleteId })
 
     return (
         <>

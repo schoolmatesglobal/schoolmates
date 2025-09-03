@@ -45,7 +45,7 @@ const StudentRow = ({ students, isFetching }: Props) => {
         }
     }, [])
 
-    console.log({ students })
+    // console.log({ students })
 
     return (
         <Card

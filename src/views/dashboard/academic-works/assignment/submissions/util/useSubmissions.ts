@@ -165,6 +165,48 @@ export const useSubmissions = () => {
         },
     })
 
+    //// getMarkedAssignmentByStudentId ////
+    const getMarkedAssignmentByStudentId = useQuery({
+        ...queryOptions,
+        queryKey: [
+            'GET_MARKED_ASSIGNMENT_BY_STUDENT_ID',
+            selectedStudent?.id,
+            data?.period,
+            data?.term,
+            data?.session,
+            questionType,
+            week,
+        ],
+        queryFn: () =>
+            apiServices.getMarkedAssignmentByStudentId(
+                selectedStudent?.id as string,
+                data?.period as string,
+                data?.term as string,
+                data?.session as string,
+                questionType,
+                week,
+            ),
+        enabled: Boolean(
+            selectedStudent?.id &&
+                data?.period &&
+                data?.term &&
+                data?.session &&
+                questionType &&
+                week,
+        ),
+        select(data) {
+            const dt = data?.data?.map((d) => ({
+                ...d?.attributes,
+                id: d?.id,
+            }))
+            console.log({
+                mData: data,
+                dt
+            })
+            return dt
+        },
+    })
+
     // getSubmittedAssignment /////////
     const getSubmittedAssignment = useQuery({
         ...queryOptions,
@@ -175,6 +217,7 @@ export const useSubmissions = () => {
             data?.session,
             questionType,
             week,
+            selectedStudent?.id,
         ],
         queryFn: () =>
             apiServices.getSubmittedAssignment(
@@ -190,7 +233,8 @@ export const useSubmissions = () => {
                 data?.session &&
                 questionType &&
                 week &&
-                selectedSubject,
+                selectedSubject &&
+                selectedStudent?.id,
         ),
         select(data) {
             const dt =
@@ -199,7 +243,12 @@ export const useSubmissions = () => {
                         ...d?.attributes,
                         id: d?.id,
                     }))
-                    ?.filter((d) => d?.subject_id === selectedSubject) || []
+                    ?.filter(
+                        (d) =>
+                            d?.subject_id === selectedSubject &&
+                            Number(d?.student_id) ===
+                                Number(selectedStudent?.id),
+                    ) || []
 
             // Group by assignment_id and question_number, then get the latest submission (highest id)
             const latestSubmissions = dt.reduce((acc, current) => {
@@ -249,6 +298,7 @@ export const useSubmissions = () => {
         getAssignment.error,
         editMarkedTheoryAssignment.error,
         submitMarkedTheoryAssignment.error,
+        getMarkedAssignmentByStudentId.error,
     ])
 
     return {
@@ -260,6 +310,7 @@ export const useSubmissions = () => {
         getSubmittedAssignment,
         getAssignmentSubmissions,
         getAssignment,
+        getMarkedAssignmentByStudentId,
 
         // Mutations
         submitMarkedTheoryAssignment,

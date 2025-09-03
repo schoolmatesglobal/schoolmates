@@ -25,8 +25,6 @@ const StudentObjectiveQuestions = ({
     selectedSubject,
     selectedType,
 }: StudentObjectiveQuestionsProps) => {
-   
-
     const { user } = useDesignation()
 
     const {
@@ -43,7 +41,7 @@ const StudentObjectiveQuestions = ({
         currentPeriod,
     } = useQuestions()
 
-     const [objectiveAnswers, setObjectiveAnswers] = useAtom(
+    const [objectiveAnswers, setObjectiveAnswers] = useAtom(
         studentObjectiveAnswersAtom,
     )
     const [selectedAnswers, setSelectedAnswers] = useState<
@@ -51,28 +49,28 @@ const StudentObjectiveQuestions = ({
     >({})
     const [isSubmitted, setIsSubmitted] = useState(false)
 
-  
-
     // Prefill answers from submitted assignments and handle cleanup
     useEffect(() => {
         if (submittedAssignments && submittedAssignments.length > 0) {
             // Prefill selectedAnswers from submitted assignments
             const prefilledAnswers: Record<string, string> = {}
-            const prefilledObjectiveAnswers = submittedAssignments.map((submission) => ({
-                period: submission.period || currentPeriod?.period || '',
-                term: submission.term || currentPeriod?.term || '',
-                session: submission.session,
-                student_id: Number(submission.student_id),
-                subject_id: Number(submission.subject_id),
-                question: submission.question,
-                question_type: submission.question_type,
-                answer: submission.answer,
-                correct_answer: submission.correct_answer,
-                assignment_id: Number(submission.assignment_id),
-                submitted: submission.submitted,
-                question_number: Number(submission.question_number),
-                week: submission.week,
-            }))
+            const prefilledObjectiveAnswers = submittedAssignments.map(
+                (submission) => ({
+                    period: submission.period || currentPeriod?.period || '',
+                    term: submission.term || currentPeriod?.term || '',
+                    session: submission.session,
+                    student_id: Number(submission.student_id),
+                    subject_id: Number(submission.subject_id),
+                    question: submission.question,
+                    question_type: submission.question_type,
+                    answer: submission.answer,
+                    correct_answer: submission.correct_answer,
+                    assignment_id: Number(submission.assignment_id),
+                    submitted: submission.submitted,
+                    question_number: Number(submission.question_number),
+                    week: submission.week,
+                }),
+            )
 
             // Map submitted answers to selectedAnswers format using assignment_id
             submittedAssignments.forEach((submission) => {
@@ -280,7 +278,10 @@ const StudentObjectiveQuestions = ({
                                 <div className="text-2xl font-bold text-blue-800">
                                     {assignments.reduce(
                                         (total, question) =>
-                                            total + parseInt(question.question_mark || '0'),
+                                            total +
+                                            parseInt(
+                                                question.question_mark || '0',
+                                            ),
                                         0,
                                     )}
                                 </div>

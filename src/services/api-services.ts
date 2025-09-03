@@ -57,6 +57,7 @@ import {
     GetSubjectByClassAPR,
     GetSubjectByTeacherAPR,
     GetSubmittedAssignmentAPR,
+    GetMarkedAssignmentAPR,
     GetYearlyClassAverageAPR,
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
@@ -1862,13 +1863,13 @@ class APIServices extends Helpers {
     }
 
     async getMarkedAssignmentByStudentId(
-        student_id,
-        period,
-        term,
-        session,
-        question_type,
-        week,
-    ) {
+        student_id: string,
+        period: string,
+        term: string,
+        session: string,
+        question_type: string,
+        week: string,
+    ): Promise<GetMarkedAssignmentAPR> {
         const { data } = await axios.get(
             `${backendAPI}/marked-assignments/${student_id}/${period}/${term}/${session}/${question_type}/${week}`,
             {

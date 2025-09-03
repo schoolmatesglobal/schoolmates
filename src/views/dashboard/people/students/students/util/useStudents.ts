@@ -57,6 +57,7 @@ export const useStudents = (searchParams?: string) => {
         select(data) {
             const sData = data.data?.map((s) => ({
                 ...s.attributes,
+                id: s.id,
             }))
             const sorted = sortArray(sData, 'id', 'asc', 'number')?.map(
                 (st, i) => ({

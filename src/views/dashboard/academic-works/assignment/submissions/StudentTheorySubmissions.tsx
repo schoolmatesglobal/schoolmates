@@ -1,10 +1,15 @@
-import { Card, Spinner } from '@/components/ui'
+import { Button, Card, Spinner } from '@/components/ui'
 import { useDesignation } from '@/utils/useDesignation'
 import { useAtom, useAtomValue } from 'jotai'
 import { useEffect, useState } from 'react'
 import { FaFlagCheckered } from 'react-icons/fa6'
-import { selectedStudentAtom, studentTheoryAnswersAtom } from './util/store'
+import {
+    selectedStudentAtom,
+    studentTheoryAnswersAtom,
+    teacherMarksAtom,
+} from './util/store'
 import { useSubmissions } from './util/useSubmissions'
+import { toastUtil } from '@/utils/toastUtil'
 
 interface StudentTheorySubmissionsProps {
     selectedWeek: string
@@ -30,14 +35,25 @@ const StudentTheorySubmissions = ({
             isLoading: isLoadingSubmitted,
             // refetch: refetchSubmittedAssignments,
         },
-        // submitTheoryAssignment: {
-        //     mutate: submitTheoryAssignment,
-        //     isPending: isPendingTheoryAssignment,
-        // },
+        getMarkedAssignmentByStudentId: {
+            data: markedAssignments,
+            isLoading: isLoadingMarked,
+            refetch: refetchMarkedAssignments,
+        },
+        submitMarkedTheoryAssignment: {
+            mutate: submitMarkedTheoryAssignment,
+            isPending: isPendingMarkedTheoryAssignment,
+        },
+        editMarkedTheoryAssignment: {
+            mutate: editMarkedTheoryAssignment,
+            isPending: isPendingEditMarkedTheoryAssignment,
+        },
+
         currentPeriod,
     } = useSubmissions()
 
     const [theoryAnswers, setTheoryAnswers] = useAtom(studentTheoryAnswersAtom)
+    const [teacherMarks, setTeacherMarks] = useAtom(teacherMarksAtom)
     const [textAnswers, setTextAnswers] = useState<Record<string, string>>({})
     const [isSubmitted, setIsSubmitted] = useState(false)
 
@@ -69,12 +85,13 @@ const StudentTheorySubmissions = ({
             setTextAnswers(prefilledText)
             setTheoryAnswers(prefilledTheory)
             setIsSubmitted(true)
-        } else if (!isSubmitted) {
+            // } else if (!isSubmitted) {
+        } else {
             setTheoryAnswers([])
             setTextAnswers({})
             setIsSubmitted(false)
         }
-    }, [submittedAssignments, setTheoryAnswers, isSubmitted])
+    }, [submittedAssignments, isSubmitted, selectedStudent?.id])
 
     // Update theory answers when text answers change
     useEffect(() => {
@@ -113,11 +130,113 @@ const StudentTheorySubmissions = ({
         }
     }, [selectedWeek, selectedSubject, selectedType, isSubmitted])
 
+    // Clear teacher marks when student changes
+    useEffect(() => {
+        setTeacherMarks({})
+    }, [selectedStudent?.id, selectedWeek, selectedSubject, selectedType])
+
+    // Prefill teacher marks from marked assignments
+    useEffect(() => {
+        if (markedAssignments && markedAssignments.length > 0) {
+            const prefilledMarks: Record<string, string> = {}
+            markedAssignments.forEach((markedAssignment) => {
+                prefilledMarks[markedAssignment.assignment_id.toString()] =
+                    markedAssignment.teacher_mark?.toString() || ''
+            })
+            setTeacherMarks(prefilledMarks)
+        } else {
+            setTeacherMarks({})
+        }
+    }, [markedAssignments, selectedStudent?.id])
+
     const handleAnswerChange = (assignmentId: string, answer: string) => {
         setTextAnswers((prev) => ({
             ...prev,
             [assignmentId]: answer,
         }))
+    }
+
+    const handleTeacherMarkChange = (
+        assignmentId: string,
+        mark: string,
+        maxMark: string,
+    ) => {
+        // Validate that the entered mark doesn't exceed the maximum mark
+        const numericMark = parseFloat(mark)
+        const numericMaxMark = parseFloat(maxMark)
+
+        if (
+            mark === '' ||
+            (numericMark >= 0 && numericMark <= numericMaxMark)
+        ) {
+            setTeacherMarks((prev) => ({
+                ...prev,
+                [assignmentId]: mark,
+            }))
+        }
+    }
+
+    const handleMarkAssignment = () => {
+        if (!assignments || assignments.length === 0) {
+            toastUtil('Error', 'No questions available to mark', 'danger')
+            return
+        }
+
+        // Prepare submission payload using theoryAnswers and teacher marks
+        const submissionPayload = assignments.map((assignment) => {
+            const markedAssignment = markedAssignments?.find(
+                (marked) => marked.assignment_id.toString() === assignment.id,
+            )
+
+            return {
+                id: markedAssignment?.id || undefined,
+                period: currentPeriod?.period || '',
+                term: currentPeriod?.term || '',
+                session: currentPeriod?.session || '',
+                assignment_id: assignment.id,
+                student_id: selectedStudent?.id || '',
+                subject_id: assignment?.subject_id,
+                question: assignment?.question,
+                question_number: assignment?.question_number,
+                question_type: 'theory',
+                question_mark: assignment?.question_mark,
+                answer: textAnswers[assignment.id] || '',
+                correct_answer: assignment?.answer,
+                submitted: 'true',
+                teacher_mark: teacherMarks[assignment.id] || '',
+                week: selectedWeek,
+            }
+        })
+
+        // Use appropriate API based on whether assignments have been marked before
+        const apiFunction = hasBeenMarked
+            ? editMarkedTheoryAssignment
+            : submitMarkedTheoryAssignment
+        // const isPending = hasBeenMarked ? isPendingEditMarkedTheoryAssignment : isPendingMarkedTheoryAssignment
+
+        apiFunction(submissionPayload, {
+            onSuccess: () => {
+                refetchMarkedAssignments()
+                toastUtil(
+                    'Success',
+                    hasBeenMarked
+                        ? 'Assignment updated successfully!'
+                        : 'Assignment marked successfully!',
+                    'success',
+                )
+                // Don't clear teacher marks after successful submission to maintain state
+            },
+            //eslint-disable-next-line
+            onError: (error: any) => {
+                const errorMessage =
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    (hasBeenMarked
+                        ? 'Failed to update assignment'
+                        : 'Failed to mark assignment')
+                toastUtil('Error', errorMessage, 'danger')
+            },
+        })
     }
 
     // const handleSubmit = () => {
@@ -168,13 +287,29 @@ const StudentTheorySubmissions = ({
     //     })
     // }
 
-    const isLoading = isLoadingAssignments || isLoadingSubmitted
+    const isLoading =
+        isLoadingAssignments || isLoadingSubmitted || isLoadingMarked
     const hasQuestions = assignments && assignments.length > 0
-    const allAnswered =
+    // const allAnswered =
+    //     hasQuestions &&
+    //     assignments.every(
+    //         (q) => textAnswers[q.id] && textAnswers[q.id].trim() !== '',
+    //     )
+
+    // Check if all teacher marks are filled
+    const allMarksEntered =
         hasQuestions &&
         assignments.every(
-            (q) => textAnswers[q.id] && textAnswers[q.id].trim() !== '',
+            (assignment) =>
+                teacherMarks[assignment.id] &&
+                teacherMarks[assignment.id].trim() !== '',
         )
+
+    // Check if assignments have been marked before
+    const hasBeenMarked = markedAssignments && markedAssignments.length > 0
+    const isMarkingInProgress = hasBeenMarked
+        ? isPendingEditMarkedTheoryAssignment
+        : isPendingMarkedTheoryAssignment
 
     if (isLoading) {
         return (
@@ -207,22 +342,46 @@ const StudentTheorySubmissions = ({
         )
     }
 
+    if (!isSubmitted) {
+        return (
+            <div className="flex-1 py-6">
+                <div className="flex flex-col items-center justify-center h-64">
+                    <div className="text-center">
+                        <h3 className="text-xl font-medium text-gray-700">
+                            No Submission
+                        </h3>
+                        <p className="text-gray-500 mt-2">
+                            {`There's no submission for the selected parameters.`}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    console.log({
+        theoryAnswers,
+        submittedAssignments,
+        sid: selectedStudent?.id,
+        isSubmitted,
+        teacherMarks,
+    })
+
     return (
         <div className="flex-1 py-6">
             <div className="space-y-4">
                 {/* Assignment Status */}
                 {isSubmitted && (
                     <Card className="bg-green-50 border-green-200">
-                        <div className="flex flex-col md:flex-row items-center p md:gap-3 md:p-4">
+                        <div className="flex flex-col md:flex-row items-center p-0 md:gap-3 md:p-0">
                             <FaFlagCheckered className="text-green-600 text-2xl" />
-                            {/* <HiCheckCircle className="text-green-600 text-xl" /> */}
                             <div>
                                 <h4 className="font-semibold text-green-800 text-center md:text-start">
-                                    Assignment Submitted
+                                    {`${selectedStudent?.firstname}
+                                    ${selectedStudent?.surname}`}
                                 </h4>
                                 <p className="text-green-600 text-sm text-center md:text-start">
-                                    {` ${selectedStudent?.firstname}{' '}
-                                    ${selectedStudent?.surname}'s Submission`}
+                                    Theory Assignment Submitted
                                 </p>
                             </div>
                         </div>
@@ -230,16 +389,16 @@ const StudentTheorySubmissions = ({
                 )}
 
                 {/* Total Questions and Marks Display */}
-                <div className="flex items-center gap-4 mb-6">
+                <div className="flex justify-between items-center gap-4 mb-6">
                     <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 md:gap-3">
                             {/* Total Questions */}
                             <div className="text-center">
                                 <div className="text-2xl font-bold text-blue-800">
-                                    {assignments.length}
+                                    {assignments?.length || 0}
                                 </div>
-                                <div className="text-xs text-blue-800 font-medium">
-                                    Questions
+                                <div className="text-[12px]/[13px] md:text-[14px] text-blue-800 font-medium">
+                                    Total Questions
                                 </div>
                             </div>
                             {/* Divider */}
@@ -247,7 +406,7 @@ const StudentTheorySubmissions = ({
                             {/* Total Marks */}
                             <div className="text-center">
                                 <div className="text-2xl font-bold text-blue-800">
-                                    {assignments.reduce(
+                                    {assignments?.reduce(
                                         (total, assignment) =>
                                             total +
                                             parseInt(
@@ -257,12 +416,54 @@ const StudentTheorySubmissions = ({
                                         0,
                                     )}
                                 </div>
-                                <div className="text-xs text-blue-800 font-medium">
+                                <div className="text-[12px]/[13px] md:text-[14px] text-blue-800 font-medium">
                                     Total Marks
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    {/* Student Score Display */}
+                    {isSubmitted && (
+                        <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
+                            <div className="text-center">
+                                <div className="text-2xl font-bold text-blue-800">
+                                    {(() => {
+                                        // Calculate student's score based on teacher marks
+                                        let studentScore = 0
+                                        const totalMarks =
+                                            assignments?.reduce(
+                                                (total, assignment) =>
+                                                    total +
+                                                    parseInt(
+                                                        assignment?.question_mark ||
+                                                            '0',
+                                                    ),
+                                                0,
+                                            ) || 0
+
+                                        // Sum up teacher marks
+                                        assignments?.forEach((assignment) => {
+                                            const teacherMark =
+                                                teacherMarks[assignment.id]
+                                            if (
+                                                teacherMark &&
+                                                teacherMark.trim() !== ''
+                                            ) {
+                                                studentScore +=
+                                                    parseFloat(teacherMark)
+                                            }
+                                        })
+
+                                        return `${studentScore}/${totalMarks}`
+                                    })()}
+                                </div>
+                                <div className="text-[12px]/[13px] md:text-[14px] text-blue-800 font-medium">
+                                    Student Score
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 {/* Questions */}
@@ -292,7 +493,7 @@ const StudentTheorySubmissions = ({
                                     placeholder="Type your answer here..."
                                     rows={4}
                                     className="w-full border rounded-[10px] p-[10px]"
-                                    disabled={isSubmitted}
+                                    disabled={true}
                                     onChange={(e) =>
                                         handleAnswerChange(
                                             assignment.id,
@@ -301,27 +502,55 @@ const StudentTheorySubmissions = ({
                                     }
                                 />
                             </div>
+
+                            {/* Teacher Mark Input */}
+                            <div className="space-y-2 mt-4">
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Teacher Mark (out of{' '}
+                                    {assignment?.question_mark}):
+                                </label>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    max={assignment?.question_mark || '0'}
+                                    step="0.1"
+                                    value={teacherMarks[assignment.id] || ''}
+                                    placeholder="Enter mark"
+                                    className="w-full md:max-w-[200px] border rounded-[10px] p-[10px]"
+                                    onChange={(e) =>
+                                        handleTeacherMarkChange(
+                                            assignment.id,
+                                            e.target.value,
+                                            assignment?.question_mark || '0',
+                                        )
+                                    }
+                                />
+                            </div>
                         </div>
                     </Card>
                 ))}
 
-                {/* Submit Button */}
-                {/* {!isSubmitted && (
+                {/* Mark Assignment Button */}
+                {
                     <div className="flex justify-center pt-6">
                         <Button
                             variant="solid"
                             size="lg"
-                            disabled={!allAnswered || isPendingTheoryAssignment}
-                            loading={isPendingTheoryAssignment}
+                            disabled={!allMarksEntered || isMarkingInProgress}
+                            loading={isMarkingInProgress}
                             className="px-8 py-3"
-                            // onClick={handleSubmit}
+                            onClick={handleMarkAssignment}
                         >
-                            {isPendingTheoryAssignment
-                                ? 'Submitting...'
-                                : 'Submit Assignment'}
+                            {isMarkingInProgress
+                                ? hasBeenMarked
+                                    ? 'Updating...'
+                                    : 'Marking...'
+                                : hasBeenMarked
+                                  ? 'Update Assignment'
+                                  : 'Mark Assignment'}
                         </Button>
                     </div>
-                )} */}
+                }
             </div>
         </div>
     )

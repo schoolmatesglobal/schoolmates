@@ -1411,3 +1411,38 @@ export type GetSubmittedAssignmentAPR = {
     message: string
     data: GetSubmittedAssignmentD[]
 }
+
+/////// getMarkedAssignmentByStudentId
+export type GetMarkedAssignmentAttributes = {
+    sch_id: string
+    campus: string
+    period: string
+    term: string
+    session: string
+    student_id: string
+    subject_id: string
+    assignment_id: string
+    question_type: string
+    question: string
+    question_number: string
+    answer: string
+    correct_answer: string
+    submitted: string
+    mark: string
+    teacher_mark: string
+    total_question: string
+    question_mark: string
+    total_mark: string
+    week: string
+}
+
+export type GetMarkedAssignmentD = {
+    id: string
+    attributes: GetMarkedAssignmentAttributes
+}
+
+export type GetMarkedAssignmentAPR = {
+    status: boolean
+    message: string
+    data: GetMarkedAssignmentD[]
+}

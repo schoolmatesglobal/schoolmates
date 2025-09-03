@@ -36,3 +36,6 @@ export const studentObjectiveAnswersAtom = atom<any[]>([])
 // Student answer atoms for theory questions
 //eslint-disable-next-line
 export const studentTheoryAnswersAtom = atom<any[]>([])
+
+// Teacher marks for theory questions
+export const teacherMarksAtom = atom<Record<string, string>>({})

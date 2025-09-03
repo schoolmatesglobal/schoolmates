@@ -102,18 +102,13 @@ const StudentTheoryQuestions = ({
         setTheoryAnswers,
     ])
 
-     // Clear objectiveAnswers when selection parameters change (only if not submitted)
+    // Clear objectiveAnswers when selection parameters change (only if not submitted)
     useEffect(() => {
         if (!isSubmitted) {
             setTheoryAnswers([])
             // setSelectedAnswers({})
         }
-    }, [
-        selectedWeek,
-        selectedSubject,
-        selectedType,
-        isSubmitted,
-    ])
+    }, [selectedWeek, selectedSubject, selectedType, isSubmitted])
 
     const handleAnswerChange = (assignmentId: string, answer: string) => {
         setTextAnswers((prev) => ({
@@ -249,7 +244,11 @@ const StudentTheoryQuestions = ({
                                 <div className="text-2xl font-bold text-blue-800">
                                     {assignments.reduce(
                                         (total, assignment) =>
-                                            total + parseInt(assignment?.question_mark || '0'),
+                                            total +
+                                            parseInt(
+                                                assignment?.question_mark ||
+                                                    '0',
+                                            ),
                                         0,
                                     )}
                                 </div>
@@ -307,9 +306,7 @@ const StudentTheoryQuestions = ({
                         <Button
                             variant="solid"
                             size="lg"
-                            disabled={
-                                !allAnswered || isPendingTheoryAssignment
-                            }
+                            disabled={!allAnswered || isPendingTheoryAssignment}
                             loading={isPendingTheoryAssignment}
                             className="px-8 py-3"
                             onClick={handleSubmit}
