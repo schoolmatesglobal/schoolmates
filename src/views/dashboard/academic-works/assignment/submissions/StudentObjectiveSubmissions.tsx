@@ -429,6 +429,9 @@ const StudentObjectiveSubmissions = ({
                                                 {isSubmitted && isCorrect && (
                                                     <HiCheckCircle className="text-green-600 text-lg" />
                                                 )}
+                                                {isSubmitted && !isCorrect && isSelected && (
+                                                    <HiCheckCircle className="text-gray-600 text-lg" />
+                                                )}
                                             </label>
                                         )
                                     })}

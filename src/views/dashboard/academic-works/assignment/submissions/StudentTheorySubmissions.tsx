@@ -149,12 +149,12 @@ const StudentTheorySubmissions = ({
         }
     }, [markedAssignments, selectedStudent?.id])
 
-    const handleAnswerChange = (assignmentId: string, answer: string) => {
-        setTextAnswers((prev) => ({
-            ...prev,
-            [assignmentId]: answer,
-        }))
-    }
+    // const handleAnswerChange = (assignmentId: string, answer: string) => {
+    //     setTextAnswers((prev) => ({
+    //         ...prev,
+    //         [assignmentId]: answer,
+    //     }))
+    // }
 
     const handleTeacherMarkChange = (
         assignmentId: string,
@@ -472,41 +472,42 @@ const StudentTheorySubmissions = ({
                         key={assignment.id}
                         className="shadow-sm hover:shadow-md transition-shadow duration-200"
                     >
-                        <div className="space-y-4">
+                        <div className="">
                             {/* Question */}
-                            <div>
+                            <div className="mb-[8px]">
                                 <h4 className="font-medium text-lg text-gray-900 mb-4">
                                     {index + 1}. {assignment?.question}
                                 </h4>
-                                <div className="text-sm text-blue-700 font-medium mb-4">
+                                <div className="text-sm text-blue-700 font-medium mb-2">
                                     {assignment?.question_mark} mark(s)
+                                </div>
+                                {/* Correct Answer Display */}
+                                <div className="bg-green-50 border border-green-200 rounded-lg p-2 md:p-3 mb-0">
+                                    <div className="text-sm font-semibold text-green-800 mb-1">
+                                        Correct Answer:
+                                    </div>
+                                    <div className="text-sm text-green-700">
+                                        {assignment?.answer ||
+                                            'No correct answer provided'}
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* Answer Input */}
-                            <div className="space-y-2">
-                                <label className="block text-sm font-medium text-gray-700">
-                                    Answer:
-                                </label>
-                                <textarea
-                                    value={textAnswers[assignment.id] || ''}
-                                    placeholder="Type your answer here..."
-                                    rows={4}
-                                    className="w-full border rounded-[10px] p-[10px]"
-                                    disabled={true}
-                                    onChange={(e) =>
-                                        handleAnswerChange(
-                                            assignment.id,
-                                            e.target.value,
-                                        )
-                                    }
-                                />
+                            {/* Student Answer Display */}
+                            <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 md:p-3 mb-4">
+                                <div className="text-sm font-semibold text-gray-800 mb-1">
+                                    Student Answer:
+                                </div>
+                                <div className="text-sm text-gray-700 whitespace-pre-wrap">
+                                    {textAnswers[assignment.id] ||
+                                        'No answer provided'}
+                                </div>
                             </div>
 
                             {/* Teacher Mark Input */}
                             <div className="space-y-2 mt-4">
-                                <label className="block text-sm font-medium text-gray-700">
-                                    Teacher Mark (out of{' '}
+                                <label className="block text-sm font-semibold text-gray-700">
+                                    Mark ({teacherMarks[assignment.id] || '0'} out of{' '}
                                     {assignment?.question_mark}):
                                 </label>
                                 <input
