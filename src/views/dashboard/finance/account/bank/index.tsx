@@ -1,17 +1,17 @@
 import { AdaptiveCard, Container } from '@/components/shared'
-import PreschoolsListActions from './components/PreschoolsListActions'
-import PreschoolsListTable from './components/PreschoolsListTable'
+import BankListActions from './components/BankListActions'
+import BankListTable from './components/BankListTable'
 
-const PreschoolsPage = () => {
+const BankPage = () => {
     return (
         <div>
             <Container>
                 <AdaptiveCard>
                     <div className="flex flex-col gap-4">
                         <div className="mb-3 flex flex-col md:flex-row md:items-center md:justify-end gap-2">
-                            <PreschoolsListActions />
+                            <BankListActions />
                         </div>
-                        <PreschoolsListTable />
+                        <BankListTable />
                     </div>
                 </AdaptiveCard>
             </Container>
@@ -19,4 +19,4 @@ const PreschoolsPage = () => {
     )
 }
 
-export default PreschoolsPage
+export default BankPage

@@ -13,6 +13,7 @@ import {
     recommendedSearch4,
     recommendedSearch44,
     recommendedSearch5,
+    recommendedSearchAccount,
     searchQueryPoolData,
     searchQueryPoolData11,
     searchQueryPoolData2,
@@ -22,6 +23,7 @@ import {
     searchQueryPoolData4,
     searchQueryPoolData44,
     searchQueryPoolData5,
+    searchQueryPoolDataAccount,
 } from '@/mock/data/commonData'
 import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
@@ -112,6 +114,8 @@ const _Search = ({ className }: { className?: string }) => {
             return recommendedSearch5
         } else if (role === 'student') {
             return isPreSchool ? recommendedSearch33 : recommendedSearch3
+        } else if (role === 'account') {
+            return recommendedSearchAccount
         } else {
             return isPreSchool ? recommendedSearch11 : recommendedSearch
         }
@@ -165,6 +169,8 @@ const _Search = ({ className }: { className?: string }) => {
                 return searchQueryPoolData5
             } else if (role === 'student') {
                 return isPreSchool ? searchQueryPoolData33 : searchQueryPoolData3
+            } else if (role === 'account') {
+                return searchQueryPoolDataAccount
             } else {
                 return isPreSchool ? searchQueryPoolData11 : searchQueryPoolData
             }

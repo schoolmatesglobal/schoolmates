@@ -15,6 +15,7 @@ import {
     STUDENT,
     SUPERADMIN,
     TEACHER,
+    ACCOUNT,
 } from '@/constants/roles.constant'
 
 import type { NavigationTree } from '@/@types/navigation'
@@ -721,6 +722,58 @@ const navigationConfig: NavigationTree[] = [
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                ],
+            },
+        ],
+    },
+
+    // Finance
+    {
+        key: 'finance',
+        path: '',
+        title: 'Finance',
+        translateKey: 'nav.finance',
+        icon: '',
+        type: NAV_ITEM_TYPE_TITLE,
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        subMenu: [
+            // Account
+            {
+                key: 'account',
+                path: '',
+                title: 'Account',
+                translateKey: 'nav.account',
+                icon: 'account',
+                type: NAV_ITEM_TYPE_COLLAPSE,
+                authority: [ACCOUNT],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [
+                    ENTERPRISEPLAN,
+                    PREMIUMPLAN,
+                    STANDARDPLAN,
+                    STARTERPLAN,
+                ],
+                subMenu: [
+                    // Bank
+                    {
+                        key: 'account.bank',
+                        path: `finance/account/bank`,
+                        title: 'Bank',
+                        translateKey: 'nav.account.bank',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ACCOUNT],
                         authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,

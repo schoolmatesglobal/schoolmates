@@ -23,6 +23,7 @@ import {
     GetAllStudentsAPR,
     GetAllSubjectsAPR,
     GetAssignmentAPR,
+    GetBankListAPR,
     GetBroadSheetAPR,
     GetCummulativeScoreAPR,
     GetCurrentAcademicPeriodAPR,
@@ -1975,6 +1976,49 @@ class APIServices extends Helpers {
                 },
             },
         )
+
+        return data
+    }
+
+    /////ACCOUNT ///////
+    async getBankList(): Promise<GetBankListAPR> {
+        const { data } = await axios.get(`${backendAPI}/bank`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+        return data
+    }
+
+    async postBank({ body }) {
+        const { data } = await axios.post(`${backendAPI}/bank`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+        return data
+    }
+
+    async deleteBank(id) {
+        const { data } = await axios.delete(`${backendAPI}/bank/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateBank({ id, ...body }) {
+        const { data } = await axios.patch(`${backendAPI}/bank/${id}`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
 
         return data
     }

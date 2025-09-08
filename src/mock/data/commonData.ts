@@ -87,6 +87,22 @@ export const searchQueryPoolData = [
         categoryTitle: 'Home',
     },
     {
+        key: 'school-setup.campus',
+        path: `school/school-setup/campus`,
+        title: 'Campus',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'school-setup.department',
+        path: `school/school-setup/department`,
+        title: 'Department',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
         key: 'school-setup.classes',
         path: `school/school-setup/classes`,
         title: 'Classes',
@@ -167,6 +183,14 @@ export const searchQueryPoolData = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'academic-setup.comments',
+        path: `school/academic-setup/comments`,
+        title: 'Comments',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
         key: 'people.staffs.director-details',
         path: `people/staffs/director-details`,
         title: 'Director Of Studies',
@@ -214,6 +238,34 @@ export const searchQueryPoolData = [
         category: 'Results',
         categoryTitle: 'Results',
     },
+    // {
+    //     key: 'account.bank',
+    //     path: `finance/account/bank`,
+    //     title: 'Bank',
+    //     icon: 'account',
+    //     category: 'Finance',
+    //     categoryTitle: 'Finance',
+    // },
+]
+
+// For ACCOUNT authority users (Finance)
+export const searchQueryPoolDataAccount = [
+    {
+        key: 'home',
+        path: '/home',
+        title: 'Home',
+        icon: 'home',
+        category: 'Home',
+        categoryTitle: 'Home',
+    },
+    {
+        key: 'account.bank',
+        path: `finance/account/bank`,
+        title: 'Bank',
+        icon: 'account',
+        category: 'Finance',
+        categoryTitle: 'Finance',
+    },
 ]
 
 // For Admin (Preschool)
@@ -225,6 +277,14 @@ export const searchQueryPoolData11 = [
         icon: 'home',
         category: 'Home',
         categoryTitle: 'Home',
+    },
+    {
+        key: 'school-setup.preschools',
+        path: `school/school-setup/preschools`,
+        title: 'Preschools',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
     },
     {
         key: 'academic-setup.academic-dates',
@@ -299,6 +359,14 @@ export const searchQueryPoolData11 = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'academic-setup.comments',
+        path: `school/academic-setup/comments`,
+        title: 'Comments',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
         key: 'people.staffs.director-details',
         path: `people/staffs/director-details`,
         title: 'Director Of Studies',
@@ -313,6 +381,22 @@ export const searchQueryPoolData11 = [
         icon: 'groupSingleMenu',
         category: 'Staffs',
         categoryTitle: 'Staffs',
+    },
+    {
+        key: 'people.staffs.attendance',
+        path: `people/staffs/attendance`,
+        title: 'Attendance',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
+        key: 'people.students.students',
+        path: `people/students/students`,
+        title: 'Students',
+        icon: 'groupSingleMenu',
+        category: 'Students',
+        categoryTitle: 'Students',
     },
     {
         key: 'results.view',
@@ -455,6 +539,22 @@ export const searchQueryPoolData4 = [
         categoryTitle: 'Home',
     },
     {
+        key: 'school-setup.campus',
+        path: `school/school-setup/campus`,
+        title: 'Campus',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'school-setup.department',
+        path: `school/school-setup/department`,
+        title: 'Department',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
         key: 'school-setup.classes',
         path: `school/school-setup/classes`,
         title: 'Classes',
@@ -551,6 +651,22 @@ export const searchQueryPoolData4 = [
         categoryTitle: 'Staffs',
     },
     {
+        key: 'people.staffs.attendance',
+        path: `people/staffs/attendance`,
+        title: 'Attendance',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
+        key: 'people.students.students',
+        path: `people/students/students`,
+        title: 'Students',
+        icon: 'groupSingleMenu',
+        category: 'Students',
+        categoryTitle: 'Students',
+    },
+    {
         key: 'results.view',
         path: `academic-works/results/view`,
         title: 'View',
@@ -577,6 +693,22 @@ export const searchQueryPoolData44 = [
         icon: 'home',
         category: 'Home',
         categoryTitle: 'Home',
+    },
+    {
+        key: 'school-setup.campus',
+        path: `school/school-setup/campus`,
+        title: 'Campus',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
+    },
+    {
+        key: 'school-setup.department',
+        path: `school/school-setup/department`,
+        title: 'Department',
+        icon: 'schoolSetup',
+        category: 'School Setup',
+        categoryTitle: 'School Setup',
     },
     {
         key: 'school-setup.preschools',
@@ -606,6 +738,38 @@ export const searchQueryPoolData44 = [
         key: 'academic-setup.assign-preschool-subjects',
         path: `school/academic-setup/assign-preschool-subjects`,
         title: 'Assign Preschool Subjects',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.score-settings',
+        path: `school/academic-setup/score-settings`,
+        title: 'Score Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.grading-settings',
+        path: 'school/academic-setup/grading-settings',
+        title: 'Grading Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.sheet-settings',
+        path: `school/academic-setup/sheet-settings`,
+        title: 'Sheet Settings',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
+        key: 'academic-setup.grade-point',
+        path: `school/academic-setup/grade-point`,
+        title: 'Grade Point',
         icon: 'academicSetup',
         category: 'Academic Setup',
         categoryTitle: 'Academic Setup',
@@ -791,6 +955,14 @@ export const searchQueryPoolData5 = [
         categoryTitle: 'Academic Setup',
     },
     {
+        key: 'academic-setup.comments',
+        path: `school/academic-setup/comments`,
+        title: 'Comments',
+        icon: 'academicSetup',
+        category: 'Academic Setup',
+        categoryTitle: 'Academic Setup',
+    },
+    {
         key: 'people.staffs.director-details',
         path: `people/staffs/director-details`,
         title: 'Director Of Studies',
@@ -805,6 +977,22 @@ export const searchQueryPoolData5 = [
         icon: 'groupSingleMenu',
         category: 'Staffs',
         categoryTitle: 'Staffs',
+    },
+    {
+        key: 'people.staffs.attendance',
+        path: `people/staffs/attendance`,
+        title: 'Attendance',
+        icon: 'groupSingleMenu',
+        category: 'Staffs',
+        categoryTitle: 'Staffs',
+    },
+    {
+        key: 'people.students.students',
+        path: `people/students/students`,
+        title: 'Students',
+        icon: 'groupSingleMenu',
+        category: 'Students',
+        categoryTitle: 'Students',
     },
     {
         key: 'results.view',
@@ -822,6 +1010,14 @@ export const searchQueryPoolData5 = [
         category: 'Results',
         categoryTitle: 'Results',
     },
+    // {
+    //     key: 'account.bank',
+    //     path: `finance/account/bank`,
+    //     title: 'Bank',
+    //     icon: 'account',
+    //     category: 'Finance',
+    //     categoryTitle: 'Finance',
+    // },
 ]
 
 
@@ -1049,10 +1245,42 @@ export const recommendedSearch2: SearchResult[] = [
                 category: 'Results',
                 categoryTitle: 'Results',
             },
+            // {
+            //     key: 'account.bank',
+            //     path: 'finance/account/bank',
+            //     title: 'Bank',
+            //     icon: 'account',
+            //     category: 'Finance',
+            //     categoryTitle: 'Finance',
+            // },
         ],
     },
 ]
-// For Teacher (preschool)
+// For ACCOUNT authority users (Finance) - Recommended Search
+export const recommendedSearchAccount: SearchResult[] = [
+    {
+        title: 'Recommended',
+        data: [
+            {
+                key: 'home',
+                path: '/home',
+                title: 'Home',
+                icon: 'home',
+                category: 'Home',
+                categoryTitle: 'Home',
+            },
+            {
+                key: 'account.bank',
+                path: 'finance/account/bank',
+                title: 'Bank',
+                icon: 'account',
+                category: 'Finance',
+                categoryTitle: 'Finance',
+            },
+        ],
+    },
+]
+
 export const recommendedSearch22: SearchResult[] = [
     {
         title: 'Recommended',

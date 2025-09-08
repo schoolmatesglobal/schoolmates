@@ -3,6 +3,7 @@ import authRoute from './authRoute'
 import othersRoute from './othersRoute'
 import type { Routes } from '@/@types/routes'
 import {
+    ACCOUNT,
     ADMIN,
     ELEMENTARY,
     ENTERPRISEPLAN,
@@ -204,6 +205,59 @@ export const protectedRoutes: Routes = [
             header: {
                 title: 'Edit Class',
                 description: 'Update class details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // Bank
+    {
+        key: 'account.bank',
+        path: 'finance/account/bank',
+        component: lazy(() => import('@/views/dashboard/finance/account/bank')),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Bank',
+                description: 'Bank settings',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'account.bank.bank-create',
+        path: 'finance/account/bank/bank-create',
+        component: lazy(
+            () => import('@/views/dashboard/finance/account/bank/bank-create'),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Bank',
+                description: 'Create bank details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'account.bank.bank-edit',
+        path: 'finance/account/bank/:id',
+        component: lazy(
+            () => import('@/views/dashboard/finance/account/bank/bank-edit'),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Bank',
+                description: 'Update bank details',
                 contained: true,
             },
             footer: false,

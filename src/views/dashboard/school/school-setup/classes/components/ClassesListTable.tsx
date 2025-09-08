@@ -160,6 +160,7 @@ const ClassesListTable = () => {
             setSelectedRows([])
         }
     }
+
     const handleSort = (
         sort: { order: '' | 'asc' | 'desc'; key: string | number } | undefined,
     ) => {
@@ -167,8 +168,10 @@ const ClassesListTable = () => {
         newTableData.sort = sort
         handleSetTableData(newTableData)
     }
+
     const allFetching =
         getClasses.isFetching || postClassPending || updateClassPending
+    
     useEffect(() => {
         if (!isMounted.current) {
             isMounted.current = true

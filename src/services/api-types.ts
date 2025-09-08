@@ -1446,3 +1446,44 @@ export type GetMarkedAssignmentAPR = {
     message: string
     data: GetMarkedAssignmentD[]
 }
+
+/////// getBankList
+export type GetBankListAttributes = {
+    bank_name: string
+    account_name: string
+    opening_balance: string
+    account_number: string
+    account_purpose: string
+}
+
+export type GetBankListD = {
+    id: string
+    attributes: GetBankListAttributes
+    //eslint-disable-next-line
+    payments: any[]
+}
+
+export type GetBankListAPR = {
+    status: string
+    message: string
+    data: GetBankListD[]
+}
+
+export type PostBankPayload = {
+    bank_name: string
+    account_name: string
+    opening_balance: string
+    account_number: string
+    account_purpose: string
+}
+
+export type UpdateBankPayload = PostBankPayload & {
+    id: string
+}
+
+export type BankAPR = {
+    status: boolean
+    message: string
+    //eslint-disable-next-line
+    data?: any
+}
