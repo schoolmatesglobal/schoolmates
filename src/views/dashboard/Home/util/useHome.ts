@@ -31,13 +31,73 @@ export const useHome = () => {
         },
     })
 
+    const getAllExpectedIncome = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_EXPECTED_INCOME'],
+        queryFn: apiServices.getAllExpectedIncome,
+        enabled: true,
+        select: (data) => {
+            return data?.data || 0
+        },
+    })
+
+    const getAllReceivedIncome = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_RECEIVED_INCOME'],
+        queryFn: apiServices.getAllReceivedIncome,
+        enabled: true,
+        select: (data) => {
+            return data?.data || 0
+        },
+    })
+
+    const getAllAccountBalances = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_ACCOUNT_BALANCES'],
+        queryFn: apiServices.getAllAccountBalances,
+        enabled: true,
+        select: (data) => {
+            return data?.data || 0
+        },
+    })
+
+    const getAllDiscounts = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_DISCOUNTS'],
+        queryFn: apiServices.getAllDiscounts,
+        enabled: true,
+        select: (data) => {
+            return data?.data || 0
+        },
+    })
+
+    const getAllExpenses = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_EXPENSES'],
+        queryFn: apiServices.getAllExpenses,
+        enabled: true,
+        select: (data) => {
+            return data?.data || 0
+        },
+    })
+
     useAutoSignOutOn401([
         getCurrentAcademicPeriod.error,
         getSchoolPopulation.error,
+        getAllExpectedIncome.error,
+        getAllReceivedIncome.error,
+        getAllAccountBalances.error,
+        getAllDiscounts.error,
+        getAllExpenses.error,
     ])
 
     return {
         getCurrentAcademicPeriod,
         getSchoolPopulation,
+        getAllExpectedIncome,
+        getAllReceivedIncome,
+        getAllAccountBalances,
+        getAllDiscounts,
+        getAllExpenses,
     }
 }

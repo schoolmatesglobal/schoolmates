@@ -1487,3 +1487,10 @@ export type BankAPR = {
     //eslint-disable-next-line
     data?: any
 }
+
+//////// getAllExpectedIncome
+export type GetAllExpectedIncomeAPR = {
+    status: string
+    message: string
+    data: number
+}

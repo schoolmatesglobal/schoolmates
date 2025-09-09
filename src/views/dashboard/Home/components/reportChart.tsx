@@ -1,14 +1,17 @@
 import Chart from '@/components/shared/Chart'
 import Spinner from '@/components/ui/Spinner'
 import { GetSchoolPopulationD } from '@/services/api-types'
+import classNames from '@/utils/classNames'
 import { BiFemale, BiMale } from 'react-icons/bi'
 
 const ReportChart = ({
     loading,
     data: studentData,
+    className,
 }: {
     loading: boolean
     data?: GetSchoolPopulationD
+    className?: string
 }) => {
     const COLOR_1 = '#2a85ff'
     const COLOR_2 = '#7cbc7d'
@@ -57,7 +60,8 @@ const ReportChart = ({
                 : 0,
             studentData?.students?.total
                 ? Math.round(
-                      (studentData.students.female / studentData.students.total) *
+                      (studentData.students.female /
+                          studentData.students.total) *
                           100 *
                           10,
                   ) / 10
@@ -71,32 +75,52 @@ const ReportChart = ({
 
     return (
         <div>
-            <div className="flex items-center justify-between mb-4 md:mb-0">
+            {/* <div className="flex items-center justify-between mb-4 md:mb-0">
                 <h4>Students</h4>
+            </div> */}
+            <div className="mb-6">
+                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-2">
+                    Students
+                </h3>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">
+                    Comprehensive students statistics
+                </p>
             </div>
             {!loading && (
-                <div className="">
-                    <div className="mt-0 flex justify-center gap-12 mx-auto">
+                <div
+                    className={classNames(
+                        'flex flex-col lg:flex-row lg:items-center lg:justify-between w-full',
+                        className,
+                    )}
+                >
+                    <div className="mt-0 flex justify-center gap-6 mx-auto">
                         <div className="flex flex-col items-center justify-center gap-2">
-                            <BiMale className={`text-[60px] text-[#2a85ff]`} />
+                            <div className="bg-[#2a85ff]/10 p-2 rounded-full">
+                                <BiMale
+                                    className={`text-[60px] text-[#2a85ff]`}
+                                />
+                            </div>
                             <div className="text-center">
                                 <span>Boys</span>
                                 <h4>{studentGenderData.series[0]}</h4>
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center gap-2">
-                            <BiFemale
-                                className={`text-[60px] text-[#f48739]`}
-                            />
+                            <div className="bg-[#f48739]/10 p-2 rounded-full">
+                                <BiFemale
+                                    className={`text-[60px] text-[#f48739]`}
+                                />
+                            </div>
                             <div className="text-center">
                                 <span>Girls</span>
                                 <h4>{studentGenderData.series[1]}</h4>
                             </div>
                         </div>
                     </div>
-                    <div className="mt-0">
+                    <div className="mt-0 flex justify-center lg:justify-end items-center w-full">
                         <Chart
-                            height={280}
+                            height={200}
+                            width={200}
                             series={studentGenderData.series}
                             customOptions={{
                                 colors: [COLORS[0], COLORS[6]],
@@ -150,7 +174,7 @@ const ReportChart = ({
                 </div>
             )}
             {loading && (
-                <div className="flex items-center justify-center min-h-[200px]">
+                <div className="flex items-center justify-center min-h-[250px]">
                     <Spinner size={40} />
                 </div>
             )}

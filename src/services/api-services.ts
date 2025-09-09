@@ -19,6 +19,7 @@ import {
     GetAllCampusesAPR,
     GetAllClassesAPR,
     GetAllDepartmentListAPR,
+    GetAllExpectedIncomeAPR,
     GetAllStaffsAPR,
     GetAllStudentsAPR,
     GetAllSubjectsAPR,
@@ -2014,6 +2015,61 @@ class APIServices extends Helpers {
 
     async updateBank({ id, ...body }) {
         const { data } = await axios.patch(`${backendAPI}/bank/${id}`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllExpectedIncome(): Promise<GetAllExpectedIncomeAPR> {
+        const { data } = await axios.get(`${backendAPI}/expectedincome`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllReceivedIncome(): Promise<GetAllExpectedIncomeAPR> {
+        const { data } = await axios.get(`${backendAPI}/receivedincome`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllAccountBalances(): Promise<GetAllExpectedIncomeAPR> {
+        const { data } = await axios.get(`${backendAPI}/accountbalance`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllDiscounts(): Promise<GetAllExpectedIncomeAPR> {
+        const { data } = await axios.get(`${backendAPI}/discount`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getAllExpenses(): Promise<GetAllExpectedIncomeAPR> {
+        const { data } = await axios.get(`${backendAPI}/totalexpense`, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,
