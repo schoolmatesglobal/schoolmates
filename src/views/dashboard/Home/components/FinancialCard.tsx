@@ -16,12 +16,14 @@ const FinancialCard = ({
     className?: string
 }) => {
     return (
-        <div className={classNames(
-            'flex items-center justify-between p-4 bg-gradient-to-r rounded-lg border transition-all duration-300 hover:shadow-lg hover:scale-[1.02]',
-            className
-        )}>
+        <div
+            className={classNames(
+                'flex items-center justify-between p-4 bg-gradient-to-r rounded-lg border transition-all duration-300 hover:shadow-lg hover:scale-[1.02]',
+                className,
+            )}
+        >
             <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center h-10 w-10 rounded-lg text-white">
+                <div className="hidden  md:flex items-center justify-center h-10 w-10 rounded-lg text-white">
                     {Icon}
                 </div>
                 <div>
@@ -31,7 +33,8 @@ const FinancialCard = ({
             </div>
             <div className="text-right">
                 <p className="text-lg font-bold">
-                    ₦<NumericFormat
+                    ₦
+                    <NumericFormat
                         displayType="text"
                         value={value || 0}
                         thousandSeparator={true}

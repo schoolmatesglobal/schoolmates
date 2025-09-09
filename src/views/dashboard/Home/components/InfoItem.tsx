@@ -10,7 +10,7 @@ const InfoItem = ({
     Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
 }) => {
     return (
-        <div className="flex group items-center gap-3 px-2 pb-[10px] bg-white border-b ">
+        <div className="flex group items-center gap-3 md:px-2 pb-[10px] bg-white border-b ">
             {Icon && (
                 <Icon className="text-[30px] text-blue-900 flex-shrink-0 group-hover:scale-[0.8] duration-300" />
             )}
