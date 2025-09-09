@@ -27,11 +27,10 @@ const PrincipalHome = () => {
                     <Card className="p-2 lg:p-4 bg-white">
                         <div className="mb-6">
                             <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-2">
-                                Academic Setup
+                                Academic Update
                             </h3>
                             <p className="text-slate-600 dark:text-slate-400 text-sm">
-                                Configure student imports, calendar, time table
-                                etc.
+                                View my class, assignment, time table etc.
                             </p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
