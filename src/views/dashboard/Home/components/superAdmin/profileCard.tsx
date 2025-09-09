@@ -19,6 +19,7 @@ import { useHome } from '../../util/useHome'
 import InfoItem from '../InfoItem'
 import { toSentenceCase } from '@/utils/logics'
 import OnlinePing from '../OnlinePing'
+import classNames from '@/utils/classNames'
 // import { useHome } from '../util/useHome'
 // import SummaryRow from './SummaryRow'
 
@@ -84,7 +85,12 @@ const ProfileCard = () => {
                             <Avatar
                                 size={smaller.lg ? 120 : 160}
                                 {...avatarProps}
-                                className="relative bg-black/50 ring-4 ring-white shadow-xl hover:shadow-3xl transition-all duration-300 hover:scale-[1.05] border-2 border-white/50"
+                                className={classNames(
+                                    'relative ring-4  ring-white  shadow-xl hover:shadow-3xl transition-all duration-300 hover:scale-[1.05] border-2 border-white',
+                                    {
+                                        'bg-primary': !user?.image,
+                                    },
+                                )}
                             />
                             <OnlinePing />
                         </div>

@@ -18,6 +18,7 @@ import { useHome } from '../../util/useHome'
 import InfoItem from '../InfoItem'
 import { toSentenceCase } from '@/utils/logics'
 import { FaSchool } from 'react-icons/fa6'
+import classNames from '@/utils/classNames'
 
 const ProfileCard = () => {
     // const user = useSessionUser((state) => state.user)
@@ -61,7 +62,7 @@ const ProfileCard = () => {
                         <h4 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white line-clamp-1">
                             Welcome {user?.surname || 'User'}
                         </h4>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mt-0">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-0">
                             {`Principal's Dashboard`}
                         </p>
                     </div>
@@ -81,7 +82,12 @@ const ProfileCard = () => {
                             <Avatar
                                 size={smaller.lg ? 120 : 160}
                                 {...avatarProps}
-                                className="bg-primary ring-4 ring-primary/20 shadow-lg"
+                                className={classNames(
+                                    'relative ring-4  ring-white  shadow-xl hover:shadow-3xl transition-all duration-300 hover:scale-[1.05] border-2 border-white',
+                                    {
+                                        'bg-primary': !user?.image,
+                                    },
+                                )}
                             />
                         </div>
                     </div>
