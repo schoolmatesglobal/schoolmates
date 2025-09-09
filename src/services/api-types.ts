@@ -1494,3 +1494,23 @@ export type GetAllExpectedIncomeAPR = {
     message: string
     data: number
 }
+
+/////// getFeeList
+export type GetFeeListD = {
+    sch_id: string
+    campus: string
+    feetype: string
+    amount: string
+    term: string
+    fee_status: string
+    category: string
+}
+
+export type GetFeeListAPR = {
+    status: string
+    message: string
+    data: {
+        id: string
+        attributes: GetFeeListD
+    }[]
+}

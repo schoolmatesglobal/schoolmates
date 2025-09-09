@@ -33,6 +33,7 @@ import {
     GetDynamicResultAPR,
     GetEndOfTermResultsAPR,
     GetExtraCurricularAPR,
+    GetFeeListAPR,
     GetGradePointsAPR,
     GetMidTermResultAPR,
     GetPreSchoolCompiledResultsAPR,
@@ -2070,6 +2071,50 @@ class APIServices extends Helpers {
 
     async getAllExpenses(): Promise<GetAllExpectedIncomeAPR> {
         const { data } = await axios.get(`${backendAPI}/totalexpense`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+     async postFee({ body }) {
+    const { data } = await axios.post(`${backendAPI}/fee`, body, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${super.getToken()}`,
+      },
+    });
+
+    return data;
+  }
+
+    async getFeeList(): Promise<GetFeeListAPR> {
+        const { data } = await axios.get(`${backendAPI}/fee`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async deleteFee(id) {
+        const { data } = await axios.delete(`${backendAPI}/fee/${id}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateFee({ id, ...body }) {
+        const { data } = await axios.patch(`${backendAPI}/fee/${id}`, body, {
             headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${super.getToken()}`,

@@ -1,17 +1,17 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { PostBankPayload, UpdateBankPayload } from '@/services/api-types'
-import { useSessionUser } from '@/store/authStore'
+import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { sortArray } from '@/utils/logics'
+import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useBankStore } from './bankStore'
-import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
 export const useBanks = () => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useBankStore((state) => state)
-    const user = useSessionUser((state) => state.user)
+    const { user } = useDesignation()
 
     // getBankList
     const getBanks = useQuery({
@@ -48,7 +48,8 @@ export const useBanks = () => {
     })
     // addBank
     const addBank = useMutation({
-        mutationFn: (data: PostBankPayload) => apiServices.postBank({ body: data }),
+        mutationFn: (data: PostBankPayload) =>
+            apiServices.postBank({ body: data }),
     })
     // deleteBank
     const deleteBank = useMutation({

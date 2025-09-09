@@ -263,6 +263,59 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Fees
+    {
+        key: 'account.fees',
+        path: 'finance/account/fees',
+        component: lazy(() => import('@/views/dashboard/finance/account/fees')),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Fees',
+                description: 'Fee management',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    {
+        key: 'account.fees.fee-create',
+        path: 'finance/account/fees/fee-create',
+        component: lazy(
+            () => import('@/views/dashboard/finance/account/fees/fee-create'),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Fee',
+                description: 'Create fee details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    {
+        key: 'account.fees.fee-edit',
+        path: 'finance/account/fees/fee-edit/:id',
+        component: lazy(
+            () => import('@/views/dashboard/finance/account/fees/fee-edit'),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Fee',
+                description: 'Update fee details',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // Preschools (Preschool only)
     {
         key: 'school-setup.preschools',
