@@ -60,7 +60,7 @@ const ProfileCard = () => {
                     </div>
                     <div className="min-w-0 flex-1">
                         <h4 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white line-clamp-1">
-                            Welcome {user?.surname || 'User'}
+                            Welcome {toSentenceCase(user?.surname) || 'User'}
                         </h4>
                         <p className="text-sm text-gray-600 dark:text-gray-400 mt-0">
                             {`Principal's Dashboard`}
@@ -101,7 +101,7 @@ const ProfileCard = () => {
                                     Icon={HiIdentification}
                                     title="Full Name"
                                     value={
-                                        `${user?.firstname || ''} ${user?.middlename || ''} ${user?.surname || ''}`.trim() ||
+                                        `${toSentenceCase(user?.firstname) || ''} ${toSentenceCase(user?.middlename) || ''} ${toSentenceCase(user?.surname) || ''}`.trim() ||
                                         'N/A'
                                     }
                                 />
@@ -134,7 +134,10 @@ const ProfileCard = () => {
                                 <InfoItem
                                     Icon={HiAcademicCap}
                                     title="Department"
-                                    value={user?.department || 'N/A'}
+                                    value={
+                                        toSentenceCase(user?.department) ||
+                                        'N/A'
+                                    }
                                 />
                                 <InfoItem
                                     Icon={FaSchool}
