@@ -83,7 +83,7 @@ const ReportChart = ({
                     Students
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">
-                    Comprehensive students statistics
+                    View students statistics
                 </p>
             </div>
             {!loading && (

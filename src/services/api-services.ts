@@ -35,7 +35,9 @@ import {
     GetExtraCurricularAPR,
     GetFeeListAPR,
     GetGradePointsAPR,
+    GetInvoicesAPR,
     GetMidTermResultAPR,
+    GetPaymentAPR,
     GetPreSchoolCompiledResultsAPR,
     GetPreSchoolsAPR,
     GetPreSchoolSubjectsByClassAPR,
@@ -2080,16 +2082,16 @@ class APIServices extends Helpers {
         return data
     }
 
-     async postFee({ body }) {
-    const { data } = await axios.post(`${backendAPI}/fee`, body, {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${super.getToken()}`,
-      },
-    });
+    async postFee({ body }) {
+        const { data } = await axios.post(`${backendAPI}/fee`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
 
-    return data;
-  }
+        return data
+    }
 
     async getFeeList(): Promise<GetFeeListAPR> {
         const { data } = await axios.get(`${backendAPI}/fee`, {
@@ -2120,6 +2122,93 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
+
+        return data
+    }
+
+    ////INVOICE ////
+
+    async postInvoice({ body }) {
+        const { data } = await axios.post(`${backendAPI}/invoice`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updateInvoice({ id, ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/invoice/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getInvoices(): Promise<GetInvoicesAPR> {
+        const { data } = await axios.get(`${backendAPI}/invoice`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getPayment(): Promise<GetPaymentAPR> {
+        const { data } = await axios.get(`${backendAPI}/payment`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async getPaymentById(paymentId) {
+        const { data } = await axios.get(`${backendAPI}/payment/${paymentId}`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async postPayment(body) {
+        const { data } = await axios.post(`${backendAPI}/payment`, body, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
+    async updatePayment({ id, ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/payment/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
 
         return data
     }

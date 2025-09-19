@@ -316,6 +316,57 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Invoices (Account authority)
+    {
+        key: 'account.invoices',
+        path: 'finance/account/invoices',
+        component: lazy(() => import('@/views/dashboard/finance/account/invoices')),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Invoices',
+                description: 'Invoice management',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    // Students (Account authority)
+    {
+        key: 'people.students.account-students',
+        path: 'people/students/students-account',
+        component: lazy(() => import('@/views/dashboard/people/students/students-account')),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Students Account',
+                description: 'Student account management',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    // Invoice Create (Account authority)
+    {
+        key: 'people.students.account-students.invoice-create',
+        path: 'people/students/students-account/invoice-create/:studentId',
+        component: lazy(() => import('@/views/dashboard/people/students/students-account/invoice-create')),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Invoice',
+                description: 'Create student invoice',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // Preschools (Preschool only)
     {
         key: 'school-setup.preschools',

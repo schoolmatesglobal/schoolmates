@@ -1514,3 +1514,68 @@ export type GetFeeListAPR = {
         attributes: GetFeeListD
     }[]
 }
+
+//////// getInvoices
+export type GetInvoiceFeeD = {
+    feetype: string
+    amount: string
+    discount: string
+    discount_amount: string
+}
+
+export type GetInvoiceD = {
+    sch_id: string
+    campus: string
+    admission_number: string
+    student_id: string
+    fullname: string
+    class: string
+    notation: string
+    term: string
+    session: string
+    invoice_no: string
+    fee: GetInvoiceFeeD[]
+    due_date: string
+}
+
+export type GetInvoicesAPR = {
+    status: string
+    message: string
+    data: {
+        id: string
+        attributes: GetInvoiceD
+    }[]
+}
+
+//////// getPayment
+export type GetPaymentItemD = {
+    id: number
+    invoice_id: number
+    bank_id: number
+    bank_name: string
+    account_name: string
+    payment_method: string
+    amount_paid: string
+    total_amount: string
+    amount_due: string
+    type: string
+    status: string
+    paid_at: string
+}
+
+export type GetPaymentD = {
+    sch_id: string
+    campus: string
+    term: string
+    session: string
+    student_id: number
+    class_name: string
+    student_fullname: string
+    payment: GetPaymentItemD[]
+}
+
+export type GetPaymentAPR = {
+    status: string
+    message: string
+    data: GetPaymentD[]
+}

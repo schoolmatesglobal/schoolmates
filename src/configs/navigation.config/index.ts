@@ -611,6 +611,93 @@ const navigationConfig: NavigationTree[] = [
         ],
     },
 
+     // Finance
+    {
+        key: 'finance',
+        path: '',
+        title: 'Finance',
+        translateKey: 'nav.finance',
+        icon: '',
+        type: NAV_ITEM_TYPE_TITLE,
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        subMenu: [
+            // Account
+            {
+                key: 'account',
+                path: '',
+                title: 'Account',
+                translateKey: 'nav.account',
+                icon: 'account',
+                type: NAV_ITEM_TYPE_COLLAPSE,
+                authority: [ACCOUNT],
+                authority2: [ELEMENTARY, PRESCHOOL],
+                authority3: [
+                    ENTERPRISEPLAN,
+                    PREMIUMPLAN,
+                    STANDARDPLAN,
+                    STARTERPLAN,
+                ],
+                subMenu: [
+                    // Bank
+                    {
+                        key: 'account.bank',
+                        path: `finance/account/bank`,
+                        title: 'Bank',
+                        translateKey: 'nav.account.bank',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ACCOUNT],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                    {
+                        key: 'account.fees',
+                        path: `finance/account/fees`,
+                        title: 'Fees',
+                        translateKey: 'nav.account.fees',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ACCOUNT],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                    {
+                        key: 'account.invoices',
+                        path: `finance/account/invoices`,
+                        title: 'Invoices',
+                        translateKey: 'nav.account.invoices',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ACCOUNT],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+
+                ],
+            },
+        ],
+    },
+
     // People
     {
         key: 'people',
@@ -619,7 +706,7 @@ const navigationConfig: NavigationTree[] = [
         translateKey: 'nav.people',
         icon: 'people',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
+        authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER, ACCOUNT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         subMenu: [
@@ -704,7 +791,7 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.people.students',
                 icon: 'studentsMenu',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER],
+                authority: [ADMIN, PRINCIPAL, SUPERADMIN, TEACHER, ACCOUNT],
                 authority2: [ELEMENTARY, PRESCHOOL],
                 authority3: [
                     ENTERPRISEPLAN,
@@ -713,7 +800,7 @@ const navigationConfig: NavigationTree[] = [
                     STARTERPLAN,
                 ],
                 subMenu: [
-                    // Students
+                    // Students (Original)
                     {
                         key: 'people.students.students',
                         path: `people/students/students`,
@@ -731,79 +818,30 @@ const navigationConfig: NavigationTree[] = [
                         ],
                         subMenu: [],
                     },
+                    // Students (Account Authority)
+                    {
+                        key: 'people.students.account-students',
+                        path: `people/students/students-account`,
+                        title: 'Students Account',
+                        translateKey: 'nav.people.students.account-students',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ACCOUNT],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
                 ],
             },
         ],
     },
 
-    // Finance
-    {
-        key: 'finance',
-        path: '',
-        title: 'Finance',
-        translateKey: 'nav.finance',
-        icon: '',
-        type: NAV_ITEM_TYPE_TITLE,
-        authority: [ACCOUNT],
-        authority2: [ELEMENTARY, PRESCHOOL],
-        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
-        subMenu: [
-            // Account
-            {
-                key: 'account',
-                path: '',
-                title: 'Account',
-                translateKey: 'nav.account',
-                icon: 'account',
-                type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ACCOUNT],
-                authority2: [ELEMENTARY, PRESCHOOL],
-                authority3: [
-                    ENTERPRISEPLAN,
-                    PREMIUMPLAN,
-                    STANDARDPLAN,
-                    STARTERPLAN,
-                ],
-                subMenu: [
-                    // Bank
-                    {
-                        key: 'account.bank',
-                        path: `finance/account/bank`,
-                        title: 'Bank',
-                        translateKey: 'nav.account.bank',
-                        icon: '',
-                        type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ACCOUNT],
-                        authority2: [ELEMENTARY, PRESCHOOL],
-                        authority3: [
-                            ENTERPRISEPLAN,
-                            PREMIUMPLAN,
-                            STANDARDPLAN,
-                            STARTERPLAN,
-                        ],
-                        subMenu: [],
-                    },
-                    {
-                        key: 'account.fees',
-                        path: `finance/account/fees`,
-                        title: 'Fees',
-                        translateKey: 'nav.account.fees',
-                        icon: '',
-                        type: NAV_ITEM_TYPE_ITEM,
-                        authority: [ACCOUNT],
-                        authority2: [ELEMENTARY, PRESCHOOL],
-                        authority3: [
-                            ENTERPRISEPLAN,
-                            PREMIUMPLAN,
-                            STANDARDPLAN,
-                            STARTERPLAN,
-                        ],
-                        subMenu: [],
-                    },
-                ],
-            },
-        ],
-    },
+   
 
     // Results
     // {

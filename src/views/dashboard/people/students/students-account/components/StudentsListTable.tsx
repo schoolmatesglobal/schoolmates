@@ -1,0 +1,442 @@
+import DataTable, { ColumnDef } from '@/components/shared/DataTable'
+import { Button, Input, Tooltip } from '@/components/ui'
+import { toSentenceCase } from '@/utils/logics'
+import paginate from '@/utils/paginate'
+import { useDesignation } from '@/utils/useDesignation'
+import cloneDeep from 'lodash/cloneDeep'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { TbPencil, TbPlus, TbSearch } from 'react-icons/tb'
+import { useNavigate } from 'react-router-dom'
+import { StudentList } from '../util/constant'
+import { useStudents } from '../util/useStudents'
+
+const StudentsListTable = () => {
+    // const navigate = useNavigate()
+    // const location = useLocation()
+    const [searchQuery, setSearchQuery] = useState('')
+    const [searchParams, setSearchParams] = useState('')
+
+    const {
+        getStudents: {
+            data,
+            // refetch,
+            isLoading: getStudentsLoading,
+        },
+        getStudentByClassName: {
+            data: getStudentByClassNameData,
+            // refetch: getStudentByClassNameRefetch,
+            isLoading: getStudentByClassNameLoading,
+        },
+        tableData,
+        setTableData,
+        filterValue,
+    } = useStudents(searchParams)
+
+    const { user: currentUser } = useDesignation()
+
+    const isTeacher = currentUser?.designation_id === '4'
+
+    const allData = isTeacher ? getStudentByClassNameData : data
+
+    const studentList = allData?.studentList
+    const isMounted = useRef(false)
+    const [studentData, setStudentData] = useState<StudentList[]>([])
+    const [activeTab, setActiveTab] = useState<'all' | 'creditors' | 'debtors'>(
+        'all',
+    )
+
+    // Handle search submission
+    const handleSearch = () => {
+        if (searchQuery.trim()) {
+            setSearchParams(searchQuery.trim())
+        } else {
+            setSearchParams('')
+        }
+    }
+
+    // Handle search input key press
+    const handleSearchKeyPress = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter') {
+            handleSearch()
+        }
+    }
+
+    // Clear search
+    const handleClearSearch = () => {
+        setSearchQuery('')
+        setSearchParams('')
+    }
+
+    const allLoading = getStudentsLoading || getStudentByClassNameLoading
+
+    const handleSetTableData = (data: typeof tableData) => setTableData(data)
+
+    const handlePaginationChange = (page: number) => {
+        const newTableData = cloneDeep(tableData)
+        newTableData.pageIndex = page
+        handleSetTableData(newTableData)
+    }
+
+    const handleSelectChange = (value: number) => {
+        const newTableData = cloneDeep(tableData)
+        newTableData.pageIndex = 1
+        newTableData.pageSize = value
+        handleSetTableData(newTableData)
+    }
+
+    const handleSort = (
+        sort: { order: '' | 'asc' | 'desc'; key: string | number } | undefined,
+    ) => {
+        const newTableData = cloneDeep(tableData)
+        newTableData.sort = sort
+        handleSetTableData(newTableData)
+    }
+
+    const allColumns = useMemo<ColumnDef<StudentList>[]>(
+        () => [
+            {
+                header: () => (
+                    <span className="text-black font-bold text-center w-full flex justify-center">
+                        S/N
+                    </span>
+                ),
+                accessorKey: 'new_id',
+                cell: (props) => (
+                    <p className="text-center w-full">
+                        {props.row.original.new_id}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">IMAGE</p>
+                ),
+                accessorKey: 'image',
+                enableSorting: false,
+                cell: (props) => (
+                    <div className="flex justify-center">
+                        {props.row.original.image ? (
+                            <img
+                                src={props.row.original.image}
+                                alt="Student"
+                                className="w-10 h-10 rounded-full object-cover"
+                            />
+                        ) : (
+                            <div className="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center">
+                                <span className="text-white text-xs">
+                                    {props.row.original.firstname?.charAt(0) ||
+                                        'N'}
+                                    {props.row.original.surname?.charAt(0) ||
+                                        'A'}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        FIRST NAME
+                    </p>
+                ),
+                accessorKey: 'firstname',
+                enableSorting: false,
+                minSize: 150,
+                cell: (props) => (
+                    <p className="text-center min-w-[150px]">
+                        {toSentenceCase(props.row.original.firstname) || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        LAST NAME
+                    </p>
+                ),
+                accessorKey: 'surname',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[150px]">
+                        {toSentenceCase(props.row.original.surname) || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        MIDDLE NAME
+                    </p>
+                ),
+                accessorKey: 'middlename',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[150px]">
+                        {toSentenceCase(props.row.original.middlename) || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        ADMISSION NO.
+                    </p>
+                ),
+                accessorKey: 'admission_number',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[150px]">
+                        {props.row.original.admission_number || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center">
+                        PRESENT CLASS
+                    </p>
+                ),
+                accessorKey: 'present_class',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[150px]">
+                        {props.row.original.present_class || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-end">
+                        INVOICE ACTION
+                    </p>
+                ),
+                id: 'action',
+                cell: (props) => (
+                    <InvoiceActionColumn row={props.row.original} />
+                ),
+            },
+        ],
+        [],
+    )
+
+    useEffect(() => {
+        if (!isMounted.current) {
+            isMounted.current = true
+            setTableData({
+                pageIndex: 1,
+                pageSize: 20,
+                query: '',
+                sort: { order: '', key: '' },
+            })
+        }
+    }, [])
+
+    useEffect(() => {
+        if (isMounted.current && studentList) {
+            let processedData = [...studentList]
+
+            // Filter based on active tab (for now, all tabs show the same data)
+            if (activeTab === 'creditors') {
+                // Future implementation for creditors filter
+                // processedData = processedData
+            } else if (activeTab === 'debtors') {
+                // Future implementation for debtors filter
+                // processedData = processedData
+            }
+
+            // Apply filtering and mapping
+            processedData = processedData.map((st, i) => {
+                return {
+                    ...st,
+                    new_id: i + 1,
+                }
+            })
+
+            // Apply sorting if sort is specified
+            if (tableData.sort?.key && tableData.sort?.order) {
+                const key = tableData.sort.key
+                const order = tableData.sort.order
+                if (key === 'new_id') {
+                    processedData.sort((a, b) => {
+                        const aValue = a.new_id
+                        const bValue = b.new_id
+                        if (order === 'desc') {
+                            return bValue - aValue
+                        }
+                        return aValue - bValue
+                    })
+                }
+            }
+
+            // Apply pagination
+            const paginatedData = paginate(
+                processedData,
+                tableData.pageSize ?? 20,
+                tableData.pageIndex ?? 1,
+            ) as StudentList[]
+            setStudentData(paginatedData)
+        }
+    }, [
+        studentList,
+        tableData.sort?.key,
+        tableData.sort?.order,
+        tableData.query,
+        tableData.pageIndex,
+        tableData.pageSize,
+        filterValue?.value,
+        activeTab,
+    ])
+
+    console.log({ studentData, currentUser, allData })
+
+    return (
+        <>
+            {/* Tab Buttons */}
+            <div className="flex mb-4 border-b border-gray-300">
+                <button
+                    className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors ${
+                        activeTab === 'all'
+                            ? 'border-blue-900 text-blue-900 bg-blue-50'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    }`}
+                    onClick={() => setActiveTab('all')}
+                >
+                    All
+                </button>
+                <button
+                    className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors ${
+                        activeTab === 'creditors'
+                            ? 'border-blue-900 text-blue-900 bg-blue-50'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    }`}
+                    onClick={() => setActiveTab('creditors')}
+                >
+                    Creditors
+                </button>
+                <button
+                    className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors ${
+                        activeTab === 'debtors'
+                            ? 'border-blue-900 text-blue-900 bg-blue-50'
+                            : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-400'
+                    }`}
+                    onClick={() => setActiveTab('debtors')}
+                >
+                    Debtors
+                </button>
+            </div>
+
+            {/* Search Interface */}
+            <div className="my-[20px]">
+                <div className="flex flex-col lg:flex-row lg:items-end gap-4">
+                    <div className="flex-1 max-w-md">
+                        <Input
+                            value={searchQuery}
+                            placeholder="Enter search term..."
+                            className="w-full h-11 border-gray-300 focus:border-gray-500 focus:ring-gray-500 rounded-lg shadow-sm"
+                            onKeyPress={handleSearchKeyPress}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
+                    <div className="flex gap-3 flex-wrap">
+                        <Button
+                            variant="solid"
+                            disabled={!searchQuery.trim()}
+                            className="h-11 flex-[1] w-fit"
+                            icon={<TbSearch className="text-lg" />}
+                            onClick={handleSearch}
+                        >
+                            Search
+                        </Button>
+                        {searchParams && (
+                            <Button
+                                variant="default"
+                                className="h-11 px-4 flex-[1] w-fit border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg transition-all duration-200"
+                                onClick={handleClearSearch}
+                            >
+                                Clear Search
+                            </Button>
+                        )}
+                    </div>
+                </div>
+                {searchParams && (
+                    <div className="mt-4 p-3 bg-blue-100/50 rounded-lg border border-blue-300/50">
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 text-sm">
+                            <div className="flex items-center gap-2">
+                                <div className="w-2 h-2 bg-blue-900 rounded-full"></div>
+                                <span className="font-semibold text-blue-900">
+                                    Active search:
+                                </span>
+                            </div>
+                            <span className="text-gray-700 font-mono bg-white px-2 py-1 rounded border">{`"${searchQuery}"`}</span>
+                        </div>
+                    </div>
+                )}
+                <p className="text-[13px]  text-gray-500 mb-1 mt-[10px]">
+                    <span className="font-semibold">NB: </span>Search by First
+                    Name, Last Name, Email, Username, Admission Number or
+                    Present Class.
+                </p>
+            </div>
+
+            <div className="relative w-full mt-[0px]">
+                <DataTable<StudentList>
+                    withBorders
+                    hasPagination={true}
+                    pageSizes={[20, 50]}
+                    headerClassName="bg-black/10"
+                    columns={allColumns}
+                    data={studentData}
+                    noData={!allLoading && studentData?.length === 0}
+                    loading={allLoading || !isMounted}
+                    pagingData={{
+                        total: studentList?.length as number,
+                        pageIndex: tableData?.pageIndex as number,
+                        pageSize: tableData?.pageSize as number,
+                    }}
+                    onPaginationChange={handlePaginationChange}
+                    onSelectChange={handleSelectChange}
+                    onSort={handleSort}
+                />
+            </div>
+        </>
+    )
+}
+
+export default StudentsListTable
+
+const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
+    const navigate = useNavigate()
+
+    const handleCreateInvoice = () => {
+        navigate(`/people/students/students-account/invoice-create/${row.id}`)
+    }
+
+    const handleEditInvoice = () => {
+        // Future implementation for edit invoice
+        console.log('Edit invoice for student:', row.id)
+    }
+
+    return (
+        <div className="flex items-center justify-end gap-5 ">
+            <Tooltip title="Create Invoice">
+                <div
+                    className={`text-xl cursor-pointer select-none font-semibold text-green-600`}
+                    role="button"
+                    onClick={handleCreateInvoice}
+                >
+                    <TbPlus />
+                </div>
+            </Tooltip>
+            <Tooltip title="Edit Invoice">
+                <div
+                    className={`text-xl cursor-pointer select-none font-semibold`}
+                    role="button"
+                    onClick={handleEditInvoice}
+                >
+                    <TbPencil />
+                </div>
+            </Tooltip>
+        </div>
+    )
+}
