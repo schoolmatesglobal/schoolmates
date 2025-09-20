@@ -1,15 +1,49 @@
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import { sortArray } from '@/utils/logics'
-import { useQuery } from '@tanstack/react-query'
-import { useInvoiceStore } from './invoiceStore'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
-import { formatNumberWithCommas } from './invoiceConstants'
+import { sortArray } from '@/utils/logics'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useInvoiceStore } from './invoiceStore'
 
 export const useInvoices = (searchParams?: string) => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useInvoiceStore((state) => state)
+
+    // getBankList
+    const getBanks = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_BANKS'],
+        queryFn: () => apiServices.getBankList(),
+        select(data) {
+            const bData = data.data?.map((b) => ({
+                id: b.id,
+                bank_name: b.attributes.bank_name,
+                account_name: b.attributes.account_name,
+                account_number: b.attributes.account_number,
+                opening_balance: b.attributes.opening_balance,
+                account_purpose: b.attributes.account_purpose,
+            }))
+            const sorted = sortArray(bData, 'id', 'desc', 'number')?.map(
+                (st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                }),
+            )
+            const newBanks = sorted?.map((bk) => {
+                return {
+                    value: `${bk?.bank_name} - ${bk?.account_number} (${bk?.account_name})`,
+                    label: `${bk?.bank_name} - ${bk?.account_number} (${bk?.account_name})`,
+                }
+            })
+
+            return {
+                oldBanks: sorted || [],
+                newBanks: newBanks || [],
+            }
+            // return newBanks || []
+        },
+    })
 
     // getInvoices
     const getInvoices = useQuery({
@@ -52,7 +86,7 @@ export const useInvoices = (searchParams?: string) => {
     //getPayments
     const getPayments = useQuery({
         ...queryOptions,
-        queryKey: ['GET_PAYMENTS'],
+        queryKey: ['GET_PAYMENTS', searchParams],
         queryFn: () => apiServices.getPayment(),
         select(data) {
             const pt =
@@ -64,14 +98,6 @@ export const useInvoices = (searchParams?: string) => {
                         total_amount:
                             py?.payment[py?.payment?.length - 1]
                                 ?.total_amount ?? '',
-                        // amount_paid:
-                        //   Number(py?.payment[py?.payment?.length - 1]?.total_amount) -
-                        //   Number(py?.payment[py?.payment?.length - 1]?.amount_due),
-
-                        // amount_due:
-                        //   `₦${apiServices.formatNumberWithCommas(
-                        //     py?.payment[py?.payment?.length - 1]?.amount_due?.toString()
-                        //   )}` ?? "",
                         amount_due:
                             py?.payment[py?.payment?.length - 1]?.amount_due ??
                             '',
@@ -81,17 +107,17 @@ export const useInvoices = (searchParams?: string) => {
             const pt2 = pt?.map((py) => {
                 return {
                     ...py,
-                    total_amount2: `₦${formatNumberWithCommas(
-                        Number(py?.total_amount),
-                    )}`,
-                    amount_due2: `₦${formatNumberWithCommas(
-                        Number(py?.amount_due),
-                    )}`,
+                    // total_amount2: `₦${formatNumberWithCommas(
+                    //     Number(py?.total_amount),
+                    // )}`,
+                    // amount_due2: `₦${formatNumberWithCommas(
+                    //     Number(py?.amount_due),
+                    // )}`,
                     amount_paid:
                         Number(py?.total_amount) - Number(py?.amount_due),
-                    amount_paid2: `₦${formatNumberWithCommas(
-                        Number(py?.total_amount) - Number(py?.amount_due),
-                    )}`,
+                    // amount_paid2: `₦${formatNumberWithCommas(
+                    //     Number(py?.total_amount) - Number(py?.amount_due),
+                    // )}`,
                 }
             })
 
@@ -105,7 +131,17 @@ export const useInvoices = (searchParams?: string) => {
         },
     })
 
-    useAutoSignOutOn401([getInvoices.error, getPayments.error])
+    //make payments
+    const registerPayment = useMutation({
+        mutationFn: apiServices.postPayment,
+    })
+
+    useAutoSignOutOn401([
+        getInvoices.error,
+        getPayments.error,
+        registerPayment.error,
+        getBanks.error,
+    ])
 
     return {
         getInvoices,
@@ -114,5 +150,7 @@ export const useInvoices = (searchParams?: string) => {
         filterValue,
         setFilterValue,
         getPayments,
+        registerPayment,
+        getBanks,
     }
 }

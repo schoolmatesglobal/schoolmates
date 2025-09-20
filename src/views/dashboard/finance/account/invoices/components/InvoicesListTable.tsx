@@ -12,8 +12,10 @@ import {
     getPaymentStatusBadge,
     filterInvoicesBySearch,
     filterInvoicesByTab,
+    formatNumberWithCommas,
 } from '../util/invoiceConstants'
 import { useInvoices } from '../util/useInvoices'
+import { useNavigate } from 'react-router-dom'
 
 type TabType = 'all' | 'creditors' | 'debtors'
 
@@ -49,7 +51,7 @@ const InvoicesListTable = () => {
     const processedInvoices = useMemo((): InvoiceList[] => {
         if (!invoiceList || !Array.isArray(invoiceList)) return []
         //eslint-disable-next-line
-        return (invoiceList as any[]).map((invoice, index) => {
+        return (invoiceList as any[]).map((invoice) => {
             const paymentDetails = getPaymentDetails(invoice.id)
 
             // Calculate amounts from payment data or invoice data
@@ -59,23 +61,27 @@ const InvoicesListTable = () => {
             const amountPaid = paymentDetails?.amount_paid
                 ? Number(paymentDetails.amount_paid)
                 : 0
+            const installments = paymentDetails?.payment?.length || 0
             const amountDue = paymentDetails?.amount_due
-                ? paymentDetails.amount_due
-                : (totalAmount - amountPaid).toString()
+                ? Number(paymentDetails.amount_due)
+                : 0
 
             return {
                 ...invoice,
-                new_id: index + 1,
                 invoice_status: checkDueDate(invoice.due_date || ''),
                 amount_due: amountDue,
+                amount_due2: `₦${formatNumberWithCommas(amountDue)}`,
                 total_amount: totalAmount.toString(),
+                total_amount2: `₦${formatNumberWithCommas(totalAmount)}`,
                 amount_paid: amountPaid.toString(),
+                amount_paid2: `₦${formatNumberWithCommas(amountPaid)}`,
                 payment_status: checkPaymentStatus(amountPaid, totalAmount),
+                installments: installments.toString(),
             } as InvoiceList
         })
-    }, [invoiceList, getPaymentDetails])
+    }, [invoiceList, getPaymentDetails, paymentsData])
 
-    // Memoized filtered data
+    // Memoized filtered data with updated S/N for each tab
     const filteredData = useMemo((): InvoiceList[] => {
         let filtered: InvoiceList[] = processedInvoices
 
@@ -85,7 +91,11 @@ const InvoicesListTable = () => {
         // Apply search filtering
         filtered = filterInvoicesBySearch(filtered, searchParams)
 
-        return filtered
+        // Update S/N (new_id) to restart from 1 for each tab
+        return filtered.map((invoice, index) => ({
+            ...invoice,
+            new_id: index + 1,
+        }))
     }, [processedInvoices, activeTab, searchParams])
 
     // Memoized paginated data
@@ -230,6 +240,7 @@ const InvoicesListTable = () => {
                     </p>
                 ),
             },
+
             {
                 header: () => (
                     <p className="text-black font-bold text-center">CLASS</p>
@@ -239,20 +250,6 @@ const InvoicesListTable = () => {
                 cell: (props) => (
                     <p className="text-center min-w-[100px]">
                         {props.row.original.class || 'N/A'}
-                    </p>
-                ),
-            },
-            {
-                header: () => (
-                    <p className="text-black font-bold text-center whitespace-nowrap ">
-                        ADMISSION NO.
-                    </p>
-                ),
-                accessorKey: 'admission_number',
-                enableSorting: false,
-                cell: (props) => (
-                    <p className="text-center min-w-[120px]">
-                        {props.row.original.admission_number || 'N/A'}
                     </p>
                 ),
             },
@@ -272,6 +269,76 @@ const InvoicesListTable = () => {
                             {props.row.original.payment_status}
                         </span>
                     </div>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center whitespace-nowrap ">
+                        Invoice Amount
+                    </p>
+                ),
+                accessorKey: 'total_amount2',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[120px]">
+                        {props.row.original.total_amount2 || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center whitespace-nowrap ">
+                        Amount Paid
+                    </p>
+                ),
+                accessorKey: 'amount_paid2',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[120px]">
+                        {props.row.original.amount_paid2 || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center whitespace-nowrap ">
+                        Amount Due
+                    </p>
+                ),
+                accessorKey: 'amount_due2',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[120px]">
+                        {props.row.original.amount_due2 || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center whitespace-nowrap ">
+                        Installments
+                    </p>
+                ),
+                accessorKey: 'installments',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[120px]">
+                        {props.row.original.installments || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center whitespace-nowrap ">
+                        ADMISSION NO.
+                    </p>
+                ),
+                accessorKey: 'admission_number',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[120px]">
+                        {props.row.original.admission_number || 'N/A'}
+                    </p>
                 ),
             },
             {
@@ -318,6 +385,14 @@ const InvoicesListTable = () => {
             setInvoiceData(paginatedData)
         }
     }, [paginatedData])
+
+    // Force update invoice data when payments data changes to ensure real-time updates
+    useEffect(() => {
+        if (isMounted.current && paymentsData) {
+            // This ensures the table re-renders with fresh data when payments are updated
+            setInvoiceData(paginatedData)
+        }
+    }, [paymentsData, paginatedData])
 
     console.log({
         invoiceData,
@@ -392,8 +467,7 @@ const InvoicesListTable = () => {
                 )}
                 <p className="text-[13px] text-gray-500 mb-1 mt-[10px]">
                     <span className="font-semibold">NB: </span>Search by Invoice
-                    Number, Student Name, Class, Admission Number, Payment
-                    Status, or Term.
+                    Number, Student Name, Class, Admission Number or Term.
                 </p>
             </div>
 
@@ -447,13 +521,15 @@ const TabButton = ({
 
 // Action Column Component
 const InvoiceActionColumn = ({ row }: { row: InvoiceList }) => {
-    const handleViewInvoice = useCallback(() => {
-        console.log('View invoice for:', row.id)
-    }, [row.id])
+    const navigate = useNavigate()
 
-    const handleRegisterPayment = useCallback(() => {
-        console.log('Register payment for invoice:', row.id)
-    }, [row.id])
+    const handleViewInvoice = useCallback(() => {
+        console.log('View invoice for:', row.student_id)
+    }, [row.student_id])
+
+    const handleRegisterPayment = () => {
+        navigate(`/finance/account/invoices/register-payment/${row.student_id}`)
+    }
 
     return (
         <div className="flex items-center justify-end gap-5">

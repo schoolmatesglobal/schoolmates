@@ -320,7 +320,9 @@ export const protectedRoutes: Routes = [
     {
         key: 'account.invoices',
         path: 'finance/account/invoices',
-        component: lazy(() => import('@/views/dashboard/finance/account/invoices')),
+        component: lazy(
+            () => import('@/views/dashboard/finance/account/invoices'),
+        ),
         authority: [ACCOUNT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
@@ -337,7 +339,9 @@ export const protectedRoutes: Routes = [
     {
         key: 'people.students.account-students',
         path: 'people/students/students-account',
-        component: lazy(() => import('@/views/dashboard/people/students/students-account')),
+        component: lazy(
+            () => import('@/views/dashboard/people/students/students-account'),
+        ),
         authority: [ACCOUNT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
@@ -354,7 +358,12 @@ export const protectedRoutes: Routes = [
     {
         key: 'people.students.account-students.invoice-create',
         path: 'people/students/students-account/invoice-create/:studentId',
-        component: lazy(() => import('@/views/dashboard/people/students/students-account/invoice-create')),
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/students/students-account/invoice-create'
+                ),
+        ),
         authority: [ACCOUNT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
@@ -362,6 +371,28 @@ export const protectedRoutes: Routes = [
             header: {
                 title: 'Create Invoice',
                 description: 'Create student invoice',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // Register Invoice Payment
+    {
+        key: 'account.invoices.register-payment',
+        path: 'finance/account/invoices/register-payment/:studentId',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/finance/account/invoices/register-payment'
+                ),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Register Payment',
+                description: 'Create payment for invoice',
                 contained: true,
             },
             footer: false,

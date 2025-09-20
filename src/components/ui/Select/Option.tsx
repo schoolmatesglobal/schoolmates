@@ -28,7 +28,7 @@ const Option = <T,>(
             {customLabel ? (
                 customLabel(data, label)
             ) : (
-                <span className="ml-2">{label}</span>
+                <span className="ml-2 line-clamp-1 whitespace-nowrap">{label}</span>
             )}
             {isSelected && <HiCheck className="text-xl" />}
         </div>

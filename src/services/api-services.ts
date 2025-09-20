@@ -2187,7 +2187,7 @@ class APIServices extends Helpers {
         return data
     }
 
-    async postPayment(body) {
+    async postPayment({ body }) {
         const { data } = await axios.post(`${backendAPI}/payment`, body, {
             headers: {
                 'Content-Type': 'application/json',

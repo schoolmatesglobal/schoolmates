@@ -20,15 +20,19 @@ export type InvoiceList = {
     session?: string
     due_date?: string
     total_amount?: string
+    total_amount2?: string
     amount_paid?: string
+    amount_paid2?: string
     balance?: string
     amount_due?: string
+    amount_due2?: string
     //eslint-disable-next-line
     payment?: any
     invoice_status?: string
     fee: InvoiceFee[]
     new_id: number
     notation: number
+    installments?: string
 }
 
 export const invoiceFilterOptions: OptionType[] = [
@@ -58,10 +62,13 @@ export const formatNumberWithCommas = (number: number) => {
 }
 
 // Utility function to check payment status
-export const checkPaymentStatus = (amountPaid: number | string, totalAmount: number | string): 'Fully Paid' | 'Partly Paid' | 'Not Paid' => {
+export const checkPaymentStatus = (
+    amountPaid: number | string,
+    totalAmount: number | string,
+): 'Fully Paid' | 'Partly Paid' | 'Not Paid' => {
     const paid = Number(amountPaid) || 0
     const total = Number(totalAmount) || 0
-    
+
     if (paid === 0) {
         return 'Not Paid'
     } else if (paid >= total) {
@@ -74,10 +81,10 @@ export const checkPaymentStatus = (amountPaid: number | string, totalAmount: num
 // Utility function to check due date status
 export const checkDueDate = (inputDate: string): 'Due' | 'Not Due' => {
     if (!inputDate) return 'Not Due'
-    
+
     const inputDateObj = new Date(inputDate)
     const currentDateObj = new Date()
-    
+
     return inputDateObj >= currentDateObj ? 'Due' : 'Not Due'
 }
 
@@ -96,29 +103,42 @@ export const getPaymentStatusBadge = (status: string): string => {
 }
 
 // Utility function to filter invoices by search term
-export const filterInvoicesBySearch = (invoices: InvoiceList[], searchTerm: string): InvoiceList[] => {
+export const filterInvoicesBySearch = (
+    invoices: InvoiceList[],
+    searchTerm: string,
+): InvoiceList[] => {
     if (!searchTerm) return invoices
-    
+
     const searchLower = searchTerm.toLowerCase()
-    return invoices.filter((invoice) =>
-        invoice.invoice_no?.toLowerCase().includes(searchLower) ||
-        invoice.fullname?.toLowerCase().includes(searchLower) ||
-        invoice.admission_number?.toLowerCase().includes(searchLower) ||
-        invoice.class?.toLowerCase().includes(searchLower) ||
-        invoice.payment_status?.toLowerCase().includes(searchLower) ||
-        invoice.term?.toLowerCase().includes(searchLower)
+    return invoices.filter(
+        (invoice) =>
+            invoice.invoice_no?.toLowerCase().includes(searchLower) ||
+            invoice.fullname?.toLowerCase().includes(searchLower) ||
+            invoice.admission_number?.toLowerCase().includes(searchLower) ||
+            invoice.class?.toLowerCase().includes(searchLower) ||
+            invoice.payment_status?.toLowerCase().includes(searchLower) ||
+            invoice.term?.toLowerCase().includes(searchLower),
     )
 }
 
 // Utility function to filter invoices by tab
-export const filterInvoicesByTab = (invoices: InvoiceList[], activeTab: 'all' | 'creditors' | 'debtors'): InvoiceList[] => {
+export const filterInvoicesByTab = (
+    invoices: InvoiceList[],
+    activeTab: 'all' | 'creditors' | 'debtors',
+): InvoiceList[] => {
     switch (activeTab) {
         case 'creditors':
-            return invoices.filter(invoice => 
-                invoice.payment_status === 'Partly Paid' || invoice.payment_status === 'Not Paid'
+            // Creditors: Those who have made payments (Fully Paid or Partly Paid)
+            return invoices.filter(
+                (invoice) =>
+                    invoice.payment_status === 'Fully Paid' ||
+                    invoice.payment_status === 'Partly Paid',
             )
         case 'debtors':
-            return invoices.filter(invoice => invoice.payment_status === 'Not Paid')
+            // Debtors: Those who owe money (Not Paid only)
+            return invoices.filter(
+                (invoice) => invoice.payment_status === 'Not Paid',
+            )
         case 'all':
         default:
             return invoices

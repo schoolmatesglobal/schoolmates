@@ -12,8 +12,9 @@ import { useEffect, useState } from 'react'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft, TbPlus, TbTrash } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useStudents } from '../util/useStudents'
-import { invoiceSchema, InvoiceFormData } from '../util/schemas'
+import { useStudents } from './util/useStudents'
+import { invoiceSchema, InvoiceFormData } from './util/schemas'
+import { useInvoices } from '@/views/dashboard/finance/account/invoices/util/useInvoices'
 
 const InvoiceCreatePage = () => {
     const navigate = useNavigate()
@@ -36,7 +37,13 @@ const InvoiceCreatePage = () => {
             isPending: postInvoicePending,
             mutateAsync: postInvoice,
         },
+        getInvoices: { refetch: refetchInvoices },
     } = useStudents()
+
+    const {
+        getInvoices: { refetch: refetchInvoices2 },
+        getPayments: { refetch: refetchPayments },
+    } = useInvoices()
 
     const studentList = studentsData?.studentList || []
     const feeOptions = feesData?.feeOptions || []
@@ -124,29 +131,83 @@ const InvoiceCreatePage = () => {
         }
     }, [studentId, studentList, setValue])
 
-    const handleCreate = async (data: InvoiceFormData) => {
-        try {
-            const payload = {
-                admission_number: data.admission_number,
-                fullname: data.fullname,
-                student_id: data.student_id,
-                class: data.class,
-                due_date: data.due_date,
-                fee: data.fee.map((feeItem) => ({
-                    feetype: feeItem.feetype,
-                    amount: feeItem.amount,
-                    discount: feeItem.discount || '0',
-                    discount_amount: feeItem.discount_amount || feeItem.amount,
-                })),
-            }
+    const hasValidFees = watchedFees.some((fee) => fee.feetype && fee.amount)
 
-            await postInvoice({ body: payload })
-            toastUtil('Success', 'Invoice created successfully!', 'success')
-            navigate('/people/students/students-account')
-        } catch (error) {
-            console.error('Error creating invoice:', error)
-            toastUtil('Error', 'Failed to create invoice', 'danger')
+    const hasInvoiceDate = watch('due_date')
+
+    const handleCreate = async (data: InvoiceFormData) => {
+        const payload = {
+            admission_number: data.admission_number,
+            fullname: data.fullname,
+            student_id: data.student_id,
+            class: data.class,
+            due_date: data.due_date,
+            fee: data.fee.map((feeItem) => ({
+                feetype: feeItem.feetype,
+                amount: feeItem.amount,
+                discount: feeItem.discount || '0',
+                discount_amount: feeItem.discount_amount || feeItem.amount,
+            })),
         }
+
+        await postInvoice(
+            { body: payload },
+            {
+                onSuccess: () => {
+                    toastUtil(
+                        'Success',
+                        'Invoice created successfully!',
+                        'success',
+                    )
+                    refetchInvoices()
+                    refetchInvoices2()
+                    refetchPayments()
+                    navigate('/finance/account/invoices')
+                },
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                onError: (error: any) => {
+                    const errorRsp =
+                        error?.response?.data?.message ||
+                        error?.message ||
+                        'Unknown error occurred'
+
+                    console.log({
+                        errorRsp,
+                    })
+
+                    toastUtil(
+                        `${errorRsp === 'Invoice already created' ? 'Error' : 'Error'}`,
+                        `${errorRsp === 'Invoice already created' ? errorRsp : 'Failed to create invoice'}`,
+                        // 'Academic period update failed',
+                        `${errorRsp === 'Invoice already created' ? 'danger' : 'danger'}`,
+                        // 'danger',
+                    )
+                },
+            },
+        )
+    }
+
+    // Custom submit handler to check fees before form validation
+    const handleFormSubmit = (data: InvoiceFormData) => {
+        // Check if no fees have been added and show toast
+        if (!hasValidFees && hasInvoiceDate) {
+            toastUtil('Warning', 'Add at least one fee information', 'warning')
+            return
+        }
+
+        // If fees exist, proceed with normal creation
+        handleCreate(data)
+    }
+
+    // Direct validation check for submit button
+    const handleSubmitClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        // Check if no fees have been added and show toast
+        if (!hasValidFees && hasInvoiceDate) {
+            e.preventDefault()
+            toastUtil('Warning', 'Add at least one fee information', 'warning')
+            return
+        }
+        // If fees exist, let the form submit normally
     }
 
     const handleAddFee = () => {
@@ -182,13 +243,13 @@ const InvoiceCreatePage = () => {
     }
 
     // Check if form is valid for submission
-    const isFormValid = () => {
-        const hasValidFees = watchedFees.some(
-            (fee) => fee.feetype && fee.amount,
-        )
-        const hasDueDate = watch('due_date')
-        return hasValidFees && hasDueDate
-    }
+    // const isFormValid = () => {
+    //     const hasValidFees = watchedFees.some(
+    //         (fee) => fee.feetype && fee.amount,
+    //     )
+    //     const hasDueDate = watch('due_date')
+    //     return hasValidFees && hasDueDate
+    // }
 
     const renderInputField = (
         name: keyof InvoiceFormData,
@@ -321,10 +382,12 @@ const InvoiceCreatePage = () => {
         studentData,
         studentList,
         fields,
+        hasValidFees,
+        hasInvoiceDate,
     })
 
     return (
-        <form className="" onSubmit={handleSubmit(handleCreate)}>
+        <form className="" onSubmit={handleSubmit(handleFormSubmit)}>
             <div className="min-h-[calc(80vh-80px)]">
                 <Card className="">
                     <div className="space-y-8">
@@ -371,7 +434,7 @@ const InvoiceCreatePage = () => {
                             {fields.map((field, index) => (
                                 <div
                                     key={field.id}
-                                    className="mb-4 border rounded-[20px] py-4 px-4"
+                                    className="mb-4 border rounded-[20px] py-4 px-4 bg-blue-200/10"
                                 >
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                                         {renderFeeDisplayField(
@@ -539,7 +602,9 @@ const InvoiceCreatePage = () => {
                                 type="submit"
                                 className="w-fit md:min-w-[200px]"
                                 loading={postInvoicePending}
-                                disabled={!isFormValid() || postInvoicePending}
+                                disabled={postInvoicePending}
+                                onClick={handleSubmitClick}
+                                // disabled={!isFormValid() || postInvoicePending}
                             >
                                 Create Invoice
                             </Button>
