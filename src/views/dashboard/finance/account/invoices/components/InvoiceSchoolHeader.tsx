@@ -70,7 +70,7 @@ const InvoiceSchoolHeader = ({
                 <img
                     src={logoSrc}
                     alt="school_logo"
-                    className="h-[100px] w-fit object-contain mix-blend-multiply"
+                    className="h-[100px] w-fit object-contain mix-blend-multiply "
                     style={{ background: '#fff' }}
                     crossOrigin="anonymous"
                     onError={() =>
@@ -115,7 +115,7 @@ const InvoiceSchoolHeader = ({
                     <img
                         src={`/img/others/stamp.png`}
                         alt="school_logo"
-                        className="h-[100px] w-fit object-contain mix-blend-multiply rotate-[-20deg]"
+                        className="h-[100px] w-fit object-contain  rotate-[-20deg] rounded-full"
                         style={{ background: '#fff' }}
                         crossOrigin="anonymous"
                         onError={() =>

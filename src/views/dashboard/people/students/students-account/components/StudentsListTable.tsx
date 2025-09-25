@@ -6,10 +6,11 @@ import paginate from '@/utils/paginate'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { TbPlus, TbSearch } from 'react-icons/tb'
+import { TbPencil, TbPlus, TbSearch } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { StudentList } from '../util/constant'
 import { useStudents } from '../util/useStudents'
+import { useInvoices } from '@/views/dashboard/finance/account/invoices/util/useInvoices'
 
 const StudentsListTable = () => {
     // const navigate = useNavigate()
@@ -28,11 +29,16 @@ const StudentsListTable = () => {
             // refetch: getStudentByClassNameRefetch,
             isLoading: getStudentByClassNameLoading,
         },
-        getInvoices: { data: invoicesData, isLoading: getInvoicesLoading },
+        // getInvoices: { data: invoicesData, isLoading: getInvoicesLoading },
         tableData,
         setTableData,
         filterValue,
     } = useStudents(searchParams)
+
+    const {
+        getInvoices: { data: invoicesData, isLoading: getInvoicesLoading },
+        // getPayments: { refetch: refetchPayments },
+    } = useInvoices()
 
     const { user: currentUser } = useDesignation()
 
@@ -41,6 +47,7 @@ const StudentsListTable = () => {
     const allData = isTeacher ? getStudentByClassNameData : data
 
     const studentList = allData?.studentList
+    const invoiceList = invoicesData?.invoiceList
     const isMounted = useRef(false)
     const [studentData, setStudentData] = useState<StudentList[]>([])
     const [activeTab] = useState<'all' | 'creditors' | 'debtors'>('all')
@@ -104,9 +111,18 @@ const StudentsListTable = () => {
     // )
 
     const processedStudents = useMemo(() => {
-        if (!studentList || !Array.isArray(studentList)) return []
+        if (
+            !studentList ||
+            !Array.isArray(studentList) ||
+            !invoiceList ||
+            !Array.isArray(invoiceList)
+        )
+            return []
         return studentList?.map((student) => {
-            const invoiceDetails = invoicesData?.filteredInvoice(student?.id)
+            // const invoiceDetails = invoicesData?.filteredInvoice(student?.id)
+            const invoiceDetails = invoiceList?.find(
+                (invoice) => Number(invoice.student_id) === Number(student.id),
+            )
 
             return {
                 ...student,
@@ -115,7 +131,7 @@ const StudentsListTable = () => {
                 inv_invoice_no: invoiceDetails?.invoice_no || '',
             }
         })
-    }, [studentList, invoicesData])
+    }, [studentList, invoiceList])
 
     const getInvoiceStatusBadge = (status: boolean): string => {
         switch (status) {
@@ -346,9 +362,9 @@ const StudentsListTable = () => {
         studentData,
         currentUser,
         allData,
-        invoicesData,
         studentList,
         processedStudents,
+        invoiceList,
     })
 
     return (
@@ -473,10 +489,9 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
         navigate(`/people/students/students-account/invoice-create/${row.id}`)
     }
 
-    // const handleEditInvoice = () => {
-    //     // Future implementation for edit invoice
-    //     console.log('Edit invoice for student:', row.id)
-    // }
+    const handleEditInvoice = () => {
+        navigate(`/people/students/students-account/invoice-edit/${row.id}`)
+    }
 
     return (
         <div className="flex items-center justify-center gap-5 ">
@@ -487,7 +502,7 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
             >
                 <div
                     className={classNames(
-                        `text-xl cursor-pointer select-none font-semibold text-green-600 flex justify-center items-center space-x-[3px]`,
+                        `text-xl cursor-pointer select-none font-semibold text-blue-800 flex justify-center items-center `,
                         {
                             'text-gray-600 opacity-50 cursor-not-allowed':
                                 row?.inv_invoice_no,
@@ -500,19 +515,31 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
                     }}
                 >
                     <TbPlus />
-                    {/* <p className="text-[14px]">{row?.inv_invoice_no}</p> */}
-                    <p className="text-[14px]">Create</p>
                 </div>
             </Tooltip>
-            {/* <Tooltip title="Edit Invoice">
+            <Tooltip
+                title={
+                    row?.inv_invoice_no ? 'Edit Invoice' : 'No Invoice Created'
+                }
+            >
                 <div
-                    className={`text-xl cursor-pointer select-none font-semibold`}
+                    className={classNames(
+                        `text-xl cursor-pointer select-none font-semibold text-blue-800 flex justify-center items-center `,
+                        {
+                            'text-gray-600 opacity-50 cursor-not-allowed':
+                                !row?.inv_invoice_no,
+                        },
+                    )}
                     role="button"
-                    onClick={handleEditInvoice}
+                    // onClick={handleEditInvoice}
+                    onClick={() => {
+                        if (!row?.inv_invoice_no) return
+                        handleEditInvoice()
+                    }}
                 >
                     <TbPencil />
                 </div>
-            </Tooltip> */}
+            </Tooltip>
         </div>
     )
 }

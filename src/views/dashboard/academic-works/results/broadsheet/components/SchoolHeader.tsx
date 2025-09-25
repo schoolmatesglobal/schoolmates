@@ -52,7 +52,7 @@ const SchoolHeader = ({ user }: { user: User; classN?: string }) => {
                 <img
                     src={logoSrc}
                     alt="school_logo"
-                    className="h-[70px] w-fit object-contain mix-blend-multiply"
+                    className="h-[70px] w-fit object-contain mix-blend-multiply "
                 />
             </div>
             <div className="flex flex-col  items-center justify-center">

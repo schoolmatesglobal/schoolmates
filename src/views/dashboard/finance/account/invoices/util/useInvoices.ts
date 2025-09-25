@@ -65,17 +65,22 @@ export const useInvoices = () => {
                 (invoice, i) => ({
                     ...invoice,
                     new_id: i + 1,
+                    total_amount: invoice?.fee?.reduce(
+                        (acc, item) =>
+                            Number(acc) + Number(item.discount_amount),
+                        0,
+                    )?.toFixed(0) || 0,
                 }),
             )
 
             const filteredInvoice = (id: string) =>
                 sorted?.find((invoice) => Number(invoice.id) === Number(id))
 
-            // console.log({
-            //     invoiceData,
-            //     rawData: data,
-            //     sorted,
-            // })
+            console.log({
+                invoiceData,
+                rawData: data,
+                sorted,
+            })
 
             return {
                 filteredInvoice,

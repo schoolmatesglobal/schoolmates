@@ -611,7 +611,7 @@ const navigationConfig: NavigationTree[] = [
         ],
     },
 
-     // Finance
+    // Finance
     {
         key: 'finance',
         path: '',
@@ -619,7 +619,7 @@ const navigationConfig: NavigationTree[] = [
         translateKey: 'nav.finance',
         icon: '',
         type: NAV_ITEM_TYPE_TITLE,
-        authority: [ACCOUNT],
+        authority: [ACCOUNT, STUDENT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         subMenu: [
@@ -631,7 +631,7 @@ const navigationConfig: NavigationTree[] = [
                 translateKey: 'nav.account',
                 icon: 'account',
                 type: NAV_ITEM_TYPE_COLLAPSE,
-                authority: [ACCOUNT],
+                authority: [ACCOUNT, STUDENT],
                 authority2: [ELEMENTARY, PRESCHOOL],
                 authority3: [
                     ENTERPRISEPLAN,
@@ -692,7 +692,23 @@ const navigationConfig: NavigationTree[] = [
                         ],
                         subMenu: [],
                     },
-
+                    {
+                        key: 'account.invoices.my-invoice',
+                        path: 'finance/account/invoices/my-invoice',
+                        title: 'Invoice',
+                        translateKey: 'nav.account.invoices.my-invoice',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [STUDENT],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
                 ],
             },
         ],
@@ -840,8 +856,6 @@ const navigationConfig: NavigationTree[] = [
             },
         ],
     },
-
-   
 
     // Results
     // {

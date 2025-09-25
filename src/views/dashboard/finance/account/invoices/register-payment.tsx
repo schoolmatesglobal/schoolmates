@@ -305,7 +305,13 @@ const RegisterPayment = () => {
             if (student) {
                 const paymentDetails = getPaymentDetails(student.id)
 
-                const amtDue = paymentDetails?.amount_due || ''
+                const ta = Number(student?.total_amount)
+
+                // const totalAmount = ta ? ta : 0
+
+                const amtDue = String(
+                    ta - Number(paymentDetails?.amount_paid) || ta,
+                )
 
                 student?.fee?.forEach((fi) => {
                     calcAmount = Number(

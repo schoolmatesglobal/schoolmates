@@ -376,6 +376,30 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+
+    // Invoice Edit
+    {
+        key: 'people.students.account-students.invoice-edit',
+        path: 'people/students/students-account/invoice-edit/:studentId',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/people/students/students-account/invoice-edit'
+                ),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Invoice',
+                description: 'Edit student invoice',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+
     // Register Invoice Payment
     {
         key: 'account.invoices.register-payment',
@@ -408,13 +432,33 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/finance/account/invoices/view-invoice'
                 ),
         ),
-        authority: [ACCOUNT],
+        authority: [ACCOUNT, STUDENT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'View Invoice',
                 description: 'View Invoice Created',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // My Invoice
+    {
+        key: 'account.invoices.my-invoice',
+        path: 'finance/account/invoices/my-invoice',
+        component: lazy(
+            () =>
+                import('@/views/dashboard/finance/account/invoices/my-invoice'),
+        ),
+        authority: [STUDENT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'My Invoice',
+                description: 'View Student Invoice',
                 contained: true,
             },
             footer: false,

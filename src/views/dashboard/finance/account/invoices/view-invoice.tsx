@@ -126,11 +126,10 @@ const ViewInvoice = () => {
         payment?.total_amount || 0,
     )
 
-    const totalAmount =
-        invoice?.fee?.reduce(
-            (acc, cur) => acc + Number(cur.discount_amount),
-            0,
-        ) || 0
+    const totalAmount = invoice?.total_amount || 0
+
+    const outstandingAmount =
+        Number(invoice?.total_amount) - Number(payment?.amount_paid)
 
     console.log({
         paymentsData,
@@ -554,9 +553,8 @@ const ViewInvoice = () => {
                                                         </div>
                                                     )}
                                                     {/* outstanding amount */}
-                                                    {Number(
-                                                        payment?.amount_due,
-                                                    ) > 0 && (
+                                                    {Number(outstandingAmount) >
+                                                        0 && (
                                                         <div className="w-full grid grid-cols-12">
                                                             <Title className="text-black  col-span-2 ">
                                                                 <p className="my-[5px]"></p>
@@ -569,7 +567,7 @@ const ViewInvoice = () => {
                                                                     ₦
                                                                     {formatNumberWithCommas(
                                                                         Number(
-                                                                            payment?.amount_due,
+                                                                            outstandingAmount,
                                                                         ),
                                                                     )}
                                                                 </p>

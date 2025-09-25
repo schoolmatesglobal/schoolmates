@@ -16,6 +16,10 @@ import {
 } from '../util/invoiceConstants'
 import { useInvoices } from '../util/useInvoices'
 import { useNavigate } from 'react-router-dom'
+import dayjs from 'dayjs'
+import advancedFormat from 'dayjs/plugin/advancedFormat'
+
+dayjs.extend(advancedFormat)
 
 type TabType = 'all' | 'creditors' | 'debtors'
 
@@ -53,18 +57,18 @@ const InvoicesListTable = () => {
         //eslint-disable-next-line
         return (invoiceList as any[]).map((invoice) => {
             const paymentDetails = getPaymentDetails(invoice.id)
+            // const paymentDetails = paymentsData.find(
+            //     (payment) => Number(payment.invoiceId) === Number(invoice.id),
+            // )
 
-            // Calculate amounts from payment data or invoice data
-            const totalAmount = paymentDetails?.total_amount
-                ? Number(paymentDetails.total_amount)
-                : 0
+            const totalAmount = Number(invoice?.total_amount) || 0
             const amountPaid = paymentDetails?.amount_paid
                 ? Number(paymentDetails.amount_paid)
                 : 0
             const installments = paymentDetails?.payment?.length || 0
-            const amountDue = paymentDetails?.amount_due
-                ? Number(paymentDetails.amount_due)
-                : 0
+            const amountDue =
+                Number(invoice?.total_amount) -
+                Number(paymentDetails?.amount_paid || 0)
 
             return {
                 ...invoice,
@@ -316,6 +320,22 @@ const InvoicesListTable = () => {
             {
                 header: () => (
                     <p className="text-black font-bold text-center whitespace-nowrap ">
+                        Due Date
+                    </p>
+                ),
+                accessorKey: 'due_date',
+                enableSorting: false,
+                cell: (props) => (
+                    <p className="text-center min-w-[120px]">
+                        {dayjs(props.row.original.due_date).format(
+                            'DD-MMM-YYYY',
+                        ) || 'N/A'}
+                    </p>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-center whitespace-nowrap ">
                         Installments
                     </p>
                 ),
@@ -398,6 +418,7 @@ const InvoicesListTable = () => {
         invoiceData,
         data,
         paymentsData,
+        processedInvoices,
     })
 
     return (

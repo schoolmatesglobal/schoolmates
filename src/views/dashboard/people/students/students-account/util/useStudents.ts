@@ -26,12 +26,14 @@ export const useStudents = (searchParams?: string) => {
                 id: s.id,
                 ...s.attributes,
             }))
+
             const sorted = sortArray(sData, 'id', 'asc', 'number')?.map(
                 (st, i) => ({
                     ...st,
                     new_id: i + 1,
                 }),
             )
+
             const filteredStudent = (id) =>
                 sorted?.find((s) => Number(s.id) === Number(id))
 
@@ -198,7 +200,7 @@ export const useStudents = (searchParams?: string) => {
                 }),
             )
 
-            const filteredInvoice = (id: string) =>
+            const filteredInvoice = (id) =>
                 sorted?.find(
                     (invoice) => Number(invoice.student_id) === Number(id),
                 )
@@ -222,6 +224,11 @@ export const useStudents = (searchParams?: string) => {
         mutationFn: apiServices.postInvoice,
     })
 
+    // updateInvoice
+    const updateInvoice = useMutation({
+        mutationFn: apiServices.updateInvoice,
+    })
+
     useAutoSignOutOn401([
         getStudents.error,
         getCampuses.error,
@@ -231,6 +238,7 @@ export const useStudents = (searchParams?: string) => {
         getStudentByClassName.error,
         getFees.error,
         postInvoice.error,
+        updateInvoice.error,
         getInvoices.error,
     ])
 
@@ -245,6 +253,7 @@ export const useStudents = (searchParams?: string) => {
         getFees,
         getInvoices,
         postInvoice,
+        updateInvoice,
         tableData,
         setTableData,
         filterValue,

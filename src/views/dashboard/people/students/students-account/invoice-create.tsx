@@ -76,6 +76,14 @@ const InvoiceCreatePage = () => {
 
     const watchedFees = watch('fee')
 
+    // Filter out already selected fee types from dropdown options
+    const availableFeeOptions = feeOptions.filter(option => {
+        // Get all currently selected fee types from existing fees
+        const selectedFeeTypes = watchedFees.map(fee => fee.feetype).filter(Boolean)
+        // Exclude fee types that are already selected
+        return !selectedFeeTypes.includes(option.value)
+    })
+
     // Calculate discount amount when amount or discount changes
     useEffect(() => {
         watchedFees.forEach((fee, index) => {
@@ -241,15 +249,6 @@ const InvoiceCreatePage = () => {
         navigate('/people/students/students-account')
     }
 
-    // Check if form is valid for submission
-    // const isFormValid = () => {
-    //     const hasValidFees = watchedFees.some(
-    //         (fee) => fee.feetype && fee.amount,
-    //     )
-    //     const hasDueDate = watch('due_date')
-    //     return hasValidFees && hasDueDate
-    // }
-
     const renderInputField = (
         name: keyof InvoiceFormData,
         label: string,
@@ -333,13 +332,13 @@ const InvoiceCreatePage = () => {
                         placeholder={placeholder}
                         value={
                             newFeeInput.feetype
-                                ? feeOptions.find(
+                                ? availableFeeOptions.find(
                                       (option) =>
                                           option.value === newFeeInput.feetype,
                                   )
                                 : null
                         }
-                        options={feeOptions}
+                        options={availableFeeOptions}
                         isDisabled={feesLoading}
                         onChange={(option) => {
                             setNewFeeInput((prev) => ({
