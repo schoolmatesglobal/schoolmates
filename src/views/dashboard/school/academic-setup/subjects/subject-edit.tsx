@@ -1,16 +1,15 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { SubjectSchema, subjectValidationSchema } from './util/schemas'
 import { useSubjects } from './util/useSubjects'
-import { useEffect } from 'react'
 
 const SubjectEditPage = () => {
     const { id } = useParams()
@@ -143,30 +142,28 @@ const SubjectEditPage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={updateSubjectPending}
+                            // size='lg'
                         >
-                            Back
+                            Update
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={updateSubjectPending}
-                                // size='lg'
-                            >
-                                Update
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

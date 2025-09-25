@@ -1,5 +1,4 @@
 import { OptionType } from '@/@types/common'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Select } from '@/components/ui'
 import { toastUtil } from '@/utils/toastUtil'
@@ -10,8 +9,8 @@ import CreatableSelect from 'react-select/creatable'
 // import { skillTypeOptions } from './util/constant'
 import classNames from '@/utils/classNames'
 // import { useCompute } from '../results-compute/util/useCompute'
-import { useReports } from './util/useReports'
 import { useCompute } from '@/views/dashboard/academic-works/results/compute/util/useCompute'
+import { useReports } from './util/useReports'
 
 const SkillsCreate = () => {
     const navigate = useNavigate()
@@ -176,30 +175,28 @@ const SkillsCreate = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={postSkillsPending}
+                            onClick={handleUpdate}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={postSkillsPending}
-                                onClick={handleUpdate}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </div>
     )

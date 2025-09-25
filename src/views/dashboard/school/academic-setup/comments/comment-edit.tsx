@@ -1,5 +1,4 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card } from '@/components/ui'
 import classNames from '@/utils/classNames'
@@ -48,7 +47,7 @@ const CommentEditPage = () => {
         const payload = {
             id: id!,
             ...values,
-            hos_id: Number(user?.id) || "",
+            hos_id: Number(user?.id) || '',
         }
 
         mutateUpdateComment(payload, {
@@ -134,29 +133,27 @@ const CommentEditPage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={updateCommentPending}
                         >
-                            Back
+                            Update
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={updateCommentPending}
-                            >
-                                Update
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

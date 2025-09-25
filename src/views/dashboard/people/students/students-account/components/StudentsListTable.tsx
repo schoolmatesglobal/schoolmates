@@ -27,6 +27,7 @@ const StudentsListTable = () => {
             // refetch: getStudentByClassNameRefetch,
             isLoading: getStudentByClassNameLoading,
         },
+        getInvoices: { data: invoicesData, isLoading: getInvoicesLoading },
         tableData,
         setTableData,
         filterValue,
@@ -41,9 +42,7 @@ const StudentsListTable = () => {
     const studentList = allData?.studentList
     const isMounted = useRef(false)
     const [studentData, setStudentData] = useState<StudentList[]>([])
-    const [activeTab, setActiveTab] = useState<'all' | 'creditors' | 'debtors'>(
-        'all',
-    )
+    const [activeTab] = useState<'all' | 'creditors' | 'debtors'>('all')
 
     // Handle search submission
     const handleSearch = () => {
@@ -67,7 +66,10 @@ const StudentsListTable = () => {
         setSearchParams('')
     }
 
-    const allLoading = getStudentsLoading || getStudentByClassNameLoading
+    const invoiceList = invoicesData?.invoiceList
+
+    const allLoading =
+        getStudentsLoading || getStudentByClassNameLoading || getInvoicesLoading
 
     const handleSetTableData = (data: typeof tableData) => setTableData(data)
 
@@ -90,6 +92,39 @@ const StudentsListTable = () => {
         const newTableData = cloneDeep(tableData)
         newTableData.sort = sort
         handleSetTableData(newTableData)
+    }
+
+    // const getInvoiceDetails = useCallback(
+    //     (studentId: string | number) => {
+    //         if (!invoiceList) return null
+    //         return invoiceList.find(
+    //             (invoice) => Number(invoice.student_id) === Number(studentId),
+    //         )
+    //     },
+    //     [invoiceList],
+    // )
+
+    const processedStudents = useMemo(() => {
+        if (!studentList || !Array.isArray(studentList)) return []
+        return studentList?.map((student) => {
+            const invoiceDetails = invoicesData?.filteredInvoice(student?.id)
+
+            return {
+                ...student,
+                inv_due_date: invoiceDetails?.due_date || '',
+                inv_fee: invoiceDetails?.fee || [],
+                inv_invoice_no: invoiceDetails?.invoice_no || '',
+            }
+        })
+    }, [studentList, invoicesData])
+
+    const getInvoiceStatusBadge = (status: boolean): string => {
+        switch (status) {
+            case true:
+                return 'bg-green-100 text-green-800 border-green-200'
+            case false:
+                return 'bg-red-100 text-red-800 border-red-200'
+        }
     }
 
     const allColumns = useMemo<ColumnDef<StudentList>[]>(
@@ -207,7 +242,27 @@ const StudentsListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-end">
+                    <p className="text-black whitespace-nowrap font-bold text-center">
+                        INVOICE STATUS
+                    </p>
+                ),
+                accessorKey: 'inv_invoice_no',
+                enableSorting: false,
+                cell: (props) => (
+                    <div className="flex justify-center">
+                        <span
+                            className={`px-3 py-1 rounded-full text-xs font-semibold border ${getInvoiceStatusBadge(Boolean(props.row.original.inv_invoice_no))}`}
+                        >
+                            {props.row.original.inv_invoice_no
+                                ? 'Created'
+                                : 'Not Created'}
+                        </span>
+                    </div>
+                ),
+            },
+            {
+                header: () => (
+                    <p className="text-black font-bold text-end whitespace-nowrap">
                         INVOICE ACTION
                     </p>
                 ),
@@ -234,7 +289,7 @@ const StudentsListTable = () => {
 
     useEffect(() => {
         if (isMounted.current && studentList) {
-            let processedData = [...studentList]
+            let processedData = [...processedStudents]
 
             // Filter based on active tab (for now, all tabs show the same data)
             if (activeTab === 'creditors') {
@@ -288,12 +343,19 @@ const StudentsListTable = () => {
         activeTab,
     ])
 
-    console.log({ studentData, currentUser, allData })
+    console.log({
+        studentData,
+        currentUser,
+        allData,
+        invoicesData,
+        studentList,
+        processedStudents,
+    })
 
     return (
         <>
             {/* Tab Buttons */}
-            <div className="flex mb-4 border-b border-gray-300">
+            {/* <div className="flex mb-4 border-b border-gray-300">
                 <button
                     className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors ${
                         activeTab === 'all'
@@ -324,7 +386,7 @@ const StudentsListTable = () => {
                 >
                     Debtors
                 </button>
-            </div>
+            </div> */}
 
             {/* Search Interface */}
             <div className="my-[20px]">

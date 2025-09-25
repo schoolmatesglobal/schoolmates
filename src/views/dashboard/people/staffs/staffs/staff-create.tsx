@@ -1,5 +1,4 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input, Select } from '@/components/ui'
 import classNames from '@/utils/classNames'
@@ -403,8 +402,6 @@ const StaffCreatePage = () => {
             label: classItem?.name,
         })) || []
 
-    
-
     const allClassOptions = isPreSchool ? classOptions2 : classOptions
 
     const handleBack = () => {
@@ -416,7 +413,7 @@ const StaffCreatePage = () => {
         classes,
         imagePreview,
         preClasses,
-        allClassOptions
+        allClassOptions,
         // roles
     })
 
@@ -577,29 +574,27 @@ const StaffCreatePage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={postStaffPending}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={postStaffPending}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

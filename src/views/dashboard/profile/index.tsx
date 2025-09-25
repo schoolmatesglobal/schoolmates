@@ -1,19 +1,19 @@
+import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input, Select } from '@/components/ui'
+import { useSessionUser } from '@/store/authStore'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft, TbX } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { ProfileSchema, profileValidationSchema } from './util/schemas'
 import { useProfile } from './util/useProfile'
-import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { useSessionUser } from '@/store/authStore'
-import { useQueryClient } from '@tanstack/react-query'
 
 const ProfilePage = () => {
     const navigate = useNavigate()
@@ -576,29 +576,27 @@ const ProfilePage = () => {
                     </Card>
                 </div>
                 <BottomStickyBar>
-                    <Container>
-                        <div className="flex items-center justify-between px-4 md:px-8">
+                    <div className="flex items-center justify-between px-4 md:px-8">
+                        <Button
+                            className="ltr:mr-3 rtl:ml-3"
+                            type="button"
+                            variant="default"
+                            icon={<TbArrowNarrowLeft />}
+                            onClick={handleBack}
+                        >
+                            Back
+                        </Button>
+                        <div className="flex items-center">
                             <Button
-                                className="ltr:mr-3 rtl:ml-3"
-                                type="button"
-                                variant="default"
-                                icon={<TbArrowNarrowLeft />}
-                                onClick={handleBack}
+                                variant="solid"
+                                type="submit"
+                                className="w-fit md:min-w-[200px]"
+                                loading={updateProfilePending}
                             >
-                                Back
+                                Update
                             </Button>
-                            <div className="flex items-center">
-                                <Button
-                                    variant="solid"
-                                    type="submit"
-                                    className="w-fit md:min-w-[200px]"
-                                    loading={updateProfilePending}
-                                >
-                                    Update
-                                </Button>
-                            </div>
                         </div>
-                    </Container>
+                    </div>
                 </BottomStickyBar>
             </form>
         </Container>

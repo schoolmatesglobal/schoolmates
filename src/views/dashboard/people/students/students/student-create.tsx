@@ -1,5 +1,4 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import Container from '@/components/shared/Container'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
@@ -391,17 +390,21 @@ const StudentCreatePage = () => {
 
     // Campus options from API
     const campusOptions =
-        campuses?.map((campus) => ({
-            value: campus?.attributes?.name || '',
-            label: campus?.attributes?.name || '',
-        })).filter(option => option.value && option.label) || []
+        campuses
+            ?.map((campus) => ({
+                value: campus?.attributes?.name || '',
+                label: campus?.attributes?.name || '',
+            }))
+            .filter((option) => option.value && option.label) || []
 
     // Class options from API
     const classOptions =
-        allClasses?.map((classItem) => ({
-            value: classItem?.attributes?.class_name || '',
-            label: classItem?.attributes?.class_name || '',
-        })).filter(option => option.value && option.label) || []
+        allClasses
+            ?.map((classItem) => ({
+                value: classItem?.attributes?.class_name || '',
+                label: classItem?.attributes?.class_name || '',
+            }))
+            .filter((option) => option.value && option.label) || []
 
     const genderOptions = [
         { value: 'male', label: 'Male' },
@@ -626,29 +629,27 @@ const StudentCreatePage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={postStudentPending}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={postStudentPending}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

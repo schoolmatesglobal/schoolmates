@@ -28,6 +28,10 @@ export type StudentList = {
     class_sub_class?: string
     sub_class?: string
     home_address?: string
+    inv_due_date?: string
+    // eslint-disable-next-line
+    inv_fee?: any[]
+    inv_invoice_no?: string
 }
 
 export const filterOptions: OptionType[] = [

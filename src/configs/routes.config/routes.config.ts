@@ -398,6 +398,28 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // View Invoice
+    {
+        key: 'account.invoices.view-invoice',
+        path: 'finance/account/invoices/view-invoice/:studentId',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/finance/account/invoices/view-invoice'
+                ),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'View Invoice',
+                description: 'View Invoice Created',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // Preschools (Preschool only)
     {
         key: 'school-setup.preschools',

@@ -182,13 +182,38 @@ export const useStudents = (searchParams?: string) => {
         queryKey: ['GET_ALL_INVOICES'],
         queryFn: () => apiServices.getInvoices(),
         select(data) {
-            const dat = data?.data
+            const invoiceData =
+                data.data?.map((invoice) => {
+                    const attributes = invoice.attributes
+                    return {
+                        ...attributes,
+                        id: invoice.id,
+                    }
+                }) || []
 
-            console.log({
-                invoiceData: data,
-            })
+            const sorted = sortArray(invoiceData, 'id', 'desc', 'string')?.map(
+                (invoice, i) => ({
+                    ...invoice,
+                    new_id: i + 1,
+                }),
+            )
 
-            return dat ?? []
+            const filteredInvoice = (id: string) =>
+                sorted?.find(
+                    (invoice) => Number(invoice.student_id) === Number(id),
+                )
+            // sorted?.find((invoice) => invoice.id === id)
+
+            // console.log({
+            //     invoiceData,
+            //     rawData: data,
+            //     sorted,
+            // })
+
+            return {
+                filteredInvoice,
+                invoiceList: sorted || [],
+            }
         },
     })
 

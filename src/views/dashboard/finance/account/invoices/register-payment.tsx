@@ -1,9 +1,9 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Card, Input, Select } from '@/components/ui'
 import Button from '@/components/ui/Button'
 import classNames from '@/utils/classNames'
+import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useCallback, useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -11,7 +11,6 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
 import { RegisterInvoiceFormData, registerInvoiceSchema } from './util/schemas'
 import { useInvoices } from './util/useInvoices'
-import { toastUtil } from '@/utils/toastUtil'
 
 const RegisterPayment = () => {
     const navigate = useNavigate()
@@ -208,6 +207,15 @@ const RegisterPayment = () => {
     // let calcAmount2: number = 0
 
     const handleFormSubmit = async (data: RegisterInvoiceFormData) => {
+        if (Number(data?.amount_outstanding) === 0) {
+            toastUtil(
+                'Payment is completed',
+                'There is no Outstanding Payment',
+                'info',
+            )
+            return
+        }
+
         if (Number(data?.amount_paid) > Number(data?.amount_outstanding)) {
             toastUtil(
                 'Warning',
@@ -453,32 +461,28 @@ const RegisterPayment = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={registerPaymentPending}
+                            disabled={registerPaymentPending}
                         >
-                            Back
+                            Register Payment
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={registerPaymentPending}
-                                disabled={registerPaymentPending}
-                                // onClick={handleSubmitClick}
-                                // disabled={!isFormValid() || postInvoicePending}
-                            >
-                                Register Payment
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

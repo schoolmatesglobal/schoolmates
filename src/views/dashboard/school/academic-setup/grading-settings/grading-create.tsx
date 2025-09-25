@@ -1,17 +1,16 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
+import { useBroadSheet } from '@/views/dashboard/academic-works/results/broadsheet/util/useBroadSheet'
+import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { GradingSchema, gradingValidationSchema } from './util/schemas'
 import { useResultGrading } from './util/useResultGrading'
-import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
-import { useBroadSheet } from '@/views/dashboard/academic-works/results/broadsheet/util/useBroadSheet'
 // import { useView } from '../../results-view/util/useView'
 // import { useCompute } from '../../results-compute/util/useCompute'
 // import { useBroadSheet } from '../../broadsheet/util/useBroadSheet'
@@ -158,31 +157,29 @@ const GradingCreatePage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            // className="md:min-w-[180px]"
+                            loading={postGradingPending}
+                            // onClick={handleUpdate}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                // className="md:min-w-[180px]"
-                                loading={postGradingPending}
-                                // onClick={handleUpdate}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

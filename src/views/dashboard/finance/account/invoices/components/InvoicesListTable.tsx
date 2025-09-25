@@ -31,7 +31,7 @@ const InvoicesListTable = () => {
         getPayments: { data: paymentsData, isLoading: paymentsLoading },
         tableData,
         setTableData,
-    } = useInvoices(searchParams)
+    } = useInvoices()
 
     const allLoading = paymentsLoading || getInvoicesLoading
     const invoiceList = data?.invoiceList
@@ -396,6 +396,8 @@ const InvoicesListTable = () => {
 
     console.log({
         invoiceData,
+        data,
+        paymentsData,
     })
 
     return (
@@ -523,10 +525,9 @@ const TabButton = ({
 const InvoiceActionColumn = ({ row }: { row: InvoiceList }) => {
     const navigate = useNavigate()
 
-    const handleViewInvoice = useCallback(() => {
-        console.log('View invoice for:', row.student_id)
-    }, [row.student_id])
-
+    const handleViewInvoice = () => {
+        navigate(`/finance/account/invoices/view-invoice/${row.id}`)
+    }
     const handleRegisterPayment = () => {
         navigate(`/finance/account/invoices/register-payment/${row.student_id}`)
     }

@@ -1,15 +1,14 @@
-import { Container } from '@/components/shared'
+import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input } from '@/components/ui'
-import React, { useState } from 'react'
-import { TbArrowNarrowLeft } from 'react-icons/tb'
-import { useNavigate } from 'react-router-dom'
-import { useExtraCurricular } from './util/useExtraCurricular'
-import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { useCompute } from '@/views/dashboard/academic-works/results/compute/util/useCompute'
 import { useView } from '@/views/dashboard/academic-works/results/view/util/useView'
+import { useState } from 'react'
+import { TbArrowNarrowLeft } from 'react-icons/tb'
+import { useNavigate } from 'react-router-dom'
+import { useExtraCurricular } from './util/useExtraCurricular'
 // import { useCompute } from '../results-compute/util/useCompute'
 // import { useView } from '../results-view/util/useView'
 
@@ -112,30 +111,28 @@ const ExtraCurricularCreate = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={postECPending}
+                            onClick={handleUpdate}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={postECPending}
-                                onClick={handleUpdate}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </div>
     )

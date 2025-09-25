@@ -1,5 +1,4 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input } from '@/components/ui'
 import classNames from '@/utils/classNames'
@@ -34,28 +33,21 @@ const BankCreatePage = () => {
     })
 
     const handleCreate = (values: BankSchema) => {
-        mutateAddBank(
-            values,
-            {
-                onSuccess: () => {
-                    refetchBankList()
-                    toastUtil(
-                        'Bank Created',
-                        'Bank created successfully',
-                        'success',
-                    )
-                    navigate('/finance/account/bank')
-                },
-                onError: (err) => {
-                    console.log({ err })
-                    toastUtil(
-                        'Bank Not Created',
-                        'Bank creation failed',
-                        'danger',
-                    )
-                },
+        mutateAddBank(values, {
+            onSuccess: () => {
+                refetchBankList()
+                toastUtil(
+                    'Bank Created',
+                    'Bank created successfully',
+                    'success',
+                )
+                navigate('/finance/account/bank')
             },
-        )
+            onError: (err) => {
+                console.log({ err })
+                toastUtil('Bank Not Created', 'Bank creation failed', 'danger')
+            },
+        })
     }
 
     const renderInputField = (
@@ -82,7 +74,9 @@ const BankCreatePage = () => {
                             onChange={(e) => {
                                 if (name === 'account_number') {
                                     // Only allow digits and limit to 10 characters
-                                    const value = e.target.value.replace(/\D/g, '').slice(0, 10)
+                                    const value = e.target.value
+                                        .replace(/\D/g, '')
+                                        .slice(0, 10)
                                     field.onChange(value)
                                 } else {
                                     field.onChange(e.target.value)
@@ -141,29 +135,27 @@ const BankCreatePage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={addBankPending}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={addBankPending}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

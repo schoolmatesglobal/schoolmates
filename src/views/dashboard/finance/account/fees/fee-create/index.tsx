@@ -1,8 +1,8 @@
 import { OptionType } from '@/@types/common'
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import { Container } from '@/components/shared'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import { Button, Card, Input, Select } from '@/components/ui'
+import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
@@ -10,7 +10,6 @@ import { TbArrowNarrowLeft } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { FeeSchema, feeValidationSchema } from '../util/schemas'
 import { useFees } from '../util/useFees'
-import classNames from '@/utils/classNames'
 
 const termOptions: OptionType[] = [
     { value: 'First Term', label: 'First Term' },
@@ -120,7 +119,7 @@ const FeeCreatePage = () => {
                             <Select
                                 placeholder={placeholder}
                                 value={options?.find(
-                                    (option) => option.value === field.value
+                                    (option) => option.value === field.value,
                                 )}
                                 className={classNames({
                                     'ring ring-red-500 rounded-[10px] focus:ring focus:ring-red-500':
@@ -141,18 +140,24 @@ const FeeCreatePage = () => {
                                         errors[name],
                                 })}
                                 onChange={(e) => {
-                                    if (name === 'amount' && type === 'number') {
+                                    if (
+                                        name === 'amount' &&
+                                        type === 'number'
+                                    ) {
                                         // Prevent negative values for amount
                                         const value = e.target.value
                                         const numValue = parseFloat(value)
-                                        if (value === '' || (numValue >= 0 && !isNaN(numValue))) {
+                                        if (
+                                            value === '' ||
+                                            (numValue >= 0 && !isNaN(numValue))
+                                        ) {
                                             field.onChange(value)
                                         }
                                     } else {
                                         field.onChange(e.target.value)
                                     }
                                 }}
-                                min={name === 'amount' ? "0" : undefined}
+                                min={name === 'amount' ? '0' : undefined}
                             />
                         )}
                         {errors[name]?.message && (
@@ -192,40 +197,38 @@ const FeeCreatePage = () => {
                         {renderInputField(
                             'fee_status',
                             'Fee Status',
-                            'Enter fee status'
+                            'Enter fee status',
                         )}
                         {renderInputField(
                             'category',
                             'Category',
-                            'Enter category'
+                            'Enter category',
                         )}
                     </div>
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={addFeePending}
                         >
-                            Back
+                            Create
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={addFeePending}
-                            >
-                                Create
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

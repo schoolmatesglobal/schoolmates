@@ -1,5 +1,4 @@
 import InputWithSkeleton from '@/components/my_components/InputWithSkeleton'
-import Container from '@/components/shared/Container'
 import BottomStickyBar from '@/components/template/BottomStickyBar'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
@@ -7,14 +6,14 @@ import Input from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import classNames from '@/utils/classNames'
 import { toastUtil } from '@/utils/toastUtil'
+import { useInvoices } from '@/views/dashboard/finance/account/invoices/util/useInvoices'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
 import { Controller, useFieldArray, useForm } from 'react-hook-form'
 import { TbArrowNarrowLeft, TbPlus, TbTrash } from 'react-icons/tb'
 import { useNavigate, useParams } from 'react-router-dom'
+import { InvoiceFormData, invoiceSchema } from './util/schemas'
 import { useStudents } from './util/useStudents'
-import { invoiceSchema, InvoiceFormData } from './util/schemas'
-import { useInvoices } from '@/views/dashboard/finance/account/invoices/util/useInvoices'
 
 const InvoiceCreatePage = () => {
     const navigate = useNavigate()
@@ -585,32 +584,30 @@ const InvoiceCreatePage = () => {
                 </Card>
             </div>
             <BottomStickyBar>
-                <Container>
-                    <div className="flex items-center justify-between px-4 md:px-8">
+                <div className="flex items-center justify-between px-4 md:px-8">
+                    <Button
+                        className="ltr:mr-3 rtl:ml-3"
+                        type="button"
+                        variant="default"
+                        icon={<TbArrowNarrowLeft />}
+                        onClick={handleBack}
+                    >
+                        Back
+                    </Button>
+                    <div className="flex items-center">
                         <Button
-                            className="ltr:mr-3 rtl:ml-3"
-                            type="button"
-                            variant="default"
-                            icon={<TbArrowNarrowLeft />}
-                            onClick={handleBack}
+                            variant="solid"
+                            type="submit"
+                            className="w-fit md:min-w-[200px]"
+                            loading={postInvoicePending}
+                            disabled={postInvoicePending}
+                            onClick={handleSubmitClick}
+                            // disabled={!isFormValid() || postInvoicePending}
                         >
-                            Back
+                            Create Invoice
                         </Button>
-                        <div className="flex items-center">
-                            <Button
-                                variant="solid"
-                                type="submit"
-                                className="w-fit md:min-w-[200px]"
-                                loading={postInvoicePending}
-                                disabled={postInvoicePending}
-                                onClick={handleSubmitClick}
-                                // disabled={!isFormValid() || postInvoicePending}
-                            >
-                                Create Invoice
-                            </Button>
-                        </div>
                     </div>
-                </Container>
+                </div>
             </BottomStickyBar>
         </form>
     )

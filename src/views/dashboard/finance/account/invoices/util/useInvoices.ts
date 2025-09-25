@@ -5,7 +5,7 @@ import { sortArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useInvoiceStore } from './invoiceStore'
 
-export const useInvoices = (searchParams?: string) => {
+export const useInvoices = () => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useInvoiceStore((state) => state)
@@ -48,7 +48,8 @@ export const useInvoices = (searchParams?: string) => {
     // getInvoices
     const getInvoices = useQuery({
         ...queryOptions,
-        queryKey: ['GET_INVOICES', searchParams],
+        queryKey: ['GET_ALL_INVOICES'],
+        // queryKey: ['GET_INVOICES', searchParams],
         queryFn: () => apiServices.getInvoices(),
         select(data) {
             const invoiceData =
@@ -68,7 +69,7 @@ export const useInvoices = (searchParams?: string) => {
             )
 
             const filteredInvoice = (id: string) =>
-                sorted?.find((invoice) => invoice.id === id)
+                sorted?.find((invoice) => Number(invoice.id) === Number(id))
 
             // console.log({
             //     invoiceData,
@@ -86,7 +87,8 @@ export const useInvoices = (searchParams?: string) => {
     //getPayments
     const getPayments = useQuery({
         ...queryOptions,
-        queryKey: ['GET_PAYMENTS', searchParams],
+        queryKey: ['GET_PAYMENTS'],
+        // queryKey: ['GET_PAYMENTS', searchParams],
         queryFn: () => apiServices.getPayment(),
         select(data) {
             const pt =
@@ -107,17 +109,8 @@ export const useInvoices = (searchParams?: string) => {
             const pt2 = pt?.map((py) => {
                 return {
                     ...py,
-                    // total_amount2: `₦${formatNumberWithCommas(
-                    //     Number(py?.total_amount),
-                    // )}`,
-                    // amount_due2: `₦${formatNumberWithCommas(
-                    //     Number(py?.amount_due),
-                    // )}`,
                     amount_paid:
                         Number(py?.total_amount) - Number(py?.amount_due),
-                    // amount_paid2: `₦${formatNumberWithCommas(
-                    //     Number(py?.total_amount) - Number(py?.amount_due),
-                    // )}`,
                 }
             })
 
