@@ -1,11 +1,12 @@
 import DataTable, { ColumnDef } from '@/components/shared/DataTable'
 import { Button, Input, Tooltip } from '@/components/ui'
+import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
 import paginate from '@/utils/paginate'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { TbPencil, TbPlus, TbSearch } from 'react-icons/tb'
+import { TbPlus, TbSearch } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { StudentList } from '../util/constant'
 import { useStudents } from '../util/useStudents'
@@ -65,8 +66,6 @@ const StudentsListTable = () => {
         setSearchQuery('')
         setSearchParams('')
     }
-
-    const invoiceList = invoicesData?.invoiceList
 
     const allLoading =
         getStudentsLoading || getStudentByClassNameLoading || getInvoicesLoading
@@ -474,23 +473,38 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
         navigate(`/people/students/students-account/invoice-create/${row.id}`)
     }
 
-    const handleEditInvoice = () => {
-        // Future implementation for edit invoice
-        console.log('Edit invoice for student:', row.id)
-    }
+    // const handleEditInvoice = () => {
+    //     // Future implementation for edit invoice
+    //     console.log('Edit invoice for student:', row.id)
+    // }
 
     return (
-        <div className="flex items-center justify-end gap-5 ">
-            <Tooltip title="Create Invoice">
+        <div className="flex items-center justify-center gap-5 ">
+            <Tooltip
+                title={
+                    row?.inv_invoice_no ? 'Invoice Created' : 'Create Invoice'
+                }
+            >
                 <div
-                    className={`text-xl cursor-pointer select-none font-semibold text-green-600`}
+                    className={classNames(
+                        `text-xl cursor-pointer select-none font-semibold text-green-600 flex justify-center items-center space-x-[3px]`,
+                        {
+                            'text-gray-600 opacity-50 cursor-not-allowed':
+                                row?.inv_invoice_no,
+                        },
+                    )}
                     role="button"
-                    onClick={handleCreateInvoice}
+                    onClick={() => {
+                        if (row?.inv_invoice_no) return
+                        handleCreateInvoice()
+                    }}
                 >
                     <TbPlus />
+                    {/* <p className="text-[14px]">{row?.inv_invoice_no}</p> */}
+                    <p className="text-[14px]">Create</p>
                 </div>
             </Tooltip>
-            <Tooltip title="Edit Invoice">
+            {/* <Tooltip title="Edit Invoice">
                 <div
                     className={`text-xl cursor-pointer select-none font-semibold`}
                     role="button"
@@ -498,7 +512,7 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
                 >
                     <TbPencil />
                 </div>
-            </Tooltip>
+            </Tooltip> */}
         </div>
     )
 }
