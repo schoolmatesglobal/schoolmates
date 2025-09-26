@@ -2082,6 +2082,17 @@ class APIServices extends Helpers {
         return data
     }
 
+    async getAllOutstanding() {
+        const { data } = await axios.get(`${backendAPI}/outstanding`, {
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${super.getToken()}`,
+            },
+        })
+
+        return data
+    }
+
     async postFee({ body }) {
         const { data } = await axios.post(`${backendAPI}/fee`, body, {
             headers: {

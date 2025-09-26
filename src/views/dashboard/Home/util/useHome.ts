@@ -71,6 +71,16 @@ export const useHome = () => {
         },
     })
 
+    const getAllOutstanding = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_ALL_OUTSTANDING'],
+        queryFn: apiServices.getAllOutstanding,
+        enabled: true,
+        select: (data) => {
+            return data?.data || 0
+        },
+    })
+
     const getAllExpenses = useQuery({
         ...queryOptions,
         queryKey: ['GET_ALL_EXPENSES'],
@@ -88,6 +98,7 @@ export const useHome = () => {
         getAllReceivedIncome.error,
         getAllAccountBalances.error,
         getAllDiscounts.error,
+        getAllOutstanding.error,
         getAllExpenses.error,
     ])
 
@@ -98,6 +109,7 @@ export const useHome = () => {
         getAllReceivedIncome,
         getAllAccountBalances,
         getAllDiscounts,
+        getAllOutstanding,
         getAllExpenses,
     }
 }
