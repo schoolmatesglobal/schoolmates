@@ -422,6 +422,51 @@ export const protectedRoutes: Routes = [
             footer: false,
         },
     },
+    // Edit Invoice Payment
+    {
+        key: 'account.invoices.edit-payment',
+        path: 'finance/account/invoices/edit-payment/:studentId',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/finance/account/invoices/edit-payment'
+                ),
+        ),
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Edit Payment',
+                description: 'Edit payment for invoice',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
+    // View Invoice Payments
+    {
+        key: 'account.invoices.invoice-payments',
+        path: 'finance/account/invoices/invoice-payments/:studentId',
+        component: lazy(
+            () =>
+                import(
+                    '@/views/dashboard/finance/account/invoices/invoice-payments'
+                ),
+        ),
+
+        authority: [ACCOUNT],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Invoice Payments',
+                description: 'View Invoice Payments Made',
+                contained: true,
+            },
+            footer: false,
+        },
+    },
     // View Invoice
     {
         key: 'account.invoices.view-invoice',
@@ -432,7 +477,7 @@ export const protectedRoutes: Routes = [
                     '@/views/dashboard/finance/account/invoices/view-invoice'
                 ),
         ),
-        authority: [ACCOUNT, STUDENT],
+        authority: [ACCOUNT],
         authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {

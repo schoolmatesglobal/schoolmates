@@ -18,6 +18,8 @@ import { useInvoices } from '../util/useInvoices'
 import { useNavigate } from 'react-router-dom'
 import dayjs from 'dayjs'
 import advancedFormat from 'dayjs/plugin/advancedFormat'
+import { MdOutlinePayments } from 'react-icons/md'
+import classNames from '@/utils/classNames'
 
 dayjs.extend(advancedFormat)
 
@@ -549,15 +551,22 @@ const InvoiceActionColumn = ({ row }: { row: InvoiceList }) => {
     const handleViewInvoice = () => {
         navigate(`/finance/account/invoices/view-invoice/${row.id}`)
     }
+    const handleInvoicePayments = () => {
+        navigate(`/finance/account/invoices/invoice-payments/${row.id}`)
+    }
     const handleRegisterPayment = () => {
         navigate(`/finance/account/invoices/register-payment/${row.student_id}`)
     }
+
+    const madePayment =
+        row?.payment_status === 'Fully Paid' ||
+        row?.payment_status === 'Partly Paid'
 
     return (
         <div className="flex items-center justify-end gap-5">
             <Tooltip title="View Invoice">
                 <div
-                    className="text-xl cursor-pointer select-none font-semibold text-blue-600"
+                    className="text-xl cursor-pointer select-none font-semibold text-green-600"
                     role="button"
                     onClick={handleViewInvoice}
                 >
@@ -572,6 +581,31 @@ const InvoiceActionColumn = ({ row }: { row: InvoiceList }) => {
                 >
                     <TbPencil />
                 </div>
+            </Tooltip>
+            <Tooltip title={madePayment ? 'View Payments' : 'No Payment Made'}>
+                <div
+                    className={classNames(
+                        `text-xl cursor-pointer select-none font-semibold text-blue-800 flex justify-center items-center `,
+                        {
+                            'text-gray-600 opacity-50 cursor-not-allowed':
+                                !madePayment,
+                        },
+                    )}
+                    role="button"
+                    onClick={() => {
+                        if (!madePayment) return
+                        handleInvoicePayments()
+                    }}
+                >
+                    <MdOutlinePayments />
+                </div>
+                {/* <div
+                    className="text-xl cursor-pointer select-none font-semibold"
+                    role="button"
+                    onClick={handleInvoicePayments}
+                >
+                    <MdOutlinePayments />
+                </div> */}
             </Tooltip>
         </div>
     )

@@ -25,6 +25,8 @@ dayjs.extend(advancedFormat)
 const ViewInvoice = () => {
     const navigate = useNavigate()
 
+    
+
     const { studentId } = useParams<{ studentId: string }>()
 
     const [loading, setLoading] = useState(false)
@@ -118,7 +120,7 @@ const ViewInvoice = () => {
     }
 
     const handleBack = () => {
-        navigate('/finance/account/invoices')
+        navigate(-1)
     }
 
     const paymentStatus = checkPaymentStatus(

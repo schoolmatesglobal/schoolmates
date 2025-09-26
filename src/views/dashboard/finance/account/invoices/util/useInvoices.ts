@@ -3,12 +3,19 @@ import APIServices from '@/services/api-services'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 import { sortArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useInvoiceStore } from './invoiceStore'
+import { useInvoiceStore, useInvoiceStore2 } from './invoiceStore'
 
 export const useInvoices = () => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useInvoiceStore((state) => state)
+
+    const {
+        tableData: tableData2,
+        setTableData: setTableData2,
+        filterValue: filterValue2,
+        setFilterValue: setFilterValue2,
+    } = useInvoiceStore2((state) => state)
 
     // getBankList
     const getBanks = useQuery({
@@ -65,11 +72,14 @@ export const useInvoices = () => {
                 (invoice, i) => ({
                     ...invoice,
                     new_id: i + 1,
-                    total_amount: invoice?.fee?.reduce(
-                        (acc, item) =>
-                            Number(acc) + Number(item.discount_amount),
-                        0,
-                    )?.toFixed(0) || 0,
+                    total_amount:
+                        invoice?.fee
+                            ?.reduce(
+                                (acc, item) =>
+                                    Number(acc) + Number(item.discount_amount),
+                                0,
+                            )
+                            ?.toFixed(0) || 0,
                 }),
             )
 
@@ -114,8 +124,11 @@ export const useInvoices = () => {
             const pt2 = pt?.map((py) => {
                 return {
                     ...py,
-                    amount_paid:
-                        Number(py?.total_amount) - Number(py?.amount_due),
+                    amount_paid: py?.payment?.reduce(
+                        (acc, item) => Number(acc) + Number(item.amount_paid),
+                        0,
+                    ),
+                        // Number(py?.total_amount) - Number(py?.amount_due),
                 }
             })
 
@@ -134,10 +147,15 @@ export const useInvoices = () => {
         mutationFn: apiServices.postPayment,
     })
 
+    const updatePayment = useMutation({
+        mutationFn: apiServices.updatePayment,
+    })
+
     useAutoSignOutOn401([
         getInvoices.error,
         getPayments.error,
         registerPayment.error,
+        updatePayment.error,
         getBanks.error,
     ])
 
@@ -147,8 +165,13 @@ export const useInvoices = () => {
         setTableData,
         filterValue,
         setFilterValue,
+        tableData2,
+        setTableData2,
+        filterValue2,
+        setFilterValue2,
         getPayments,
         registerPayment,
+        updatePayment,
         getBanks,
     }
 }

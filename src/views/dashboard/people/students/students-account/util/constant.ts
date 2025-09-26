@@ -32,6 +32,7 @@ export type StudentList = {
     // eslint-disable-next-line
     inv_fee?: any[]
     inv_invoice_no?: string
+    inv_id?: string
 }
 
 export const filterOptions: OptionType[] = [

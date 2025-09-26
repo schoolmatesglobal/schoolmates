@@ -6,7 +6,7 @@ import paginate from '@/utils/paginate'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { TbPencil, TbPlus, TbSearch } from 'react-icons/tb'
+import { TbEye, TbPencil, TbPlus, TbSearch } from 'react-icons/tb'
 import { useNavigate } from 'react-router-dom'
 import { StudentList } from '../util/constant'
 import { useStudents } from '../util/useStudents'
@@ -129,6 +129,7 @@ const StudentsListTable = () => {
                 inv_due_date: invoiceDetails?.due_date || '',
                 inv_fee: invoiceDetails?.fee || [],
                 inv_invoice_no: invoiceDetails?.invoice_no || '',
+                inv_id: invoiceDetails?.id || '',
             }
         })
     }, [studentList, invoiceList])
@@ -493,6 +494,10 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
         navigate(`/people/students/students-account/invoice-edit/${row.id}`)
     }
 
+    const handleViewInvoice = () => {
+        navigate(`/finance/account/invoices/view-invoice/${row.inv_id}`)
+    }
+
     return (
         <div className="flex items-center justify-center gap-5 ">
             <Tooltip
@@ -515,6 +520,29 @@ const InvoiceActionColumn = ({ row }: { row: StudentList }) => {
                     }}
                 >
                     <TbPlus />
+                </div>
+            </Tooltip>
+            <Tooltip
+                title={
+                    row?.inv_invoice_no ? 'View Invoice' : 'No Invoice Created'
+                }
+            >
+                <div
+                    className={classNames(
+                        `text-xl cursor-pointer select-none font-semibold text-blue-800 flex justify-center items-center `,
+                        {
+                            'text-gray-600 opacity-50 cursor-not-allowed':
+                                !row?.inv_invoice_no,
+                        },
+                    )}
+                    role="button"
+                    // onClick={handleEditInvoice}
+                    onClick={() => {
+                        if (!row?.inv_invoice_no) return
+                        handleViewInvoice()
+                    }}
+                >
+                    <TbEye />
                 </div>
             </Tooltip>
             <Tooltip

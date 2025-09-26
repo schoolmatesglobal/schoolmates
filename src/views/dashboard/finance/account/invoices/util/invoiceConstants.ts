@@ -35,6 +35,52 @@ export type InvoiceList = {
     installments?: string
 }
 
+export type Payment = {
+    new_id?: number
+    account_name: string
+    amount_due: string
+    amount_paid: string
+    bank_id: number
+    bank_name: string
+    id: number
+    invoice_id: number
+    paid_at: string
+    payment_method: string
+    status: string
+    total_amount: string
+    type: string
+    pd_amount_due?: string
+    pd_amount_paid?: string
+    pd_campus?: string
+    pd_class?: string
+    pd_invoiceId?: string
+    pd_admission_number?: string
+    pd_due_date?: string
+    pd_invoice_no?: string
+    pd_fullname?: string
+    pd_student_id?: string
+    pd_sch_id?: string
+    pd_session?: string
+    pd_term?: string
+    pd_total_amount?: string
+    pd_installment?: number
+}
+
+export type InvoicePaymentsList = {
+    amount_due?: string
+    amount_paid?: number
+    campus?: string
+    class_name?: string
+    invoiceId?: number
+    payment?: Payment[]
+    sch_id?: string
+    session?: string
+    student_fullname?: string
+    student_id?: number
+    term?: string
+    total_amount?: string
+}
+
 export const invoiceFilterOptions: OptionType[] = [
     { value: 'invoice_no', label: 'Invoice Number' },
     { value: 'student_name', label: 'Student Name' },
