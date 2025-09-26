@@ -14,6 +14,7 @@ import FinancialCard from '../FinancialCard'
 import ReportChart from '../reportChart'
 import StaffCard from '../StaffCard'
 import ProfileCard from './profileCard'
+import { MdAccountBalanceWallet } from 'react-icons/md'
 
 const AccountHome = () => {
     const {
@@ -33,6 +34,10 @@ const AccountHome = () => {
             data: accountBalances,
             isLoading: isLoadingAccountBalances,
         },
+        getAllOutstanding: {
+            data: outstanding,
+            isLoading: isLoadingOutstanding,
+        },
         getAllDiscounts: { data: discounts, isLoading: isLoadingDiscounts },
         getAllExpenses: { data: expenses, isLoading: isLoadingExpenses },
     } = useHome()
@@ -43,6 +48,7 @@ const AccountHome = () => {
         isLoadingReceivedIncome ||
         isLoadingAccountBalances ||
         isLoadingDiscounts ||
+        isLoadingOutstanding ||
         isLoadingExpenses
 
     console.log({
@@ -68,13 +74,13 @@ const AccountHome = () => {
                         </p>
                     </div>
                     <div className="grid grid-cols-1 lg:grid-cols-1 gap-[20px]">
-                        {/* Expected Income */}
+                        {/* Account Balances */}
                         <FinancialCard
-                            title="Expected Income"
-                            description="Total projected revenue"
-                            value={expectedIncome || 0}
-                            Icon={<FaMoneyBillWave className="text-sm" />}
-                            className="from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700 text-green-700 dark:text-green-300 [&>div:first-child>div:first-child]:bg-green-500 [&>div:last-child>p]:text-green-800 [&>div:last-child>p]:dark:text-green-200 [&>div:first-child>div:last-child>p:last-child]:text-green-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-green-400"
+                            title="Account Balances"
+                            description="Current account totals"
+                            value={accountBalances || 0}
+                            Icon={<FaChartLine className="text-sm" />}
+                            className="from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700 text-purple-700 dark:text-purple-300 [&>div:first-child>div:first-child]:bg-purple-500 [&>div:last-child>p]:text-purple-800 [&>div:last-child>p]:dark:text-purple-200 [&>div:first-child>div:last-child>p:last-child]:text-purple-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-purple-400"
                         />
 
                         {/* Received Income */}
@@ -86,13 +92,22 @@ const AccountHome = () => {
                             className="from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300 [&>div:first-child>div:first-child]:bg-blue-500 [&>div:last-child>p]:text-blue-800 [&>div:last-child>p]:dark:text-blue-200 [&>div:first-child>div:last-child>p:last-child]:text-blue-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-blue-400"
                         />
 
-                        {/* Account Balances */}
+                        {/* Expected Income */}
                         <FinancialCard
-                            title="Account Balances"
-                            description="Current account totals"
-                            value={accountBalances || 0}
-                            Icon={<FaChartLine className="text-sm" />}
-                            className="from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700 text-purple-700 dark:text-purple-300 [&>div:first-child>div:first-child]:bg-purple-500 [&>div:last-child>p]:text-purple-800 [&>div:last-child>p]:dark:text-purple-200 [&>div:first-child>div:last-child>p:last-child]:text-purple-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-purple-400"
+                            title="Expected Income"
+                            description="Total projected revenue"
+                            value={expectedIncome || 0}
+                            Icon={<FaMoneyBillWave className="text-sm" />}
+                            className="from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700 text-green-700 dark:text-green-300 [&>div:first-child>div:first-child]:bg-green-500 [&>div:last-child>p]:text-green-800 [&>div:last-child>p]:dark:text-green-200 [&>div:first-child>div:last-child>p:last-child]:text-green-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-green-400"
+                        />
+
+                        {/* Expenses */}
+                        <FinancialCard
+                            title="Total Expenses"
+                            description="All business expenses"
+                            value={expenses || 0}
+                            Icon={<FaReceipt className="text-sm" />}
+                            className="from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 border-red-200 dark:border-red-700 text-red-700 dark:text-red-300 [&>div:first-child>div:first-child]:bg-red-500 [&>div:last-child>p]:text-red-800 [&>div:last-child>p]:dark:text-red-200 [&>div:first-child>div:last-child>p:last-child]:text-red-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-red-400"
                         />
 
                         {/* Discounts */}
@@ -104,13 +119,15 @@ const AccountHome = () => {
                             className="from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 border-orange-200 dark:border-orange-700 text-orange-700 dark:text-orange-300 [&>div:first-child>div:first-child]:bg-orange-500 [&>div:last-child>p]:text-orange-800 [&>div:last-child>p]:dark:text-orange-200 [&>div:first-child>div:last-child>p:last-child]:text-orange-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-orange-400"
                         />
 
-                        {/* Expenses */}
+                        {/* Outstanding */}
                         <FinancialCard
-                            title="Total Expenses"
-                            description="All business expenses"
-                            value={expenses || 0}
-                            Icon={<FaReceipt className="text-sm" />}
-                            className="from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 border-red-200 dark:border-red-700 text-red-700 dark:text-red-300 [&>div:first-child>div:first-child]:bg-red-500 [&>div:last-child>p]:text-red-800 [&>div:last-child>p]:dark:text-red-200 [&>div:first-child>div:last-child>p:last-child]:text-red-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-red-400"
+                            title="Total Outstanding"
+                            description="Outstanding payments"
+                            value={outstanding?.toFixed(2) || 0}
+                            Icon={
+                                <MdAccountBalanceWallet className="text-sm" />
+                            }
+                            className="from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 border-yellow-200 dark:border-yellow-700 text-yellow-700 dark:text-yellow-300 [&>div:first-child>div:first-child]:bg-yellow-500 [&>div:last-child>p]:text-yellow-800 [&>div:last-child>p]:dark:text-yellow-200 [&>div:first-child>div:last-child>p:last-child]:text-yellow-600 [&>div:first-child>div:last-child>p:last-child]:dark:text-yellow-400"
                         />
                     </div>
                 </Card>
