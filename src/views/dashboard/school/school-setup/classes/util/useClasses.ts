@@ -6,7 +6,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useClassStore } from './classStore'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
 
-export const useClasses = () => {
+export const useClasses = (className?: string) => {
     const apiServices = new APIServices()
     const { tableData, setTableData, filterValue, setFilterValue } =
         useClassStore((state) => state)
@@ -43,6 +43,44 @@ export const useClasses = () => {
         },
     })
 
+    /////// getStudentByClassName/////////////
+    const getStudentByClassName = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_STUDENT_BY_CLASS_VIEW', className],
+        queryFn: () => apiServices.getStudentByClass(className),
+        enabled: Boolean(className),
+        select(data) {
+            const sData = data.data?.map((s) => ({
+                ...s.attributes,
+                id: s.id,
+            }))
+            const sorted = sortArray(sData, 'id', 'asc', 'number')?.map(
+                (st, i) => ({
+                    ...st,
+                    new_id: i + 1,
+                }),
+            )
+            const filteredStudent = (id) =>
+                sorted?.find((s) => Number(s.new_id) === Number(id))
+
+            console.log({
+                sData,
+                gsData: data,
+                sorted,
+            })
+
+            return {
+                filteredStudent,
+                studentList: sorted,
+            }
+        },
+    })
+
+    // promote all students
+    const promoteClass = useMutation({
+        mutationFn: apiServices.promoteStudents,
+    })
+
     // updateClass
     const updateClass = useMutation({
         mutationFn: apiServices.updateClass,
@@ -61,6 +99,8 @@ export const useClasses = () => {
         deleteClass.error,
         postClass.error,
         updateClass.error,
+        getStudentByClassName?.error,
+        promoteClass?.error,
     ])
 
     return {
@@ -73,5 +113,7 @@ export const useClasses = () => {
         setTableData,
         filterValue,
         setFilterValue,
+        getStudentByClassName,
+        promoteClass,
     }
 }

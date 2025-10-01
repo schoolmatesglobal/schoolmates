@@ -1,6 +1,6 @@
 import { ConfirmDialog } from '@/components/shared'
 import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
-import { Button, Input, Tooltip } from '@/components/ui'
+import { Button, Dialog, Input, Select, Tooltip } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
 import paginate from '@/utils/paginate'
 import { toastUtil } from '@/utils/toastUtil'
@@ -17,6 +17,8 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom'
 import { StudentList } from '../util/constant'
 import { useStudents } from '../util/useStudents'
+import { FaArrowDownUpAcrossLine } from 'react-icons/fa6'
+import { useClasses } from '@/views/dashboard/school/school-setup/classes/util/useClasses'
 
 const StudentsListTable = () => {
     const navigate = useNavigate()
@@ -39,7 +41,23 @@ const StudentsListTable = () => {
         deleteStudent,
         enableStudentStatus: enableStudent,
         disableStudentStatus: disableStudent,
+        getClasses: { data: classes },
+        promoteStudents: {
+            mutate: promoteStudents,
+            isPending: promoteStudentsPending,
+        },
     } = useStudents(searchParams)
+
+    const classOptions =
+        classes?.data?.map((c) => ({
+            value: c.id,
+            label: c.attributes?.class_name,
+        })) || []
+
+    // console.log({
+    //     classOptions,
+    //     classes,
+    // })
 
     const { user: currentUser } = useDesignation()
 
@@ -53,9 +71,15 @@ const StudentsListTable = () => {
     const isMounted = useRef(false)
     const [studentData, setStudentData] = useState<StudentList[]>([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
+    const [moveConfirmationOpen, setMoveConfirmationOpen] = useState(false)
     const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
     const [disableConfirmationOpen, setDisableConfirmationOpen] =
         useState(false)
+    const [selectedStudent, setSelectedStudent] = useState<StudentList | null>(
+        null,
+    )
+    const [selectedClass, setSelectedClass] = useState('')
+    // const [presentClass, setPresentClass] = useState('')
     const [toDeleteId, setToDeleteId] = useState('')
     const [toToggleId, setToToggleId] = useState('')
     const [toToggleAction, setToToggleAction] = useState<'enable' | 'disable'>(
@@ -65,6 +89,13 @@ const StudentsListTable = () => {
     const [activeTab, setActiveTab] = useState<'all' | 'alumni' | 'login'>(
         'all',
     )
+
+    const {
+        getStudentByClassName: {
+            refetch: getStudentByClassNameRefetch2,
+            // isLoading: getStudentByClassNameLoading,
+        },
+    } = useClasses(selectedStudent?.class)
 
     // Handle search submission
     const handleSearch = () => {
@@ -91,6 +122,12 @@ const StudentsListTable = () => {
     const handleDelete = (row) => {
         setDeleteConfirmationOpen(true)
         setToDeleteId(row.id)
+    }
+    const handleMove = (row) => {
+        setMoveConfirmationOpen(true)
+        setSelectedStudent(row)
+        setToDeleteId(row.id)
+        setSelectedClass('')
     }
 
     const allLoading =
@@ -179,6 +216,10 @@ const StudentsListTable = () => {
 
     const handleCancel = () => {
         setDeleteConfirmationOpen(false)
+        setToDeleteId('')
+    }
+    const handleCancel2 = () => {
+        setMoveConfirmationOpen(false)
         setToDeleteId('')
     }
 
@@ -360,9 +401,11 @@ const StudentsListTable = () => {
                 id: 'action',
                 cell: (props) => (
                     <ActionColumn
+                        isTeacher={isTeacher}
                         studentStatus={props.row.original.status}
                         onEdit={() => handleEdit(props.row.original)}
                         onDelete={() => handleDelete(props.row.original)}
+                        onMove={() => handleMove(props.row.original)}
                         onToggleStatus={() =>
                             handleToggleStatus(props.row.original)
                         }
@@ -567,6 +610,34 @@ const StudentsListTable = () => {
         handleSetTableData(newTableData)
     }
 
+    const promoteHandle = () => {
+        promoteStudents(
+            {
+                class: selectedClass,
+                students: [selectedStudent?.id],
+            },
+            {
+                onSuccess: () => {
+                    allRefetch()
+                    getStudentByClassNameRefetch2()
+                    toastUtil(
+                        'Student Moved',
+                        `${selectedStudent?.firstname} was moved successfully`,
+                        'success',
+                    )
+                    handleCancel2()
+                },
+                onError: (error) => {
+                    toastUtil(
+                        'Error',
+                        error.message || 'An error occurred',
+                        'danger',
+                    )
+                },
+            },
+        )
+    }
+
     // Refetch data when component mounts or when cache is invalidated
     useEffect(() => {
         // Refetch data when component mounts
@@ -640,7 +711,17 @@ const StudentsListTable = () => {
         activeTab,
     ])
 
-    console.log({ studentData, selectedRows, currentUser, allData, toDeleteId })
+    console.log({
+        studentData,
+        selectedStudent,
+        selectedRows,
+        currentUser,
+        allData,
+        toDeleteId,
+        // presentClass,
+        selectedClass,
+        classOptions,
+    })
 
     return (
         <>
@@ -755,6 +836,71 @@ const StudentsListTable = () => {
                     onIndeterminateCheckBoxChange={handleAllRowSelect}
                 />
             </div>
+            <Dialog
+                isOpen={moveConfirmationOpen}
+                onClose={handleCancel2}
+                onRequestClose={handleCancel2}
+            >
+                <h5 className="mb-[10px] line-clamp-1">{`Move - ${selectedStudent?.firstname} ${selectedStudent?.middlename} ${selectedStudent?.surname}`}</h5>
+                <div className="pb-[10px] pt-[20px]  border-t">
+                    <div className="mb-[10px]">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
+                            Present Class
+                        </p>
+                        <Select
+                            defaultValue={{
+                                value: selectedStudent?.present_class,
+                                label: selectedStudent?.present_class,
+                            }}
+                            options={classOptions}
+                            placeholder="Select Class"
+                            isSearchable={false}
+                            size="md"
+                            className="min-w-full"
+                            isDisabled={true}
+                        />
+                    </div>
+                    <div className="mb-[10px]">
+                        <p className="text-[13px] md:text-[15px] mb-[10px] px-[5px]">
+                            New Class
+                        </p>
+                        <Select
+                            value={classOptions.find(
+                                (opt) => opt.value === selectedClass,
+                            )}
+                            options={classOptions?.filter(
+                                (c) =>
+                                    c.label !== selectedStudent?.present_class,
+                            )}
+                            placeholder="Select Class"
+                            isSearchable={false}
+                            size="md"
+                            className="min-w-full"
+                            onChange={(option) =>
+                                setSelectedClass(option?.label as string)
+                            }
+                        />
+                    </div>
+
+                    <div className="text-right mt-[30px] ">
+                        <Button
+                            className="ltr:mr-2 rtl:ml-2"
+                            variant="plain"
+                            onClick={handleCancel2}
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            variant="solid"
+                            disabled={promoteStudentsPending || !selectedClass}
+                            loading={promoteStudentsPending}
+                            onClick={promoteHandle}
+                        >
+                            Move Student
+                        </Button>
+                    </div>
+                </div>
+            </Dialog>
             <ConfirmDialog
                 confirmButtonProps={{ loading: deleteStudent.isPending }}
                 isOpen={deleteConfirmationOpen}
@@ -808,7 +954,14 @@ const StudentsListTable = () => {
 
 export default StudentsListTable
 
-const ActionColumn = ({ onEdit, onDelete, onToggleStatus, studentStatus }) => {
+const ActionColumn = ({
+    onEdit,
+    onDelete,
+    onMove,
+    onToggleStatus,
+    studentStatus,
+    isTeacher,
+}) => {
     return (
         <div className="flex items-center justify-end gap-5 ">
             <Tooltip
@@ -830,7 +983,7 @@ const ActionColumn = ({ onEdit, onDelete, onToggleStatus, studentStatus }) => {
                     {studentStatus === 'active' ? <TbUserX /> : <TbUserCheck />}
                 </div>
             </Tooltip>
-            <Tooltip title="Edit">
+            <Tooltip title="Update">
                 <div
                     className={`text-xl cursor-pointer select-none font-semibold`}
                     role="button"
@@ -840,15 +993,28 @@ const ActionColumn = ({ onEdit, onDelete, onToggleStatus, studentStatus }) => {
                 </div>
             </Tooltip>
 
-            <Tooltip title="Delete">
-                <div
-                    className={`text-xl cursor-pointer select-none font-semibold`}
-                    role="button"
-                    onClick={onDelete}
-                >
-                    <TbTrash />
-                </div>
-            </Tooltip>
+            {!isTeacher && (
+                <Tooltip title="Move">
+                    <div
+                        className={`text-xl cursor-pointer select-none font-semibold`}
+                        role="button"
+                        onClick={onMove}
+                    >
+                        <FaArrowDownUpAcrossLine />
+                    </div>
+                </Tooltip>
+            )}
+            {!isTeacher && (
+                <Tooltip title="Delete">
+                    <div
+                        className={`text-xl cursor-pointer select-none font-semibold`}
+                        role="button"
+                        onClick={onDelete}
+                    >
+                        <TbTrash />
+                    </div>
+                </Tooltip>
+            )}
         </div>
     )
 }

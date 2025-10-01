@@ -2223,6 +2223,21 @@ class APIServices extends Helpers {
 
         return data
     }
+
+    async promoteStudents({ ...body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/promote-students`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
 }
 
 export default APIServices

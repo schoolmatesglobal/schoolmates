@@ -32,7 +32,7 @@ export function useAutoSignOutOn401(errors: Array<unknown>) {
                 JSON.stringify({
                     type: 'danger',
                     title: 'Server Congestion',
-                    message: 'Please sign-in again in 2 minutes',
+                    message: 'Please sign-in again in a minute',
                 }),
             )
             signOut2()

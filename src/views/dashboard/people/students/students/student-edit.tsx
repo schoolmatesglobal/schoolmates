@@ -222,6 +222,12 @@ const StudentEditPage = () => {
         }
     }, [filteredStudent, setValue, isFormInitialized, isAutoGenerate])
 
+    useEffect(() => {
+        if (filteredStudent) {
+            setValue('present_class', filteredStudent.present_class || '')
+        }
+    }, [filteredStudent])
+
     const convertToBase64 = (file: File): Promise<string> => {
         return new Promise((resolve, reject) => {
             const reader = new FileReader()

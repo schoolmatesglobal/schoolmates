@@ -176,6 +176,11 @@ export const useStudents = (searchParams?: string) => {
         mutationFn: apiServices.postAdmissionNoSettings,
     })
 
+    // promote students
+    const promoteStudents = useMutation({
+        mutationFn: apiServices.promoteStudents,
+    })
+
     useAutoSignOutOn401([
         getStudents.error,
         getCampuses.error,
@@ -190,6 +195,7 @@ export const useStudents = (searchParams?: string) => {
         disableStudent.error,
         getAdmissionNoSettings.error,
         postAdmissionNoSettings.error,
+        promoteStudents.error,
     ])
 
     return {
@@ -211,5 +217,6 @@ export const useStudents = (searchParams?: string) => {
         setTableData,
         filterValue,
         setFilterValue,
+        promoteStudents,
     }
 }
