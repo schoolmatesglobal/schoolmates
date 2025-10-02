@@ -1415,7 +1415,7 @@ const SecondHalf = () => {
                                                         {/* class average value */}
                                                         <Title
                                                             text={Number(
-                                                                rs.subject_average,
+                                                                rs?.subject_average,
                                                             )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}

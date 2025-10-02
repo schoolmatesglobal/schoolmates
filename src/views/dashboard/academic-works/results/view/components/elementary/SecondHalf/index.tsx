@@ -1452,9 +1452,9 @@ const SecondHalf = () => {
                                                         />
                                                         {/* class average value */}
                                                         <Title
-                                                            text={
-                                                                rs.subject_average
-                                                            }
+                                                            text={Number(
+                                                                rs.subject_average,
+                                                            )?.toFixed(1)}
                                                             // text={rs.classAverage}
                                                             titleWrap={false}
                                                             className="col-span-1 text-black "
