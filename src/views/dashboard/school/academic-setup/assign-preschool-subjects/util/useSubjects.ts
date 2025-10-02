@@ -45,8 +45,9 @@ export const useSubjects = () => {
                 label: item.session,
             }))
             const sorted = _?.sortBy(sessionOpts, 'value')
-            console.log({ capData: data, res, sessionOpts, sorted })
-            return sorted ?? ([] as OptionType[])
+            const unique = uniqueArray(sorted, 'value')
+            console.log({ capData: data, res, sessionOpts, sorted, unique })
+            return unique ?? ([] as OptionType[])
         },
     })
 

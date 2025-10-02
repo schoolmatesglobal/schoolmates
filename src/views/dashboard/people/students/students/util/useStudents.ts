@@ -2,7 +2,7 @@ import { OptionType } from '@/@types/common'
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
-import { sortArray } from '@/utils/logics'
+import { sortArray, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import _ from 'lodash'
@@ -137,8 +137,9 @@ export const useStudents = (searchParams?: string) => {
                 label: item.session,
             }))
             const sorted = _?.sortBy(sessionOpts, 'value')
-            console.log({ capData: data, res, sessionOpts, sorted })
-            return sorted ?? ([] as OptionType[])
+            const unique = uniqueArray(sorted, 'value')
+            console.log({ capData: data, res, sessionOpts, sorted, unique })
+            return unique ?? ([] as OptionType[])
         },
     })
 

@@ -110,11 +110,11 @@ export const useStaffs = (searchParams?: string) => {
     })
 
     // getAcademicPeriod
-    const getAcademicPeriod = useQuery({
-        ...queryOptions,
-        queryKey: ['GET_ACADEMIC_PERIOD'],
-        queryFn: () => apiServices.getAcademicPeriod(),
-    })
+    // const getAcademicPeriod = useQuery({
+    //     ...queryOptions,
+    //     queryKey: ['GET_ACADEMIC_PERIOD'],
+    //     queryFn: () => apiServices.getAcademicPeriod(),
+    // })
 
     // updateStaff
     const updateStaff = useMutation({
@@ -144,7 +144,7 @@ export const useStaffs = (searchParams?: string) => {
         getCampuses.error,
         getClasses.error,
         getPreschools.error,
-        getAcademicPeriod.error,
+        // getAcademicPeriod.error,
         deleteStaff.error,
         postStaff.error,
         updateStaff.error,
@@ -165,7 +165,7 @@ export const useStaffs = (searchParams?: string) => {
         getCampuses,
         getClasses,
         getPreschools,
-        getAcademicPeriod,
+        // getAcademicPeriod,
         tableData,
         setTableData,
         filterValue,

@@ -1,16 +1,14 @@
 import { OptionType } from '@/@types/common'
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
-import {
-    GetCurrentAcademicPeriodD
-} from '@/services/api-types'
+import { GetCurrentAcademicPeriodD } from '@/services/api-types'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { uniqueArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import _ from 'lodash'
 
 export const useAcademicPeriod = () => {
     const apiServices = new APIServices()
-
 
     // get academic period ////
 
@@ -40,8 +38,9 @@ export const useAcademicPeriod = () => {
                 label: item.session,
             }))
             const sorted = _?.sortBy(sessionOpts, 'value')
-            console.log({ capData: data, res, sessionOpts, sorted })
-            return sorted ?? ([] as OptionType[])
+            const unique = uniqueArray(sorted, 'value')
+            console.log({ capData: data, res, sessionOpts, sorted, unique })
+            return unique ?? ([] as OptionType[])
         },
     })
 
