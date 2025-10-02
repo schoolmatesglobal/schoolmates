@@ -135,9 +135,9 @@ const ProfileCard = () => {
                                 />
                                 <InfoItem
                                     Icon={HiAcademicCap}
-                                    title="Department"
+                                    title="Class Assigned"
                                     value={
-                                        toSentenceCase(user?.department) ||
+                                        toSentenceCase(user?.class_assigned) ||
                                         'N/A'
                                     }
                                 />
