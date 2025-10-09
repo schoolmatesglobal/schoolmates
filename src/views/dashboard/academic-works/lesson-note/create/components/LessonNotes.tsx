@@ -161,6 +161,9 @@ const LessonNotes = ({
                     })
                     setIsModalOpen(false)
                 },
+                onError: (error) => {
+                    toastUtil('Error', error?.message, 'danger')
+                },
             },
         )
     }
