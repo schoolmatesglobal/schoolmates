@@ -2238,6 +2238,179 @@ class APIServices extends Helpers {
 
         return data
     }
+
+    ////// LESSON NOTE /////////
+
+    async addLessonNote(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/v2/lessonnote/add`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async getLessonNoteByClass(class_id, subject_id, week, term, session) {
+        const { data } = await axios.get(
+            `${backendAPI}/v2/lessonnote/${class_id}/${subject_id}/${week}/${term}/${session}`,
+
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async deleteLessonNote(id) {
+        const { data } = await axios.delete(
+            `${backendAPI}/v2/lessonnote/remove/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async editLessonNote({ id, body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/v2/lessonnote/edit/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async approveLessonNote({ id }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/v2/lessonnote/approve/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async unApproveLessonNote({ id }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/v2/lessonnote/unapprove/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    ////FLIP CLASS /////
+    async addFlipClass(body) {
+        const { data } = await axios.post(
+            `${backendAPI}/v2/flipclass/add`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async getFlipClassByClass(class_id, subject_id, week, term, session) {
+        const { data } = await axios.get(
+            `${backendAPI}/v2/flipclass/${class_id}/${subject_id}/${week}/${term}/${session}`,
+
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async deleteFlipClass(id) {
+        const { data } = await axios.delete(
+            `${backendAPI}/v2/flipclass/remove/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async editLFlipClass({ id, body }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/v2/flipclass/edit/${id}`,
+            body,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async approveLFlipClass({ id }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/v2/flipclass/approve/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
+    async unApproveLFlipClass({ id }) {
+        const { data } = await axios.patch(
+            `${backendAPI}/v2/flipclass/unapprove/${id}`,
+            {},
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
 }
 
 export default APIServices

@@ -12,8 +12,8 @@ export const feeValidationSchema = z.object({
             { message: 'Amount must be a positive number' }
         ),
     term: z.string().min(1, 'Term is required'),
-    fee_status: z.string().min(1, 'Fee status is required'),
-    category: z.string().min(1, 'Category is required'),
+    // fee_status: z.string().min(1, 'Fee status is required'),
+    // category: z.string().min(1, 'Category is required'),
 })
 
 export type FeeSchema = z.infer<typeof feeValidationSchema>

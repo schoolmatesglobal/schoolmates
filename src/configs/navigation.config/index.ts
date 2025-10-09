@@ -608,6 +608,42 @@ const navigationConfig: NavigationTree[] = [
                     // },
                 ],
             },
+            {
+                key: 'academic-works.lesson-note',
+                path: '',
+                title: 'Lesson Note',
+                translateKey: 'nav.academic-works.lesson-note',
+                icon: 'lessonNote',
+                type: NAV_ITEM_TYPE_COLLAPSE,
+                authority: [TEACHER, ADMIN],
+                authority2: [ELEMENTARY],
+                authority3: [
+                    ENTERPRISEPLAN,
+                    PREMIUMPLAN,
+                    STANDARDPLAN,
+                    STARTERPLAN,
+                ],
+                subMenu: [
+                    // Create
+                    {
+                        key: 'lesson-note.create',
+                        path: `academic-works/lesson-note/create`,
+                        title: 'Create',
+                        translateKey: 'nav.lesson-note.create',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [TEACHER],
+                        authority2: [ELEMENTARY],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                ],
+            },
         ],
     },
 

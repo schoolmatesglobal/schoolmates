@@ -106,29 +106,29 @@ const BankCreatePage = () => {
                         {renderInputField(
                             'bank_name',
                             'Bank Name',
-                            'Enter Bank Name',
+                            'E.g Access Bank',
                         )}
                         {renderInputField(
                             'account_name',
                             'Account Name',
-                            'Enter Account Name',
+                            'E.g SchoolMates Schools',
                         )}
                         {renderInputField(
                             'account_number',
                             'Account Number',
-                            'Enter Account Number',
+                            'E.g 0123456789',
                         )}
                         {renderInputField(
                             'opening_balance',
                             'Opening Balance',
-                            'Enter Opening Balance',
+                            'E.g 1000000',
                             'number',
                         )}
                         <div className="md:col-span-2">
                             {renderInputField(
                                 'account_purpose',
                                 'Account Purpose',
-                                'Enter Account Purpose',
+                                'E.g School Fees',
                             )}
                         </div>
                     </div>

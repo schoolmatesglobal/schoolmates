@@ -34,8 +34,8 @@ const FeeCreatePage = () => {
             feetype: '',
             amount: '',
             term: '',
-            fee_status: '',
-            category: '',
+            // fee_status: '',
+            // category: '',
         },
         resolver: zodResolver(feeValidationSchema),
     })
@@ -139,6 +139,7 @@ const FeeCreatePage = () => {
                                     'ring ring-red-500 focus:ring focus:ring-red-500':
                                         errors[name],
                                 })}
+                                min={name === 'amount' ? '0' : undefined}
                                 onChange={(e) => {
                                     if (
                                         name === 'amount' &&
@@ -157,7 +158,6 @@ const FeeCreatePage = () => {
                                         field.onChange(e.target.value)
                                     }
                                 }}
-                                min={name === 'amount' ? '0' : undefined}
                             />
                         )}
                         {errors[name]?.message && (
@@ -194,16 +194,16 @@ const FeeCreatePage = () => {
                             'select',
                             termOptions,
                         )}
-                        {renderInputField(
+                        {/* {renderInputField(
                             'fee_status',
                             'Fee Status',
                             'Enter fee status',
-                        )}
-                        {renderInputField(
+                        )} */}
+                        {/* {renderInputField(
                             'category',
                             'Category',
                             'Enter category',
-                        )}
+                        )} */}
                     </div>
                 </Card>
             </div>

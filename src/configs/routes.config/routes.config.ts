@@ -1325,7 +1325,7 @@ export const protectedRoutes: Routes = [
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
-                title: 'Create',
+                title: 'Create Assignment',
                 description: 'Create Assignment',
                 contained: true,
             },
@@ -1410,6 +1410,25 @@ export const protectedRoutes: Routes = [
             header: {
                 title: 'Questions',
                 description: 'Assignment Questions',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    // Lesson Note
+    {
+        key: 'lesson-note.create',
+        path: 'academic-works/lesson-note/create',
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/lesson-note/create'),
+        ),
+        authority: [TEACHER],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create Lesson Note',
+                description: 'Create Lesson Note',
                 contained: true,
             },
             footer: true,

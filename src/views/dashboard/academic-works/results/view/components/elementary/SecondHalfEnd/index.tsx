@@ -58,7 +58,9 @@ import _ from 'lodash'
 import SecondHalfEndHeader from './SecondHalfEndHeader'
 
 const SecondHalf = () => {
-    const setSideNavCollapse = useThemeStore((state) => state.setSideNavCollapse)
+    const setSideNavCollapse = useThemeStore(
+        (state) => state.setSideNavCollapse,
+    )
     const setResultStatus = useSetAtom(resultStatusAtom)
     const setResultStatus2 = useSetAtom(resultStatusAtom2)
     const [midtermStatus, setMidtermStatus] = useAtom(midtermStatusAtom)
@@ -578,10 +580,13 @@ const SecondHalf = () => {
         // Handle custom scoring systems (is_default === 0)
         if (scoreSettings?.is_default === 0) {
             const segmentCount = scoreSettings?.segments?.length
-            
+
             switch (segmentCount) {
                 case 3:
-                    return assess1Status !== 'released' || assess2Status !== 'released'
+                    return (
+                        assess1Status !== 'released' ||
+                        assess2Status !== 'released'
+                    )
                 case 4:
                     return (
                         assess1Status !== 'released' ||
@@ -603,7 +608,15 @@ const SecondHalf = () => {
 
         // Fallback to default behavior
         return false
-    }, [examStatus, scoreSettings, midtermStatus, assess1Status, assess2Status, assess3Status, assess4Status])
+    }, [
+        examStatus,
+        scoreSettings,
+        midtermStatus,
+        assess1Status,
+        assess2Status,
+        assess3Status,
+        assess4Status,
+    ])
 
     const endOfYearTotal = useMemo(() => {
         return (

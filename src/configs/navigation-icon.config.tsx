@@ -43,6 +43,7 @@ const navigationIcon: NavigationIcons = {
     academicSetup: <PiChalkboardDuotone />,
     reports: <PiClipboardTextDuotone />,
     assignment: <PiBookDuotone />,
+    lessonNote: <PiBookBookmarkDuotone />,
 }
 
 export default navigationIcon
