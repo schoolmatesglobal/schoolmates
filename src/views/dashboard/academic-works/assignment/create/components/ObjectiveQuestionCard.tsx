@@ -109,10 +109,6 @@ const ObjectiveQuestionCard: React.FC<ObjectiveQuestionCardProps> = ({
 
                 <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row md:justify-between md:items-center ">
                     <div className="flex items-center gap-2 font-semibold">
-                        {/* <span className="text-sm font-medium text-gray-500">
-                            Question {question.attributes.question_number}
-                        </span> */}
-                        {/* <span className="text-sm text-gray-400">•</span> */}
                         <span className="text-sm  text-blue-800">
                             {question.attributes.question_mark} mark(s)
                         </span>

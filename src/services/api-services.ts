@@ -64,6 +64,7 @@ import {
     GetSubmittedAssignmentAPR,
     GetMarkedAssignmentAPR,
     GetYearlyClassAverageAPR,
+    GetLessonNoteByClassAPR,
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
     PostPrincipalCommentAPR,
@@ -2255,7 +2256,13 @@ class APIServices extends Helpers {
         return data
     }
 
-    async getLessonNoteByClass(class_id, subject_id, week, term, session) {
+    async getLessonNoteByClass(
+        class_id: string | number,
+        subject_id: string | number,
+        week: string | number,
+        term: string,
+        session: string,
+    ): Promise<GetLessonNoteByClassAPR> {
         const { data } = await axios.get(
             `${backendAPI}/v2/lessonnote/${class_id}/${subject_id}/${week}/${term}/${session}`,
 

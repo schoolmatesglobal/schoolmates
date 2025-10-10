@@ -1,33 +1,24 @@
-import React from 'react'
-import {
-    editingQuestionIdAtom,
-    isEditModeAtom,
-    isModalOpenAtom,
-    isPreviewModeAtom,
-    lessonNoteDataAtom,
-    questionDataAtom,
-} from '../util/store'
-import { TagComp } from '@/components/my_components/TagComp'
-import { Button, Dialog, Input, Spinner, Switcher } from '@/components/ui'
-import { toSentenceCase } from '@/utils/logics'
+import CustomFileInput from '@/components/shared/CustomFileInput'
+import { Button, Dialog, Spinner } from '@/components/ui'
 import { toastUtil } from '@/utils/toastUtil'
+import { useDesignation } from '@/utils/useDesignation'
 import { useAtom } from 'jotai'
 import { useEffect, useState } from 'react'
-import { BiLock, BiLockOpen } from 'react-icons/bi'
-import { useHome } from '../../../../Home/util/useHome'
-import { useCreate } from '../util/useCreate'
-import ModalLabel from './ModalLabel'
 import { HiPlus } from 'react-icons/hi'
-import CustomFileInput from '@/components/shared/CustomFileInput'
-import { useDesignation } from '@/utils/useDesignation'
+import { isModalOpenAtom, lessonNoteDataAtom } from '../util/store'
+import { useCreate } from '../util/useCreate'
+import LessonNoteCard from './LessonNoteCard'
+import ModalLabel from './ModalLabel'
+import { PiBookBookmarkFill } from 'react-icons/pi'
 
 interface Props {
     selectedWeek: string
     selectedSubject: string
     selectedSession: string
     selectedTerm: string
-    weekOptions: { value: string; label: string }[]
-    triggerAdd?: boolean
+    weekOptions?: { value: string; label: string }[]
+    triggerAdd: boolean
+    setTriggerAdd: (value: boolean) => void
     onTriggerReset?: () => void
     subjects: { value?: string; label?: string }[]
 }
@@ -37,18 +28,23 @@ const LessonNotes = ({
     selectedSession,
     selectedTerm,
     selectedSubject,
-    weekOptions,
     triggerAdd,
+    setTriggerAdd,
     onTriggerReset,
     subjects,
 }: Props) => {
-    const {
-        getCurrentAcademicPeriod: { data: currentAcademicPeriod },
-    } = useHome()
+    // const {
+    //     getCurrentAcademicPeriod: { data: currentAcademicPeriod },
+    // } = useHome()
 
     const { user } = useDesignation()
 
     const {
+        getLessonNoteByClass: {
+            data: lessonNotes,
+            isLoading: isLoadingLessonNotes,
+            refetch,
+        },
         addLessonNote: {
             mutate: addLessonNote,
             isPending: isPendingLessonNote,
@@ -57,32 +53,22 @@ const LessonNotes = ({
             mutate: editLessonNote,
             isPending: isPendingEditLessonNote,
         },
-        deleteLessonNote: {
-            mutate: deleteLessonNote,
-            isPending: isPendingDeleteLessonNote,
-        },
 
-        approveLessonNote: {
-            mutate: approveLessonNote,
-            isPending: isPendingApproveLessonNote,
-        },
+        // approveLessonNote: {
+        //     mutate: approveLessonNote,
+        //     isPending: isPendingApproveLessonNote,
+        // },
     } = useCreate()
 
     const [isModalOpen, setIsModalOpen] = useAtom(isModalOpenAtom)
-    const [isPreviewMode, setIsPreviewMode] = useAtom(isPreviewModeAtom)
+    const [editingId, setEditingId] = useState('')
     const [lessonNoteData, setLessonNoteData] = useAtom(lessonNoteDataAtom)
-    const [isEditMode, setIsEditMode] = useAtom(isEditModeAtom)
-    const [editingQuestionId, setEditingQuestionId] = useAtom(
-        editingQuestionIdAtom,
-    )
 
-    const [isPublished, setIsPublished] = useState(false)
-    const [questionStatus, setQuestionStatus] = useState('unpublished')
-
-    const allLoading = false
+    const allLoading = isLoadingLessonNotes
 
     const handleCloseModal = () => {
         setIsModalOpen(false)
+        setEditingId('')
     }
 
     const handleFileChange = async (e) => {
@@ -105,10 +91,10 @@ const LessonNotes = ({
 
                 return
             }
-            if (selectedFile.size > 1024 * 1024) {
+            if (selectedFile.size > 2 * 1024 * 1024) {
                 toastUtil(
                     'Error',
-                    'File size must be less than 1MB.',
+                    'File size must be less than 2MB.',
                     'warning',
                 )
                 setLessonNoteData({
@@ -116,7 +102,7 @@ const LessonNotes = ({
                     file: null,
                     fileName: '',
                     base64String: '',
-                    error: 'File size must be less than 1MB.',
+                    error: 'File size must be less than 2MB.',
                 })
                 // document.getElementById('fileInput').value = null
                 return
@@ -151,6 +137,7 @@ const LessonNotes = ({
             },
             {
                 onSuccess: () => {
+                    refetch()
                     setLessonNoteData({
                         topic: '',
                         description: '',
@@ -160,6 +147,52 @@ const LessonNotes = ({
                         error: '',
                     })
                     setIsModalOpen(false)
+                    toastUtil(
+                        'Success',
+                        'Lesson note added successfully!',
+                        'success',
+                    )
+                },
+                onError: (error) => {
+                    toastUtil('Error', error?.message, 'danger')
+                },
+            },
+        )
+    }
+
+    const handleEditNote = () => {
+        editLessonNote(
+            {
+                id: editingId,
+                body: lessonNoteData?.file
+                    ? {
+                          topic: lessonNoteData?.topic,
+                          description: lessonNoteData?.description,
+                          file: lessonNoteData?.base64String,
+                          file_name: lessonNoteData?.fileName,
+                      }
+                    : {
+                          topic: lessonNoteData?.topic,
+                          description: lessonNoteData?.description,
+                      },
+            },
+            {
+                onSuccess: () => {
+                    refetch()
+                    setLessonNoteData({
+                        topic: '',
+                        description: '',
+                        file: null,
+                        fileName: '',
+                        base64String: '',
+                        error: '',
+                    })
+                    setIsModalOpen(false)
+                    toastUtil(
+                        'Success',
+                        'Lesson note edited successfully!',
+                        'success',
+                    )
                 },
                 onError: (error) => {
                     toastUtil('Error', error?.message, 'danger')
@@ -176,6 +209,11 @@ const LessonNotes = ({
             base64String: '',
             error: '',
         })
+        setEditingId('')
+    }
+
+    const onEditView = () => {
+        setTriggerAdd(true)
     }
 
     const subjectName =
@@ -199,12 +237,73 @@ const LessonNotes = ({
         selectedSession,
         selectedTerm,
         selectedSubject,
+        lessonNotes,
+        editingId,
     })
 
     return (
         <>
             {/* Lesson note content */}
-            <div className=""></div>
+            <div className="flex-1 min-h-[300px] py-6">
+                {allLoading ? (
+                    /* Loading State */
+                    <div className="flex items-center justify-center min-h-[200px]">
+                        <div className="text-center flex flex-col justify-center items-center">
+                            <Spinner enableTheme={false} size={40} />
+                            <p className="text-gray-500 mt-[20px]">
+                                Loading questions...
+                            </p>
+                        </div>
+                    </div>
+                ) : lessonNotes && lessonNotes?.length > 0 ? (
+                    /* Display Lesson notes */
+                    <div className="space-y-4">
+                        <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row items-center justify-between mb-6">
+                            <div className="flex justify-center items-center gap-4 w-full">
+                                <PiBookBookmarkFill className="text-[30px] text-blue-800" />
+                                <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
+                                    <div className="text-[16px] font-bold text-blue-800 line-clamp-1">
+                                        {subjectName} - Week {selectedWeek}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {lessonNotes
+                            ?.sort(
+                                (a, b) => {
+                                    const dateA = new Date(a.attributes.date_submitted)
+                                    const dateB = new Date(b.attributes.date_submitted)
+                                    return dateB.getTime() - dateA.getTime()
+                                }
+                            )
+                            ?.map((note, i) => (
+                                <LessonNoteCard
+                                    key={i}
+                                    note={note}
+                                    setEditingId={setEditingId}
+                                    onEditView={onEditView}
+                                />
+                            ))}
+                    </div>
+                ) : (
+                    /* Empty State */
+                    <div className="flex flex-col items-center justify-center h-full py-16">
+                        <div className="text-center ">
+                            <div className="mb-4">
+                                <HiPlus className="w-16 h-16 text-gray-400 mx-auto" />
+                            </div>
+                            <h3 className="text-xl font-medium text-gray-700">
+                                Create Lesson Note
+                            </h3>
+                            <p className="text-gray-500 mt-2">
+                                {`Click "Add Note" to create your
+                                        first lesson note`}
+                            </p>
+                        </div>
+                    </div>
+                )}
+            </div>
 
             {/* Lesson Note Modal */}
             <Dialog
@@ -227,8 +326,9 @@ const LessonNotes = ({
                             <textarea
                                 className="w-full p-3 border border-gray-300 text-black rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                 rows={2}
-                                placeholder="Enter the topic of the lesson note"
+                                placeholder="Enter the topic of the lesson note (100 characters max)"
                                 value={lessonNoteData.topic}
+                                maxLength={100}
                                 onChange={(e) =>
                                     setLessonNoteData({
                                         ...lessonNoteData,
@@ -244,8 +344,9 @@ const LessonNotes = ({
                             <textarea
                                 className="w-full p-3 border border-gray-300 text-black rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                 rows={6}
-                                placeholder="Enter the description of the lesson note"
+                                placeholder="Enter the description of the lesson note (300 characters max)"
                                 value={lessonNoteData.description}
+                                maxLength={300}
                                 onChange={(e) =>
                                     setLessonNoteData({
                                         ...lessonNoteData,
@@ -277,12 +378,17 @@ const LessonNotes = ({
                                 disabled={
                                     !lessonNoteData.topic ||
                                     !lessonNoteData.description ||
-                                    !lessonNoteData.file
+                                    (!editingId && !lessonNoteData.file)
                                 }
-                                loading={isPendingLessonNote}
-                                onClick={handleAddNote}
+                                loading={
+                                    isPendingLessonNote ||
+                                    isPendingEditLessonNote
+                                }
+                                onClick={
+                                    editingId ? handleEditNote : handleAddNote
+                                }
                             >
-                                SUBMIT
+                                {editingId ? 'UPDATE' : 'SUBMIT'}
                             </Button>
                         </div>
                     </div>

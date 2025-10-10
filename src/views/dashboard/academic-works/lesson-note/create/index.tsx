@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react'
 import { Button, Card, Select } from '@/components/ui'
 import { useAtom } from 'jotai'
+import { useEffect, useState } from 'react'
 import { HiPlus } from 'react-icons/hi'
+import LessonNotes from './components/LessonNotes'
 import {
+    lessonNoteDataAtom,
     selectedSessionAtom,
     selectedSubjectAtom,
     selectedTermAtom,
     selectedWeekAtom,
 } from './util/store'
 import { useCreate } from './util/useCreate'
-import LessonNotes from './components/LessonNotes'
 
 const CreateLessonNote = () => {
     const [selectedTerm, setSelectedTerm] = useAtom(selectedTermAtom)
@@ -17,6 +18,8 @@ const CreateLessonNote = () => {
     const [selectedWeek, setSelectedWeek] = useAtom(selectedWeekAtom)
     const [selectedSubject, setSelectedSubject] = useAtom(selectedSubjectAtom)
     const [triggerLessonAdd, setTriggerLessonAdd] = useState(false)
+
+    const [lessonNoteData, setLessonNoteData] = useAtom(lessonNoteDataAtom)
 
     const {
         getAcademicPeriod: {
@@ -177,6 +180,15 @@ const CreateLessonNote = () => {
                             }
                             className="w-full lg:w-auto"
                             onClick={() => {
+                                setLessonNoteData({
+                                    ...lessonNoteData,
+                                    topic: '',
+                                    description: '',
+                                    file: null,
+                                    fileName: '',
+                                    base64String: '',
+                                    error: '',
+                                })
                                 setTriggerLessonAdd(true)
                             }}
                         >
@@ -191,16 +203,22 @@ const CreateLessonNote = () => {
                     </p>
                 </div> */}
 
-                <LessonNotes
-                    selectedWeek={selectedWeek}
-                    selectedSession={selectedSession}
-                    selectedTerm={selectedTerm}
-                    selectedSubject={selectedSubject}
-                    weekOptions={weekOptions}
-                    subjects={newSubjects}
-                    triggerAdd={triggerLessonAdd}
-                    onTriggerReset={() => setTriggerLessonAdd(false)}
-                />
+                {selectedSession &&
+                    selectedTerm &&
+                    selectedWeek &&
+                    selectedSubject && (
+                        <LessonNotes
+                            selectedWeek={selectedWeek}
+                            selectedSession={selectedSession}
+                            selectedTerm={selectedTerm}
+                            selectedSubject={selectedSubject}
+                            weekOptions={weekOptions}
+                            subjects={newSubjects}
+                            triggerAdd={triggerLessonAdd}
+                            setTriggerAdd={setTriggerLessonAdd}
+                            onTriggerReset={() => setTriggerLessonAdd(false)}
+                        />
+                    )}
 
                 {/* Default state when no assignment type is selected */}
                 {(!selectedSession ||

@@ -13,7 +13,7 @@ export const selectedTypeAtom = atom<string>('')
 export const isModalOpenAtom = atom<boolean>(false)
 export const isPreviewModeAtom = atom<boolean>(false)
 export const isEditModeAtom = atom<boolean>(false)
-export const editingQuestionIdAtom = atom<string>('')
+export const editingIdAtom = atom<string>('')
 
 // Modal state atoms for theory questions
 export const isTheoryModalOpenAtom = atom<boolean>(false)

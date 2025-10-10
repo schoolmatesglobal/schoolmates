@@ -1,3 +1,4 @@
+import { OptionType } from '@/@types/common'
 import { queryOptions } from '@/config'
 import APIServices from '@/services/api-services'
 import { GetCurrentAcademicPeriodD } from '@/services/api-types'
@@ -6,13 +7,13 @@ import { sortArray, uniqueArray } from '@/utils/logics'
 import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
-import {
-    selectedSubjectAtom,
-    selectedTypeAtom,
-    selectedWeekAtom,
-} from './store'
-import { OptionType } from '@/@types/common'
 import _ from 'lodash'
+import {
+    selectedSessionAtom,
+    selectedSubjectAtom,
+    selectedTermAtom,
+    selectedWeekAtom
+} from './store'
 
 const apiServices = new APIServices()
 
@@ -21,9 +22,11 @@ export const useCreate = () => {
 
     const selectedSubject = useAtomValue(selectedSubjectAtom)
 
-    const questionType = useAtomValue(selectedTypeAtom)
-
     const week = useAtomValue(selectedWeekAtom)
+
+    const term = useAtomValue(selectedTermAtom)
+
+    const session = useAtomValue(selectedSessionAtom)
 
     // get current academic period ////
     const getCurrentAcademicPeriod = useQuery({
@@ -58,17 +61,17 @@ export const useCreate = () => {
     })
 
     // get current academic period ////
-    const { data, error } = useQuery({
-        ...queryOptions,
-        queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
-        queryFn: apiServices.getCurrentAcademicPeriod,
-        enabled: true,
-        select: (data) => {
-            // console.log({ capData: data })
-            const res = data?.data
-            return res ?? ({} as GetCurrentAcademicPeriodD)
-        },
-    })
+    // const { data, error } = useQuery({
+    //     ...queryOptions,
+    //     queryKey: ['GET_CURRENT_ACADEMIC_PERIOD'],
+    //     queryFn: apiServices.getCurrentAcademicPeriod,
+    //     enabled: true,
+    //     select: (data) => {
+    //         // console.log({ capData: data })
+    //         const res = data?.data
+    //         return res ?? ({} as GetCurrentAcademicPeriodD)
+    //     },
+    // })
 
     // getAllSubjects
     const getSubjects = useQuery({
@@ -134,57 +137,31 @@ export const useCreate = () => {
         },
     })
 
-    //////// getAssignment ////////
-    const getAssignment = useQuery({
-        ...queryOptions,
-        queryKey: [
-            'GET_ASSIGNMENT',
-            data?.period,
-            data?.term,
-            data?.session,
-            questionType,
-            week,
-            selectedSubject,
-        ],
-        queryFn: () =>
-            apiServices.getAssignment(
-                data?.period as string,
-                data?.term as string,
-                data?.session as string,
-                questionType,
-                week,
-                selectedSubject,
-            ),
-        enabled: Boolean(
-            data?.period &&
-                data?.term &&
-                data?.session &&
-                questionType &&
-                week &&
-                selectedSubject,
-        ),
-        select(data) {
-            const dt =
-                data?.data?.filter(
-                    (d) =>
-                        Number(d?.attributes?.subject_id) ===
-                        Number(selectedSubject),
-                ) || []
-            console.log({ data, dt, selectedSubject })
-            return dt
-        },
-    })
-
     //////// Get Lesson Note ////////
     const getLessonNoteByClass = useQuery({
         ...queryOptions,
-        queryKey: ['GET_LESSON_NOTE', classID],
+        queryKey: [
+            'GET_LESSON_NOTE',
+            classID,
+            selectedSubject,
+            week,
+            term,
+            session,
+        ],
         queryFn: () =>
-            apiServices.getLessonNoteByClass(classID, '', '', '', ''),
+            apiServices.getLessonNoteByClass(
+                classID!,
+                selectedSubject,
+                week,
+                term,
+                session,
+            ),
         // (class_id, subject_id, week, term, session)
-        enabled: Boolean(classID),
+        enabled: Boolean(classID && selectedSubject && week && term && session),
         select(data) {
-            const dt = data?.data?.attributes || {}
+            const dt = data?.data || []
+
+            // const sorted = sortArray(dt, 'attributes.week', 'desc', 'number')
             console.log({ data, dt, classID })
             return dt
         },
@@ -218,22 +195,20 @@ export const useCreate = () => {
     useAutoSignOutOn401([
         getSubjects.error,
         getSubjectByClass.error,
-        error,
+        // error,
         addLessonNote.error,
         editLessonNote.error,
         approveLessonNote.error,
         deleteLessonNote.error,
         unApproveLessonNote.error,
-        getAssignment.error,
         getAcademicPeriod.error,
         getLessonNoteByClass.error,
-        getCurrentAcademicPeriod.error
+        getCurrentAcademicPeriod.error,
     ])
 
     return {
         getSubjects,
         getSubjectByClass,
-        getAssignment,
         getAcademicPeriod,
         getCurrentAcademicPeriod,
         getLessonNoteByClass,

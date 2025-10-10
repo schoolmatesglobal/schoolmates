@@ -1579,3 +1579,36 @@ export type GetPaymentAPR = {
     message: string
     data: GetPaymentD[]
 }
+
+//////// getLessonNoteByClass
+export type LessonNoteAttributes = {
+    sch_id: string
+    campus: string
+    term: string
+    session: string
+    staff_id: number
+    class_id: number
+    class_name: string
+    subject_id: number
+    subject: string
+    topic: string
+    description: string
+    file: string
+    file_name: string
+    submitted_by: string
+    week: number
+    status: string
+    date_submitted: string
+    date_approved: string | null
+}
+
+export type LessonNoteData = {
+    id: string
+    attributes: LessonNoteAttributes
+}
+
+export type GetLessonNoteByClassAPR = {
+    status: boolean
+    message: string
+    data: LessonNoteData[]
+}
