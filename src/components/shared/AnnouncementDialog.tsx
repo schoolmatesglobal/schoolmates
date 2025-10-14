@@ -54,12 +54,12 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
             {...rest}
         >
             <div className="px-6 pb-6 pt-0">
-                <div className=" px-4 md:px-5  flex items-center justify-center border-b pb-[10px] mb-[20px]">
+                <div className=" px-4 md:px-5  flex items-center justify-center border-b pb-[10px] mb-[20px] space-x-[10px]">
                     <img
                         src="/img/others/bell.png"
                         className="h-[20px] md:h-[20px] w-fit object-contain"
                     />
-                    <h5 className=" hidden ml-[5px] md:inline text-[16px] md:text-[18px] font-bold uppercase">
+                    <h5 className="text-[16px] md:text-[18px] font-bold uppercase">
                         Update
                     </h5>
                 </div>
