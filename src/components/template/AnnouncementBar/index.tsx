@@ -4,6 +4,7 @@ import { TbX } from 'react-icons/tb'
 import { useAnnouncementBar } from './useAnnouncementBar'
 import AnnouncementDialog from '@/components/shared/AnnouncementDialog'
 import type { AnnouncementItem } from '@/services/api-types'
+import { useLocation } from 'react-router-dom'
 
 interface AnnouncementBarProps {
     isVisible?: boolean
@@ -18,6 +19,7 @@ const AnnouncementBar = ({
     const scrollRef = useRef<HTMLDivElement>(null)
     const containerRef = useRef<HTMLDivElement>(null)
     const animationRef = useRef<number | null>(null)
+    const location = useLocation()
 
     const {
         getAnnouncements: { isLoading: isLoadingAnnouncements, data: anmt },
@@ -100,27 +102,36 @@ const AnnouncementBar = ({
         useState<AnnouncementItem | null>(null)
     const hasTriggeredDialogRef = useRef(false)
 
+    // For medium priority: show only once on reload/mount (if no high)
     useEffect(() => {
         if (hasTriggeredDialogRef.current) return
         if (isLoadingAnnouncements) return
 
-        const highActive = (announcements3 || []).filter(
+        const highActiveCount = (announcements3 || []).filter(
             (item) => item.status === 'active',
-        )
+        ).length
         const mediumActive = (announcements2 || []).filter(
             (item) => item.status === 'active',
         )
 
-        if (highActive.length > 0) {
-            setActiveAnnouncementItem(highActive[0])
-            setAnnouncementDialogOpen(true)
-            hasTriggeredDialogRef.current = true
-        } else if (mediumActive.length > 0) {
+        if (highActiveCount === 0 && mediumActive.length > 0) {
             setActiveAnnouncementItem(mediumActive[0])
             setAnnouncementDialogOpen(true)
             hasTriggeredDialogRef.current = true
         }
     }, [isLoadingAnnouncements, announcements2, announcements3])
+
+    // For high priority: show on every route change/navigation
+    useEffect(() => {
+        if (isLoadingAnnouncements) return
+        const highActive = (announcements3 || []).filter(
+            (item) => item.status === 'active',
+        )
+        if (highActive.length > 0) {
+            setActiveAnnouncementItem(highActive[0])
+            setAnnouncementDialogOpen(true)
+        }
+    }, [location.pathname, location.search, isLoadingAnnouncements, announcements3])
 
     return (
         <>
@@ -145,7 +156,7 @@ const AnnouncementBar = ({
                                 className="h-[20px] md:h-[20px] w-fit object-contain"
                             />
                             <p className=" hidden ml-[5px] md:inline text-[13px] md:text-[14px] font-bold uppercase tracking-wider text-white/95">
-                                Update
+                                NOTICE
                             </p>
                         </div>
 

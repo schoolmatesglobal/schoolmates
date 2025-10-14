@@ -27,8 +27,8 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
         ...rest
     } = props
 
-    const isMedium = announcement.priority === 'medium'
-    const isHigh = announcement.priority === 'high'
+    // const isMedium = announcement.priority === 'medium'
+    // const isHigh = announcement.priority === 'high'
     const isActive = announcement.status === 'active'
 
     const handleClose = () => {
@@ -49,8 +49,8 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
             // closable={isMedium}
             shouldCloseOnEsc={false}
             shouldCloseOnOverlayClick={false}
-            onClose={isMedium ? () => handleClose() : undefined}
-            onRequestClose={isMedium ? () => handleClose() : undefined}
+            onClose={() => handleClose()}
+            onRequestClose={() => handleClose()}
             {...rest}
         >
             <div className="px-6 pb-6 pt-0">
@@ -60,7 +60,7 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
                         className="h-[20px] md:h-[20px] w-fit object-contain"
                     />
                     <h5 className="text-[16px] md:text-[18px] font-bold uppercase">
-                        Update
+                        Notice
                     </h5>
                 </div>
 
@@ -69,15 +69,15 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
                         {announcement.title}
                     </h5>
                 )}
-                <p className="whitespace-pre-line text-sm max-h-[200px] overflow-y-auto">
+                <p className="whitespace-pre-line text-sm text-center max-h-[200px] overflow-y-auto">
                     {announcement.description}
                 </p>
-                {isHigh && (
+                {/* {isHigh && (
                     <p className="mt-4 text-xs text-amber-600 italic">
                         <b>NB:</b> This is a high priority notice and cannot be
                         closed.
                     </p>
-                )}
+                )} */}
                 {/* {isHigh && (
                     <p className="mt-4 text-xs text-amber-600 italic">
                         This is a high priority notice and cannot be closed.
@@ -87,7 +87,7 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
 
             <div className="px-6 py-3 bg-gray-100 dark:bg-gray-700 rounded-bl-2xl rounded-br-2xl">
                 <div className="flex justify-end items-center gap-2">
-                    {!isHigh && (
+                    {
                         <Button
                             size="sm"
                             onClick={handleClose}
@@ -95,7 +95,7 @@ const AnnouncementDialog = (props: AnnouncementDialogProps) => {
                         >
                             {closeText}
                         </Button>
-                    )}
+                    }
                     <Button
                         size="sm"
                         variant="solid"
