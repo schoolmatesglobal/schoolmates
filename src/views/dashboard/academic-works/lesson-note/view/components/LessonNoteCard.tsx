@@ -242,7 +242,7 @@ const LessonNoteCard = ({ note }: Props) => {
                 <div className="space-y-2 mb-4">
                     <CardRow
                         title="Submitted By"
-                        subClassName='font-bold'
+                        // subClassName='font-bold'
                         subtitle={`${note?.attributes?.submitted_by} • ${note?.attributes?.date_submitted}`}
                     />
                     <CardRow title="Topic" subtitle={note?.attributes?.topic} />
