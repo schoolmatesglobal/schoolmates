@@ -1612,3 +1612,18 @@ export type GetLessonNoteByClassAPR = {
     message: string
     data: LessonNoteData[]
 }
+
+/////// getAnnouncements
+export type AnnouncementItem = {
+    id: number
+    priority: string
+    title: string | null
+    description: string
+    status: string
+}
+
+export type GetAnnouncementsAPR = {
+    status: boolean
+    message: string
+    data: AnnouncementItem[]
+}

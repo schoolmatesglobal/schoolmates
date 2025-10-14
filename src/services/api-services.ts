@@ -65,6 +65,7 @@ import {
     GetMarkedAssignmentAPR,
     GetYearlyClassAverageAPR,
     GetLessonNoteByClassAPR,
+    GetAnnouncementsAPR,
     PostAdmissionNoSettingsAPR,
     PostAdmissionNoSettingsD,
     PostPrincipalCommentAPR,
@@ -1041,6 +1042,20 @@ class APIServices extends Helpers {
     ): Promise<GetScoreSettingsAPR> {
         const { data } = await axios.get(
             `${backendAPI}/v2/result/score/school-settings?sch_id=${sch_id}&campus=${campus}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+
+        return data
+    }
+
+    async getAnnouncements(sch_id: string): Promise<GetAnnouncementsAPR> {
+        const { data } = await axios.get(
+            `${backendAPI}/announcements?sch_id=${sch_id}`,
             {
                 headers: {
                     'Content-Type': 'application/json',

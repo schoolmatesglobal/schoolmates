@@ -35,11 +35,11 @@ const AssignPreschoolSubjectsPage = () => {
     }
 
     const {
-        getPreschoolSubjects: {
-            // data: preschoolSubjects,
-            // isFetching: preschoolSubjectsFetching,
-            // refetch: refetchPreschoolSubjects,
-        },
+        // getPreschoolSubjects: {
+        //     // data: preschoolSubjects,
+        //     // isFetching: preschoolSubjectsFetching,
+        //     // refetch: refetchPreschoolSubjects,
+        // },
         getPreschoolSubjectsByClass: {
             data: preschoolSubjectsByClass,
             // isFetching: preschoolSubjectsByClassFetching,
