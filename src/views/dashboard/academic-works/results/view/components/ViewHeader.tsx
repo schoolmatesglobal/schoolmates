@@ -10,7 +10,7 @@ import {
     assessOptions2,
     assessOptions3,
     periodOptions,
-    termOptions
+    termOptions,
 } from '../util/constant'
 import {
     ptsModalAtom,
@@ -149,7 +149,7 @@ const ViewHeader: React.FC = () => {
                 isOpen={ptsModal}
                 onClose={() => setPtsModal(false)}
             >
-                <h5 className="mb-[10px] ">Select Parameters</h5>
+                <h5 className="mb-[10px] ">Select Parameters </h5>
                 <div className="py-[10px]  border-t">
                     {isAdminPrincipal && (
                         <div className="mb-[10px] ">
@@ -233,6 +233,7 @@ const ViewHeader: React.FC = () => {
                                     </span>
                                 </p>
                                 <Select
+                                    menuPlacement="top"
                                     isSearchable={false}
                                     placeholder="Select Assessment"
                                     options={selectOptions}

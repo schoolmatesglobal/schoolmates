@@ -1423,12 +1423,31 @@ export const protectedRoutes: Routes = [
             () => import('@/views/dashboard/academic-works/lesson-note/create'),
         ),
         authority: [TEACHER],
-        authority2: [ELEMENTARY],
+        authority2: [ELEMENTARY, PRESCHOOL],
         authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
         meta: {
             header: {
                 title: 'Create Lesson Note',
                 description: 'Create Lesson Note',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
+    // Lesson Note View
+    {
+        key: 'lesson-note.view',
+        path: 'academic-works/lesson-note/view',
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/lesson-note/view'),
+        ),
+        authority: [ADMIN, PRINCIPAL],
+        authority2: [ELEMENTARY, PRESCHOOL],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'View Lesson Note',
+                description: 'View Lesson Note',
                 contained: true,
             },
             footer: true,

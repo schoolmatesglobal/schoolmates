@@ -616,7 +616,7 @@ const navigationConfig: NavigationTree[] = [
                 icon: 'lessonNote',
                 type: NAV_ITEM_TYPE_COLLAPSE,
                 authority: [TEACHER, ADMIN],
-                authority2: [ELEMENTARY],
+                authority2: [ELEMENTARY, PRESCHOOL],
                 authority3: [
                     ENTERPRISEPLAN,
                     PREMIUMPLAN,
@@ -633,7 +633,25 @@ const navigationConfig: NavigationTree[] = [
                         icon: '',
                         type: NAV_ITEM_TYPE_ITEM,
                         authority: [TEACHER],
-                        authority2: [ELEMENTARY],
+                        authority2: [ELEMENTARY, PRESCHOOL],
+                        authority3: [
+                            ENTERPRISEPLAN,
+                            PREMIUMPLAN,
+                            STANDARDPLAN,
+                            STARTERPLAN,
+                        ],
+                        subMenu: [],
+                    },
+                    // View
+                    {
+                        key: 'lesson-note.view',
+                        path: `academic-works/lesson-note/view`,
+                        title: 'View',
+                        translateKey: 'nav.lesson-note.view',
+                        icon: '',
+                        type: NAV_ITEM_TYPE_ITEM,
+                        authority: [ADMIN, PRINCIPAL],
+                        authority2: [ELEMENTARY, PRESCHOOL],
                         authority3: [
                             ENTERPRISEPLAN,
                             PREMIUMPLAN,

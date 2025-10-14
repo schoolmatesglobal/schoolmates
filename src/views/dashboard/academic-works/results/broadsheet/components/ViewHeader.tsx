@@ -107,7 +107,7 @@ const ViewHeader: React.FC = () => {
                 isOpen={ptsModal}
                 onClose={() => setPtsModal(false)}
             >
-                <h5 className="mb-[10px] md:mb-[15px]">Select Parameters</h5>
+                <h5 className="mb-[10px] md:mb-[15px]">Select Parameters </h5>
                 <div className="py-[10px] md:py-[20px] border-t ">
                     {isAdminPrincipal && (
                         <div className="mb-[10px] md:mb-[20px]">

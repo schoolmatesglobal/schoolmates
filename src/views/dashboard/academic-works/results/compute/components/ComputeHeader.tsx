@@ -10,7 +10,7 @@ import {
     assessOptions2,
     assessOptions3,
     periodOptions,
-    termOptions
+    termOptions,
 } from '../util/constant'
 import {
     ptsModalAtom,
@@ -210,6 +210,7 @@ const ComputeHeader: React.FC = () => {
                                 </p>
                                 <Select
                                     // ref={periodRef}
+                                    menuPlacement="top"
                                     isSearchable={false}
                                     placeholder="Select Assessment"
                                     options={selectOptions}
