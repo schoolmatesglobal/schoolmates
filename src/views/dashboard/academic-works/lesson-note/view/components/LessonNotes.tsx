@@ -260,9 +260,9 @@ const LessonNotes = ({
                     <div className="space-y-4">
                         <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row items-center justify-between mb-6">
                             <div className="flex justify-center items-center gap-4 w-full">
-                                <PiBookBookmarkFill className="text-[30px] text-blue-800" />
+                                <PiBookBookmarkFill className="text-[30px] text-blue-900" />
                                 <div className="bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
-                                    <div className="text-[16px] font-bold text-blue-800 line-clamp-1">
+                                    <div className="text-[16px] font-bold text-blue-900 line-clamp-1">
                                         {subjectName} - Week {selectedWeek}
                                     </div>
                                 </div>

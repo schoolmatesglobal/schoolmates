@@ -1,5 +1,5 @@
 import { ConfirmDialog } from '@/components/shared'
-import { Button } from '@/components/ui'
+import { Button, Skeleton } from '@/components/ui'
 import { LessonNoteData } from '@/services/api-types'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
@@ -27,7 +27,7 @@ const LessonNoteCard = ({ note, onEditView, setEditingId }: Props) => {
     const buttonText = isPdf ? 'View' : 'Download'
 
     const {
-        getLessonNoteByClass: { refetch },
+        getLessonNoteByClass: { refetch, isLoading: isLoadingNotes },
         deleteLessonNote: {
             mutate: deleteLessonNote,
             isPending: isPendingDeleteLessonNote,
@@ -179,14 +179,6 @@ const LessonNoteCard = ({ note, onEditView, setEditingId }: Props) => {
         onEditView()
     }
 
-    // const handleEdit = () => {
-    //    editLessonNote({}, {
-    //     onSuccess: ()=>{
-
-    //     }
-    //    })
-    // }
-
     const handleDelete = () => {
         setShowDeleteConfirm(true)
     }
@@ -214,7 +206,7 @@ const LessonNoteCard = ({ note, onEditView, setEditingId }: Props) => {
 
     return (
         <>
-            <div className="w-full mb-4 px-[10px] py-[10px] md:p-4 shadow-sm hover:shadow-lg duration-300 border rounded-[20px] ">
+            <div className="w-full mb-4 px-[10px] py-[10px] md:p-4 shadow-sm hover:shadow-lg duration-300 border-[2px] rounded-[20px] ">
                 <div className="space-y-2 mb-4">
                     <CardRow
                         title="Date Submitted"
@@ -234,20 +226,32 @@ const LessonNoteCard = ({ note, onEditView, setEditingId }: Props) => {
 
                 <div className="flex flex-col space-y-[20px] md:space-y-0 md:flex-row md:justify-between md:items-center">
                     <div className="px-2 flex flex-col md:flex-row md:items-center gap-2 ">
-                        <span className="text-sm  ">
-                            {note.attributes.date_submitted}
-                        </span>
-                        <span className="text-sm text-gray-400 hidden md:inline">
-                            •
-                        </span>
-                        <span
-                            className={`text-[12px] py-1 px-2 rounded ${
-                                note.attributes.status === 'approved'
-                                    ? 'text-green-600 bg-green-600/20'
-                                    : 'text-red-600 bg-red-600/20'
-                            }`}
-                        >
-                            {toSentenceCase(note.attributes.status)}
+                        <>
+                            {isLoadingNotes ? (
+                                <Skeleton
+                                    width={100}
+                                    height={28}
+                                    className="rounded-[10px]"
+                                />
+                            ) : (
+                                <span
+                                    className={`text-[12px] py-1 px-2 rounded ${
+                                        note.attributes.status === 'approved'
+                                            ? 'text-green-600 bg-green-600/20'
+                                            : 'text-red-600 bg-red-600/20'
+                                    }`}
+                                >
+                                    {toSentenceCase(note.attributes.status)}
+                                </span>
+                            )}
+                        </>
+                        {note.attributes.date_approved && (
+                            <span className="text-sm text-gray-400 hidden md:inline">
+                                •
+                            </span>
+                        )}
+                        <span className="text-[12px]  ">
+                            {note.attributes.date_approved}
                         </span>
                     </div>
 

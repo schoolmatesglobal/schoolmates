@@ -21,6 +21,7 @@ export const isTheoryModalOpenAtom = atom<boolean>(false)
 export const isTheoryPreviewModeAtom = atom<boolean>(false)
 export const isTheoryEditModeAtom = atom<boolean>(false)
 export const editingTheoryQuestionIdAtom = atom<string>('')
+export const noteStatusAtom = atom<boolean>(false)
 
 // Question data atom
 export const questionDataAtom = atom<{

@@ -32,6 +32,7 @@ const CreateLessonNote = () => {
             data: currentAcademicPeriod,
             isLoading: isLoadingCurrentAcademicPeriod,
         },
+        getLessonNoteByClass: { data: lessonNotes },
     } = useCreate()
 
     const newSubjects =
@@ -176,7 +177,9 @@ const CreateLessonNote = () => {
                                 !selectedWeek ||
                                 !selectedSubject ||
                                 !selectedTerm ||
-                                !selectedSession
+                                !selectedSession ||
+                                (Array.isArray(lessonNotes) &&
+                                    lessonNotes?.length > 0)
                             }
                             className="w-full lg:w-auto"
                             onClick={() => {
