@@ -2,7 +2,6 @@ import DataTable, { ColumnDef } from '@/components/shared/DataTable'
 import { Button, Input, Tooltip } from '@/components/ui'
 import classNames from '@/utils/classNames'
 import { toSentenceCase } from '@/utils/logics'
-import paginate from '@/utils/paginate'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -11,6 +10,23 @@ import { useNavigate } from 'react-router-dom'
 import { StudentList } from '../util/constant'
 import { useStudents } from '../util/useStudents'
 import { useInvoices } from '@/views/dashboard/finance/account/invoices/util/useInvoices'
+
+// Type guard: checks if an object contains pagination metadata
+const hasPagination = (
+    //eslint-disable-next-line
+    obj: any,
+): obj is {
+    pagination: { current_page: number; per_page: number; total: number }
+} => {
+    return (
+        obj &&
+        typeof obj === 'object' &&
+        'pagination' in obj &&
+        obj.pagination &&
+        //eslint-disable-next-line
+        typeof (obj as any).pagination.current_page === 'number'
+    )
+}
 
 const StudentsListTable = () => {
     // const navigate = useNavigate()
@@ -54,10 +70,13 @@ const StudentsListTable = () => {
 
     // Handle search submission
     const handleSearch = () => {
+        const page = tableData?.pageIndex || 1
         if (searchQuery.trim()) {
-            setSearchParams(searchQuery.trim())
+            setSearchParams(
+                `?page=${page}&search=${encodeURIComponent(searchQuery.trim())}`,
+            )
         } else {
-            setSearchParams('')
+            setSearchParams(`?page=${page}`)
         }
     }
 
@@ -71,7 +90,8 @@ const StudentsListTable = () => {
     // Clear search
     const handleClearSearch = () => {
         setSearchQuery('')
-        setSearchParams('')
+        const page = tableData?.pageIndex || 1
+        setSearchParams(`?page=${page}`)
     }
 
     const allLoading =
@@ -83,13 +103,25 @@ const StudentsListTable = () => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = page
         handleSetTableData(newTableData)
+        const query = searchQuery.trim()
+        setSearchParams(
+            query
+                ? `?page=${page}&search=${encodeURIComponent(query)}`
+                : `?page=${page}`,
+        )
     }
 
     const handleSelectChange = (value: number) => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = 1
-        newTableData.pageSize = value
+        newTableData.pageSize = Number(value)
         handleSetTableData(newTableData)
+        const query = searchQuery.trim()
+        setSearchParams(
+            query
+                ? `?page=1&search=${encodeURIComponent(query)}`
+                : `?page=1`,
+        )
     }
 
     const handleSort = (
@@ -300,6 +332,7 @@ const StudentsListTable = () => {
                 query: '',
                 sort: { order: '', key: '' },
             })
+            setSearchParams('?page=1')
         }
     }, [])
 
@@ -318,9 +351,20 @@ const StudentsListTable = () => {
 
             // Apply filtering and mapping
             processedData = processedData.map((st, i) => {
+                const pageFromServer = hasPagination(allData)
+                    ? allData.pagination.current_page
+                    : undefined
+                const sizeFromServer = hasPagination(allData)
+                    ? allData.pagination.per_page
+                    : undefined
+                const pageIndexWithFallback =
+                    pageFromServer ?? tableData.pageIndex ?? 1
+                const pageSizeWithFallback =
+                    sizeFromServer ?? tableData.pageSize ?? 20
+                const offset = (pageIndexWithFallback - 1) * pageSizeWithFallback
                 return {
                     ...st,
-                    new_id: i + 1,
+                    new_id: offset + i + 1,
                 }
             })
 
@@ -340,13 +384,8 @@ const StudentsListTable = () => {
                 }
             }
 
-            // Apply pagination
-            const paginatedData = paginate(
-                processedData,
-                tableData.pageSize ?? 20,
-                tableData.pageIndex ?? 1,
-            ) as StudentList[]
-            setStudentData(paginatedData)
+            // Server-side pagination; table receives the current page from the server
+            setStudentData(processedData)
         }
     }, [
         studentList,
@@ -468,9 +507,15 @@ const StudentsListTable = () => {
                     noData={!allLoading && studentData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
-                        total: studentList?.length as number,
-                        pageIndex: tableData?.pageIndex as number,
-                        pageSize: tableData?.pageSize as number,
+                        total: hasPagination(allData)
+                            ? allData.pagination.total
+                            : ((studentList?.length as number) || 0),
+                        pageIndex: (hasPagination(allData)
+                            ? allData.pagination.current_page
+                            : (tableData?.pageIndex as number)) as number,
+                        pageSize: (hasPagination(allData)
+                            ? allData.pagination.per_page
+                            : (tableData?.pageSize as number)) as number,
                     }}
                     onPaginationChange={handlePaginationChange}
                     onSelectChange={handleSelectChange}

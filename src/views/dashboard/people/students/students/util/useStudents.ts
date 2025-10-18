@@ -44,6 +44,7 @@ export const useStudents = (searchParams?: string) => {
             return {
                 filteredStudent,
                 studentList: sorted,
+                pagination: data.pagination,
             }
         },
     })

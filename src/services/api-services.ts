@@ -1464,7 +1464,9 @@ class APIServices extends Helpers {
 
     async getAllStudents(searchParams?: string): Promise<GetAllStudentsAPR> {
         const url = searchParams
-            ? `${backendAPI}/student?search=${searchParams}`
+            ? searchParams.startsWith('?')
+                ? `${backendAPI}/student${searchParams}`
+                : `${backendAPI}/student?search=${encodeURIComponent(searchParams)}`
             : `${backendAPI}/student`
         const { data } = await axios.get(url, {
             headers: {

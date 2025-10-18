@@ -35,7 +35,7 @@ export const useStudents = (searchParams?: string) => {
             )
 
             const filteredStudent = (id) =>
-                sorted?.find((s) => Number(s.id) === Number(id))
+                sorted?.find((s) => Number(s.new_id) === Number(id))
 
             console.log({
                 sData,
@@ -46,6 +46,7 @@ export const useStudents = (searchParams?: string) => {
             return {
                 filteredStudent,
                 studentList: sorted,
+                pagination: data.pagination,
             }
         },
     })

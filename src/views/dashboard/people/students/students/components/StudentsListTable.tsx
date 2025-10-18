@@ -2,7 +2,7 @@ import { ConfirmDialog } from '@/components/shared'
 import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
 import { Button, Dialog, Input, Select, Tooltip } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
-import paginate from '@/utils/paginate'
+
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
@@ -66,6 +66,15 @@ const StudentsListTable = () => {
     const allRefetch = isTeacher ? getStudentByClassNameRefetch : refetch
     const allData = isTeacher ? getStudentByClassNameData : data
 
+    const hasPagination = (
+        payload: unknown,
+    ): payload is {
+        pagination: { current_page: number; per_page: number; total: number }
+    } => {
+        //eslint-disable-next-line
+        const obj = payload as Record<string, any>
+        return !!obj && !!obj.pagination && typeof obj.pagination === 'object'
+    }
     const studentList = allData?.studentList
     // const { pageIndex, pageSize, sort, query } = tableData
     const isMounted = useRef(false)
@@ -99,10 +108,13 @@ const StudentsListTable = () => {
 
     // Handle search submission
     const handleSearch = () => {
+        const page = tableData?.pageIndex || 1
         if (searchQuery.trim()) {
-            setSearchParams(searchQuery.trim())
+            setSearchParams(
+                `?page=${page}&search=${encodeURIComponent(searchQuery.trim())}`,
+            )
         } else {
-            setSearchParams('')
+            setSearchParams(`?page=${page}`)
         }
     }
 
@@ -116,7 +128,8 @@ const StudentsListTable = () => {
     // Clear search
     const handleClearSearch = () => {
         setSearchQuery('')
-        setSearchParams('')
+        const page = tableData?.pageIndex || 1
+        setSearchParams(`?page=${page}`)
     }
 
     const handleDelete = (row) => {
@@ -562,6 +575,12 @@ const StudentsListTable = () => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = page
         handleSetTableData(newTableData)
+        const query = searchQuery.trim()
+        setSearchParams(
+            query
+                ? `?page=${page}&search=${encodeURIComponent(query)}`
+                : `?page=${page}`,
+        )
     }
 
     const handleSelectChange = (value) => {
@@ -649,10 +668,11 @@ const StudentsListTable = () => {
             isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 20,
+                pageSize: 25,
                 query: '',
                 sort: { order: '', key: '' },
             })
+            setSearchParams('?page=1')
         }
         // allRefetch()
     }, [])
@@ -668,11 +688,19 @@ const StudentsListTable = () => {
                 )
             }
 
-            // Apply filtering and mapping
+            // Apply filtering and mapping (continuous S/N across pages)
+            const pageIndexWithFallback = (hasPagination(allData)
+                ? allData.pagination.current_page
+                : tableData.pageIndex) ?? 1
+            const pageSizeWithFallback = (hasPagination(allData)
+                ? allData.pagination.per_page
+                : tableData.pageSize) ?? 25
+            const offset = (pageIndexWithFallback - 1) * pageSizeWithFallback
+
             processedData = processedData.map((st, i) => {
                 return {
                     ...st,
-                    new_id: i + 1,
+                    new_id: offset + i + 1,
                 }
             })
 
@@ -692,13 +720,7 @@ const StudentsListTable = () => {
                 }
             }
 
-            // Apply pagination
-            const paginatedData = paginate(
-                processedData,
-                tableData.pageSize ?? 20,
-                tableData.pageIndex ?? 1,
-            ) as StudentList[]
-            setStudentData(paginatedData)
+            setStudentData(processedData)
         }
     }, [
         studentList,
@@ -816,7 +838,7 @@ const StudentsListTable = () => {
                 <DataTable<StudentList>
                     withBorders
                     hasPagination={true}
-                    pageSizes={[20, 50]}
+                    pageSizes={[25]}
                     headerClassName="bg-black/10"
                     columns={
                         activeTab === 'login' ? loginDetailsColumns : allColumns
@@ -825,7 +847,10 @@ const StudentsListTable = () => {
                     noData={!allLoading && studentData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
-                        total: studentList?.length as number,
+                        total:
+                            (hasPagination(allData)
+                                ? (allData.pagination.total as number)
+                                : (studentList?.length as number)) ?? 0,
                         pageIndex: tableData?.pageIndex as number,
                         pageSize: tableData?.pageSize as number,
                     }}
