@@ -510,6 +510,52 @@ const SecondHalf = () => {
         return ensureMonitoring(endOfTermResults?.pupil_report)
     }, [endOfTermResults?.pupil_report])
 
+    // Equalize row counts across monitoring tables by padding with hidden placeholders
+    const monitoringMaxLen = useMemo(() => {
+        return Math.max(
+            newPsychDev?.length || 0,
+            newPupilReport?.length || 0,
+            (keyRating?.length as number) || 0,
+        )
+    }, [newPsychDev, newPupilReport, keyRating])
+
+    const psychDevPadded = useMemo(() => {
+        const base = Array.isArray(newPsychDev) ? [...newPsychDev] : []
+        if (base.length < monitoringMaxLen) {
+            const pads = Array.from({ length: monitoringMaxLen - base.length }, () => ({
+                name: 'extra',
+                score: '',
+            }))
+            return [...base, ...pads]
+        }
+        return base
+    }, [newPsychDev, monitoringMaxLen])
+
+    const pupilReportPadded = useMemo(() => {
+        const base = Array.isArray(newPupilReport) ? [...newPupilReport] : []
+        if (base.length < monitoringMaxLen) {
+            const pads = Array.from({ length: monitoringMaxLen - base.length }, () => ({
+                name: 'extra',
+                score: '',
+            }))
+            return [...base, ...pads]
+        }
+        return base
+    }, [newPupilReport, monitoringMaxLen])
+
+    const keyRatingPadded = useMemo(() => {
+        const base = Array.isArray(keyRating) ? [...keyRating] : []
+        if (base.length < monitoringMaxLen) {
+            const pads = Array.from({ length: monitoringMaxLen - base.length }, (_, i) => ({
+                id: `extra-${i}`,
+                name: 'extra',
+                value: '',
+            }))
+            return [...base, ...pads]
+        }
+        return base
+    }, [keyRating, monitoringMaxLen])
+
     // const maxScore = resultType?.has_two_assessment === 1 ? 20 : 40
 
     useEffect(() => {
@@ -2295,7 +2341,7 @@ const SecondHalf = () => {
                                                             </Title>
                                                         </div>
                                                         {/* Details */}
-                                                        {newPsychDev?.map(
+                                                        {psychDevPadded?.map(
                                                             (pd, i) => {
                                                                 return (
                                                                     <div
@@ -2356,13 +2402,11 @@ const SecondHalf = () => {
                                                             </Title>
                                                         </div>
                                                         {/* Details */}
-                                                        {keyRating?.map(
-                                                            (kr) => {
+                                                        {keyRatingPadded?.map(
+                                                            (kr, i) => {
                                                                 return (
                                                                     <div
-                                                                        key={
-                                                                            kr.id
-                                                                        }
+                                                                        key={i}
                                                                         className="grid grid-cols-12"
                                                                     >
                                                                         <Title
@@ -2421,7 +2465,7 @@ const SecondHalf = () => {
                                                             </Title>
                                                         </div>
                                                         {/* Details */}
-                                                        {newPupilReport?.map(
+                                                        {pupilReportPadded?.map(
                                                             (ad, i) => {
                                                                 return (
                                                                     <div

@@ -56,10 +56,10 @@ const SchoolHeader = ({
 
     // const { isStudent } = useDesignation()
 
-    // console.log({
-    //     logoSrc,
-    //     user,
-    // })
+    console.log({
+        logoSrc,
+        user,
+    })
 
     return (
         <div className="w-full border border-black grid grid-cols-9 py-5 px-5 bg-lime-200/20">
