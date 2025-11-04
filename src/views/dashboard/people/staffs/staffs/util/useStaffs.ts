@@ -45,6 +45,7 @@ export const useStaffs = (searchParams?: string) => {
             return {
                 filteredStaff,
                 staffList: sorted,
+                pagination: data.pagination,
             }
         },
     })

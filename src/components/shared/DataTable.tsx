@@ -26,9 +26,10 @@ import {
     CellContext,
 } from '@tanstack/react-table'
 import type { TableProps } from '@/components/ui/Table'
-import type { SkeletonProps } from '@/components/ui/Skeleton'
+import { Skeleton, type SkeletonProps } from '@/components/ui/Skeleton'
 import type { Ref, ChangeEvent, ReactNode } from 'react'
 import type { CheckboxProps } from '@/components/ui/Checkbox'
+import { HiChevronLeft, HiChevronRight } from 'react-icons/hi'
 
 export type OnSortParam = { order: 'asc' | 'desc' | ''; key: string | number }
 
@@ -446,12 +447,24 @@ function DataTable<T>(props: DataTableProps<T>) {
             {/* pagination */}
             {hasPagination && (
                 <div className="flex flex-col items-center space-y-[15px] md:space-y-0 md:flex-row  md:justify-between mt-[20px]">
-                    <Pagination
-                        pageSize={pageSize}
-                        currentPage={pageIndex}
-                        total={total}
-                        onChange={handlePaginationChange}
-                    />
+                    {!loading && (
+                        <Pagination
+                            pageSize={pageSize}
+                            currentPage={pageIndex}
+                            total={total}
+                            onChange={handlePaginationChange}
+                        />
+                    )}
+                    {loading && (
+                        <div className="flex items-center space-x-[10px]">
+                            <HiChevronLeft />
+                            <div className="flex items-center space-x-[5px]">
+                                <Skeleton width={30} height={30} />
+                                <Skeleton width={30} height={30} />
+                            </div>
+                            <HiChevronRight />
+                        </div>
+                    )}
                     <div style={{ width: 130 }}>
                         <Select
                             instanceId={instanceId}

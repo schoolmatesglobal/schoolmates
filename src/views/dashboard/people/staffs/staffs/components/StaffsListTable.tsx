@@ -1,12 +1,11 @@
 import { ConfirmDialog } from '@/components/shared'
-import DataTable, { ColumnDef, Row } from '@/components/shared/DataTable'
+import DataTable, { ColumnDef } from '@/components/shared/DataTable'
 import { Button, Input, Tooltip } from '@/components/ui'
 import { toSentenceCase } from '@/utils/logics'
-import paginate from '@/utils/paginate'
 import { toastUtil } from '@/utils/toastUtil'
 import { useDesignation } from '@/utils/useDesignation'
 import cloneDeep from 'lodash/cloneDeep'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
     TbPencil,
     TbSearch,
@@ -42,7 +41,8 @@ const StaffsListTable = () => {
     // const staffs = data
     const staffList = data?.staffList
     // const { pageIndex, pageSize, sort, query } = tableData
-    const [isMounted, setIsMounted] = useState(false)
+    // const [isMounted, setIsMounted] = useState(false)
+    const isMounted = useRef(false)
     const [staffData, setStaffData] = useState<StaffList[]>([])
     const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false)
     const [enableConfirmationOpen, setEnableConfirmationOpen] = useState(false)
@@ -53,7 +53,7 @@ const StaffsListTable = () => {
     const [toToggleAction, setToToggleAction] = useState<'enable' | 'disable'>(
         'enable',
     )
-    const [selectedRows, setSelectedRows] = useState<string[]>([])
+    // const [selectedRows, setSelectedRows] = useState<string[]>([])
     const [activeTab, setActiveTab] = useState<'all' | 'login'>('all')
 
     // Handle search submission
@@ -182,6 +182,16 @@ const StaffsListTable = () => {
         setDisableConfirmationOpen(false)
         setToToggleId('')
         setToToggleAction('enable')
+    }
+
+    const hasPagination = (
+        payload: unknown,
+    ): payload is {
+        pagination: { current_page: number; per_page: number; total: number }
+    } => {
+        //eslint-disable-next-line
+        const obj = payload as Record<string, any>
+        return !!obj && !!obj.pagination && typeof obj.pagination === 'object'
     }
 
     const allColumns: ColumnDef<StaffList>[] = useMemo(
@@ -350,9 +360,7 @@ const StaffsListTable = () => {
             },
             {
                 header: () => (
-                    <p className="text-black font-bold text-center">
-                        GENDER
-                    </p>
+                    <p className="text-black font-bold text-center">GENDER</p>
                 ),
                 accessorKey: 'gender',
                 enableSorting: false,
@@ -570,6 +578,12 @@ const StaffsListTable = () => {
         const newTableData = cloneDeep(tableData)
         newTableData.pageIndex = page
         handleSetTableData(newTableData)
+        const query = searchQuery.trim()
+        setSearchParams(
+            query
+                ? `?page=${page}&search=${encodeURIComponent(query)}`
+                : `?page=${page}`,
+        )
     }
 
     const handleSelectChange = (value) => {
@@ -579,38 +593,38 @@ const StaffsListTable = () => {
         handleSetTableData(newTableData)
     }
 
-    const handleRowSelect = (checked: boolean, row: StaffList) => {
-        console.log('row', row)
-        if (checked) {
-            setSelectedRows((prevData) => {
-                if (!prevData.includes(row.staff_name)) {
-                    return [...prevData, ...[row.staff_name]]
-                }
-                return prevData
-            })
-        } else {
-            setSelectedRows((prevData) => {
-                if (prevData.includes(row.staff_name)) {
-                    return prevData.filter((id) => id !== row.staff_name)
-                }
-                return prevData
-            })
-        }
-    }
+    // const handleRowSelect = (checked: boolean, row: StaffList) => {
+    //     console.log('row', row)
+    //     if (checked) {
+    //         setSelectedRows((prevData) => {
+    //             if (!prevData.includes(row.staff_name as string)) {
+    //                 return [...prevData, ...[row.staff_name as string]]
+    //             }
+    //             return prevData
+    //         })
+    //     } else {
+    //         setSelectedRows((prevData) => {
+    //             if (prevData.includes(row.staff_name)) {
+    //                 return prevData.filter((id) => id !== row.staff_name)
+    //             }
+    //             return prevData
+    //         })
+    //     }
+    // }
 
-    const handleAllRowSelect = (checked: boolean, rows: Row<StaffList>[]) => {
-        console.log('rows', rows)
-        if (checked) {
-            const originalRows = rows.map((row) => row.original)
-            const selectedIds: string[] = []
-            originalRows.forEach((row) => {
-                selectedIds.push(row.staff_name)
-            })
-            setSelectedRows(selectedIds)
-        } else {
-            setSelectedRows([])
-        }
-    }
+    // const handleAllRowSelect = (checked: boolean, rows: Row<StaffList>[]) => {
+    //     console.log('rows', rows)
+    //     if (checked) {
+    //         const originalRows = rows.map((row) => row.original)
+    //         const selectedIds: string[] = []
+    //         originalRows.forEach((row) => {
+    //             selectedIds.push(row.staff_name)
+    //         })
+    //         setSelectedRows(selectedIds)
+    //     } else {
+    //         setSelectedRows([])
+    //     }
+    // }
 
     const handleSort = (sort) => {
         const newTableData = cloneDeep(tableData)
@@ -627,18 +641,20 @@ const StaffsListTable = () => {
     //     getStaffs.isFetching || postStaffPending || updateStaffPending
 
     useEffect(() => {
-        if (!isMounted) {
-            setIsMounted(true)
+        if (!isMounted.current) {
+            isMounted.current = true
             setTableData({
                 pageIndex: 1,
-                pageSize: 20,
+                pageSize: 25,
                 query: '',
                 sort: { order: '', key: '' },
             })
+            setSearchParams('?page=1')
             // Force refetch when component mounts to ensure fresh data
             // refetch()
         }
-    }, [isMounted, setTableData, refetch])
+    }, [])
+    // }, [isMounted, setTableData, refetch])
 
     // Function to check if current user can view staff details based on designation hierarchy
     const canViewStaffDetails = (staffDesignationId: string) => {
@@ -678,8 +694,19 @@ const StaffsListTable = () => {
     }
 
     useEffect(() => {
-        if (isMounted && staffList) {
-            let processedData = cloneDeep(staffList)
+        if (isMounted.current && staffList) {
+            let processedData = cloneDeep(staffList) as StaffList[]
+
+            // Apply filtering and mapping (continuous S/N across pages)
+            const pageIndexWithFallback =
+                (hasPagination(data)
+                    ? data.pagination.current_page
+                    : tableData.pageIndex) ?? 1
+            const pageSizeWithFallback =
+                (hasPagination(data)
+                    ? data.pagination.per_page
+                    : tableData.pageSize) ?? 25
+            const offset = (pageIndexWithFallback - 1) * pageSizeWithFallback
 
             // Apply role-based filtering for both tabs
             processedData = processedData
@@ -689,7 +716,7 @@ const StaffsListTable = () => {
                 ?.map((st, i) => {
                     return {
                         ...st,
-                        new_id: i + 1,
+                        new_id: offset + i + 1,
                     }
                 })
 
@@ -711,12 +738,12 @@ const StaffsListTable = () => {
             }
 
             // Apply pagination
-            const paginatedData = paginate(
-                processedData,
-                tableData.pageSize ?? 20,
-                tableData.pageIndex ?? 1,
-            ) as StaffList[]
-            setStaffData(paginatedData)
+            // const paginatedData = paginate(
+            //     processedData,
+            //     tableData.pageSize ?? 25,
+            //     tableData.pageIndex ?? 1,
+            // ) as StaffList[]
+            setStaffData(processedData)
         }
     }, [
         staffList,
@@ -732,7 +759,7 @@ const StaffsListTable = () => {
 
     console.log({
         staffData,
-        selectedRows,
+        // selectedRows,
         rolesData,
         currentUser,
     })
@@ -820,7 +847,7 @@ const StaffsListTable = () => {
                 <DataTable<StaffList>
                     withBorders
                     hasPagination={true}
-                    pageSizes={[20, 50]}
+                    pageSizes={[25]}
                     headerClassName="bg-black/10"
                     columns={
                         activeTab === 'all' ? allColumns : loginDetailsColumns
@@ -829,15 +856,18 @@ const StaffsListTable = () => {
                     noData={!allLoading && staffData?.length === 0}
                     loading={allLoading || !isMounted}
                     pagingData={{
-                        total: staffList?.length as number,
+                        total:
+                            (hasPagination(data)
+                                ? (data.pagination.total as number)
+                                : (staffList?.length as number)) ?? 0,
                         pageIndex: tableData?.pageIndex as number,
                         pageSize: tableData?.pageSize as number,
                     }}
                     onPaginationChange={handlePaginationChange}
                     onSelectChange={handleSelectChange}
                     onSort={handleSort}
-                    onCheckBoxChange={handleRowSelect}
-                    onIndeterminateCheckBoxChange={handleAllRowSelect}
+                    // onCheckBoxChange={handleRowSelect}
+                    // onIndeterminateCheckBoxChange={handleAllRowSelect}
                 />
             </div>
             <ConfirmDialog

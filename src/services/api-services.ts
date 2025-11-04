@@ -1295,7 +1295,9 @@ class APIServices extends Helpers {
     /////STAFFS////
     async getAllStaffs(searchParams?: string): Promise<GetAllStaffsAPR> {
         const url = searchParams
-            ? `${backendAPI}/staff?search=${searchParams}`
+            ? searchParams.startsWith('?')
+                ? `${backendAPI}/staff${searchParams}`
+                : `${backendAPI}/staff?search=${searchParams}`
             : `${backendAPI}/staff`
         const { data } = await axios.get(url, {
             headers: {
@@ -1303,7 +1305,6 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
-
         return data
     }
 

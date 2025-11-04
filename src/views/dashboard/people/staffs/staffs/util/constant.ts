@@ -2,8 +2,8 @@ import { OptionType } from '@/@types/common'
 
 export type StaffList = {
     id: string
-    staff_name: string
-    position: string
+    staff_name?: string
+    position?: string
     department: string
     email?: string
     phone?: string
