@@ -456,9 +456,9 @@ function DataTable<T>(props: DataTableProps<T>) {
                         />
                     )}
                     {loading && (
-                        <div className="flex items-center space-x-[10px]">
+                        <div className="flex items-center space-x-[15px]">
                             <HiChevronLeft />
-                            <div className="flex items-center space-x-[5px]">
+                            <div className="flex items-center space-x-[10px]">
                                 <Skeleton width={30} height={30} />
                                 <Skeleton width={30} height={30} />
                             </div>
