@@ -100,7 +100,7 @@ const StudentEditPage = () => {
         allStudentLoading
 
     // Campus options from API
-    const campusOptions = campuses.map((campus) => ({
+    const campusOptions = campuses?.map((campus) => ({
         value: campus.attributes.name,
         label: campus.attributes.name,
     }))
