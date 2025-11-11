@@ -401,8 +401,8 @@ const StudentCreatePage = () => {
     const classOptions =
         allClasses
             ?.map((classItem) => ({
-                value: classItem?.attributes?.class_name || '',
-                label: classItem?.attributes?.class_name || '',
+                value: classItem?.attributes?.class_name ?? classItem?.name,
+                label: classItem?.attributes?.class_name ?? classItem?.name,
             }))
             .filter((option) => option.value && option.label) || []
 
@@ -446,6 +446,10 @@ const StudentCreatePage = () => {
 
     console.log({
         academicPeriods,
+        classOptions,
+        allClasses,
+        preClasses,
+        classes,
     })
 
     return (

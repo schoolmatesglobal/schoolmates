@@ -106,10 +106,13 @@ const StudentEditPage = () => {
     }))
 
     // Class options from API
-    const classOptions = allClasses.map((classItem) => ({
-        value: classItem.attributes.class_name,
-        label: classItem.attributes.class_name,
-    }))
+    const classOptions =
+        allClasses
+            ?.map((classItem) => ({
+                value: classItem?.attributes?.class_name ?? classItem?.name,
+                label: classItem?.attributes?.class_name ?? classItem?.name,
+            }))
+            .filter((option) => option.value && option.label) || []
 
     const genderOptions = [
         { value: 'male', label: 'Male' },
