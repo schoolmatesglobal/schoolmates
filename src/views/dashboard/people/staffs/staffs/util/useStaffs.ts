@@ -5,12 +5,17 @@ import { sortArray } from '@/utils/logics'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useStaffStore } from './staffStore'
 import { useAutoSignOutOn401 } from '@/services/useAutoSignOutOn401'
+import { useParams } from 'react-router-dom'
 
 export const useStaffs = (searchParams?: string) => {
     const apiServices = new APIServices()
+
     const { tableData, setTableData, filterValue, setFilterValue } =
         useStaffStore((state) => state)
+
     const user = useSessionUser((state) => state.user)
+
+    const { id } = useParams()
 
     // getAllStaffs
     const getStaffs = useQuery({
@@ -47,6 +52,29 @@ export const useStaffs = (searchParams?: string) => {
                 staffList: sorted,
                 pagination: data.pagination,
             }
+        },
+    })
+
+    //getStaffById
+    const getStaffById = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_STAFFS_ID', id],
+        queryFn: () => apiServices.getStaff(id as string),
+        enabled: Boolean(id),
+        select(data) {
+            const rt = data.data?.attributes
+
+            console.log({
+                gsbi: data,
+                rt,
+            })
+            return {
+                ...rt,
+                id: data?.data?.id,
+            }
+            // return {
+            //     ...data.data?.attributes,
+            // }
         },
     })
 
@@ -108,6 +136,7 @@ export const useStaffs = (searchParams?: string) => {
         ...queryOptions,
         queryKey: ['GET_CLASSES_STAFFS'],
         queryFn: () => apiServices.getAllClasses(),
+
     })
 
     // getAcademicPeriod
@@ -145,6 +174,7 @@ export const useStaffs = (searchParams?: string) => {
         getCampuses.error,
         getClasses.error,
         getPreschools.error,
+        getStaffById.error,
         // getAcademicPeriod.error,
         deleteStaff.error,
         postStaff.error,
@@ -166,6 +196,7 @@ export const useStaffs = (searchParams?: string) => {
         getCampuses,
         getClasses,
         getPreschools,
+        getStaffById,
         // getAcademicPeriod,
         tableData,
         setTableData,

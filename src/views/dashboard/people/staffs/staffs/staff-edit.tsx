@@ -19,7 +19,8 @@ const StaffEditPage = () => {
     const [imagePreview, setImagePreview] = useState<string>('')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const {
-        getStaffs: { data: staffs, isFetching: fetchingStaffs },
+        // getStaffs: { data: staffs, isFetching: fetchingStaffs },
+        getStaffById: { data: filteredStaff, isLoading: fetchingStaffById },
         updateStaff: {
             mutate: mutateUpdateStaff,
             isPending: updateStaffPending,
@@ -35,7 +36,7 @@ const StaffEditPage = () => {
         user: currentUser,
     } = useStaffs()
 
-    const filteredStaff = staffs?.filteredStaff(id)
+    // const filteredStaff = staffs?.filteredStaff(id)
 
     // Extract data from React Query responses
     const roles = rolesData?.data || []
@@ -53,7 +54,8 @@ const StaffEditPage = () => {
         campusesLoading ||
         allClassesLoading ||
         updateStaffPending ||
-        fetchingStaffs
+        fetchingStaffById
+    // fetchingStaffs
 
     // Function to filter role options based on current user's designation level
     const getFilteredRoleOptions = () => {
@@ -163,8 +165,8 @@ const StaffEditPage = () => {
     // Class options from API
     const classOptions =
         allClasses?.map((classItem) => ({
-            value: classItem?.attributes?.class_name,
-            label: classItem?.attributes?.class_name,
+            value: classItem?.attributes?.class_name ?? classItem?.name,
+            label: classItem?.attributes?.class_name ?? classItem?.name,
         })) || []
 
     const classOptions2 =
@@ -398,7 +400,7 @@ const StaffEditPage = () => {
                         }}
                     ></p>
                     <InputWithSkeleton
-                        loading={fetchingStaffs || updateStaffPending}
+                        loading={fetchingStaffById || updateStaffPending}
                     >
                         <Input
                             type="tel"
@@ -495,7 +497,7 @@ const StaffEditPage = () => {
                     ></p>
                     <InputWithSkeleton
                         loading={
-                            loading || fetchingStaffs || updateStaffPending
+                            loading || fetchingStaffById || updateStaffPending
                         }
                     >
                         <Select
@@ -529,13 +531,19 @@ const StaffEditPage = () => {
 
     console.log({
         filteredStaff,
-        staffs,
+        // staffs,
         id,
         roleOptions,
         departmentOptions,
         dept,
         getValues: getValues(),
         roles,
+        allClassOptions,
+        classOptions2,
+        classOptions,
+        allClasses,
+        preClasses,
+        classes,
         // Superadmin
     })
 

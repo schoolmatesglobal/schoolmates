@@ -152,7 +152,7 @@ const StudentsListTable = () => {
         disableStudent.isPending
 
     const handleEdit = (row) => {
-        navigate(`/people/students/students/${row.new_id}`)
+        navigate(`/people/students/students/${row.id}`)
     }
 
     const handleToggleStatus = (row) => {

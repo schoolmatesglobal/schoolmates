@@ -7,6 +7,7 @@ import { useDesignation } from '@/utils/useDesignation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import _ from 'lodash'
 import { useStudentStore } from './studentStore'
+import { useParams } from 'react-router-dom'
 
 export const useStudents = (searchParams?: string) => {
     const apiServices = new APIServices()
@@ -14,6 +15,8 @@ export const useStudents = (searchParams?: string) => {
         useStudentStore((state) => state)
     // const user = useSessionUser((state) => state.user)
     const { mergedClass, user } = useDesignation()
+
+    const { id } = useParams()
 
     // getAllStudents
     const getStudents = useQuery({
@@ -46,6 +49,23 @@ export const useStudents = (searchParams?: string) => {
                 studentList: sorted,
                 pagination: data.pagination,
             }
+        },
+    })
+
+    // getStudentById
+    const getStudentById = useQuery({
+        ...queryOptions,
+        queryKey: ['GET_STUDENTS_ID', id],
+        queryFn: () => apiServices.getStudent(id as string),
+        enabled: Boolean(id),
+        select(data) {
+            const rt = data.data?.attributes
+
+            console.log({
+                gsbi: data,
+                rt,
+            })
+            return rt
         },
     })
 
@@ -198,6 +218,7 @@ export const useStudents = (searchParams?: string) => {
         getAdmissionNoSettings.error,
         postAdmissionNoSettings.error,
         promoteStudents.error,
+        getStudentById.error,
     ])
 
     return {
@@ -214,6 +235,7 @@ export const useStudents = (searchParams?: string) => {
         getAcademicPeriod,
         getAdmissionNoSettings,
         getStudentByClassName,
+        getStudentById,
         postAdmissionNoSettings,
         tableData,
         setTableData,

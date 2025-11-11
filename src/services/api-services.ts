@@ -21,7 +21,9 @@ import {
     GetAllDepartmentListAPR,
     GetAllExpectedIncomeAPR,
     GetAllStaffsAPR,
+    GetStaffAPR,
     GetAllStudentsAPR,
+    GetStudentAPR,
     GetAllSubjectsAPR,
     GetAssignmentAPR,
     GetBankListAPR,
@@ -1356,6 +1358,19 @@ class APIServices extends Helpers {
         return data
     }
 
+    async getStaff(id: string): Promise<GetStaffAPR> {
+        const { data } = await axios.get<GetStaffAPR>(
+            `${backendAPI}/staff/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
+        return data
+    }
+
     async enableStaff({ id }) {
         const { data } = await axios.patch(
             `${backendAPI}/enablestaff/${id}`,
@@ -1377,7 +1392,6 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
-
         return data
     }
 
@@ -1394,7 +1408,6 @@ class APIServices extends Helpers {
                 },
             },
         )
-
         return data
     }
 
@@ -1613,6 +1626,19 @@ class APIServices extends Helpers {
             },
         })
 
+        return data
+    }
+
+    async getStudent(id: string): Promise<GetStudentAPR> {
+        const { data } = await axios.get<GetStudentAPR>(
+            `${backendAPI}/student/${id}`,
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${super.getToken()}`,
+                },
+            },
+        )
         return data
     }
 

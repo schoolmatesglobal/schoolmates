@@ -979,6 +979,16 @@ export type GetAllStaffsAPR = {
     }
 }
 
+// Single staff details API response type (GET /staff/:id)
+export type GetStaffAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: string
+        attributes: GetStaffD
+    }
+}
+
 export type AddStaffD = {
     designation_id: string
     teacher_type: string
@@ -1157,7 +1167,7 @@ export type GetStudentD = {
     blood_group: string
     gender: string
     dob: string
-    age: number
+    age: number | null
     nationality: string
     state: string
     session_admitted: string
@@ -1189,6 +1199,16 @@ export type GetAllStudentsAPR = {
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     meta: any[]
+}
+
+// Single student details API response type (GET /student/:id)
+export type GetStudentAPR = {
+    status: boolean
+    message: string
+    data: {
+        id: number
+        attributes: GetStudentD
+    }
 }
 
 export type AddStudentD = {

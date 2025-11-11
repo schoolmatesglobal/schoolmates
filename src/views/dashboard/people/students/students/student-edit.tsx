@@ -40,20 +40,25 @@ type StudentFormData = z.infer<typeof studentSchema>
 const StudentEditPage = () => {
     const { id } = useParams()
     const navigate = useNavigate()
-    const { isPreSchool, user: currentUser } = useDesignation()
+    const { isPreSchool } = useDesignation()
     const [imagePreview, setImagePreview] = useState<string>('')
     const fileInputRef = useRef<HTMLInputElement>(null)
     const {
-        getStudents: {
-            data: students,
-            refetch: refetchStudents,
-            isLoading: fetchingStudents,
+        // getStudents: {
+        //     data: students,
+        //     refetch: refetchStudents,
+        //     // isLoading: fetchingStudents,
+        // },
+        // getStudentById
+        getStudentById: {
+            data: filteredStudent,
+            isLoading: getStudentByIdLoading,
         },
-        getStudentByClassName: {
-            data: getStudentByClassNameData,
-            refetch: getStudentByClassNameRefetch,
-            isLoading: getStudentByClassNameLoading,
-        },
+        // getStudentByClassName: {
+        //     data: getStudentByClassNameData,
+        //     refetch: getStudentByClassNameRefetch,
+        //     isLoading: getStudentByClassNameLoading,
+        // },
         updateStudent: {
             mutate: mutateUpdateStudent,
             isPending: updateStudentPending,
@@ -68,17 +73,19 @@ const StudentEditPage = () => {
         getAdmissionNoSettings,
     } = useStudents()
 
-    const isTeacher = currentUser?.designation_id === '4'
+    // const isTeacher = currentUser?.designation_id === '4'
 
-    const allRefetch = isTeacher
-        ? getStudentByClassNameRefetch
-        : refetchStudents
-    const allData = isTeacher ? getStudentByClassNameData : students
-    const allStudentLoading = isTeacher
-        ? getStudentByClassNameLoading
-        : fetchingStudents
+    // const allRefetch = isTeacher
+    //     ? getStudentByClassNameRefetch
+    //     : refetchStudents
+    // const allData = isTeacher ? getStudentByClassNameData : students
+    const allStudentLoading = getStudentByIdLoading
+    // const allStudentLoading = isTeacher
+    //     ? getStudentByClassNameLoading
+    //     : getStudentByIdLoading
+    // : fetchingStudents
 
-    const filteredStudent = allData?.filteredStudent(id)
+    // const filteredStudent = allData?.filteredStudent(id)
 
     // Check if auto-generate is enabled for admission numbers
     const isAutoGenerate =
@@ -181,7 +188,7 @@ const StudentEditPage = () => {
     // Fetch admission number settings on component mount
     useEffect(() => {
         getAdmissionNoSettings.refetch()
-        allRefetch()
+        // allRefetch()
     }, [])
 
     // Handle auto-generate logic for admission number
@@ -501,7 +508,7 @@ const StudentEditPage = () => {
         campusOptions,
         classOptions,
         getValues: getValues(),
-        allData,
+        // allData,
         id,
     })
 
