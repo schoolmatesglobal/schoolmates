@@ -1625,7 +1625,6 @@ class APIServices extends Helpers {
                 Authorization: `Bearer ${super.getToken()}`,
             },
         })
-
         return data
     }
 

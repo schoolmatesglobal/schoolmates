@@ -166,7 +166,11 @@ const StudentCreatePage = () => {
             navigate('/people/students/students')
         } catch (error) {
             console.error('Error creating student:', error)
-            toastUtil('Error', 'Failed to create student', 'danger')
+            const apiMessage =
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                (error as any)?.response?.data?.message || 'Failed to create student'
+            toastUtil('Error', apiMessage, 'danger')
+            
         }
     }
 
