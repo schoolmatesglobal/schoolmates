@@ -18,6 +18,7 @@ import {
     PiStudentDuotone,
     PiBookDuotone,
     PiBankDuotone,
+    PiAirplayDuotone,
 } from 'react-icons/pi'
 import type { JSX } from 'react'
 
@@ -44,6 +45,7 @@ const navigationIcon: NavigationIcons = {
     reports: <PiClipboardTextDuotone />,
     assignment: <PiBookDuotone />,
     lessonNote: <PiBookBookmarkDuotone />,
+    cbt: <PiAirplayDuotone />,
 }
 
 export default navigationIcon

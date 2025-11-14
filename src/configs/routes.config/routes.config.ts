@@ -1415,6 +1415,25 @@ export const protectedRoutes: Routes = [
             footer: true,
         },
     },
+    // Cbt Create
+    {
+        key: 'cbt.create',
+        path: 'academic-works/cbt/create',
+        component: lazy(
+            () => import('@/views/dashboard/academic-works/cbt/create'),
+        ),
+        authority: [TEACHER],
+        authority2: [ELEMENTARY],
+        authority3: [ENTERPRISEPLAN, PREMIUMPLAN, STANDARDPLAN, STARTERPLAN],
+        meta: {
+            header: {
+                title: 'Create CBT',
+                description: 'Create CBT',
+                contained: true,
+            },
+            footer: true,
+        },
+    },
     // Lesson Note
     {
         key: 'lesson-note.create',

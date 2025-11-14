@@ -15,42 +15,17 @@ const SchoolHeader = ({
     placeholder: string
     isLoading: boolean
 }) => {
+
     const [logoSrc, setLogoSrc] = useState(
         user?.school?.schlogo || '/img/avatars/schoolPlaceholder.png',
     )
 
     useEffect(() => {
-        function getCORSLogoUrl(url: string) {
-            if (!url) return '/img/avatars/schoolPlaceholder.png'
-            if (
-                url.includes('admin.sapsms.com') ||
-                url.includes('goshenpillarsportal.schoolmateglobal.com')
-            ) {
-                // Use a CORS proxy for this domain
-                return `https://corsproxy.io/?${url}`
-            }
-            return url
+        if (user?.school?.schlogo) {
+            setLogoSrc(user.school.schlogo)
+        } else {
+            setLogoSrc('/img/avatars/schoolPlaceholder.png')
         }
-        async function fetchLogo() {
-            if (!user?.school?.schlogo) {
-                setLogoSrc('/img/avatars/schoolPlaceholder.png')
-                return
-            }
-            try {
-                const logoUrl = getCORSLogoUrl(user.school.schlogo)
-                // Try to fetch as blob and convert to data URL for CORS safety
-                const response = await fetch(logoUrl, {
-                    mode: 'cors',
-                })
-                const blob = await response.blob()
-                const reader = new window.FileReader()
-                reader.onloadend = () => setLogoSrc(reader.result as string)
-                reader.readAsDataURL(blob)
-            } catch {
-                setLogoSrc('/img/avatars/schoolPlaceholder.png')
-            }
-        }
-        fetchLogo()
     }, [user?.school?.schlogo])
     // const subjectsLoading = useAtomValue(subjectsLoadingAtom2)
 
@@ -65,11 +40,12 @@ const SchoolHeader = ({
         <div className="w-full border border-black grid grid-cols-9 py-5 px-5 bg-lime-200/20">
             <div className="col-span-2 col-start-1 flex items-center">
                 <img
-                    src={logoSrc}
                     alt="school_logo"
                     className="h-[100px] w-fit object-contain mix-blend-multiply"
                     style={{ background: '#fff' }}
-                    crossOrigin="anonymous"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    src={logoSrc}
                     onError={() =>
                         setLogoSrc('/img/avatars/schoolPlaceholder.png')
                     }

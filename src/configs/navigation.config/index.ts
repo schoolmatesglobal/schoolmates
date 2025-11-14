@@ -608,6 +608,8 @@ const navigationConfig: NavigationTree[] = [
                     // },
                 ],
             },
+
+            //Lesson Note
             {
                 key: 'academic-works.lesson-note',
                 path: '',
@@ -662,6 +664,44 @@ const navigationConfig: NavigationTree[] = [
                     },
                 ],
             },
+
+            //CBT
+            // {
+            //     key: 'academic-works.cbt',
+            //     path: '',
+            //     title: 'CBT',
+            //     translateKey: 'nav.academic-works.cbt',
+            //     icon: 'cbt',
+            //     type: NAV_ITEM_TYPE_COLLAPSE,
+            //     authority: [TEACHER, STUDENT],
+            //     authority2: [ELEMENTARY],
+            //     authority3: [
+            //         ENTERPRISEPLAN,
+            //         PREMIUMPLAN,
+            //         STANDARDPLAN,
+            //         STARTERPLAN,
+            //     ],
+            //     subMenu: [
+            //         // Create
+            //         {
+            //             key: 'cbt.create',
+            //             path: `academic-works/cbt/create`,
+            //             title: 'Create',
+            //             translateKey: 'nav.cbt.create',
+            //             icon: '',
+            //             type: NAV_ITEM_TYPE_ITEM,
+            //             authority: [TEACHER],
+            //             authority2: [ELEMENTARY],
+            //             authority3: [
+            //                 ENTERPRISEPLAN,
+            //                 PREMIUMPLAN,
+            //                 STANDARDPLAN,
+            //                 STARTERPLAN,
+            //             ],
+            //             subMenu: [],
+            //         },
+            //     ],
+            // },
         ],
     },
 
