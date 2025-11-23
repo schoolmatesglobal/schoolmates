@@ -53,7 +53,6 @@ const SecondHalf = () => {
     const [isCommentsDialogOpen, setIsCommentsDialogOpen] = useState(false)
 
     const {
-        // getSubjectByClass: { data: subjects, isFetching: isFetchingSubjects },
         getActivities: { data: activities, isFetching: isFetchingActivities },
         // getEndOfTermResult: {
         //     data: getEndOfTermResults,
@@ -65,6 +64,10 @@ const SecondHalf = () => {
         },
         releaseResult,
         withholdResult,
+        getSubjectByClass: {
+            data: subjectData,
+            isFetching: isFetchingSubjects,
+        },
         getReports: { data: reportsData, isFetching: isFetchingReports },
         getSheetSettings: {
             data: sheetSettingsData,
@@ -79,7 +82,11 @@ const SecondHalf = () => {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const getEndOfTermResults = dynamicEndTermResults?.results as any
-    const subjects = dynamicEndTermResults?.subjects
+    const subjects =
+        Array.isArray(dynamicEndTermResults?.subjects) &&
+        dynamicEndTermResults?.subjects?.length > 0
+            ? dynamicEndTermResults?.subjects
+            : subjectData
 
     const examScore = 60
 
@@ -128,7 +135,7 @@ const SecondHalf = () => {
     }
 
     const allFetchings =
-        // isFetchingSubjects ||
+        isFetchingSubjects ||
         isFetchingSheetSettings ||
         isFetchingDynamicEndTermResults ||
         isFetchingActivities ||

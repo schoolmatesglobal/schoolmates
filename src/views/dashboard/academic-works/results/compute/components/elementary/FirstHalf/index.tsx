@@ -37,11 +37,15 @@ const FirstHalf = () => {
             data: ftdR,
             isFetching: isFetchingFtdR,
         },
+        getSubjectByClass: {
+            data: subjectData,
+            isFetching: isFetchingSubjects,
+        },
         releaseResult,
         withholdResult,
     } = useCompute()
 
-    const allSubjects =
+    const allSub =
         tagValues?.assessment?.value === 'First Assessment'
             ? fdR?.subjects
             : tagValues?.assessment?.value === 'Second Assessment'
@@ -51,6 +55,9 @@ const FirstHalf = () => {
                 : tagValues?.assessment?.value === 'Fourth Assessment'
                   ? ftdR?.subjects
                   : mdR?.subjects
+
+    const allSubjects =
+        Array.isArray(allSub) && allSub?.length > 0 ? allSub : subjectData
 
     // const allSubjects = _?.sortBy(allSub, 'subject') ?? []
     const resultData =
@@ -79,6 +86,7 @@ const FirstHalf = () => {
                     : 40
 
     const allFetchings =
+        isFetchingSubjects ||
         isFetchingMdR ||
         isFetchingFdR ||
         isFetchingSdR ||
@@ -151,6 +159,8 @@ const FirstHalf = () => {
         // firstAssessmentResults,
         // midtermResults,
         computedSubjects,
+        allSubjects,
+        // finalSubjects,
         tagValues,
         resultData,
         mdR,
@@ -158,6 +168,8 @@ const FirstHalf = () => {
         sdR,
         tdR,
         ftdR,
+        allSub,
+        subjectData,
     })
 
     return (

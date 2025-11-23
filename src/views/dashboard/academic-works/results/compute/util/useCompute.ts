@@ -201,7 +201,7 @@ export const useCompute = (secondHalfType: string = 'start') => {
                     }
                 }) ?? []
 
-            console.log({ mdata: data, fm })
+            console.log({ scdata: data, fm })
 
             return fm
         },
